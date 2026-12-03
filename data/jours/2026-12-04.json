@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-04",
+  "date_humaine": "vendredi",
+  "semaine": "1ère Semaine de l'Avent",
+  "ferie": "",
+  "liturgie": {
+    "cle": "violet",
+    "nom": "violet",
+    "hex": "#4C3A63",
+    "hex_sombre": "#9B84B8"
+  },
+  "deuterocanonique": false,
+  "references_brutes": "Is 29, 17-24 ; Mt 9, 27-31",
+  "traduction_globale": "Louis Segond 1910",
+  "gravure_svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g class=\"trait-encre\"><path d=\"M6 120 h328\"/><path d=\"M10 72 v-8 h8 v8 h6 v-8 h8 v8 h6 v-14 h10 v14 h6 v-8 h8 v8 h6\"/><path d=\"M2 92 q35 -18 75 -2\"/><path d=\"M205 100 q65 -40 130 -10\"/><path d=\"M108 78 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0\"/><path d=\"M110.5 78 h3 M115.5 78 h3\"/><path d=\"M106 84 l16 0 l10 36 l-36 0 z\"/><path d=\"M118 90 q16 -8 30 -16\"/><path d=\"M220 78 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0\"/><path d=\"M222.5 78 h3 M227.5 78 h3\"/><path d=\"M234 84 l-16 0 l-10 36 l36 0 z\"/><path d=\"M222 90 q-16 -8 -30 -16\"/></g><g class=\"trait-rubrique\"><path d=\"M245 90 v-10 M245 80 l-3 -3 M245 80 l3 -3 M272 92 v-11 M272 81 l-3 -3 M272 81 l3 -3 M300 90 v-10 M300 80 l-3 -3 M300 80 l3 -3\"/></g><g class=\"trait-liturgie\"><path d=\"M164 55 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0\"/><path d=\"M160 67 l20 0 l12 53 l-44 0 z\"/><path d=\"M160 73 q-20 5 -40 12\"/><path d=\"M180 73 q20 5 40 12\"/></g></svg>",
+  "titre": "Rendre la vue",
+  "titre_html": "Rendre <span class=\"it\">la vue</span>",
+  "sous_titre": "Les sourds entendent, les aveugles voient, les cœurs s'affermissent",
+  "suite_hier": null,
+  "gravure_alt": "Deux hommes aux yeux clos, mains tendues vers une silhouette qui leur touche le visage ; à l'arrière-plan, une ville fortifiée et un verger naissant sur une colline nue, dans le style d'une gravure sur bois.",
+  "lectures": [
+    {
+      "etiquette": "Première lecture",
+      "reference": "Is 29, 17-24",
+      "traduction": "Segond, 1910",
+      "classe": "",
+      "corps_html": "<p><span class=\"s\">17</span> Encore un peu de temps, et le Liban se changera en <button class=\"mot\" data-g=\"g-karmel\">verger</button>, et le verger sera considéré comme une forêt.</p><p><span class=\"s\">18</span> En ce jour-là, les sourds entendront les paroles du livre ; et les yeux des aveugles, délivrés de l'obscurité et des ténèbres, verront.</p><p><span class=\"s\">19</span> Les malheureux se réjouiront de plus en plus en l'Éternel, et les pauvres feront du <button class=\"mot\" data-g=\"g-qedosh\">Saint d'Israël</button> le sujet de leur allégresse.</p><p><span class=\"s\">20</span> Car le violent ne sera plus, le moqueur aura fini, et tous ceux qui veillaient pour l'iniquité seront exterminés.</p><p><span class=\"s\">21</span> Ceux qui condamnaient les autres en justice par leurs paroles, et tendaient des pièges à qui défendait sa cause à la porte.</p><p><span class=\"s\">22</span> C'est pourquoi voici ce que dit l'Éternel à la maison de Jacob, lui qui a racheté Abraham : Jacob ne sera plus dans la honte, et son visage ne pâlira plus.</p><p><span class=\"s\">23</span> Car lorsque ses enfants verront l'œuvre de mes mains au milieu d'eux, ils sanctifieront mon nom ; ils sanctifieront le Saint de Jacob, et ils craindront le Dieu d'Israël.</p><p><span class=\"s\">24</span> Ceux dont l'esprit s'égarait acquerront de l'<button class=\"mot\" data-g=\"g-vinah\">intelligence</button>, et ceux qui murmuraient profiteront de la leçon.</p>",
+      "gloses": [
+        {
+          "id": "g-karmel",
+          "lemme": "karmel",
+          "html": "Le texte hébreu joue sur deux mots : <span class=\"gr\">karmel</span>, le verger cultivé, et <span class=\"gr\">ya'ar</span>, la forêt sauvage. Segond traduit l'un par « verger » et l'autre par « forêt », gardant le paradoxe : ce qui était soigné deviendra si abondant qu'on le confondra avec la friche, tandis que le Liban, symbole de puissance étrangère, se changera lui-même en jardin fécond. Calvin, dans son commentaire sur Ésaïe, lit ce verset comme l'annonce d'un renversement complet des grandeurs établies, où Dieu fait lever la fécondité là où l'on n'attendait qu'un orgueil stérile.",
+          "aujourdhui": "Il y a des années de ta vie que tu continues de classer comme perdues, une période de doute, un échec que tu n'as jamais réussi à nommer autrement que comme du temps gâché. Et puis un jour, sans que tu l'aies cherché, tu découvres que c'est précisément là qu'a poussé ce qui te nourrit aujourd'hui — une patience, une attention aux autres qui n'existaient pas avant. Rien, à l'époque, n'annonçait que cette friche deviendrait verger."
+        },
+        {
+          "id": "g-qedosh",
+          "lemme": "qedosh Yisra'el",
+          "html": "« Saint d'Israël » traduit <span class=\"gr\">qedosh Yisra'el</span>, une expression propre à Ésaïe, qui revient plus de dix fois dans ce livre et presque nulle part ailleurs dans l'Ancien Testament. La racine <span class=\"gr\">qadosh</span> dit la séparation, l'altérité radicale de Dieu — et pourtant ce Dieu séparé se lie à un peuple précis, ce qui est pour Calvin le cœur même du scandale et de la grâce de l'élection. Segond garde la construction hébraïque telle quelle plutôt que de la paraphraser, laissant sentir la tension entre la sainteté qui sépare et le nom qui attache Dieu à son peuple.",
+          "aujourdhui": "Tu as pu ressentir Dieu comme quelque chose d'immense et de lointain, presque sans rapport avec le détail concret de ta semaine, de tes soucis, de tes relations. Et pourtant ce même Dieu se nomme par rapport à un peuple précis, à une histoire précise — ce qui revient à dire qu'il consent à se lier à ta vie particulière, et pas seulement à l'idée générale qu'on peut se faire de lui."
+        },
+        {
+          "id": "g-vinah",
+          "lemme": "binah",
+          "html": "« Intelligence » traduit <span class=\"gr\">binah</span>, qui désigne moins le savoir accumulé que la faculté de discerner, de distinguer entre les choses. Segond choisit un mot savant là où l'hébreu dit plus simplement que les esprits égarés retrouveront leur jugement. Le verset associe ce discernement retrouvé à ceux qui « murmuraient », terme qui dans l'Exode désignait les plaintes d'Israël au désert : ce sont donc les récalcitrants eux-mêmes qui apprendront à voir juste.",
+          "aujourdhui": "Il y a des périodes où ton jugement se brouille, où tu ne sais plus distinguer ce qui compte de ce qui t'agite inutilement, où tu te plains de tout sans bien savoir pourquoi. Le texte ne promet pas un savoir nouveau mais un œil intérieur qui retrouve sa justesse, capable à nouveau de trier ce qui mérite d'être porté."
+        }
+      ]
+    },
+    {
+      "etiquette": "Psaume",
+      "reference": "26 (27), 1, 4abcd, 13-14",
+      "traduction": "Segond, 1910",
+      "classe": "psaume",
+      "corps_html": "<p><span class=\"s\">1</span> De David. L'Éternel est ma <button class=\"mot\" data-g=\"g-or\">lumière</button> et mon salut : de qui aurais-je crainte ? L'Éternel est le soutien de ma vie : de qui aurais-je peur ?</p><p><span class=\"s\">4</span> Je demande à l'Éternel une chose, que je désire ardemment : je voudrais habiter toute ma vie dans la maison de l'Éternel, pour contempler la magnificence de l'Éternel et pour admirer son temple.</p><p><span class=\"s\">13</span> Oh ! si je n'étais pas sûr de voir la bonté de l'Éternel sur la terre des vivants !...</p><p><span class=\"s\">14</span> <button class=\"mot\" data-g=\"g-qavah\">Espère</button> en l'Éternel ! Fortifie-toi et que ton cœur s'affermisse ! Espère en l'Éternel !</p>",
+      "gloses": [
+        {
+          "id": "g-or",
+          "lemme": "ori",
+          "html": "« Ma lumière » traduit <span class=\"gr\">ori</span>, de la racine <span class=\"gr\">or</span>, le mot même de la première parole créatrice en Genèse 1. Le psaume ne dit pas que Dieu donne la lumière, mais qu'il est la lumière — Segond garde cette identification brute sans l'adoucir en comparaison. Augustin, dans son commentaire sur ce psaume, associe cette lumière à l'illumination intérieure que le Christ opère dans l'âme, un thème qu'il reprendra constamment ailleurs : la lumière n'est pas d'abord vue, elle est d'abord reçue comme un don qui précède toute vision.",
+          "aujourdhui": "Il y a des matins où tu n'as aucune preuve que Dieu existe, aucun sentiment, aucune certitude intérieure — et où tu continues pourtant de tenir debout parce que quelque chose, en amont de ton ressenti, te porte. Le psalmiste ne dit pas qu'il voit clair ; il dit que la lumière elle-même, c'est Dieu, avant même qu'il y ait quoi que ce soit à regarder."
+        },
+        {
+          "id": "g-qavah",
+          "lemme": "qawah",
+          "html": "« Espère » traduit le verbe <span class=\"gr\">qawah</span>, dont le sens premier est celui d'une corde tendue, d'une attente qui tire sur elle-même sans se rompre — la même racine donne <span class=\"gr\">tiqvah</span>, l'espérance comme fil tendu vers ce qui n'est pas encore là. Segond répète le verbe aux deux bouts du verset, gardant l'inclusion hébraïque qui enferme l'exhortation à s'affermir entre deux appels identiques. Calvin, commentant ce psaume, insiste sur le fait que cette attente n'est pas résignation mais combat, une tension du cœur maintenue activement devant un Dieu qui semble différer sa réponse.",
+          "aujourdhui": "Attendre une réponse qui ne vient pas — une guérison, une réconciliation, un signe — peut devenir un exercice d'usure plus que de paix. Le mot hébreu dit que cette attente peut rester tendue sans se rompre, comme un fil qu'on ne lâche pas, et que c'est cette tension-là, non son absence, qui est appelée espérance."
+        }
+      ]
+    },
+    {
+      "etiquette": "Évangile",
+      "reference": "Mt 9, 27-31",
+      "traduction": "Segond, 1910",
+      "classe": "evangile",
+      "corps_html": "<p><span class=\"s\">27</span> Lorsqu'il partit de là, deux aveugles le suivirent, criant et disant : <button class=\"mot\" data-g=\"g-eleeson\">Aie pitié de nous</button>, Fils de David !</p><p><span class=\"s\">28</span> Lorsqu'il fut arrivé à la maison, les aveugles s'approchèrent de lui, et Jésus leur dit : Croyez-vous que je puisse faire cela ? Oui, Seigneur, lui répondirent-ils.</p><p><span class=\"s\">29</span> Alors il leur toucha les yeux, en disant : Qu'il vous soit fait selon votre <button class=\"mot\" data-g=\"g-pistis\">foi</button>.</p><p><span class=\"s\">30</span> Et leurs yeux s'ouvrirent. Jésus leur fit cette défense sévère : Prenez garde que personne ne le sache.</p><p><span class=\"s\">31</span> Mais, dès qu'ils furent sortis, ils <button class=\"mot\" data-g=\"g-diaphemizo\">répandirent sa renommée</button> dans tout le pays.</p>",
+      "gloses": [
+        {
+          "id": "g-eleeson",
+          "lemme": "eleēson",
+          "html": "Le cri des deux aveugles traduit <span class=\"gr\">eleēson hēmas</span>, littéralement « aie pitié de nous », verbe formé sur <span class=\"gr\">eleos</span>, la compassion qui se penche sur une détresse visible. C'est ce cri presque mot pour mot que la liturgie ancienne a gardé dans le « Kyrie eleison », répété aujourd'hui encore au début de nombreuses célébrations. Segond traduit simplement, sans chercher l'écho liturgique, mais Chrysostome, commentant ce passage, relève que ces deux hommes, n'ayant jamais vu Jésus, l'implorent avec plus d'ardeur que des Juifs voyant chaque jour ses miracles sous leurs yeux.",
+          "aujourdhui": "Il y a des moments où la seule prière possible se réduit à ces quelques mots répétés, sans élaboration, parce que toute autre parole serait de trop face à ce que tu traverses. Ce cri très simple, repris depuis des siècles par des inconnus dans la même détresse, a traversé les âges parce qu'il ne cherche rien d'autre qu'être entendu."
+        },
+        {
+          "id": "g-pistis",
+          "lemme": "pistis",
+          "html": "« Votre foi » traduit <span class=\"gr\">tēn pistin hymōn</span>, de <span class=\"gr\">pistis</span>, qui dit moins une doctrine tenue pour vraie qu'une confiance qui s'abandonne — le même mot qualifie ailleurs la fidélité d'un serviteur ou d'un ami. Segond choisit « foi », mot désormais chargé de théologie, là où le texte grec reste proche du registre de la confiance ordinaire entre personnes. Jésus ne dit pas « selon ma puissance » mais « selon votre foi » : la guérison est accordée à la mesure de cette confiance reçue, non ajoutée comme récompense d'un mérite.",
+          "aujourdhui": "Tu peux avoir l'impression de ne pas croire assez fort pour que quelque chose change, comme s'il fallait atteindre un seuil de certitude avant d'être exaucé. Mais le texte montre une confiance fragile, portée à bout de bras par deux hommes qui ne voient rien et crient simplement parce qu'ils ont entendu parler de quelqu'un — ce n'est pas la force de leur conviction qui agit, c'est leur confiance même, si ténue soit-elle."
+        },
+        {
+          "id": "g-diaphemizo",
+          "lemme": "diephēmisan",
+          "html": "« Ils répandirent sa renommée » traduit <span class=\"gr\">diephēmisan</span>, un verbe rare qui signifie publier partout, faire courir la nouvelle dans tout un pays. Segond choisit une expression élégante qui masque un peu la désobéissance brute du texte grec : Jésus vient d'ordonner le silence, et c'est exactement le contraire qui se produit. Chrysostome note que ce désir de rester caché traverse plusieurs guérisons de Jésus et nous enseigne à fuir la gloire des hommes, mais il relève aussi que la joie de ces deux hommes déborde malgré l'ordre reçu, comme un excès que la reconnaissance ne peut contenir.",
+          "aujourdhui": "Il arrive qu'on te demande la discrétion sur ce que tu as reçu, et que tu n'y arrives pas, que la joie déborde malgré toi et se dise à qui veut l'entendre. Ce n'est pas toujours de la vanité : parfois c'est simplement qu'une chose vraiment reçue ne se garde pas pour soi, même quand on voudrait obéir à la consigne inverse."
+        }
+      ]
+    }
+  ],
+  "contexte": [
+    {
+      "titre": "Ésaïe et le siège de Jérusalem",
+      "corps_html": "Le chapitre 29 d'Ésaïe s'ouvrait par un oracle de malheur contre « Ariel », Jérusalem assiégée, probablement autour de 701 avant notre ère, au moment où l'armée assyrienne de Sennachérib menaçait la ville. Le texte lu aujourd'hui marque un renversement : après l'annonce du jugement vient, aux versets 17 à 24, une promesse de restauration — les mêmes sourds et aveugles frappés d'aveuglement spirituel plus haut dans le chapitre (v. 9-10) retrouveront l'ouïe et la vue."
+    },
+    {
+      "titre": "Deux aveugles, dixième guérison",
+      "corps_html": "Les chapitres 8 et 9 de Matthieu rassemblent une série de dix guérisons et miracles, un nombre que des commentateurs anciens ont rapproché des dix prodiges de Moïse en Égypte, pour présenter Jésus comme le nouveau libérateur. La guérison des deux aveugles clôt ce cycle, juste avant celle d'un démoniaque muet, avant que Jésus n'envoie les Douze en mission au chapitre suivant."
+    }
+  ],
+  "analogie": {
+    "titre": "Ce qui s'ouvre sans qu'on l'ait forcé",
+    "variantes": [
+      "Il y a des années où tu as prié sans qu'il se passe rien de perceptible, où les mots que tu répétais chaque soir semblaient tomber à plat, sans écho, sans certitude que quelqu'un les recevait. Tu continuais pourtant, non par conviction mais par habitude ou par fidélité têtue, sans savoir si cela servait à quoi que ce soit. Et puis, à un moment que tu n'avais pas choisi, quelque chose en toi s'est mis à voir ce que tu répétais depuis si longtemps sans le voir — non une preuve extérieure, mais un déplacement intérieur, comme si un voile s'était retiré sans bruit. Ce que le texte appelle guérison des yeux n'est peut-être pas d'abord un miracle spectaculaire, mais ce moment où ce qui était dit depuis toujours devient enfin reçu.",
+      "Il y a des vérités que tu connais depuis l'enfance, apprises par cœur, récitées au catéchisme ou entendues tant de fois en culte qu'elles ont fini par ne plus rien dire — des mots familiers devenus transparents, qu'on traverse sans les voir, comme une vitre trop propre. Puis un jour, souvent sans lien apparent avec un effort particulier de ta part, une de ces phrases te revient et te frappe comme si tu l'entendais pour la première fois, avec un poids que tu ne lui avais jamais connu. Tu n'as rien ajouté au texte ; c'est ton œil qui s'est ouvert sur ce qui était là depuis le début. C'est exactement ce que promet Ésaïe : non des paroles nouvelles, mais des oreilles et des yeux enfin capables de recevoir celles qui existaient déjà.",
+      "Il y a des situations où tu n'as plus la force de formuler une demande élaborée, où toute ta prière se réduit à un cri répété, sans style, presque sans phrase — juste une détresse qui appelle, sans savoir si elle sera entendue, ni même bien formulée. Tu n'as alors aucune garantie, aucune preuve que ce cri change quoi que ce soit ; tu le répètes simplement parce que c'est tout ce qui te reste. Le texte ne demande pas une foi sophistiquée pour que la demande soit reçue, seulement cette confiance nue, répétée, qui s'en remet entièrement à ce qu'elle ne voit pas encore — et c'est à la mesure de cette confiance-là, dit Jésus, que la chose est faite."
+    ],
+    "choisi": 0
+  },
+  "invitation": {
+    "intro": "Avant de refermer cette page, laisse retomber l'agitation de la journée, sans chercher à provoquer un sentiment particulier.",
+    "geste": "Ferme les yeux quelques instants et redis intérieurement, lentement, les mots des deux aveugles : « Fils de David, aie pitié de moi. » Puis rouvre les yeux comme on les rouvrirait pour la première fois.",
+    "note": "Il ne s'agit pas d'obtenir une sensation, mais de se tenir, même à vide, devant celui qui touche."
+  },
+  "question": "Qu'est-ce qui, en toi, attend encore d'être vu — non par les autres, mais par toi-même, devant Dieu ?",
+  "racines": [
+    {
+      "titre": "La joie qui déborde la consigne",
+      "corps_html": "Chrysostome remarque que Jésus conduit les deux aveugles « à la maison » pour les guérir à l'écart de la foule, puis leur défend sévèrement d'en parler — leçon, dit-il, à fuir la gloire des hommes, un souci qui traverse plusieurs guérisons des évangiles. Mais il note aussitôt, avec une tendresse non dissimulée, que ces hommes désobéissent par excès de joie, et que cette désobéissance-là n'est pas condamnée : la reconnaissance, quand elle est vraie, déborde parfois la consigne reçue.",
+      "attribution": "Jean Chrysostome, Homélie XXXII sur Matthieu"
+    },
+    {
+      "titre": "Un rachat qui précède le mérite",
+      "corps_html": "Calvin, commentant ce passage d'Ésaïe, insiste sur le fait que la restauration promise ne vient jamais des mérites du peuple, mais toujours de l'initiative de Dieu, qui « rachète » Jacob avant que Jacob n'ait rien fait pour le mériter. Il rapproche ce rachat de celui d'Abraham, rappelant que l'élection commence toujours par un appel gratuit, non par une qualité préalable du peuple appelé.",
+      "attribution": "Jean Calvin, Commentaires bibliques"
+    },
+    {
+      "titre": "Un cri resté en grec dans la messe latine",
+      "corps_html": "L'invocation « Kyrie eleison », reprise presque mot pour mot du cri grec des deux aveugles de Matthieu, entre dans la liturgie romaine sous le pape Grégoire le Grand, autour de l'an 590, et s'y maintient en grec alors que tout le reste de la messe passe au latin — signe que cette prière très simple a traversé les siècles sans qu'on ait jamais cherché à la remplacer.",
+      "attribution": "Note historique"
+    }
+  ],
+  "pauses": [
+    {
+      "question": "Devant qui, aujourd'hui, oses-tu encore crier sans savoir si tu seras entendu ?",
+      "suite": "Demeure un instant dans ce cri, sans chercher à le conclure."
+    }
+  ],
+  "videos": [
+    {
+      "id": "4eBBvA8zzxI",
+      "raison": "Étude du titre messianique « Fils de David » invoqué par les deux aveugles en Matthieu 9,27.",
+      "groupe": "mot"
+    },
+    {
+      "id": "FuQp4baBpPU",
+      "raison": "Étude du mot cœur (lev) en lien avec le psaume du jour : « que ton cœur s'affermisse » (Ps 26-27,14).",
+      "groupe": "mot"
+    },
+    {
+      "id": "eOmd1d-6Whw",
+      "raison": "Panorama d'Ésaïe 1 à 39, section dont est tiré le chapitre 29 lu aujourd'hui.",
+      "groupe": "livre"
+    },
+    {
+      "id": "wOJY7gRBkNU",
+      "raison": "Panorama de Matthieu 1 à 13, qui contient la guérison des deux aveugles lue aujourd'hui (Mt 9,27-31).",
+      "groupe": "livre"
+    },
+    {
+      "id": "u893rxHGrWU",
+      "raison": "Panorama du livre des Psaumes, dont est tiré le psaume 26(27) lu aujourd'hui.",
+      "groupe": "livre"
+    }
+  ],
+  "carnet": [
+    {
+      "question": "Pourquoi Jésus demande-t-il le silence aux deux aveugles, alors qu'il devait savoir qu'ils ne le garderaient pas ?",
+      "reponse_html": "Le texte ne dit pas que Jésus ignorait leur réaction, mais qu'il leur fait « cette défense sévère » (Mt 9,30) malgré tout, comme un ordre donné pour ce qu'il vaut en lui-même, non pour sa chance de succès. Chrysostome lit ce geste comme un enseignement constant de Jésus à fuir la gloire des hommes, un souci qui traverse plusieurs guérisons des évangiles. Mais il relève aussitôt que ces deux hommes désobéissent par un trop-plein de joie, et qu'on ne peut pas vraiment leur en faire reproche : la consigne dit ce que Jésus attend de la discrétion du don, la désobéissance dit ce que la reconnaissance humaine ne sait pas contenir. Les deux vérités restent ensemble, sans que l'une efface l'autre.",
+      "sources": {
+        "jour": [
+          "Mt 9, 30-31"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "chrysostome-homelies",
+            "reference": "homélie XXXII sur Matthieu"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Pourquoi le psaume précise-t-il qu'il veut voir la bonté de l'Éternel « sur la terre des vivants » (v.13) ?",
+      "reponse_html": "Dans la pensée de l'Ancien Testament, le séjour des morts est un lieu de silence où l'on ne peut plus louer Dieu ni voir ses bienfaits — plusieurs psaumes le disent explicitement. En demandant à voir la bonté divine « sur la terre des vivants », le psalmiste ne cherche donc pas seulement une consolation après la mort, mais une intervention ici, dans l'histoire, avant qu'il ne soit trop tard pour en témoigner. C'est tout le sens de l'attente du verset suivant : espérer, c'est tenir bon tant qu'on est encore de ce côté-ci, là où le témoignage reste possible.",
+      "sources": {
+        "jour": [
+          "26 (27), 13-14"
+        ],
+        "tradition": []
+      }
+    },
+    {
+      "question": "En quoi la foi des deux aveugles est-elle plus grande que celle des foules qui voyaient pourtant les miracles de Jésus ?",
+      "reponse_html": "Chrysostome souligne que ces deux hommes n'ont rien vu des miracles de Jésus — ils en ont seulement entendu parler — et que cette seule rumeur suffit à produire chez eux un cri insistant, répété, qui ne faiblit pas. Il oppose cela aux Juifs qui, selon lui, voyaient chaque jour de leurs propres yeux les œuvres de Jésus et n'en tiraient pourtant pas la même confiance. La foi, dans cette lecture, ne se mesure donc pas à la quantité de preuves reçues, mais à l'intensité de la confiance qu'on accorde à ce qu'on n'a pas encore vérifié soi-même.",
+      "sources": {
+        "jour": [
+          "Mt 9, 27"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "chrysostome-homelies",
+            "reference": "homélie XXXII sur Matthieu"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Pourquoi Ésaïe relie-t-il la fin des moqueurs et des violents (v.20) au retour de l'intelligence chez les égarés (v.24) ?",
+      "reponse_html": "Le texte place côte à côte deux désordres qui semblent différents : l'injustice de ceux qui condamnent par leurs paroles et tendent des pièges (v.20-21), et la confusion d'esprit de ceux qui s'égaraient et murmuraient (v.24). Calvin, commentant ce passage, relie l'oppression et l'aveuglement spirituel comme deux maux qui s'entretiennent mutuellement : la violence prospère parce que le jugement des opprimés reste trop faible ou trop craintif pour la nommer, et à l'inverse l'injustice continue d'obscurcir les esprits qui la subissent. La restauration promise agit donc sur les deux fronts à la fois, parce qu'on ne peut pas séparer la justice rendue et le discernement retrouvé.",
+      "sources": {
+        "jour": [
+          "Is 29, 20-21.24"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "calvin-commentaires",
+            "reference": "sur Ésaïe 29"
+          }
+        ]
+      }
+    }
+  ],
+  "passages_tradition": [
+    "chrysostome-Mt-XXXII"
+  ]
+}
