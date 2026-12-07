@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le festin promis — mercredi 2 décembre 2026</title>
+<meta name="description" content="Ésaïe annonce un repas pour tous les peuples sur la montagne de Sion ; Matthieu le sert, sept pains en main, sur une colline de Galilée.">
+<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Direction « épurée » : beaucoup d'air, de fins filets, une seule couleur
+   d'accent (la couleur liturgique) ; la couleur vive vit dans les scènes.
+   On déclare les deux schémas : sans cela le « forced dark mode » du
+   navigateur invente son inversion. Ici le sombre est DESSINÉ, et chaud. */
+:root{
+  color-scheme:light dark;
+  --papier:var(--meteo-papier-clair,#FAF6EF);
+  --papier-creux:#F2EADD;
+  --ink:#2A221C;--ink-2:#55483D;
+  --muet:#76675A;            /* AA sur ivoire */
+  --filet:#E4D8C6;
+  --rubrique:#B4502F;        /* le crayon : cercles, petits repères */
+  --liturgie:#4C3A63;
+  --gravure-ink:#2B211B;--encre:#2B211B;
+  --c-ocre:#E9A23B;--c-rose:#E7837A;--c-terre:#C8553D;--c-bleu:#6E79B8;--c-jaune:#F2D16B;--c-lavande:#B9A3D6;--c-fond:#F6E3C6;
+  --ombre:0 24px 60px -24px rgba(70,40,20,.35);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ui:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    /* Brun cacao et terre cuite : une nuit chaude, jamais noire. */
+    --papier:var(--meteo-papier-sombre,#3B2E26);
+    --papier-creux:#47382E;
+    --ink:#F6ECDD;--ink-2:#DDCDB9;
+    --muet:#BCA892;
+    --filet:#5C4B3E;
+    --rubrique:#EBA07C;
+    /* La couleur liturgique DOIT monter en luminosité sur fond sombre. */
+    --liturgie:#9B84B8;
+    --gravure-ink:#F4EADB;--encre:#FBEFDC;
+    --c-ocre:#DE9A45;--c-rose:#D98173;--c-terre:#C9603F;--c-bleu:#7680BE;--c-jaune:#E6C468;--c-lavande:#A895C8;--c-fond:#4F3E31;
+    --ombre:0 24px 60px -24px rgba(15,8,4,.6);
+
+  }
+}
+:root[data-theme="dark"]{
+    /* Brun cacao et terre cuite : une nuit chaude, jamais noire. */
+    --papier:var(--meteo-papier-sombre,#3B2E26);
+    --papier-creux:#47382E;
+    --ink:#F6ECDD;--ink-2:#DDCDB9;
+    --muet:#BCA892;
+    --filet:#5C4B3E;
+    --rubrique:#EBA07C;
+    /* La couleur liturgique DOIT monter en luminosité sur fond sombre. */
+    --liturgie:#9B84B8;
+    --gravure-ink:#F4EADB;--encre:#FBEFDC;
+    --c-ocre:#DE9A45;--c-rose:#D98173;--c-terre:#C9603F;--c-bleu:#7680BE;--c-jaune:#E6C468;--c-lavande:#A895C8;--c-fond:#4F3E31;
+    --ombre:0 24px 60px -24px rgba(15,8,4,.6);
+
+}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+/* La météo nuance le papier et glisse la palette des scènes. */
+:root[data-meteo="soleil"]{--meteo-papier-clair:#FBF5EA;--meteo-papier-sombre:#3D2F25}
+:root[data-meteo="couvert"]{--meteo-papier-clair:#F6F1EA;--meteo-papier-sombre:#3A2F28;--c-ocre:#D3A266;--c-rose:#D79A90;--c-jaune:#E3CF95;--c-bleu:#8088B0;--c-lavande:#B8AABF}
+:root[data-meteo="pluie"]{--meteo-papier-clair:#F4EEE8;--meteo-papier-sombre:#3A2D28;--c-ocre:#C9935B;--c-rose:#C98A8C;--c-jaune:#DCC58F;--c-bleu:#5F6FAE;--c-lavande:#9C93C7}
+:root[data-meteo="neige"]{--meteo-papier-clair:#FCF9F4;--meteo-papier-sombre:#40342C;--c-ocre:#EDC184;--c-rose:#F0B3A8;--c-jaune:#F6E3A4;--c-bleu:#9CA7D6;--c-lavande:#D6C9E6}
+
+/* ---------- BASCULE DE THÈME ---------- */
+#basculer-theme{position:fixed;top:1rem;right:1rem;z-index:60;width:36px;height:36px;border:1px solid var(--filet);border-radius:50%;background:var(--papier);color:var(--ink);font-size:1rem;cursor:pointer;display:grid;place-items:center}
+#basculer-theme:hover{border-color:var(--liturgie);color:var(--liturgie)}
+#basculer-theme:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{background:var(--papier);color:var(--ink);font-family:'EB Garamond',serif;font-size:1.22rem;line-height:1.7;overflow-x:hidden;transition:background .6s,color .6s}
+svg{display:block}
+
+/* ---------- MINI-CARTE (position dans la page) ---------- */
+#carte{position:fixed;right:1rem;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+#carte a{width:6px;height:6px;border:1px solid var(--muet);border-radius:50%;transition:all .25s}
+#carte a.actif{background:var(--liturgie);border-color:var(--liturgie);transform:scale(1.5)}
+#carte a.lateral{border-radius:1px}
+#carte .fil{width:1px;height:9px;background:var(--filet)}
+@media(max-width:600px){#carte{display:none}}
+
+/* ---------- LA MESURE : une colonne de lecture, de l'air autour ---------- */
+.mesure{position:relative;max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.dedans{padding:0}
+
+/* repères : une étiquette à chasse fixe, numérotée */
+.rubrique{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muet);margin-bottom:1rem;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.rubrique .num{color:var(--liturgie)}
+.rubrique .axe{text-transform:none;letter-spacing:0;font-family:var(--ui);font-size:.75rem;color:var(--muet)}
+h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,5vw,3rem);line-height:1.08;letter-spacing:-.015em;margin-bottom:1.6rem}
+h3{font-family:'Fraunces',serif;font-weight:400}
+
+/* ---------- INCIPIT ---------- */
+.incipit{padding:4.5rem 0 1rem}
+.dateline{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muet);line-height:1.8}
+.dateline .couleur{color:var(--liturgie)}
+.dateline .couleur::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--liturgie);margin-right:.5em;vertical-align:.05em}
+.dateline .suite{display:block;font-family:'EB Garamond',serif;text-transform:none;letter-spacing:0;font-style:italic;font-size:1.02rem;margin-top:.6rem;color:var(--ink-2)}
+.badge{display:inline-block;margin-top:.8rem;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rubrique);border:1px solid currentColor;border-radius:3px;padding:.1rem .5rem}
+h1{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:300;font-size:clamp(3.2rem,11vw,6.6rem);line-height:.96;letter-spacing:-.03em;margin:1.2rem 0 .3rem}
+h1 .it{font-style:italic;color:var(--liturgie)}
+.chapeau{font-size:1.32rem;max-width:36ch;color:var(--ink-2);margin-top:1.2rem}
+.ambiance{font-family:var(--ui);font-size:.75rem;color:var(--muet);margin-top:1.2rem}
+.ambiance a{color:inherit}
+
+/* La scène d'ouverture : aplats colorés, bois gravé du jour par-dessus.
+   Elle se dévoile du haut vers le bas au chargement. */
+.scene-ouverture{position:relative;margin:2.6rem -1.25rem 0;border-radius:24px;overflow:hidden;aspect-ratio:340/150;background:var(--c-fond)}
+@media(min-width:90rem){.scene-ouverture{margin:2.8rem -6rem 0}}
+.scene-ouverture .fond-scene{position:absolute;inset:0;width:100%;height:100%}
+.gravure{position:absolute;inset:0}
+.gravure svg{display:block;width:100%;height:100%}
+.gravure svg .trait-encre,.gravure svg.trait-encre{stroke:var(--gravure-ink)}
+.gravure svg .trait-liturgie{stroke:var(--liturgie);stroke-width:2}
+.gravure svg .trait-rubrique{stroke:var(--rubrique)}
+.js .scene-ouverture{clip-path:inset(0 0 100% 0 round 24px);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1) .15s}
+.js .scene-ouverture.vu{clip-path:inset(0 0 0 0 round 24px)}
+
+/* ---------- SÉPARATION DES MOMENTS : de l'air, pas de cadres ---------- */
+section.bloc{padding:7rem 0 1rem;scroll-margin-top:2rem}
+
+/* ---------- ÉCRITURE ---------- */
+.ref{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin-bottom:.9rem}
+.ecriture{font-size:1.24rem;line-height:1.85}
+.ecriture p{margin:.45rem 0}
+.ecriture.psaume p{padding-left:1.2rem;text-indent:-1.2rem}
+.ecriture .init{font-family:'Fraunces',serif;font-weight:300;float:left;font-size:4.2rem;line-height:.74;padding:.06em .1em 0 0;color:var(--liturgie)}
+.s{font-family:var(--mono);color:var(--muet);font-size:.58em;vertical-align:.5em;margin:0 .3em 0 .1em}
+/* Mot entouré à la main. Sans JavaScript : un cercle fixe (masque) ; avec,
+   un trait qui se dessine quand le mot arrive à l'écran. */
+.mot{position:relative;display:inline;cursor:pointer;color:inherit;border:0;background:transparent;font:inherit;padding:0 .08em;margin:0 .06em;isolation:isolate}
+.mot::before{content:"";position:absolute;inset:-.14em -.28em;z-index:-1;background:var(--rubrique);pointer-events:none;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 48' preserveAspectRatio='none'%3E%3Cpath d='M143 20C139 5 100 3 67 5C29 6 3 15 5 28C7 43 47 45 84 42C119 39 151 34 145 20C141 9 115 4 93 5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.js .mot::before{display:none}
+.mot .cercle{position:absolute;left:-.3em;top:-.28em;width:calc(100% + .6em);height:calc(100% + .56em);overflow:visible;pointer-events:none;z-index:-1}
+.mot .cercle path{fill:none;stroke:var(--rubrique);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85;transition:stroke-dashoffset 1.1s cubic-bezier(.6,.1,.3,1),stroke .3s}
+.mot:hover .cercle path,.mot[aria-expanded="true"] .cercle path{stroke:var(--liturgie);stroke-width:2.2;opacity:1}
+.mot[aria-expanded="true"]{color:var(--liturgie)}
+.mot:focus-visible{outline:2px solid var(--liturgie);outline-offset:6px;border-radius:4px}
+/* La glose reste dans le document (lisible sans JS) ; avec JS elle s'ouvre
+   dans le compagnon, à droite. */
+.glose{display:block;margin:1.1rem 0 .5rem;padding:1rem 0 1rem 1.1rem;border-left:2px solid var(--rubrique);font-size:1.05rem;line-height:1.6;color:var(--ink-2)}
+.glose summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rubrique)}
+.glose[open] summary{margin-bottom:.5rem}
+.glose .gr{font-style:italic}
+.glose .aujourdhui{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--filet)}
+.js .feuillet .glose{display:none}
+.indice-mots{font-family:var(--ui);font-size:.8rem;color:var(--muet);margin-bottom:.5rem}
+.indice-mots span{color:var(--rubrique)}
+
+/* ---------- GÉNÉALOGIE : quand le texte est une liste, pas un récit ---------- */
+.chaine{list-style:none;margin:.4rem 0 0;padding:0;font-size:1.1rem;line-height:1.5}
+.chaine li{position:relative;padding:.18rem 0 .18rem 1.4rem}
+.chaine li::before{content:"";position:absolute;left:.35rem;top:0;bottom:0;width:1px;background:var(--filet)}
+.chaine li:first-child::before{top:50%}
+.chaine li:last-child::before{bottom:50%}
+.chaine li::after{content:"";position:absolute;left:.1rem;top:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--filet)}
+.chaine li.femme::after{background:var(--rubrique);width:7px;height:7px;left:.05rem;top:calc(50% - 3.5px)}
+.chaine li.femme{color:var(--rubrique)}
+.chaine li.femme em{font-style:italic}
+.chaine li.rupture::before{background:none;border-left:1px dashed var(--liturgie)}
+.chaine li.rupture::after{background:var(--liturgie);width:8px;height:8px;left:0;top:calc(50% - 4px)}
+.chaine li.rupture{font-family:'Fraunces',serif;font-size:1.18rem;padding-top:.6rem;padding-bottom:.2rem}
+.chaine .section{padding-left:0;margin:1.2rem 0 .4rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muet);font-size:.7rem}
+.chaine .section::before,.chaine .section::after{display:none}
+.compte{font-family:var(--mono);font-size:.7rem;color:var(--muet);margin-top:1rem}
+
+/* ---------- RAILS : ↓ on descend, → on explore ---------- */
+.rail-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.rail-nav{display:flex;align-items:center;gap:.5rem}
+.rail-nav button{width:36px;height:36px;border:1px solid var(--filet);background:none;border-radius:50%;cursor:pointer;color:var(--ink);font-size:.95rem;display:grid;place-items:center;transition:border-color .2s}
+.rail-nav button:hover{border-color:var(--ink)}
+.rail-nav button:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.rail{display:flex;gap:2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -1.25rem;padding:1.2rem 1.25rem 1.4rem;scroll-padding:0 1.25rem}
+.rail::-webkit-scrollbar{display:none}
+.feuillet{flex:0 0 min(100%,44rem);scroll-snap-align:start;min-width:0}
+.feuillet .ref-lat{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);border-top:1px solid var(--ink);padding-top:1rem;margin-bottom:1.2rem;flex-wrap:wrap;align-items:baseline}
+.feuillet .ref-lat b{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;text-transform:none;letter-spacing:0;color:var(--ink)}
+.rail-pied{display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin-top:.3rem}
+.points{display:flex;gap:.35rem}
+.points i{width:6px;height:6px;border-radius:50%;background:var(--filet);transition:background .3s}
+.points i.on{background:var(--liturgie)}
+
+/* Lecture continue : le contenu reste lisible sans JavaScript. */
+#r-textes,#r-racines{display:block;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+#r-textes>.feuillet{padding:0 0 3rem;min-width:0}
+#r-racines>.feuillet{padding:.7rem 0}
+#textes .rail-nav,#racines .rail-nav,#textes .points,#racines .points{display:none}
+/* Avec JavaScript, les lectures et les racines redeviennent des rails. */
+.js #r-textes,.js #r-racines{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:1.2rem 1.25rem 1rem}
+.js #r-textes>.feuillet{flex-basis:min(90%,42rem)}
+.js #r-racines>.feuillet{flex-basis:min(85%,24rem)}
+.js #textes .rail-nav,.js #racines .rail-nav,.js #textes .points,.js #racines .points{display:flex}
+#lecture-0,#r-textes>.feuillet{scroll-margin-top:4rem}
+
+/* ---------- PAUSE : la scène s'ouvre en défilant, la question s'allume ---------- */
+.pause{padding:7rem 0 1rem}
+.pause .cadre{border-radius:24px;overflow:hidden;aspect-ratio:10/3;background:var(--c-fond)}
+.pause .cadre svg{width:100%;height:100%}
+@media(min-width:90rem){.pause .cadre{margin:0 -6rem}}
+.js .pause .cadre{clip-path:inset(var(--i,12%) var(--i,12%) round 24px);will-change:clip-path}
+.pause q,.question p{display:block;quotes:none;font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:clamp(1.6rem,4.4vw,2.4rem);line-height:1.25;text-align:center;max-width:32rem;margin:2.6rem auto 0}
+.allume span{transition:opacity .5s}
+.js .allume span{opacity:.15}
+.js .allume span.on{opacity:1}
+.souffle{display:flex;justify-content:center;margin-top:1.6rem}
+.anneau{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--ui);font-size:.8rem;border:1px solid var(--filet);background:none;color:var(--ink);border-radius:99px;padding:.3rem .95rem .3rem .35rem;cursor:pointer}
+.anneau svg{width:26px;height:26px;transform:rotate(-90deg)}
+.anneau .piste{stroke:var(--filet)}.anneau .prog{stroke:var(--liturgie);stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset 30s linear}
+.anneau.encours .prog{stroke-dashoffset:0}
+.pause .suite{text-align:center;color:var(--muet);font-style:italic;margin-top:1rem}
+.js .pause .suite{opacity:0;transition:opacity .8s}
+.js .pause .suite.vue{opacity:1}
+
+/* ---------- CONTEXTE : deux colonnes, filets, pas de cartes ---------- */
+.ctx{display:grid;gap:2.4rem;grid-template-columns:1fr}
+@media(min-width:620px){.ctx{grid-template-columns:1fr 1fr}}
+.ctx>div{padding-top:1rem;border-top:1px solid var(--filet)}
+.ctx h3{font-size:1.2rem;margin-bottom:.5rem}
+.ctx p{font-size:1.06rem;color:var(--ink-2)}
+
+/* ---------- ÉCLAIRAGES : une voix d'aujourd'hui, un classique en écho ---------- */
+.eclairage{border-top:1px solid var(--ink);padding-top:1.3rem;margin-bottom:3rem}
+.eclairage .auteur{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet)}
+.eclairage .auteur b{color:var(--ink);font-weight:500}
+.eclairage h3{font-weight:300;font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.25;margin:1rem 0}
+.eclairage p{color:var(--ink-2);font-size:1.08rem}
+.eclairage p+p{margin-top:.8rem}
+.eclairage .lien-texte strong{color:var(--ink);font-weight:500}
+.eclairage .echo{margin-top:1.2rem;padding:1rem 0 0 1rem;border-left:2px solid var(--liturgie)}
+.eclairage .echo .rubrique{margin-bottom:.3rem;font-size:.7rem;color:var(--liturgie)}
+.eclairage .echo + p{margin-top:1.2rem}
+.eclairage .decouvrir{font-style:italic}
+.eclairage .limite,.eclairage .source{font-family:var(--ui);font-size:.78rem;color:var(--muet);line-height:1.5}
+.eclairage a{color:inherit;text-underline-offset:.2em}
+.eclairage a:focus-visible{outline:2px solid var(--liturgie);outline-offset:3px}
+
+/* ---------- ANALOGIE : le pont, le texte s'éclaire en défilant ---------- */
+.analogie p:not(.rubrique){font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.4rem,3.4vw,1.95rem);line-height:1.42;margin-bottom:1rem}
+.analogie em{font-style:italic}
+.js .analogie p:not(.rubrique) span{color:var(--filet);transition:color .4s}
+.js .analogie p:not(.rubrique) span.on{color:var(--ink)}
+
+/* ---------- INVITATION : le geste ---------- */
+.invitation p{color:var(--ink-2)}
+.invitation .geste{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:clamp(1.4rem,4vw,1.7rem);line-height:1.35;color:var(--ink);border-left:2px solid var(--liturgie);padding-left:1.2rem;margin:1.4rem 0}
+.invitation small{font-family:var(--ui);font-size:.8rem;color:var(--muet);display:block}
+
+/* ---------- QUESTION : la scène, puis le silence ---------- */
+.question{padding:7rem 0 2rem}
+.question .cadre{border-radius:24px;overflow:hidden;aspect-ratio:10/3;background:var(--c-fond)}
+.question .cadre svg{width:100%;height:100%}
+@media(min-width:90rem){.question .cadre{margin:0 -6rem}}
+.js .question .cadre{clip-path:inset(var(--i,12%) var(--i,12%) round 24px)}
+
+/* ---------- RACINES ---------- */
+.racine{padding-top:1rem;border-top:1px solid var(--filet)}
+.racine h3{font-size:1.2rem;margin-bottom:.5rem}
+.racine p{font-size:1.04rem;color:var(--ink-2)}
+.racine .attrib{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muet);margin-top:.7rem}
+
+footer{border-top:1px solid var(--filet);margin-top:5rem;padding:2rem 0 7rem;font-family:var(--ui);color:var(--muet);font-size:.78rem;line-height:1.8}
+footer a{color:var(--ink-2)}
+
+/* ---------- RÉVÉLATION AU DÉFILEMENT (avec JS seulement) ---------- */
+.js .reveler:not(.vu){opacity:0;transform:translateY(24px)}
+.reveler{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- PORTES & BARRE : les entrées de lecture ---------- */
+.portes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--filet);margin:2.6rem 0 0}
+@media(min-width:620px){.portes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.portes a{min-width:0;padding:1.1rem 1rem 1.1rem 0;border-bottom:1px solid var(--filet);color:var(--ink);text-decoration:none;transition:color .25s}
+.portes .n{display:block;font-family:'Fraunces',serif;font-weight:300;font-size:1.45rem;line-height:1.1}
+.portes .d{display:block;font-family:var(--ui);font-size:.75rem;color:var(--muet);margin-top:.3rem;line-height:1.35}
+.portes a:hover .n,.portes .on .n{color:var(--liturgie)}
+.portes .ouvert-voir .n,.portes .ouvert-demander .n{color:var(--liturgie)}
+.portes a:focus-visible,.barre-portes a:focus-visible,.barre-portes button:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.barre-portes{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:2px;background:color-mix(in srgb,var(--papier) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--filet);border-radius:999px;padding:4px;box-shadow:0 10px 30px -14px rgba(40,25,15,.35);font-family:var(--ui);transition:left .35s ease}
+.barre-portes a,.barre-portes button{font:inherit;font-size:.82rem;background:none;border:0;padding:.45rem .95rem;border-radius:999px;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+@media(max-width:420px){.barre-portes a,.barre-portes button{padding:.4rem .6rem}}
+.barre-portes .on,.barre-portes .ouvert-voir,.barre-portes .ouvert-demander,.barre-portes .ouvert-mot{background:var(--papier-creux)}
+.barre-portes .ask{color:var(--liturgie);font-weight:500}
+.barre-portes .avance{width:46px;height:3px;border-radius:3px;background:var(--filet);margin:0 .55rem 0 .35rem;overflow:hidden}
+.barre-portes .avance i{display:block;height:100%;width:0;background:var(--liturgie)}
+footer .mention-ia{display:block;margin-top:.6rem;color:var(--rubrique)}
+
+/* ---------- COMPAGNON : mot, vidéo, question ---------- */
+.compagnon{display:flex;flex-direction:column;position:fixed;z-index:75;background:var(--papier);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .6s}
+.compagnon .entete{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1.2rem}
+.compagnon .entete .rubrique{margin:0}
+.compagnon .replier,.fil .replier{background:none;border:1px solid var(--filet);border-radius:50%;width:32px;height:32px;color:var(--muet);cursor:pointer;font-size:1rem;flex:none}
+.compagnon .replier:hover,.fil .replier:hover{color:var(--ink);border-color:var(--ink)}
+/* le mot : l'original apparaît lettre à lettre, puis la glose, puis aujourd'hui */
+.vitre-mot .g-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.vitre-mot .g-orig{font-family:'Fraunces',serif;font-weight:300;font-size:2.4rem;line-height:1.05;display:inline-flex;flex-wrap:wrap}
+.vitre-mot .g-orig span{display:inline-block;transition:opacity .35s,transform .55s cubic-bezier(.2,1.3,.4,1)}
+.vitre-mot:not(.vivant) .g-orig span{opacity:0;transform:translateY(14px)}
+.vitre-mot .g-fr{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muet);text-align:right}
+.vitre-mot .g-fr b{display:block;font-family:'EB Garamond',serif;font-weight:400;font-size:1.15rem;text-transform:none;letter-spacing:0;color:var(--liturgie)}
+.vitre-mot .g-meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin:.8rem 0 1.2rem}
+.vitre-mot .g-prose{font-size:1.08rem;line-height:1.65;transition:opacity .6s .15s}
+.vitre-mot .g-prose .gr{font-style:italic}
+.vitre-mot .aujourdhui{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--filet);transition:opacity .6s .4s,transform .6s .4s}
+.vitre-mot .aujourdhui::before{content:"Et pour nous, aujourd'hui";display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--liturgie);margin-bottom:.4rem}
+.vitre-mot:not(.vivant) .g-prose,.vitre-mot:not(.vivant) .aujourdhui{opacity:0;transform:translateY(8px)}
+.vitre-mot .tous{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--filet)}
+.vitre-mot .tous p{width:100%;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet)}
+.vitre-mot .tous button{font:inherit;font-size:.98rem;border:1px solid var(--filet);background:none;color:var(--ink);border-radius:99px;padding:.1rem .7rem;cursor:pointer}
+.vitre-mot .tous button:hover,.vitre-mot .tous button.on{border-color:var(--rubrique)}
+.video{position:relative;aspect-ratio:16/9;background:var(--papier-creux);border-radius:14px;overflow:hidden;cursor:pointer}
+.video img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85);transition:transform .5s}
+.video:hover img,.video:focus-visible img{transform:scale(1.03)}
+.video .facade-titre{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;font-family:'Fraunces',serif;font-size:1.3rem}
+.video .lire{position:absolute;left:.8rem;bottom:.8rem;display:flex;align-items:center;gap:.5rem;background:var(--papier);color:var(--ink);padding:.3rem .8rem .3rem .35rem;border-radius:999px;font-family:var(--ui);font-size:.75rem}
+.video .lire::before{content:"▶";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--liturgie);color:#fff;font-size:.55rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video:focus-visible{outline:2px solid var(--liturgie);outline-offset:3px}
+.compteur{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin-top:.9rem}
+.vtitre{font-family:'Fraunces',serif;font-weight:400;font-size:1.25rem;margin-top:.3rem}
+.raison{font-size:1.02rem;color:var(--ink-2);margin-top:.3rem}
+.credit{font-family:var(--ui);font-size:.72rem;color:var(--muet);margin-top:.5rem}
+.credit a{color:var(--muet)}
+.pellicule{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem 0 .5rem;margin-top:1.2rem;border-top:1px solid var(--filet);scrollbar-width:thin}
+.pellicule .groupe{flex:0 0 auto;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);text-align:center}
+.pellicule button{flex:0 0 120px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit;opacity:.7;transition:opacity .2s}
+.pellicule button img,.pellicule .sans-image{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px;background:var(--papier-creux);outline:2px solid transparent;outline-offset:2px}
+.pellicule button span:last-child{display:block;font-family:var(--ui);font-size:.72rem;line-height:1.3;padding:.35rem .1rem 0}
+.pellicule button:hover,.pellicule button.on{opacity:1}
+.pellicule button.on img{outline-color:var(--liturgie)}
+
+/* ---------- LE FIL DU JOUR : volet gauche, se repérer ---------- */
+.fil{position:fixed;z-index:76;top:0;bottom:0;left:0;width:var(--fil,270px);display:flex;flex-direction:column;background:var(--papier);border-right:1px solid var(--filet);font-family:var(--ui);font-size:.82rem;transform:translateX(-105%);transition:transform .35s ease,background .6s}
+.fil.ouvert{transform:none}
+.fil .corps{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 1.4rem 2rem}
+.fil-tete{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem}
+.fil-tete .rubrique{margin:0}
+.fil h3{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--muet);margin:1.6rem 0 .5rem}
+.fil p{margin:0}
+.fil-jour .date{font-family:'Fraunces',serif;font-size:1.1rem;line-height:1.3}
+.fil-jour .temps{color:var(--muet);margin-top:.25rem}
+.fil-jour .pastille{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--liturgie);margin-right:.45rem}
+.fil-jour .suite{font-family:'EB Garamond',serif;font-style:italic;font-size:1rem;color:var(--ink-2);margin-top:.5rem;line-height:1.4}
+.fil-voisins{display:flex;justify-content:space-between;gap:.5rem;margin-top:.8rem!important}
+.fil a{color:var(--muet);text-decoration:none;transition:color .2s}
+.fil a:hover{color:var(--ink)}
+.fil ol{list-style:none;margin:0;padding:0}
+.fil ol button,.fil ol a{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-left:1px solid var(--filet);padding:.32rem .8rem;color:var(--muet);cursor:pointer;transition:color .2s,border-color .2s}
+.fil ol small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+.fil ol .on{color:var(--ink);border-left:1px solid var(--liturgie)}
+.fil-sources .groupe{border-left:1px solid var(--filet);padding:.1rem 0 .1rem .8rem;margin-bottom:.8rem;color:var(--muet);line-height:1.45;transition:border-color .2s}
+.fil-sources .groupe.on{border-left-color:var(--liturgie)}
+.fil-sources .groupe.on .nom{color:var(--ink)}
+.fil-sources .nom{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
+.fil-sources a{text-decoration:underline;text-decoration-color:var(--filet);text-underline-offset:2px}
+.fil-sources small{display:block;font-size:.7rem}
+.fil-note{font-size:.74rem;color:var(--muet);margin-top:1rem!important;line-height:1.4}
+.fil-liens{font-size:.78rem;margin-top:.8rem!important}
+.fil-ia{font-size:.74rem;color:var(--rubrique);margin-top:1rem!important}
+#ouvrir-fil{position:fixed;top:1rem;left:1rem;z-index:60;height:36px;padding:0 .9rem;border:1px solid var(--filet);border-radius:999px;background:var(--papier);color:var(--ink);font-family:var(--ui);font-size:.78rem;cursor:pointer}
+#ouvrir-fil:hover{border-color:var(--ink)}
+.fil .poignee{right:0;top:0;bottom:0;width:14px;cursor:col-resize}
+.fil .poignee span{width:3px;height:48px}
+@media(min-width:1280px){
+  body{transition:padding .35s ease,background .6s,color .6s}
+  body.fil-ouvert{padding-left:var(--fil,270px);--gauche:var(--fil,270px)}
+  body.fil-ouvert #carte{display:none}
+  /* Le fil porte déjà références, sources et mention IA. */
+  body.fil-ouvert footer{display:none}
+}
+@media(max-width:1279px){
+  .fil{z-index:95;width:min(86vw,320px);box-shadow:20px 0 40px rgba(0,0,0,.14)}
+  .fil .corps{padding-bottom:5rem}
+  .fil .poignee{display:none}
+}
+
+/* Poignée : on tire le bord du compagnon pour l'agrandir. Largeur (--panneau)
+   sur écran large, hauteur (--volet) sur mobile. */
+.compagnon .corps{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.poignee{position:absolute;z-index:2;display:grid;place-items:center;touch-action:none}
+.poignee span{display:block;background:var(--filet);border-radius:999px;transition:background .2s}
+.poignee:hover span,.poignee:focus-visible span,.poignee.tire span{background:var(--liturgie)}
+.poignee:focus-visible{outline:none}
+body.redim,body.redim *{user-select:none;-webkit-user-select:none}
+body.redim .video iframe{pointer-events:none}
+body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.redim #basculer-theme,body.redim #carte{transition:none}
+@media(min-width:1100px){
+  body{transition:padding .35s ease,background .6s,color .6s}
+  .compagnon{top:0;right:0;bottom:0;width:var(--panneau,460px);padding:4rem 1.8rem 1.6rem;border-left:1px solid var(--filet);transform:translateX(105%)}
+  .compagnon .poignee{left:0;top:0;bottom:0;width:14px;cursor:col-resize}
+  .compagnon .poignee span{width:3px;height:48px}
+  body.redim{cursor:col-resize}
+  body.panneau{padding-right:var(--panneau,460px)}
+  #basculer-theme,#carte{transition:right .35s ease}
+  body.panneau #basculer-theme,body.panneau #carte{right:calc(var(--panneau,460px) + 1rem)}
+  body.panneau{--droite:var(--panneau,460px)}
+  .barre-portes{left:calc(var(--gauche,0px) + (100vw - var(--gauche,0px) - var(--droite,0px))/2)}
+}
+@media(max-width:1099px){
+  .compagnon{left:0;right:0;bottom:0;height:var(--volet,78vh);max-height:calc(100vh - 2.5rem);padding:1.9rem 1.2rem 5rem;border-top:1px solid var(--filet);border-radius:20px 20px 0 0;box-shadow:0 -20px 40px rgba(40,25,15,.18);transform:translateY(105%)}
+  .compagnon .poignee{left:0;right:0;top:0;height:1.7rem;cursor:row-resize}
+  .compagnon .poignee span{width:44px;height:5px}
+  body.redim{cursor:row-resize}
+}
+.compagnon.ouvert{transform:none}
+.compagnon .onglets{display:flex;gap:2px;padding:3px;background:var(--papier-creux);border-radius:10px;font-family:var(--ui)}
+.compagnon .onglets button{font:inherit;font-size:.78rem;background:none;border:0;padding:.3rem .8rem;border-radius:8px;cursor:pointer;color:var(--muet);transition:background .25s,color .25s}
+.compagnon .onglets button.on{background:var(--papier);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.carnet .avert{font-family:var(--ui);font-size:.76rem;line-height:1.45;color:var(--rubrique);border:1px solid currentColor;padding:.5rem .7rem;margin:0 0 1rem;border-radius:10px}
+.carnet .qr{border-top:1px solid var(--filet)}
+.carnet .q-btn{display:block;width:100%;text-align:left;font:inherit;font-size:1.05rem;background:none;border:0;color:var(--ink);padding:.8rem 1.6rem .8rem 0;cursor:pointer;position:relative}
+.carnet .q-btn::after{content:"+";position:absolute;right:.2rem;top:.75rem;font-family:var(--ui);color:var(--rubrique)}
+.carnet .q-btn[aria-expanded=true]::after{content:"−"}
+.carnet .q-btn:hover{color:var(--liturgie)}
+.carnet .q-btn:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.carnet .r{font-size:1.02rem;color:var(--ink-2);border-left:2px solid var(--liturgie);padding:0 0 .9rem .9rem;margin-bottom:.4rem}
+.carnet .r p{margin-bottom:.5rem}
+.carnet .sources{display:grid;gap:.3rem;margin-top:.6rem}
+.carnet .sources p{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin:0}
+.carnet .sources div{display:flex;flex-wrap:wrap;gap:.3rem}
+.carnet .sources span{font-family:var(--ui);font-size:.7rem;color:var(--muet);border:1px solid var(--filet);padding:.05rem .5rem;border-radius:99px}
+.carnet .sources .trad span{border-color:var(--rubrique);color:var(--rubrique)}
+.carnet .sources .trad a{color:inherit;text-decoration:none}
+.carnet .sources .trad a:hover{text-decoration:underline}
+.carnet .ia{font-family:var(--ui);font-size:.72rem;color:var(--muet);margin-top:.5rem}
+.carnet-libre{border-top:1px solid var(--filet);padding-top:1rem;margin-top:.4rem}
+.carnet-libre .libre-titre{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--liturgie);margin-bottom:.5rem}
+.carnet-libre .libre-saisie{display:flex;gap:.5rem}
+.carnet-libre input{flex:1;font-family:var(--ui);font-size:.9rem;background:var(--papier-creux);border:1px solid var(--filet);border-radius:12px;color:var(--ink);padding:.55rem .8rem}
+.carnet-libre input:focus{outline:none;border-color:var(--liturgie)}
+.carnet-libre button{font-family:var(--ui);font-size:.82rem;background:var(--liturgie);border:0;border-radius:12px;color:#fff;padding:.2rem .9rem;cursor:pointer}
+.carnet-libre button:disabled{opacity:.5;cursor:wait}
+.carnet-libre .libre-turnstile{margin-top:.7rem}
+.carnet-libre .libre-etat{font-family:var(--ui);font-size:.78rem;color:var(--muet);margin-top:.5rem}
+.carnet-libre .libre-reponse{margin-top:.7rem}
+.carnet .libre-ferme{font-style:italic;color:var(--muet);border-top:1px solid var(--filet);padding-top:.9rem;margin-top:.4rem}
+
+/* ---------- MÉTÉO DANS LES SCÈNES ---------- */
+.m{opacity:0;transition:opacity .9s}
+:root[data-meteo="soleil"] .m-soleil,:root[data-meteo="couvert"] .m-nuage,:root[data-meteo="pluie"] .m-nuage,:root[data-meteo="pluie"] .m-pluie,:root[data-meteo="neige"] .m-neige{opacity:1}
+.spirale{transform-box:fill-box;transform-origin:center;animation:tourne 50s linear infinite}
+.goutte{animation:pluie 1.3s linear infinite}
+.flocon{animation:neige 9s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes pluie{from{transform:translate(0,-8%)}to{transform:translate(-3%,110%)}}
+@keyframes neige{from{transform:translate(0,-4%)}to{transform:translate(2.5%,110%)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none!important;transition:none!important}
+  .js .reveler:not(.vu){opacity:1;transform:none}
+  .js .scene-ouverture,.js .pause .cadre,.js .question .cadre{clip-path:none}
+  .js .allume span,.js .analogie p span{opacity:1;color:inherit}
+}
+@media print{
+  .js .reveler:not(.vu){opacity:1;transform:none}
+  .js .scene-ouverture,.js .pause .cadre,.js .question .cadre{clip-path:none}
+  .js .allume span,.js .analogie p span{opacity:1;color:inherit}
+  .js .feuillet .glose{display:block}
+  .barre-portes,.compagnon,.fil,#ouvrir-fil,#basculer-theme,#carte{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="pastel" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="3" result="onde"/><feDisplacementMap in="SourceGraphic" in2="onde" scale="10" xChannelSelector="R" yChannelSelector="G" result="forme"/><feTurbulence type="fractalNoise" baseFrequency=".9 .22" numOctaves="2" seed="8" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.85" result="masque"/><feComposite in="forme" in2="masque" operator="in"/></filter><filter id="encre" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+
+<button id="basculer-theme" aria-label="Basculer entre thème clair et sombre"></button>
+
+<nav id="carte" aria-label="Position dans la page">
+  <a href="#haut" title="L'image"></a><span class="fil"></span>
+  <a href="#textes" class="lateral" title="Les textes"></a><span class="fil"></span>
+  <a href="#contexte" title="Le contexte"></a><span class="fil"></span>
+<a href="#eclairages" title="Éclairages contemporains"></a><span class="fil"></span>  <a href="#analogie" title="L'analogie"></a><span class="fil"></span>
+  <a href="#invitation" title="Le geste"></a><span class="fil"></span>
+  <a href="#question" title="La question"></a><span class="fil"></span>
+  <a href="#racines" class="lateral" title="Les racines"></a>
+</nav>
+
+<!-- LE FIL DU JOUR : volet gauche pour se repérer. Repliable, redimensionnable. -->
+<button id="ouvrir-fil" aria-controls="fil" aria-expanded="false" hidden>☰ Le fil</button>
+<aside class="fil" id="fil" aria-label="Le fil du jour">
+  <div class="poignee" role="separator" tabindex="0" aria-controls="fil" aria-label="Élargir ou réduire le fil du jour (glisser, flèches ; double-clic pour la taille d'origine)" title="Glisser pour élargir"><span></span></div>
+  <div class="fil-tete"><p class="rubrique">Le fil du jour</p><button class="replier" aria-label="Replier le fil du jour">←</button></div>
+  <div class="corps">
+    <div class="fil-jour">
+      <p class="date">mercredi 2 décembre 2026</p>
+      <p class="temps"><span class="pastille"></span>1ère Semaine de l'Avent</p>
+      <p class="fil-voisins"><a id="fil-veille" hidden>← la veille</a><a href="./">archive</a><a id="fil-lendemain" hidden>le lendemain →</a></p>
+    </div>
+    <h3>Les lectures</h3>
+    <ol class="fil-lectures">
+<li><button data-lecture="0" class="on"><small>Première lecture</small>Is 25, 6-10a</button></li>
+<li><button data-lecture="1"><small>Psaume</small>Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6</button></li>
+<li><button data-lecture="2"><small>Évangile</small>Mt 15, 29-37</button></li>
+    </ol>
+    <h3>La page</h3>
+    <ol class="fil-plan">
+      <li><a href="#textes" data-plan>Le texte</a></li>
+      <li><a href="#contexte" data-plan>Le sol</a></li>
+<li><a href="#eclairages" data-plan>Éclairages contemporains</a></li>      <li><a href="#analogie" data-plan>Le pont</a></li>
+      <li><a href="#invitation" data-plan>Le geste</a></li>
+      <li><a href="#question" data-plan>La question</a></li>
+      <li><a href="#racines" data-plan>Les racines</a></li>
+    </ol>
+    <h3>Les sources</h3>
+    <div class="fil-sources">
+      <div class="groupe" data-pour="textes"><p class="nom">Textes</p>
+<p>Segond 1910, domaine public</p>        <p><a href="https://www.aelf.org/2026-12-02/romain/messe" target="_blank" rel="noopener">Lectionnaire romain (AELF)</a></p>
+      </div>
+<div class="groupe" data-pour="racines contexte"><p class="nom">Les anciens</p>
+<p>1 Corinthiens 15, 54</p><p>Augustin d'Hippone, Discours sur le psaume 22</p><p>Jean Chrysostome, Homélie LII sur Matthieu</p><p><a href="https://fr.wikisource.org/wiki/Discours_sur_les_psaumes_(Augustin)/Psaumes_XXI_à_XXX" target="_blank" rel="noopener">Augustin d’Hippone, Discours sur le psaume 22</a> <small>éd. Raulx (1864), Wikisource, CC BY-SA</small></p>      </div><div class="groupe" data-pour="voir"><p class="nom">Vidéos</p><p><a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a></p></div>      <p class="fil-note">Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
+<div class="groupe" data-pour="eclairages"><p class="nom">En dialogue</p>
+<p>W. Phillip Keller, A Shepherd Looks at Psalm 23 · commentaire du v. 5 (« Thou preparest a table… », « Thou anointest my head with oil »)</p>      </div>      <p class="fil-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</p>
+      <p class="fil-liens"><a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a></p>
+    </div>
+  </div>
+</aside>
+
+<div class="mesure">
+<div class="dedans">
+
+  <!-- ① INCIPIT -->
+  <header class="incipit" id="haut">
+    <p class="dateline">mercredi 2 décembre 2026 · 1ère Semaine de l'Avent · <span class="couleur">violet · </span>
+</p>
+    <h1>Le festin <span class="it">promis</span></h1>
+    <p class="chapeau">Ésaïe annonce un repas pour tous les peuples sur la montagne de Sion ; Matthieu le sert, sept pains en main, sur une colline de Galilée.</p>
+    <p class="ambiance" id="ambiance" aria-live="polite">Une lumière douce pour lire.</p>
+    <figure class="scene-ouverture" aria-label="Gravure façon bois gravé : une colline nue où une foule est assise en cercles concentriques ; au centre, un homme debout rompt un pain ; à l'arrière-plan, une table dressée à flanc de montagne, chargée de coupes et de corbeilles ; trait sobre et anguleux, sans ombre portée."><svg class="fond-scene" viewBox="0 0 340 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="150" fill="var(--c-fond)"/><g filter="url(#pastel)"><path d="M0 0H129L123 150H0Z" fill="var(--c-ocre)" opacity=".5"/><path d="M129 0H230L234 150H123Z" fill="var(--c-rose)" opacity=".5"/><path d="M230 0H340V150H234Z" fill="var(--c-lavande)" opacity=".5"/><circle cx="117" cy="50" r="20" fill="var(--c-jaune)" opacity=".55"/></g><g class="m m-soleil" filter="url(#encre)"><g class="spirale"><path d="M299 30 m-14 0 a14 14 0 1 1 27 0 a30 30 0 1 1 -60 0 a49 49 0 1 1 98 0 a71 71 0 1 1 -141 0" fill="none" stroke="var(--c-terre)" stroke-width="2.0" stroke-linecap="round"/></g></g><g class="m m-nuage" fill="var(--c-fond)" filter="url(#pastel)" opacity=".9"><ellipse cx="41" cy="21" rx="61" ry="17"/><ellipse cx="68" cy="15" rx="41" ry="11"/><ellipse cx="231" cy="24" rx="75" ry="21"/><ellipse cx="258" cy="16" rx="44" ry="12"/></g><g class="m m-pluie" stroke="var(--c-bleu)" stroke-width="2.0" stroke-linecap="round"><path class="goutte" style="animation-delay:-1.10s" d="M245 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.29s" d="M54 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.76s" d="M111 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.32s" d="M108 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.46s" d="M241 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.30s" d="M66 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.16s" d="M270 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.29s" d="M183 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.85s" d="M138 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.14s" d="M333 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.99s" d="M208 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.48s" d="M76 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.84s" d="M82 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.29s" d="M75 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.07s" d="M121 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.08s" d="M261 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.64s" d="M161 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.20s" d="M112 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.06s" d="M151 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.78s" d="M338 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.03s" d="M61 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.18s" d="M167 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.13s" d="M313 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.54s" d="M68 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.27s" d="M36 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.43s" d="M142 0 l-6.8 18.7"/></g><g class="m m-neige" fill="#fff"><circle class="flocon" style="animation-delay:-3.77s" cx="90" cy="0" r="2.7"/><circle class="flocon" style="animation-delay:-4.94s" cx="113" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-7.29s" cx="187" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-5.13s" cx="251" cy="0" r="1.4"/><circle class="flocon" style="animation-delay:-1.07s" cx="189" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-0.59s" cx="227" cy="0" r="1.5"/><circle class="flocon" style="animation-delay:-5.51s" cx="49" cy="0" r="3.3"/><circle class="flocon" style="animation-delay:-1.94s" cx="41" cy="0" r="3.2"/><circle class="flocon" style="animation-delay:-2.95s" cx="253" cy="0" r="1.8"/><circle class="flocon" style="animation-delay:-8.35s" cx="102" cy="0" r="1.5"/><circle class="flocon" style="animation-delay:-6.34s" cx="113" cy="0" r="2.4"/><circle class="flocon" style="animation-delay:-6.16s" cx="264" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-4.23s" cx="102" cy="0" r="2.9"/><circle class="flocon" style="animation-delay:-4.90s" cx="107" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-1.79s" cx="302" cy="0" r="3.4"/><circle class="flocon" style="animation-delay:-7.57s" cx="279" cy="0" r="1.4"/><circle class="flocon" style="animation-delay:-8.65s" cx="334" cy="0" r="2.1"/><circle class="flocon" style="animation-delay:-1.31s" cx="215" cy="0" r="1.8"/><circle class="flocon" style="animation-delay:-1.77s" cx="194" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-2.59s" cx="5" cy="0" r="3.2"/><circle class="flocon" style="animation-delay:-8.88s" cx="209" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-6.63s" cx="33" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-5.27s" cx="39" cy="0" r="2.0"/><circle class="flocon" style="animation-delay:-6.17s" cx="83" cy="0" r="1.6"/><circle class="flocon" style="animation-delay:-1.76s" cx="245" cy="0" r="1.5"/><circle class="flocon" style="animation-delay:-0.91s" cx="95" cy="0" r="1.6"/><circle class="flocon" style="animation-delay:-0.10s" cx="37" cy="0" r="2.9"/><circle class="flocon" style="animation-delay:-5.27s" cx="52" cy="0" r="2.9"/><circle class="flocon" style="animation-delay:-8.87s" cx="3" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-5.94s" cx="156" cy="0" r="2.2"/></g></svg><div class="gravure"><svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><g class="trait-encre"><path d="M4 134 Q100 128 160 120 Q240 108 334 58"/><path d="M70 120 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0"/><path d="M110 100 q7.5 -9 15 0 q7.5 -9 15 0 q7.5 -9 15 0 q7.5 -9 15 0 q7.5 -9 15 0 q7.5 -9 15 0 q7.5 -9 15 0 q7.5 -9 15 0"/><path d="M140 82 q6 -7 12 0 q6 -7 12 0 q6 -7 12 0 q6 -7 12 0 q6 -7 12 0"/></g><g class="trait-rubrique"><path d="M170 92 v22 M162 132 L170 114 L178 132"/><path d="M162 82 q0 -8 8 -8 q8 0 8 8 q0 8 -8 8 q-8 0 -8 -8"/><path d="M159 97 Q165 108 170 104 M181 97 Q175 108 170 104"/><path d="M163 103 q7 -6 14 0 q-7 6 -14 0"/><path d="M167 100 l-2 6 M173 100 l2 6"/></g><g class="trait-liturgie"><path d="M248 62 Q290 50 332 42"/><path d="M262 64 v12 M312 52 v12"/><path d="M258 55 v-10 M253 45 h10 M272 52 v-10 M267 42 h10"/><path d="M296 48 L300 38 L316 38 L320 48 Z"/><path d="M304 38 q4 -8 8 0"/></g></svg></div></figure>
+    <nav class="portes" aria-label="Entrées de lecture">
+      <a href="#textes" data-porte="lire"><span class="n">Lire</span><span class="d">les textes, mot à mot</span></a>
+<a href="#" data-porte="voir" class="voir" aria-controls="compagnon" aria-expanded="false"><span class="n">Voir</span><span class="d">4 vidéos pour ce jour</span></a>      <a href="#contexte" data-porte="comprendre"><span class="n">Comprendre</span><span class="d">le sol et les anciens</span></a>
+      <a href="#" data-porte="demander" class="ask" aria-controls="compagnon" aria-expanded="false"><span class="n">Demander</span><span class="d">questions sur ces textes</span></a>
+    </nav>
+  </header>
+
+  <!-- ② TEXTES (rail) -->
+  <section class="bloc reveler" id="textes">
+    <div class="rail-tete">
+      <div>
+        <p class="rubrique"><span class="num">01</span> La rencontre <span class="axe">↓ profondeur · → exploration</span></p>
+        <h2>Ce que dit le texte</h2>
+      </div>
+      <div class="rail-nav"><button data-rail="r-textes" data-dir="-1" aria-label="Précédent">←</button><button data-rail="r-textes" data-dir="1" aria-label="Suivant">→</button></div>
+    </div>
+    <p class="indice-mots">Touchez un <span>mot entouré</span> pour explorer son sens.</p>
+    <div class="rail" id="r-textes" data-points="p-textes">
+      <article class="feuillet " id="lecture-0">
+        <p class="ref-lat"><b>Première lecture</b><span>Is 25, 6-10a · Segond 1910</span></p>
+        <div class="ecriture "><p><span class="s">6</span> L'Éternel des armées prépare à tous les peuples, sur cette montagne, un <button class="mot" data-g="g-mishteh">festin</button> de mets succulents, un festin de vins vieux, de mets succulents, pleins de moelle, de vins vieux, clarifiés.</p><p><span class="s">7</span> Et, sur cette montagne, il anéantit le <button class="mot" data-g="g-masekha">voile</button> qui couvrait tous les peuples, la couverture qui était étendue sur toutes les nations.</p><p><span class="s">8</span> Il <button class="mot" data-g="g-bala">détruit</button> la mort pour toujours ; le Seigneur, l'Éternel, essuie les larmes de tous les visages, il fait disparaître la honte de son peuple sur toute la terre ; car l'Éternel a parlé.</p><p><span class="s">9</span> En ce jour l'on dira : Voici notre Dieu, en qui nous avons confiance, et c'est lui qui nous sauve ; c'est l'Éternel, en qui nous avons confiance ; soyons dans l'allégresse, et réjouissons-nous de son salut !</p><p><span class="s">10</span> Car la main de l'Éternel repose sur cette montagne...</p></div>
+        <details class="glose" id="g-mishteh" data-lemme="Mishteh" data-lecture="Is 25, 6-10a"><summary>Mishteh</summary><div class="g-prose"><span class="gr">מִשְׁתֶּה</span> (mishteh) vient de la racine <span class="gr">שתה</span> (shata), « boire » : le mot désigne d'abord un banquet où l'on boit longuement, non un repas pris à la hâte. Segond traduit par « festin », ce qui est juste mais efface la nuance : c'est le mot employé pour le repas de Joseph avec ses frères (Genèse 43) ou celui d'Assuérus (Esther 1). Les lecteurs juifs anciens y ont vu l'image d'un âge messianique où ce repas ne finit plus.</div><p class="aujourdhui">Tu connais peut-être ces repas pris en vitesse, debout, entre deux obligations, où manger n&#39;est qu&#39;une case à cocher dans la journée. Ce mot dit l&#39;inverse : un temps qu&#39;on ne presse pas, où l&#39;on reste assis au-delà du nécessaire. Il arrive qu&#39;un repas, une veillée, une prière prennent soudain cette épaisseur-là, sans que tu l&#39;aies programmé.</p></details>
+        <details class="glose" id="g-masekha" data-lemme="Voile" data-lecture="Is 25, 6-10a"><summary>Voile</summary><div class="g-prose"><span class="gr">לוֹט</span> (lot, « voile ») et <span class="gr">מַסֵּכָה</span> (massekha, « couverture ») désignent ici un voile de deuil, celui qu'on jette sur un visage ou une tombe. Segond rend les deux par « voile » et « couverture » sans trancher, ce qui est honnête : le texte hébreu superpose déjà le linceul des morts et l'aveuglement qui empêche les nations de voir Dieu. Ce que ce voile recouvre n'est donc pas seulement le chagrin, mais aussi l'incapacité à discerner.</div><p class="aujourdhui">Il y a des moments où tu ne pleures plus vraiment, où tu as simplement cessé de voir clair dans ce qui t&#39;arrive — une sorte d&#39;épaisseur entre toi et les choses. Ce texte nomme cette épaisseur avant de promettre qu&#39;elle sera levée, pas seulement allégée.</p></details>
+        <details class="glose" id="g-bala" data-lemme="Billa" data-lecture="Is 25, 6-10a"><summary>Billa</summary><div class="g-prose"><span class="gr">בִּלַּע</span> (billa) ne signifie pas « détruire » au sens abstrait, mais « avaler, engloutir » — le même verbe que pour le poisson qui engloutit Jonas. Segond choisit « détruire », traduction correcte mais qui perd l'image : ce n'est pas la mort anéantie de loin, c'est elle qui est avalée, comme si Dieu renversait sur elle son propre pouvoir de dévorer. Paul reprend presque ce verbe mot pour mot en 1 Corinthiens 15, 54 : « la mort a été engloutie dans la victoire ».</div><p class="aujourdhui">Tu as peut-être porté un deuil, une perte, qui t&#39;a semblé devoir te dévorer entièrement, t&#39;occuper tout entier sans fin. Ce verbe retourne l&#39;image : ce n&#39;est plus toi qui es avalé, c&#39;est la mort elle-même qui finit engloutie.</p></details>
+      </article>
+      <article class="feuillet psaume" id="lecture-1">
+        <p class="ref-lat"><b>Psaume</b><span>Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6 · Segond 1910</span></p>
+        <div class="ecriture psaume"><p><span class="s">1</span> L'Éternel est mon <button class="mot" data-g="g-raah">berger</button> : je ne manquerai de rien.</p><p><span class="s">2</span> Il me fait reposer dans de verts pâturages, il me dirige près des eaux paisibles.</p><p><span class="s">3</span> Il <button class="mot" data-g="g-nephesh">restaure mon âme</button>, il me conduit dans les sentiers de la justice, à cause de son nom.</p><p><span class="s">4</span> Quand je marche dans la vallée de l'ombre de la mort, je ne crains aucun mal, car tu es avec moi : ta houlette et ton bâton me rassurent.</p><p><span class="s">5</span> Tu dresses devant moi une <button class="mot" data-g="g-shulchan">table</button>, en face de mes adversaires ; tu oins d'huile ma tête, et ma coupe déborde.</p><p><span class="s">6</span> Oui, le bonheur et la grâce m'accompagneront tous les jours de ma vie, et j'habiterai dans la maison de l'Éternel jusqu'à la fin de mes jours.</p></div>
+        <details class="glose" id="g-raah" data-lemme="Ra&#39;ah" data-lecture="Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6"><summary>Ra'ah</summary><div class="g-prose"><span class="gr">רָעָה</span> (ra'ah) est d'abord un verbe, « faire paître, conduire au pâturage », avant d'être le nom qu'on traduit par « berger ». Segond, comme toute la tradition française, nominalise ce mot en un titre, mais l'hébreu garde la forme active : ce n'est pas un titre honorifique porté une fois pour toutes, c'est un geste repris chaque jour. David lui-même avait été ce berger (1 Samuel 16, 11) avant de reconnaître qu'il en avait un au-dessus de lui.</div><p class="aujourdhui">Tu attends peut-être un signe fort, une fois pour toutes, qui te dirait que tu es gardé. Ce que dit le mot, c&#39;est plutôt une présence qui reconduit chaque matin, sans éclat, dans les mêmes gestes répétés.</p></details>
+        <details class="glose" id="g-nephesh" data-lemme="Nephesh" data-lecture="Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6"><summary>Nephesh</summary><div class="g-prose"><span class="gr">נֶפֶשׁ</span> (nephesh), que Segond rend par « âme », ne désigne pas une partie immatérielle de l'homme séparée du corps, mais la personne vivante tout entière, le souffle qui l'anime — le même mot est employé pour l'animal vivant en Genèse 1, 24. « Il restaure mon âme » dit donc quelque chose de plus large que le simple réconfort intérieur : c'est la vie elle-même, essoufflée, qu'il ramène. Augustin, commentant ce psaume, y entend l'âme de l'Église restaurée par les eaux du baptême.</div><p class="aujourdhui">Il y a une fatigue qui n&#39;est pas seulement morale, qui touche au souffle même, à l&#39;élan de vivre. Ce mot promet qu&#39;on peut en être relevé, pas seulement consolé.</p></details>
+        <details class="glose" id="g-shulchan" data-lemme="Shulchan" data-lecture="Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6"><summary>Shulchan</summary><div class="g-prose"><span class="gr">שֻׁלְחָן</span> (shulchan), « table », est le même mot que celui de la table des pains de proposition dans le tabernacle (Exode 25, 30) — une table qui est aussi un lieu de culte. Segond traduit simplement « table », sans pouvoir faire entendre cet écho : le psalmiste n'imagine pas un repas ordinaire, mais quelque chose de l'ordre de l'autel, dressé en pleine vue des ennemis. C'est cette même table qu'Augustin, dans son discours sur ce psaume, rapproche du repas de l'Église.</div><p class="aujourdhui">Tu as peut-être dû tenir bon devant des gens qui te voulaient du mal, sans qu&#39;aucun geste d&#39;hostilité ne cesse autour de toi. Le psaume ne promet pas que les adversaires disparaissent, mais qu&#39;une table se dresse devant eux, malgré eux.</p></details>
+      </article>
+      <article class="feuillet evangile" id="lecture-2">
+        <p class="ref-lat"><b>Évangile</b><span>Mt 15, 29-37 · Segond 1910</span></p>
+        <div class="ecriture evangile"><p><span class="s">29</span> Jésus quitta ce lieu, et vint près de la mer de Galilée. Étant monté sur la montagne, il s'y assit.</p><p><span class="s">30</span> Alors s'approcha de lui une grande foule, ayant avec elle des boiteux, des aveugles, des muets, des manchots, et beaucoup d'autres malades. On les mit à ses pieds, et il les guérit ;</p><p><span class="s">31</span> en sorte que la foule était dans l'admiration de voir que les muets parlaient, que les manchots étaient guéris, que les boiteux marchaient, que les aveugles voyaient ; et elle glorifiait le Dieu d'Israël.</p><p><span class="s">32</span> Jésus, ayant appelé ses disciples, dit : Je suis <button class="mot" data-g="g-splanchnizomai">ému de compassion</button> pour cette foule ; car voilà trois jours qu'ils sont près de moi, et ils n'ont rien à manger. Je ne veux pas les renvoyer à jeun, de peur que les forces ne leur manquent en chemin.</p><p><span class="s">33</span> Les disciples lui dirent : Comment nous procurer dans ce lieu désert assez de pains pour rassasier une si grande foule ?</p><p><span class="s">34</span> Jésus leur demanda : Combien avez-vous de pains ? Sept, répondirent-ils, et quelques petits poissons.</p><p><span class="s">35</span> Alors il fit asseoir la foule sur la terre,</p><p><span class="s">36</span> prit les sept pains et les poissons, et, après avoir <button class="mot" data-g="g-eucharisteo">rendu grâces</button>, il les rompit et les donna aux disciples, qui les distribuèrent à la foule.</p><p><span class="s">37</span> Tous mangèrent et furent <button class="mot" data-g="g-chortazo">rassasiés</button>, et l'on emporta sept corbeilles pleines des morceaux qui restaient.</p></div>
+        <details class="glose" id="g-splanchnizomai" data-lemme="Splanchnizomai" data-lecture="Mt 15, 29-37"><summary>Splanchnizomai</summary><div class="g-prose"><span class="gr">σπλαγχνίζομαι</span> (splanchnizomai) vient de <span class="gr">σπλάγχνα</span> (splanchna), les entrailles : c'est une compassion qui se ressent au corps, littéralement « être retourné dans ses entrailles ». Segond traduit par « être ému de compassion », formule qui rend le sens mais perd l'image viscérale. Dans les évangiles, ce verbe n'est employé que pour Jésus ou pour des figures qui le préfigurent, comme le père du fils prodigue (Luc 15, 20) : ce n'est jamais une pitié de surface.</div><p class="aujourdhui">Tu connais peut-être cette différence entre être touché dans l&#39;idée et être remué au corps — un serrement réel, pas une émotion polie. Ce mot dit que devant toi, ce n&#39;est pas la première qui s&#39;exerce.</p></details>
+        <details class="glose" id="g-eucharisteo" data-lemme="Eucharistēsas" data-lecture="Mt 15, 29-37"><summary>Eucharistēsas</summary><div class="g-prose"><span class="gr">εὐχαριστήσας</span> (eucharistēsas), « ayant rendu grâces », est le participe du verbe qui donnera son nom à l'eucharistie. Segond traduit fidèlement, mais le lecteur français perd le lien direct que le grec établit déjà entre ce repas donné dans le désert et celui que l'Église répète depuis. Rendre grâce avant de rompre le pain n'est pas un détail de piété : Chrysostome, dans ses homélies sur Matthieu, en fait le modèle de toute action de grâce avant un repas.</div><p class="aujourdhui">Il y a un geste qui précède souvent ce que tu reçois sans que tu y prêtes attention : dire merci avant même de savoir si ce qui vient sera suffisant. Ce texte place ce geste avant le miracle, pas après.</p></details>
+        <details class="glose" id="g-chortazo" data-lemme="Chortazō" data-lecture="Mt 15, 29-37"><summary>Chortazō</summary><div class="g-prose"><span class="gr">ἐχορτάσθησαν</span> (echortasthēsan), « furent rassasiés », vient de <span class="gr">χόρτος</span> (chortos), l'herbe, le fourrage donné aux bêtes : à l'origine, le mot décrit l'animal nourri à satiété, non un repas de fête. Segond choisit « rassasiés », registre juste, mais l'arrière-plan pastoral du mot grec rejoint, sans que Matthieu le dise explicitement, l'image du berger qui ne laisse personne manquer de rien, comme au Psaume 22 (23).</div><p class="aujourdhui">Être rassasié n&#39;est pas la même chose qu&#39;avoir simplement mangé : c&#39;est ne plus avoir à guetter la suite. Ce mot dit cette tranquillité-là, pas seulement un ventre plein.</p></details>
+      </article>
+    </div>
+    <div class="rail-pied"><span class="points" id="p-textes"><i class="on"></i><i ></i><i ></i></span> 3 textes, un fil</div>
+  </section>
+
+  <section class="pause reveler" aria-label="Une pause">
+    <div class="cadre"><svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="300" fill="var(--c-fond)"/><g filter="url(#pastel)"><path d="M0 0H312L309 300H0Z" fill="var(--c-ocre)" opacity=".6"/><path d="M312 0H703L732 300H309Z" fill="var(--c-rose)" opacity=".6"/><path d="M703 0H1000V300H732Z" fill="var(--c-terre)" opacity=".6"/><circle cx="368" cy="166" r="85" fill="var(--c-bleu)"/><circle cx="368" cy="166" r="51" fill="var(--c-terre)" opacity=".85"/><circle cx="368" cy="166" r="24" fill="var(--c-jaune)"/><rect x="563" y="50" width="85" height="90" fill="none"/><rect x="658" y="50" width="85" height="90" fill="none"/><rect x="563" y="155" width="85" height="90" fill="none"/><rect x="658" y="155" width="85" height="90" fill="none"/><path d="M80 238 C350 198 600 268 940 218" stroke="var(--liturgie)" stroke-width="9" fill="none" stroke-linecap="round"/></g><g class="m m-soleil" filter="url(#encre)"><g class="spirale"><path d="M880 60 m-16 0 a16 16 0 1 1 32 0 a35 35 0 1 1 -70 0 a58 58 0 1 1 115 0 a83 83 0 1 1 -166 0" fill="none" stroke="var(--c-terre)" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="m m-nuage" fill="var(--c-fond)" filter="url(#pastel)" opacity=".9"><ellipse cx="120" cy="42" rx="72" ry="20"/><ellipse cx="200" cy="30" rx="48" ry="13"/><ellipse cx="680" cy="48" rx="88" ry="25"/><ellipse cx="760" cy="33" rx="52" ry="15"/></g><g class="m m-pluie" stroke="var(--c-bleu)" stroke-width="2.4" stroke-linecap="round"><path class="goutte" style="animation-delay:-0.21s" d="M103 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.23s" d="M735 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.02s" d="M101 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.41s" d="M561 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.10s" d="M710 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.39s" d="M851 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.06s" d="M425 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.10s" d="M609 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.20s" d="M847 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.19s" d="M1023 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.78s" d="M923 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.10s" d="M935 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.93s" d="M654 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.59s" d="M694 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.10s" d="M1001 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.05s" d="M1021 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.37s" d="M434 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.13s" d="M55 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.20s" d="M961 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.66s" d="M861 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.75s" d="M5 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.51s" d="M710 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.14s" d="M296 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.46s" d="M302 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.46s" d="M894 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.88s" d="M390 0 l-8.0 22.0"/></g><g class="m m-neige" fill="#fff"><circle class="flocon" style="animation-delay:-2.70s" cx="284" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-6.52s" cx="887" cy="0" r="3.6"/><circle class="flocon" style="animation-delay:-6.56s" cx="212" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-2.81s" cx="476" cy="0" r="3.4"/><circle class="flocon" style="animation-delay:-2.80s" cx="378" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-8.07s" cx="706" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-3.86s" cx="913" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-0.57s" cx="772" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-1.21s" cx="958" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-8.68s" cx="49" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-0.65s" cx="569" cy="0" r="2.1"/><circle class="flocon" style="animation-delay:-7.42s" cx="12" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-7.67s" cx="863" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-1.30s" cx="54" cy="0" r="3.6"/><circle class="flocon" style="animation-delay:-2.91s" cx="245" cy="0" r="2.4"/><circle class="flocon" style="animation-delay:-2.31s" cx="928" cy="0" r="3.7"/><circle class="flocon" style="animation-delay:-6.33s" cx="93" cy="0" r="3.2"/><circle class="flocon" style="animation-delay:-1.18s" cx="224" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-4.28s" cx="799" cy="0" r="4.0"/><circle class="flocon" style="animation-delay:-1.98s" cx="630" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-1.15s" cx="108" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-2.58s" cx="252" cy="0" r="2.1"/><circle class="flocon" style="animation-delay:-0.52s" cx="815" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-4.52s" cx="348" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-5.32s" cx="389" cy="0" r="2.4"/><circle class="flocon" style="animation-delay:-5.14s" cx="545" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-2.64s" cx="639" cy="0" r="3.3"/><circle class="flocon" style="animation-delay:-8.96s" cx="973" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-6.25s" cx="757" cy="0" r="3.9"/><circle class="flocon" style="animation-delay:-2.81s" cx="848" cy="0" r="1.9"/></g><g filter="url(#encre)" stroke="var(--encre)" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="368" cy="166" r="85"/><rect x="563" y="50" width="85" height="90" stroke-dasharray="6 6"/><rect x="658" y="50" width="85" height="90"/><rect x="563" y="155" width="85" height="90"/><rect x="658" y="155" width="85" height="90" stroke-dasharray="6 6"/></g></svg></div>
+    <q class="allume">Devant quelle table de ta vie restes-tu debout, à l&#39;écart, en pensant que ce festin n&#39;est pas pour toi ?</q>
+    <div class="souffle"><button class="anneau" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="piste" cx="16" cy="16" r="14" fill="none" stroke-width="3"/><circle class="prog" cx="16" cy="16" r="14" fill="none" stroke-width="3" stroke-linecap="round"/></svg><span>Je m'arrête 30 secondes</span></button></div>
+<p class="suite">Reste un instant dans cette image, sans encore chercher de réponse.</p>  </section>
+
+  <!-- ③ CONTEXTE -->
+  <section class="bloc reveler" id="contexte">
+    <p class="rubrique"><span class="num">02</span> Le sol</p>
+    <h2>D'où parlent ces textes</h2>
+    <div class="ctx">
+      <div><h3>Un petit apocalypse, après l'exil</h3><p>Ésaïe 24 à 27 forme un ensemble que les commentateurs appellent depuis longtemps « la petite apocalypse d'Ésaïe » : un style, un vocabulaire et des préoccupations (jugement universel, résurrection, banquet eschatologique) qui tranchent avec les oracles datés du VIIIe siècle qui l'entourent. La plupart des exégètes y voient un texte plus tardif, écrit après l'exil, lorsque « cette montagne » désigne Sion restaurée et que le festin promis s'adresse « à tous les peuples », non plus à Israël seul.</p></div>
+      <div><h3>Un repas en terre païenne</h3><p>Le récit de Matthieu 15, 29-37 suit immédiatement l'épisode de la Cananéenne (15, 21-28), situé du côté de Tyr et de Sidon. Le parallèle de Marc (7, 31) précise que Jésus traverse ensuite la Décapole, région largement non juive. Que la foule, ici, « glorifie le Dieu d'Israël » — et non simplement Dieu — laisse entendre des païens reconnaissant le Dieu d'un autre peuple que le leur, dans la ligne de ce qu'annonçait déjà Ésaïe 25, 6 : un festin « pour tous les peuples ».</p></div>
+    </div>
+  </section>
+
+  <section class="bloc reveler" id="eclairages">
+    <p class="rubrique"><span class="num">03</span> En dialogue <span class="axe">des voix d'aujourd'hui, en écho aux classiques</span></p>
+    <h2>Une voix d'aujourd'hui</h2>
+    <article class="eclairage">
+      <p class="auteur"><span><b>W. Phillip Keller</b> · 1970 · évangélique</span><span>Relire Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6</span></p>
+      <h3>La table dressée sur les hauts pâturages</h3>
+      <p>Keller, ancien berger, lit le psaume expression par expression à partir de son métier. La « table » est le haut plateau que le berger prépare pour l&#39;estive, et l&#39;huile protège les bêtes des insectes qui les affolent.</p>
+      <p class="lien-texte"><strong>Relire Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6.</strong> Le berger travaille à l&#39;avance pour ses bêtes, et ses soins visent ce qui les tourmente au jour le jour.</p>
+<p class="decouvrir">À découvrir : A Shepherd Looks at Psalm 23. Un petit livre lu par des générations, où l&#39;expérience d&#39;un berger éclaire chaque ligne du psaume.</p>      <p class="limite">Commentaire direct ; le recenseur se demande si Keller ne force pas un peu l&#39;image pastorale.</p>
+      <p class="source">Reformulation éditoriale · A Shepherd Looks at Psalm 23 · commentaire du v. 5 (« Thou preparest a table… », « Thou anointest my head with oil »).<br><a href="https://www.challies.com/book-reviews/book-review-a-shepherd-looks-at-psalm-23/" target="_blank" rel="noopener">Consulter la source</a></p>
+    </article>
+  </section>
+
+  <!-- ④ ANALOGIE -->
+  <section class="bloc reveler analogie" id="analogie">
+    <p class="rubrique"><span class="num">04</span> Le pont</p>
+    <h2>La table dressée devant toi</h2>
+<p>Il y a des jours où tu arrives à une rencontre, à une prière, à une tâche, complètement vidé — rien à offrir, rien à dire, pas même la force de demander. Tu t'attends à devoir, une fois encore, produire quelque chose de toi-même pour tenir ta place. Et c'est alors, sans que tu l'aies mérité ni même espéré, que quelque chose vient te nourrir : une parole reçue, une présence qui ne demande rien, un repos qui ne se justifie pas. Ce n'est pas toi qui as dressé la table. C'est elle qui t'attendait.</p>  </section>
+
+  <!-- ⑤ INVITATION -->
+  <section class="bloc reveler" id="invitation">
+    <p class="rubrique"><span class="num">05</span> Le geste</p>
+    <h2>Se laisser rejoindre</h2>
+    <div class="invitation">
+      <p>Avant de fermer cette page, laisse-toi conduire non pas à faire quelque chose pour Dieu, mais à t'asseoir.</p>
+      <p class="geste">Ce soir, à table, mange sans rien faire d'autre en même temps — pas de téléphone, pas de lecture, pas de pensée tournée vers la suite. Reçois ce repas comme ce qu'il est : une provision qui ne dépend pas de toi.</p>
+      <small>S'il n'y a personne avec qui manger ce soir, ce geste vaut aussi seul : la table du Psaume 22 (23) est dressée même quand elle n'a qu'un convive.</small>
+    </div>
+  </section>
+
+  <!-- ⑥ QUESTION -->
+  <section class="reveler question" id="question">
+    <div class="cadre"><svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="300" fill="var(--c-fond)"/><g filter="url(#pastel)"><path d="M0 0H344L394 300H0Z" fill="var(--c-ocre)" opacity=".6"/><path d="M344 0H681L637 300H394Z" fill="var(--c-rose)" opacity=".6"/><path d="M681 0H1000V300H637Z" fill="var(--c-jaune)" opacity=".6"/><circle cx="243" cy="169" r="119" fill="var(--c-bleu)"/><circle cx="243" cy="169" r="72" fill="var(--c-jaune)" opacity=".85"/><circle cx="243" cy="169" r="33" fill="var(--c-terre)"/><rect x="655" y="50" width="85" height="90" fill="var(--c-jaune)"/><rect x="750" y="50" width="85" height="90" fill="none"/><rect x="655" y="155" width="85" height="90" fill="none"/><rect x="750" y="155" width="85" height="90" fill="var(--c-bleu)"/><path d="M80 257 C350 217 600 287 940 237" stroke="var(--liturgie)" stroke-width="9" fill="none" stroke-linecap="round"/></g><g class="m m-soleil" filter="url(#encre)"><g class="spirale"><path d="M880 60 m-16 0 a16 16 0 1 1 32 0 a35 35 0 1 1 -70 0 a58 58 0 1 1 115 0 a83 83 0 1 1 -166 0" fill="none" stroke="var(--c-terre)" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="m m-nuage" fill="var(--c-fond)" filter="url(#pastel)" opacity=".9"><ellipse cx="120" cy="42" rx="72" ry="20"/><ellipse cx="200" cy="30" rx="48" ry="13"/><ellipse cx="680" cy="48" rx="88" ry="25"/><ellipse cx="760" cy="33" rx="52" ry="15"/></g><g class="m m-pluie" stroke="var(--c-bleu)" stroke-width="2.4" stroke-linecap="round"><path class="goutte" style="animation-delay:-0.17s" d="M925 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.01s" d="M533 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.19s" d="M775 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.16s" d="M877 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.72s" d="M511 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.02s" d="M366 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.90s" d="M1018 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.20s" d="M488 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.22s" d="M743 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.57s" d="M629 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.87s" d="M282 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.32s" d="M554 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.49s" d="M589 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.22s" d="M922 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.02s" d="M256 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.12s" d="M455 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.72s" d="M245 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.24s" d="M908 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.26s" d="M864 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.01s" d="M415 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.43s" d="M191 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.86s" d="M545 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.18s" d="M767 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.18s" d="M402 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.85s" d="M248 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.93s" d="M734 0 l-8.0 22.0"/></g><g class="m m-neige" fill="#fff"><circle class="flocon" style="animation-delay:-3.08s" cx="832" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-6.06s" cx="705" cy="0" r="3.6"/><circle class="flocon" style="animation-delay:-3.60s" cx="674" cy="0" r="3.9"/><circle class="flocon" style="animation-delay:-4.07s" cx="624" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-3.21s" cx="994" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-3.21s" cx="486" cy="0" r="3.5"/><circle class="flocon" style="animation-delay:-7.58s" cx="32" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-1.26s" cx="372" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-6.99s" cx="915" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-5.51s" cx="607" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-7.11s" cx="379" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-0.81s" cx="184" cy="0" r="3.6"/><circle class="flocon" style="animation-delay:-1.11s" cx="385" cy="0" r="3.3"/><circle class="flocon" style="animation-delay:-4.40s" cx="851" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-3.47s" cx="619" cy="0" r="3.7"/><circle class="flocon" style="animation-delay:-6.50s" cx="399" cy="0" r="3.2"/><circle class="flocon" style="animation-delay:-2.13s" cx="984" cy="0" r="3.7"/><circle class="flocon" style="animation-delay:-3.06s" cx="11" cy="0" r="1.6"/><circle class="flocon" style="animation-delay:-3.26s" cx="362" cy="0" r="2.1"/><circle class="flocon" style="animation-delay:-7.27s" cx="878" cy="0" r="2.7"/><circle class="flocon" style="animation-delay:-2.63s" cx="998" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-5.15s" cx="93" cy="0" r="4.0"/><circle class="flocon" style="animation-delay:-3.79s" cx="316" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-0.93s" cx="180" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-2.84s" cx="856" cy="0" r="2.9"/><circle class="flocon" style="animation-delay:-0.39s" cx="114" cy="0" r="3.4"/><circle class="flocon" style="animation-delay:-2.94s" cx="556" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-5.10s" cx="494" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-6.20s" cx="453" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-5.54s" cx="809" cy="0" r="3.0"/></g><g filter="url(#encre)" stroke="var(--encre)" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="243" cy="169" r="119"/><rect x="655" y="50" width="85" height="90" stroke-dasharray="6 6"/><rect x="750" y="50" width="85" height="90"/><rect x="655" y="155" width="85" height="90"/><rect x="750" y="155" width="85" height="90" stroke-dasharray="6 6"/></g></svg></div>
+    <p class="allume">Qu'est-ce qui, en toi, attend encore d'être rassasié — et devant quelle table hésites-tu à t'asseoir, croyant n'avoir rien à y apporter ?</p>
+  </section>
+
+  <!-- ⑦ RACINES (rail) -->
+  <section class="bloc reveler" id="racines">
+    <div class="rail-tete">
+      <div>
+        <p class="rubrique"><span class="num">06</span> Les racines <span class="axe">→ exploration</span></p>
+        <h2>Ce que les anciens y ont lu</h2>
+      </div>
+      <div class="rail-nav"><button data-rail="r-racines" data-dir="-1" aria-label="Précédent">←</button><button data-rail="r-racines" data-dir="1" aria-label="Suivant">→</button></div>
+    </div>
+    <div class="rail" id="r-racines" data-points="p-racines">
+      <article class="feuillet">
+        <div class="racine">
+          <h3>La mort engloutie, selon Paul</h3>
+          <p>En 1 Corinthiens 15, 54, Paul cite presque mot pour mot Ésaïe 25, 8 : « La mort a été engloutie dans la victoire. » Il lit la promesse d'Ésaïe comme déjà accomplie dans la résurrection du Christ, non comme une espérance encore différée. Le verbe hébreu <span class="gr">בִּלַּע</span> (billa), « avaler », trouve ainsi dans le Nouveau Testament son exécution concrète : ce qui engloutissait est à son tour englouti.</p>
+<p class="attrib">1 Corinthiens 15, 54</p>        </div>
+      </article>
+      <article class="feuillet">
+        <div class="racine">
+          <h3>La table comme eucharistie</h3>
+          <p>Commentant le verset « il m'a placé dans un lieu de pâturage », Augustin lit tout le psaume comme le récit de l'Église nourrie par le Christ : les eaux paisibles sont celles du baptême, et la table dressée devant les adversaires devient, dans sa lecture, le repas que l'Église reçoit au milieu même de ses oppositions.</p>
+<p class="attrib">Augustin d'Hippone, Discours sur le psaume 22</p>        </div>
+      </article>
+      <article class="feuillet">
+        <div class="racine">
+          <h3>Pourquoi Jésus va chez les païens</h3>
+          <p>Chrysostome s'interroge sur ce déplacement de Jésus vers Tyr et Sidon, juste avant la scène de ce jour : il y voit l'ouverture progressive de l'Évangile aux nations, amorcée dès que la Loi sur les aliments purs et impurs a été dépassée. La foule qui, en Matthieu 15, 31, glorifie « le Dieu d'Israël » reçoit ainsi, selon cette lecture, le prolongement de ce même geste d'ouverture.</p>
+<p class="attrib">Jean Chrysostome, Homélie LII sur Matthieu</p>        </div>
+      </article>
+    </div>
+    <div class="rail-pied"><span class="points" id="p-racines"><i class="on"></i><i ></i><i ></i></span> 3 racines</div>
+  </section>
+
+  <footer>
+    Références : lectionnaire romain (AELF), 1ère Semaine de l'Avent — Is 25, 6-10a ; Mt 15, 29-37.<br>
+    Texte : Louis Segond 1910, domaine public. Objet d'étude, pas une autorité — chaque affirmation reste traçable.<br>
+    <a href="./">Archive</a> · <a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a>
+    <span class="mention-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</span>
+  </footer>
+
+</div>
+</div>
+
+<nav class="barre-portes" aria-label="Entrées de lecture">
+  <a href="#textes" data-porte="lire">Lire</a>
+<button data-porte="voir" aria-controls="compagnon" aria-expanded="false">Voir</button>  <a href="#contexte" data-porte="comprendre">Comprendre</a>
+  <button data-porte="demander" class="ask" aria-controls="compagnon" aria-expanded="false">✦ Demander</button>
+  <span class="avance" aria-hidden="true"><i></i></span>
+</nav>
+
+<!-- COMPAGNON : Voir (vidéos) et Demander (questions relues). Repliable. -->
+<aside class="compagnon" id="compagnon" aria-label="Compagnon de lecture">
+  <div class="poignee" role="separator" tabindex="0" aria-controls="compagnon" aria-label="Agrandir ou réduire le compagnon (glisser, flèches ; double-clic pour la taille d'origine)" title="Glisser pour agrandir"><span></span></div>
+  <div class="entete">
+<div class="onglets" role="tablist"><button data-onglet="mot" role="tab" hidden>Mot</button><button data-onglet="voir" role="tab">Voir</button><button data-onglet="demander" role="tab">✦ Demander</button></div>
+    <button class="replier" aria-label="Replier">→</button>
+  </div>
+  <div class="corps">
+  <div class="vitre vitre-mot" data-vitre="mot" hidden aria-live="polite">
+    <div class="g-tete"><div class="g-orig"></div><div class="g-fr"><span class="g-lemme"></span><b></b></div></div>
+    <p class="g-meta"></p>
+    <div class="g-cible"></div>
+    <div class="tous"><p>Les mots du jour</p><button type="button" data-g="g-mishteh">Mishteh</button><button type="button" data-g="g-masekha">Voile</button><button type="button" data-g="g-bala">Billa</button><button type="button" data-g="g-raah">Ra'ah</button><button type="button" data-g="g-nephesh">Nephesh</button><button type="button" data-g="g-shulchan">Shulchan</button><button type="button" data-g="g-splanchnizomai">Splanchnizomai</button><button type="button" data-g="g-eucharisteo">Eucharistēsas</button><button type="button" data-g="g-chortazo">Chortazō</button></div>
+  </div>
+  <div class="vitre" data-vitre="voir">
+    <div class="video" id="ecran" role="button" tabindex="0" data-yt="69_vtfw-0mA" data-titre="La Compassion" data-vignette="vignettes/69_vtfw-0mA.jpg" aria-label="Lire la vidéo La Compassion"><img src="vignettes/69_vtfw-0mA.jpg" alt=""><span class="lire">Regarder</span></div>
+<p class="compteur" id="compteur">Vidéo 1 sur 4</p>    <p class="vtitre" id="ecran-titre">La Compassion</p>
+    <p class="raison" id="ecran-raison">« Je suis ému de compassion » (Mt 15, 32) traduit le grec splanchnizomai, étudié ici comme mouvement intérieur et non simple émotion de surface.</p>
+    <p class="credit">Vidéo : <a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a> · <a id="ecran-yt" href="https://www.youtube.com/watch?v=69_vtfw-0mA" target="_blank" rel="noopener">voir sur YouTube</a></p>
+    <div class="pellicule" aria-label="Autres vidéos du jour">
+<span class="groupe">Les mots du jour</span>      <button data-i="0" data-yt="69_vtfw-0mA" data-titre="La Compassion" data-raison="« Je suis ému de compassion » (Mt 15, 32) traduit le grec splanchnizomai, étudié ici comme mouvement intérieur et non simple émotion de surface." data-vignette="vignettes/69_vtfw-0mA.jpg" class="on"><img src="vignettes/69_vtfw-0mA.jpg" alt="" loading="lazy"><span>La Compassion</span></button>
+<span class="groupe">Situer les livres</span>      <button data-i="1" data-yt="mq0vO1vNVfY" data-titre="Matthieu 14–28 - Panorama" data-raison="Mt 15, 29-37 se situe dans la seconde partie de l&#39;évangile selon Matthieu, dont cette vidéo donne le panorama." data-vignette="vignettes/mq0vO1vNVfY.jpg"><img src="vignettes/mq0vO1vNVfY.jpg" alt="" loading="lazy"><span>Matthieu 14–28 - Panorama</span></button>
+      <button data-i="2" data-yt="eOmd1d-6Whw" data-titre="Ésaïe 1–39 - Panorama" data-raison="Ésaïe 25, 6-10a appartient à la première partie du livre, présentée dans ce panorama d&#39;Ésaïe 1-39." data-vignette="vignettes/eOmd1d-6Whw.jpg"><img src="vignettes/eOmd1d-6Whw.jpg" alt="" loading="lazy"><span>Ésaïe 1–39 - Panorama</span></button>
+      <button data-i="3" data-yt="u893rxHGrWU" data-titre="Le Livre des Psaumes" data-raison="Le psaume du jour, l&#39;un des plus connus du psautier, est situé dans ce panorama du livre des Psaumes." data-vignette="vignettes/u893rxHGrWU.jpg"><img src="vignettes/u893rxHGrWU.jpg" alt="" loading="lazy"><span>Le Livre des Psaumes</span></button>
+    </div>
+  </div>
+  <div class="vitre carnet" data-vitre="demander">
+    <p class="avert">Généré par intelligence artificielle. Les réponses peuvent se tromper : relis-les et vérifie toujours dans les textes cités.</p>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-1">Pourquoi sept pains et sept corbeilles, cette fois, et douze l&#39;autre fois ?</button>
+      <div class="r" id="r-1" hidden>
+        Matthieu rapporte deux multiplications de pains : cinq pains et douze corbeilles en 14, 13-21, sept pains et sept corbeilles ici. Le texte ne commente pas lui-même cette différence de chiffres, et il faut résister à l'envie de bâtir une symbolique que le texte ne donne pas explicitement. Ce que Matthieu souligne, en répétant le miracle, c'est que l'abondance n'est pas un coup d'éclat isolé : elle se reproduit, avec des moyens tout aussi dérisoires au départ.
+        <div class="sources">
+<p>Textes du jour</p><div><span>Mt 15, 34.37</span><span>Mt 14, 13-21 (récit parallèle)</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-2">Pourquoi la foule glorifie-t-elle « le Dieu d&#39;Israël », et non Dieu tout court ?</button>
+      <div class="r" id="r-2" hidden>
+        Cette formule suggère des témoins qui ne sont pas eux-mêmes juifs, mais qui reconnaissent le Dieu d'un peuple qui n'est pas le leur. Le contexte immédiat le confirme : Jésus vient de traverser la région de Tyr et de Sidon (15, 21), et le parallèle de Marc (7, 31) le fait ensuite passer par la Décapole, terre largement païenne. Chrysostome relie ce mouvement à l'abolition, quelques versets plus haut, de la distinction entre aliments purs et impurs : une fois ce verrou levé, le Christ peut aller lui-même vers les nations.
+        <div class="sources">
+<p>Textes du jour</p><div><span>Mt 15, 21</span><span>Mt 15, 31</span></div><p>Pères et Réformateurs</p><div class="trad"><span>Jean Chrysostome, Homélies (IVe-Ve s.), Homélie LII sur Matthieu</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-3">Ésaïe annonce-t-il déjà la résurrection, quand il dit que Dieu « détruira la mort pour toujours » ?</button>
+      <div class="r" id="r-3" hidden>
+        Le verbe hébreu employé, billa, « engloutir », vise d'abord la fin du règne de la mort sur l'histoire des peuples — le deuil et la honte qu'elle impose aux nations — plus qu'une doctrine explicite de résurrection individuelle, qui s'exprime plus nettement un chapitre plus loin (Ésaïe 26, 19). C'est Paul, en 1 Corinthiens 15, 54, qui rouvre ce verset pour y lire l'accomplissement précis de la résurrection du Christ. Entre les deux lectures, il n'y a pas contradiction, mais un approfondissement progressif de la même promesse.
+        <div class="sources">
+<p>Textes du jour</p><div><span>Is 25, 8</span><span>Is 26, 19</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-4">Le Psaume 22 (23) parle d&#39;abord d&#39;un berger, puis d&#39;une table dressée : pourquoi ces deux images si différentes ?</button>
+      <div class="r" id="r-4" hidden>
+        Le psaume change effectivement de registre à partir du verset 5 : du pasteur qui conduit au pâturage, on passe à l'hôte qui reçoit un invité d'honneur à sa table, en présence même de ses ennemis. Augustin, dans son discours sur ce psaume, ne sépare pas les deux images : le pâturage qui nourrit et la table qui honore relèvent pour lui d'un seul et même soin, celui d'un Dieu qui conduit aussi bien qu'il accueille.
+        <div class="sources">
+<p>Textes du jour</p><div><span>Ps 22 (23), 2</span><span>Ps 22 (23), 5</span></div><p>Pères et Réformateurs</p><div class="trad"><span>Augustin d&#39;Hippone, Commentaires sur les Psaumes (392-422), Discours sur le psaume 22</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <!-- Question libre : visible seulement si /api/carnet est ouvert (voir JS). -->
+    <form class="carnet-libre" hidden data-date="2026-12-02">
+      <p class="libre-titre">Ta question sur les textes du jour</p>
+      <div class="libre-saisie"><input name="question" maxlength="400" minlength="3" required placeholder="Pourquoi… ?" aria-label="Ta question sur les textes du jour"><button type="submit">Poser</button></div>
+      <div class="libre-turnstile"></div>
+      <p class="libre-etat" aria-live="polite"></p>
+      <div class="libre-reponse r" hidden><div class="libre-texte"></div><div class="libre-sources sources" hidden></div><p class="ia">Réponse générée par IA, non relue — à vérifier.</p></div>
+    </form>
+    <p class="libre-ferme" hidden></p>
+  </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var b=document.getElementById('basculer-theme');
+  function courant(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+  function icone(){b.textContent=courant()==='dark'?'☀':'☾'}
+  b.addEventListener('click',function(){var t=courant()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}icone()});
+  icone();
+})();
+// Un mot entouré s'ouvre dans le compagnon (vitre « mot ») ; sans
+// compagnon, la glose se déplie sous le texte comme avant.
+document.querySelectorAll('.mot').forEach(function(b){
+  var g=document.getElementById(b.dataset.g);if(!g)return;
+  b.setAttribute('aria-controls',b.dataset.g);b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',function(){
+    if(window.ouvrirMot){window.ouvrirMot(b.dataset.g);return}
+    g.open=!g.open;b.setAttribute('aria-expanded',g.open?'true':'false');if(g.open)g.scrollIntoView({behavior:'smooth',block:'nearest'})});
+});
+document.querySelectorAll('.rail').forEach(function(rail){
+  var pts=document.getElementById(rail.dataset.points);if(!pts)return;
+  var dots=pts.querySelectorAll('i');
+  rail.addEventListener('scroll',function(){
+    var idx=Math.min(dots.length-1,Math.round(rail.scrollLeft/(rail.firstElementChild.offsetWidth+32)));
+    dots.forEach(function(d,k){d.classList.toggle('on',k===idx)});
+  },{passive:true});
+});
+document.querySelectorAll('.rail-nav button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var rail=document.getElementById(btn.dataset.rail);
+    rail.scrollBy({left:(rail.firstElementChild.offsetWidth+32)*parseInt(btn.dataset.dir,10),behavior:'smooth'});
+  });
+});
+var liens=document.querySelectorAll('#carte a');
+var cibles=[...liens].map(function(a){return document.querySelector(a.getAttribute('href'))});
+var obsCarte=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      var i=cibles.indexOf(e.target);
+      liens.forEach(function(l,k){l.classList.toggle('actif',k===i)});
+    }
+  });
+},{rootMargin:'-40% 0px -50% 0px'});
+cibles.forEach(function(c){if(c)obsCarte.observe(c)});
+// Le fil du jour : ouvert sur grand écran (sauf si on l'a replié), tiroir sur
+// mobile. Il suit la lecture (lecture affichée, section, sources) et trouve la
+// veille et le lendemain dans jours.json.
+(function(){
+  var fil=document.getElementById('fil'),btn=document.getElementById('ouvrir-fil');if(!fil)return;
+  var large=matchMedia('(min-width:1280px)'),rac=document.documentElement;
+  function lire(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function ecrire(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+  function etat(o){fil.classList.toggle('ouvert',o);document.body.classList.toggle('fil-ouvert',o&&large.matches);
+    btn.hidden=o;btn.setAttribute('aria-expanded',o?'true':'false')}
+  function defaut(){etat(large.matches&&lire('fil')!=='replie')}
+  defaut();large.addEventListener('change',defaut);
+  btn.addEventListener('click',function(){etat(true);if(large.matches)ecrire('fil',null)});
+  fil.querySelector('.replier').addEventListener('click',function(){etat(false);if(large.matches)ecrire('fil','replie')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!large.matches&&fil.classList.contains('ouvert'))etat(false)});
+  document.addEventListener('click',function(e){if(!large.matches&&fil.classList.contains('ouvert')&&!fil.contains(e.target)&&e.target!==btn)etat(false)});
+  // Toutes les lectures sont visibles ; le fil amène au texte demandé.
+  var rail=document.getElementById('r-textes'),lecs=fil.querySelectorAll('[data-lecture]');
+  lecs.forEach(function(b){b.addEventListener('click',function(){
+    var texte=document.getElementById('lecture-'+b.dataset.lecture);
+    if(texte)texte.scrollIntoView({behavior:'smooth'});
+    lecs.forEach(function(x){x.classList.toggle('on',x===b)});if(!large.matches)etat(false)})});
+  // Plan et sources : suivent la section à l'écran.
+  var plan=fil.querySelectorAll('[data-plan]'),groupes=fil.querySelectorAll('.fil-sources .groupe');
+  plan.forEach(function(a){a.addEventListener('click',function(){if(!large.matches)etat(false)})});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;
+    plan.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+    groupes.forEach(function(g){g.classList.toggle('on',g.dataset.pour.split(' ').indexOf(id)>=0)})})},{rootMargin:'-40% 0px -50% 0px'});
+  ['haut','textes','contexte','eclairages','analogie','invitation','question','racines'].forEach(function(id){var s=document.getElementById(id);if(s)obs.observe(s)});
+  // Veille et lendemain parmi les jours publiés.
+  var ici=location.pathname.split('/').pop().replace('.html','');
+  fetch('jours.json').then(function(r){return r.ok?r.json():[]}).then(function(js){var i=js.indexOf(ici);if(i<0)return;
+    [['fil-veille',js[i-1]],['fil-lendemain',js[i+1]]].forEach(function(x){var a=document.getElementById(x[0]);
+      if(x[1]){a.href='./'+x[1]+'.html';a.hidden=false}})}).catch(function(){});
+  // Poignée (grand écran) : glisser pour élargir, double-clic pour revenir.
+  var poignee=fil.querySelector('.poignee'),depart=null;
+  function poser(v){v=Math.min(Math.max(220,innerWidth*.3),Math.max(220,v));rac.style.setProperty('--fil',v+'px');return v}
+  var garde=lire('fil-largeur');if(garde)poser(+garde);
+  poignee.addEventListener('pointerdown',function(e){e.preventDefault();depart={x:e.clientX,t:fil.offsetWidth};
+    poignee.setPointerCapture(e.pointerId);poignee.classList.add('tire');document.body.classList.add('redim')});
+  poignee.addEventListener('pointermove',function(e){if(depart)poser(depart.t+e.clientX-depart.x)});
+  function lacher(){if(!depart)return;depart=null;poignee.classList.remove('tire');document.body.classList.remove('redim');ecrire('fil-largeur',fil.offsetWidth)}
+  poignee.addEventListener('pointerup',lacher);poignee.addEventListener('pointercancel',lacher);
+  poignee.addEventListener('dblclick',function(){rac.style.removeProperty('--fil');ecrire('fil-largeur',null)});
+  poignee.addEventListener('keydown',function(e){var d={ArrowLeft:-30,ArrowRight:30}[e.key];if(!d)return;
+    e.preventDefault();ecrire('fil-largeur',poser(fil.offsetWidth+d))});
+})();
+// threshold 0 : une section plus haute que dix écrans (la Passion) doit aussi apparaître.
+var rev=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');rev.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveler').forEach(function(s){rev.observe(s)});
+// Portes : la pastille suit la position (Lire / Comprendre) et le clic ;
+// Voir et Demander sont des interrupteurs qui déplient ou replient le
+// compagnon ; passer de l'un à l'autre change d'onglet sans replier.
+(function(){
+  var portes=document.querySelectorAll('[data-porte]');
+  var comp=document.getElementById('compagnon'),ecran=document.getElementById('ecran');
+  var mq=matchMedia('(min-width:1100px)');
+  var ouvert=null,position='lire',verrou=0;
+  function peindre(){portes.forEach(function(e){var p=e.dataset.porte;
+    e.classList.toggle('on',!ouvert&&p===position);
+    e.classList.toggle('ouvert-voir',ouvert==='voir'&&p==='voir');
+    e.classList.toggle('ouvert-demander',ouvert==='demander'&&p==='demander');
+    if(p==='voir'||p==='demander')e.setAttribute('aria-expanded',ouvert===p?'true':'false')});
+    if(!comp)return;
+    comp.querySelectorAll('[data-vitre]').forEach(function(v){v.hidden=!!ouvert&&v.dataset.vitre!==ouvert});
+    comp.querySelectorAll('[data-onglet]').forEach(function(b){var on=b.dataset.onglet===ouvert;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    var t=document.getElementById('titre-vitre');if(t)t.textContent=ouvert==='mot'?'Le mot':'Demander';
+    if(ouvert!=='mot')document.querySelectorAll('.mot[aria-expanded="true"]').forEach(function(m){m.setAttribute('aria-expanded','false')})}
+  function facade(){var src=ecran.dataset.vignette;ecran.textContent='';
+    var f;if(src){f=document.createElement('img');f.src=src;f.alt=''}
+    else{f=document.createElement('span');f.className='facade-titre';f.textContent=ecran.dataset.titre}
+    var l=document.createElement('span');l.className='lire';l.textContent='Regarder';ecran.appendChild(f);ecran.appendChild(l)}
+  function ouvrir(o){ouvert=o;
+    if(comp){comp.classList.toggle('ouvert',!!o);document.body.classList.toggle('panneau',!!o&&mq.matches);
+      if(o!=='voir'&&ecran&&ecran.querySelector('iframe'))facade();  // quitter Voir coupe la vidéo
+      if(o==='demander')initLibre()}
+    peindre()}
+  portes.forEach(function(e){e.addEventListener('click',function(ev){var p=e.dataset.porte;
+    if(p==='voir'||p==='demander'){ev.preventDefault();ouvrir(ouvert===p?null:p);return}
+    position=p;verrou=Date.now();if(!mq.matches&&ouvert)ouvrir(null);peindre()})});
+  var zones={haut:'lire',textes:'lire',contexte:'comprendre',eclairages:'comprendre',analogie:'comprendre',invitation:'comprendre',question:'comprendre',racines:'comprendre'};
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&Date.now()-verrou>900){position=zones[e.target.id];peindre()}})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(zones).forEach(function(id){var s=document.getElementById(id);if(s)obs.observe(s)});
+  peindre();
+  if(!comp)return;
+  // La vitre « mot » : l'original s'écrit lettre à lettre, puis la glose,
+  // puis ce que le mot dit pour nous aujourd'hui.
+  var vitreMot=comp.querySelector('[data-vitre="mot"]');
+  window.ouvrirMot=function(id){
+    var g=document.getElementById(id);if(!g||!vitreMot)return;
+    var lemme=g.dataset.lemme||'',mots=document.querySelectorAll('.mot[data-g="'+id+'"]');
+    vitreMot.classList.remove('vivant');
+    var o=vitreMot.querySelector('.g-orig');o.textContent='';
+    (lemme.match(/\P{M}\p{M}*/gu)||[]).forEach(function(c,i){var s=document.createElement('span');s.textContent=c;s.style.transitionDelay=(i*45+80)+'ms';o.appendChild(s)});
+    vitreMot.querySelector('.g-fr b').textContent=mots[0]?'« '+mots[0].textContent.trim()+' »':'';
+    vitreMot.querySelector('.g-meta').textContent=g.dataset.lecture||'';
+    var cible=vitreMot.querySelector('.g-cible');cible.textContent='';
+    g.querySelectorAll('.g-prose,.aujourdhui').forEach(function(n){cible.appendChild(n.cloneNode(true))});
+    vitreMot.querySelectorAll('.tous button').forEach(function(x){x.classList.toggle('on',x.dataset.g===id)});
+    var onglet=comp.querySelector('[data-onglet="mot"]');if(onglet)onglet.hidden=false;
+    ouvrir('mot');
+    document.querySelectorAll('.mot').forEach(function(m){m.setAttribute('aria-expanded',m.dataset.g===id?'true':'false')});
+    comp.querySelector('.corps').scrollTop=0;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){vitreMot.classList.add('vivant')})});
+  };
+  if(vitreMot)vitreMot.querySelectorAll('.tous button').forEach(function(b){b.addEventListener('click',function(){
+    window.ouvrirMot(b.dataset.g);var m=document.querySelector('.mot[data-g="'+b.dataset.g+'"]');
+    if(m)m.scrollIntoView({behavior:'smooth',block:'center'})})});
+  var replier=comp.querySelector('.replier');
+  function fleche(){replier.textContent=mq.matches?'→':'↓';document.body.classList.toggle('panneau',!!ouvert&&mq.matches)}
+  fleche();mq.addEventListener('change',fleche);
+  replier.addEventListener('click',function(){ouvrir(null)});
+  // Poignée : glisser pour agrandir ; sur mobile, un tap bascule mi-hauteur /
+  // plein écran, le relâcher s'aimante à 45, 78 ou 92 % et tirer tout en bas
+  // replie. Double-clic : taille d'origine. Flèches au clavier. Taille gardée.
+  var poignee=comp.querySelector('.poignee'),rac=document.documentElement,depart=null;
+  function cle(){return mq.matches?'panneau':'volet'}
+  function poser(v){var large=mq.matches,min=large?340:15,max=large?Math.max(340,innerWidth*.7):92;
+    v=Math.min(max,Math.max(min,v));rac.style.setProperty('--'+cle(),v+(large?'px':'vh'));return v}
+  function garder(v){try{localStorage.setItem('compagnon-'+cle(),Math.round(v))}catch(e){}}
+  function taille(){return mq.matches?comp.offsetWidth:comp.offsetHeight/innerHeight*100}
+  function retrouver(){try{var v=localStorage.getItem('compagnon-'+cle());if(v)poser(+v)}catch(e){}}
+  retrouver();mq.addEventListener('change',retrouver);
+  poignee.addEventListener('pointerdown',function(e){e.preventDefault();depart={x:e.clientX,y:e.clientY,t:taille()};
+    poignee.setPointerCapture(e.pointerId);poignee.classList.add('tire');document.body.classList.add('redim')});
+  poignee.addEventListener('pointermove',function(e){if(!depart)return;
+    poser(mq.matches?depart.t+depart.x-e.clientX:depart.t+(depart.y-e.clientY)/innerHeight*100)});
+  function lacher(e){if(!depart)return;var d=depart;depart=null;
+    poignee.classList.remove('tire');document.body.classList.remove('redim');
+    if(mq.matches){garder(taille());return}
+    var h=d.t+(d.y-e.clientY)/innerHeight*100,tap=Math.abs(d.y-e.clientY)<6;
+    if(tap)h=d.t>70?45:92;
+    else if(h<30){poser(d.t);ouvrir(null);return}
+    else h=[45,78,92].reduce(function(a,b){return Math.abs(b-h)<Math.abs(a-h)?b:a});
+    garder(poser(h))}
+  poignee.addEventListener('pointerup',lacher);poignee.addEventListener('pointercancel',lacher);
+  poignee.addEventListener('dblclick',function(){rac.style.removeProperty('--'+cle());try{localStorage.removeItem('compagnon-'+cle())}catch(e){}});
+  poignee.addEventListener('keydown',function(e){var pas={ArrowLeft:40,ArrowRight:-40,ArrowUp:8,ArrowDown:-8}[e.key];
+    if(!pas||(mq.matches!==(e.key==='ArrowLeft'||e.key==='ArrowRight')))return;
+    e.preventDefault();garder(poser(taille()+pas))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ouvert)ouvrir(null)});
+  comp.querySelectorAll('[data-onglet]').forEach(function(b){b.addEventListener('click',function(){ouvrir(b.dataset.onglet)})});
+  var qs=comp.querySelectorAll('.q-btn');
+  qs.forEach(function(b){b.addEventListener('click',function(){var ouvre=b.getAttribute('aria-expanded')!=='true';
+    qs.forEach(function(x){x.setAttribute('aria-expanded','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
+    if(ouvre){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
+  // Question libre : on demande d'abord si le carnet est ouvert ; Turnstile
+  // n'est chargé qu'à ce moment-là, jamais à l'ouverture de la page.
+  var libre=comp.querySelector('.carnet-libre'),demande=false,widget=null;
+  function fermeLibre(msg){var f=comp.querySelector('.libre-ferme');if(libre)libre.hidden=true;if(msg&&f){f.textContent=msg;f.hidden=false}}
+  function initLibre(){if(!libre||demande)return;demande=true;
+    fetch('/api/carnet',{headers:{'Accept':'application/json'}}).then(function(r){return r.ok?r.json():null}).then(function(e){
+      if(!e||!e.ouvert){fermeLibre(e&&e.message||'Les questions en direct ne sont pas disponibles pour le moment.');return}
+      var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+      s.onload=function(){widget=window.turnstile.render(libre.querySelector('.libre-turnstile'),{sitekey:e.sitekey,size:'flexible'});libre.hidden=false};
+      document.head.appendChild(s)}).catch(function(){fermeLibre('Les questions en direct ne sont pas disponibles pour le moment.')})}
+  if(libre)libre.addEventListener('submit',function(ev){ev.preventDefault();
+    var etat=libre.querySelector('.libre-etat'),btn=libre.querySelector('button'),q=libre.question.value.trim();
+    var jeton=window.turnstile&&widget!==null?window.turnstile.getResponse(widget):'';
+    if(!jeton){etat.textContent='Merci de valider la vérification anti-robot.';return}
+    btn.disabled=true;etat.textContent='Le carnet cherche dans les textes du jour…';
+    fetch('/api/carnet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:libre.dataset.date,question:q,jeton:jeton})})
+      .then(function(r){return r.json().then(function(c){return {s:r.status,c:c}})}).then(function(x){
+        if(x.c.raison==='plafond'){fermeLibre(x.c.message);return}
+        if(x.s!==200){etat.textContent='Le carnet n\'a pas pu répondre. Réessaie dans un instant.';return}
+        var zone=libre.querySelector('.libre-texte');zone.textContent='';
+        x.c.reponse.split(/\n\s*\n/).forEach(function(par){var p=document.createElement('p');p.textContent=par.trim();zone.appendChild(p)});
+        var src=libre.querySelector('.libre-sources');src.textContent='';
+        if(x.c.sources&&x.c.sources.length){var t=document.createElement('p');t.textContent='Pères et Réformateurs';src.appendChild(t);
+          var l=document.createElement('div');l.className='trad';
+          x.c.sources.forEach(function(s){var a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';
+            a.textContent=s.titre+' ('+s.credit+')';var sp=document.createElement('span');sp.appendChild(a);l.appendChild(sp)});
+          src.appendChild(l);src.hidden=false}else{src.hidden=true}
+        libre.querySelector('.libre-reponse').hidden=false;
+        etat.textContent=x.c.restant>0?'Encore '+x.c.restant+' question'+(x.c.restant>1?'s':'')+' aujourd\'hui.':'C\'était ta dernière question pour aujourd\'hui.';
+        if(x.c.restant<=0)libre.querySelector('.libre-saisie').hidden=true})
+      .catch(function(){etat.textContent='Le carnet n\'a pas pu répondre. Réessaie dans un instant.'})
+      .then(function(){btn.disabled=false;if(window.turnstile&&widget!==null)window.turnstile.reset(widget)})});
+  if(!ecran)return;
+  function lancer(){var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ecran.dataset.yt)+'?autoplay=1&rel=0&hl=fr';
+    f.title=ecran.dataset.titre;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+    ecran.textContent='';ecran.appendChild(f)}
+  ecran.addEventListener('click',function(){if(!ecran.querySelector('iframe'))lancer()});
+  ecran.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!ecran.querySelector('iframe')){e.preventDefault();lancer()}});
+  var films=comp.querySelectorAll('.pellicule button');
+  films.forEach(function(b){b.addEventListener('click',function(){
+    ['yt','titre','vignette'].forEach(function(k){ecran.dataset[k]=b.dataset[k]});lancer();
+    document.getElementById('ecran-titre').textContent=b.dataset.titre;
+    document.getElementById('ecran-raison').textContent=b.dataset.raison;
+    document.getElementById('ecran-yt').href='https://www.youtube.com/watch?v='+encodeURIComponent(b.dataset.yt);
+    document.getElementById('compteur').textContent='Vidéo '+(+b.dataset.i+1)+' sur '+films.length;
+    films.forEach(function(x){x.classList.toggle('on',x===b)})})});
+})();
+</script>
+<script>
+// Mise en mouvement : rien ici n'est nécessaire pour lire la page.
+(function(){
+  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ① la scène d'ouverture se dévoile
+  var ouv=document.querySelector('.scene-ouverture');
+  if(ouv)requestAnimationFrame(function(){requestAnimationFrame(function(){ouv.classList.add('vu')})});
+  // ② les mots entourés à la main : jamais deux fois le même trait
+  function cercle(){var pts=[],a0=-2.4+Math.random()*.6,tours=1.12+Math.random()*.1,N=48;
+    for(var i=0;i<=N;i++){var t=i/N,a=a0+t*tours*2*Math.PI,g=1+t*.06,w=Math.sin(a*3+Math.random())*1.2;
+      pts.push((50+Math.cos(a)*(47+w)*g).toFixed(1)+' '+(20+Math.sin(a)*(17+w*.6)*g).toFixed(1))}
+    return 'M'+pts.join(' L')}
+  var NS='http://www.w3.org/2000/svg',mots=[].slice.call(document.querySelectorAll('.mot'));
+  mots.forEach(function(m){var svg=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
+    svg.setAttribute('class','cercle');svg.setAttribute('viewBox','0 0 100 40');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+    p.setAttribute('d',cercle());svg.appendChild(p);m.appendChild(svg);
+    var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=calme?0:L});
+  var vus=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    var p=e.target.querySelector('.cercle path');setTimeout(function(){p.style.strokeDashoffset=0},200+Math.random()*450);vus.unobserve(e.target)})},{threshold:1});
+  mots.forEach(function(m){vus.observe(m)});
+  // ③ texte qui s'allume mot à mot (analogie, questions)
+  function couper(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+    ns.forEach(function(n){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(x){
+      if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}
+      var s=document.createElement('span');s.textContent=x;f.appendChild(s)});n.parentNode.replaceChild(f,n)})}
+  var allumes=[].slice.call(document.querySelectorAll('.analogie p:not(.rubrique),.allume'));allumes.forEach(couper);
+  var cadres=[].slice.call(document.querySelectorAll('.pause .cadre,.question .cadre')),barre=document.querySelector('.barre-portes .avance i');
+  function progres(el,debut,fin){var r=el.getBoundingClientRect(),h=innerHeight;return Math.min(1,Math.max(0,(h*debut-r.top)/(r.height+h*(debut-fin))))}
+  var attente=false;
+  function defile(){attente=false;
+    var fond=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+    allumes.forEach(function(el){var sp=el.querySelectorAll('span'),n=calme||fond?sp.length:Math.round(progres(el,.85,.5)*sp.length);
+      sp.forEach(function(s,i){s.classList.toggle('on',i<n)})});
+    cadres.forEach(function(c){c.style.setProperty('--i',(calme?0:(1-progres(c,1,.45))*12).toFixed(2)+'%')});
+    if(barre){var tot=document.documentElement.scrollHeight-innerHeight;barre.style.width=(tot>0?Math.min(100,scrollY/tot*100):0)+'%'}}
+  addEventListener('scroll',function(){if(!attente){attente=true;requestAnimationFrame(defile)}},{passive:true});
+  addEventListener('resize',defile);defile();
+  // ④ la pause : un anneau de trente secondes
+  document.querySelectorAll('.anneau').forEach(function(b){b.addEventListener('click',function(){
+    if(b.classList.contains('encours'))return;b.classList.add('encours');var t=30,s=b.querySelector('span');s.textContent='Respire… 30';
+    var iv=setInterval(function(){t--;s.textContent=t>0?'Respire… '+t:'Merci';
+      if(t<=0){clearInterval(iv);var suite=b.closest('.pause').querySelector('.suite');if(suite)suite.classList.add('vue')}},1000)})});
+})();
+</script>
+<script id="meteo-config" type="application/json">{}</script>
+<script>
+(function(){
+  var c=JSON.parse(document.getElementById('meteo-config').textContent);
+  if(!c.ville||!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude))return;
+  var status=document.getElementById('ambiance');
+  var p=new URLSearchParams({latitude:c.latitude,longitude:c.longitude,current:'weather_code',timezone:'auto',forecast_days:1});
+  fetch('https://api.open-meteo.com/v1/forecast?'+p,{signal:AbortSignal.timeout(6000)})
+  .then(function(r){if(!r.ok)throw Error('meteo');return r.json()})
+  .then(function(d){
+    var code=d.current&&d.current.weather_code;if(!Number.isInteger(code))throw Error('meteo');
+    var neige=[71,73,75,77,85,86].includes(code);
+    var pluie=[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,97,99].includes(code);
+    var a=neige?'neige':pluie?'pluie':code<=1?'soleil':'couvert';
+    var noms={soleil:'Lumière de miel',couvert:'Lin sous les nuages',pluie:'Terre après la pluie',neige:'Ivoire d’hiver'};
+    document.documentElement.dataset.meteo=a;
+    status.textContent=c.ville+' · '+noms[a]+' · météo du '+d.current.time.replace('T',' à ')+'. ';
+    var source=document.createElement('a');source.href='https://open-meteo.com/';source.textContent='Open-Meteo';status.appendChild(source);
+  }).catch(function(){status.textContent='Une lumière douce pour lire · météo indisponible.'});
+})();
+</script>
+
+</body>
+</html>
