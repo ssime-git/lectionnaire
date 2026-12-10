@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-11",
+  "date_humaine": "vendredi",
+  "semaine": "2ème Semaine de l'Avent",
+  "ferie": "",
+  "liturgie": {
+    "cle": "violet",
+    "nom": "violet",
+    "hex": "#4C3A63",
+    "hex_sombre": "#9B84B8"
+  },
+  "deuterocanonique": false,
+  "references_brutes": "Is 48, 17-19 ; Mt 11, 16-19",
+  "traduction_globale": "Louis Segond 1910",
+  "gravure_svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g class=\"trait-encre\"><path d=\"M6 134 h328\"/><path d=\"M111 118 q6 -9 12 0\"/><path d=\"M95 130 q6 -9 12 0\"/><path d=\"M63 130 q6 -9 12 0\"/><path d=\"M47 118 q6 -9 12 0\"/><path d=\"M63 106 q6 -9 12 0\"/><path d=\"M95 106 q6 -9 12 0\"/><path d=\"M44 114 l-14 -3\"/><path d=\"M10 45 q30 15 60 0 t60 0 t60 0 t60 0 t60 0\"/><path d=\"M265 42 v40 M265 50 l-12 -14 M265 50 l12 -14\"/><path d=\"M265 82 q-14 16 -22 28 M265 82 q14 16 22 28\"/></g><g class=\"trait-liturgie\"><path d=\"M240 30 q8 -16 25 -16 q17 0 25 16 q-10 10 -25 10 q-15 0 -25 -10 z\"/></g><g class=\"trait-rubrique\"><path d=\"M165 136 l9 -7 l-2 9\"/><path d=\"M200 138 l8 -6 l-2 8\"/></g></svg>",
+  "titre": "La leçon refusée",
+  "titre_html": "La leçon <span class=\"it\">refusée</span>",
+  "sous_titre": "Isaïe, le Psaume et Matthieu autour d'une même pédagogie de Dieu, reçue ou non.",
+  "suite_hier": null,
+  "gravure_alt": "Des enfants assis en cercle sur une place de marché, l'un tenant une flûte muette que personne n'accompagne ; à l'arrière-plan, un fleuve tranquille longe un arbre aux racines profondes, feuillu malgré la sécheresse qui gagne le reste du champ.",
+  "lectures": [
+    {
+      "etiquette": "Première lecture",
+      "reference": "Is 48, 17-19",
+      "traduction": "Louis Segond, 1910",
+      "classe": "",
+      "corps_html": "<span class=\"s\">17</span> Ainsi parle l'Éternel, ton <button class=\"mot\" data-g=\"g-goel\">rédempteur</button>, le Saint d'Israël: Moi, l'Éternel, ton Dieu, je t'<button class=\"mot\" data-g=\"g-lamad\">instruis</button> pour ton bien, je te conduis dans la voie que tu dois suivre. <span class=\"s\">18</span> Oh! si tu étais attentif à mes commandements! Ton bien-être serait comme un fleuve, et ton <button class=\"mot\" data-g=\"g-tsedaqah\">bonheur</button> comme les flots de la mer; <span class=\"s\">19</span> Ta postérité serait comme le sable, et les fruits de tes entrailles comme les grains de sable; ton nom ne serait point effacé, anéanti devant moi.",
+      "gloses": [
+        {
+          "id": "g-goel",
+          "lemme": "go'el",
+          "html": "L'hébreu <span class=\"gr\">go'el</span> désigne précisément le proche parent tenu par la loi de racheter un champ, une personne ou un sang versé dans sa famille (Lv 25 ; c'est ainsi que Boaz devient le go'el de Ruth et de Naomi, Ru 4). Segond traduit « rédempteur », ce qui garde l'idée de rachat mais efface le lien de parenté obligé qui fait toute la force du mot : Dieu ne se présente pas ici comme un sauveur extérieur, mais comme celui qui s'est lié à Israël par un devoir de famille. Calvin, dans son commentaire sur Esaïe, revient souvent sur cette proximité comme fondement de la certitude du salut, bien avant qu'elle ne soit un sentiment.",
+          "aujourdhui": "Il y a des liens qui tiennent non parce qu'on les ressent forts ce jour-là, mais parce qu'ils ont été contractés une fois pour toutes, comme une dette que quelqu'un d'autre a choisi de porter à ta place sans te le redemander chaque matin. Reconnaître Dieu comme go'el, c'est cesser de chercher dans ton cœur la preuve qu'il t'aime encore, et accepter qu'un lien de cette nature ne se vérifie pas, il se reçoit."
+        },
+        {
+          "id": "g-lamad",
+          "lemme": "lamad",
+          "html": "Le verbe <span class=\"gr\">lamad</span> (apprendre, enseigner) donne en hébreu les mots talmid, le disciple, et plus tard talmud, l'étude elle-même : ce n'est pas un vocabulaire scolaire mais un vocabulaire de formation continue. Segond traduit « je t'instruis pour ton bien », ce qui rend bien le sens de l'expression hébraïque lelammedkha leho'il, littéralement « t'enseignant pour profiter » - mais le participe hébreu dit une action qui dure, alors que le français « instruis » peut suggérer une leçon déjà donnée une fois. La tradition rabbinique a fait de cette racine le nom même de l'étude de la Torah comme manière de vivre, non comme savoir acquis.",
+          "aujourdhui": "Il y a une différence entre recevoir une information une fois et être enseigné sans cesse par la même réalité qui continue de te reprendre, jour après jour, sous des formes neuves. Ce que Dieu appelle ici instruction ressemble moins à un cours qu'à un compagnonnage dont tu ne sors jamais complètement diplômé."
+        },
+        {
+          "id": "g-tsedaqah",
+          "lemme": "tsedaqah",
+          "html": "Le mot hébreu <span class=\"gr\">tsedaqah</span> signifie justice ou droiture, et Segond le traduit presque partout ainsi - sauf ici, où il choisit « bonheur », en parallèle avec « bien-être » (shalom) au même verset. Ce glissement n'est pas une erreur : il traduit une conviction constante chez les prophètes, que la justice de Dieu n'est jamais un concept abstrait mais une justice qui produit, concrètement, la paix et la plénitude de vie de celui qui s'y tient. Calvin, fidèle à cette lecture, refuse de séparer la justice annoncée par les prophètes de ses fruits visibles dans l'existence du peuple.",
+          "aujourdhui": "Tu peux chercher ce qui est juste sans jamais ressentir que cela te rend heureux, comme si les deux appartenaient à des ordres séparés, l'un moral et l'autre affectif. Le texte d'Isaïe refuse cette séparation : il promet que la justice reçue de Dieu, lorsqu'elle est enfin écoutée, cesse d'être un devoir froid et devient, à son heure, un fleuve."
+        }
+      ]
+    },
+    {
+      "etiquette": "Psaume",
+      "reference": "Ps 1, 1-2.3.4.6",
+      "traduction": "Louis Segond, 1910",
+      "classe": "psaume",
+      "corps_html": "<span class=\"s\">1</span> <button class=\"mot\" data-g=\"g-ashrei\">Heureux</button> l'homme qui ne marche pas selon le conseil des méchants, qui ne s'arrête pas sur la voie des pécheurs, et qui ne s'assied pas en compagnie des moqueurs, <span class=\"s\">2</span> mais qui trouve son plaisir dans la loi de l'Éternel, et qui la <button class=\"mot\" data-g=\"g-hagah\">médite</button> jour et nuit! <span class=\"s\">3</span> Il est comme un arbre planté près d'un courant d'eau, qui donne son fruit en sa saison, et dont le feuillage ne se flétrit point: tout ce qu'il fait lui réussit. <span class=\"s\">4</span> Il n'en est pas ainsi des méchants: ils sont comme la paille que le vent dissipe. <span class=\"s\">6</span> Car l'Éternel connaît la voie des justes, et la voie des pécheurs mène à la ruine.",
+      "gloses": [
+        {
+          "id": "g-ashrei",
+          "lemme": "ashrei",
+          "html": "<span class=\"gr\">ashrei</span> est un pluriel construit, littéralement « bonheurs de... », une exclamation et non un simple adjectif : plus proche de « que de bonheurs pour l'homme qui... » que du sobre « heureux » de Segond. C'est le premier mot du premier Psaume, et les rabbins ont noté que le Psautier, composé en cinq livres comme la Torah, s'ouvre sur la dernière lettre de l'alphabet hébreu alors que la Genèse s'ouvre sur la seconde (bet) - signe, selon cette lecture, que le Psautier est donné comme une Torah seconde, à prier plutôt qu'à seulement apprendre.",
+          "aujourdhui": "Il existe une joie qui n'est pas un sentiment du moment mais une direction prise, une manière de marcher qu'on peut tenir même les jours où rien en toi ne ressemble à de la joie. C'est cette sorte de bonheur, construit sur un chemin plutôt que sur une humeur, que le Psaume met en tête de tout le livre."
+        },
+        {
+          "id": "g-hagah",
+          "lemme": "hagah",
+          "html": "Le verbe <span class=\"gr\">hagah</span>, traduit « médite », désigne ailleurs le grondement sourd du lion sur sa proie ou le gémissement de la colombe (Es 38, 14, même racine) : ce n'est pas une pensée silencieuse mais un murmure continu, presque physique, qui façonne le corps autant que l'esprit. Segond rend bien le sens général par « médite », mais perd cette image presque animale d'une parole ruminée sans relâche. Calvin, commentant ce Psaume, insiste sur le fait qu'il ne s'agit pas d'un exercice occasionnel mais d'une pratique assidue, répétée « jour et nuit ».",
+          "aujourdhui": "Il y a des mots qu'on finit par porter non parce qu'on les a compris une fois pour toutes, mais parce qu'on les a répétés si souvent, presque sans y penser, qu'ils ont fini par façonner la façon même dont on respire les choses. Méditer au sens de ce verset ressemble davantage à cette répétition patiente qu'à un effort intellectuel ponctuel."
+        }
+      ]
+    },
+    {
+      "etiquette": "Évangile",
+      "reference": "Mt 11, 16-19",
+      "traduction": "Louis Segond, 1910",
+      "classe": "evangile",
+      "corps_html": "<span class=\"s\">16</span> À qui comparerai-je cette <button class=\"mot\" data-g=\"g-genea\">génération</button>? Elle ressemble à des enfants assis dans un marché, qui, s'adressant à d'autres enfants, <span class=\"s\">17</span> disent: Nous vous avons joué de la flûte, et vous n'avez pas dansé; nous avons chanté des complaintes, et vous ne vous êtes pas lamentés. <span class=\"s\">18</span> Car Jean est venu, ne mangeant ni ne buvant, et ils disent: Il a un démon. <span class=\"s\">19</span> Le Fils de l'homme est venu, mangeant et buvant, et ils disent: C'est un mangeur et un buveur, un ami des publicains et des gens de mauvaise vie. Ainsi la <button class=\"mot\" data-g=\"g-sophia\">sagesse</button> a été <button class=\"mot\" data-g=\"g-dikaioo\">justifiée</button> par ses œuvres.",
+      "gloses": [
+        {
+          "id": "g-genea",
+          "lemme": "genea",
+          "html": "Le grec <span class=\"gr\">genea</span> ne désigne pas seulement une tranche d'âge, comme le laisse entendre le français « génération », mais une espèce morale, un ensemble d'hommes qui partagent une même disposition devant Dieu - Jésus parlera ailleurs d'une « génération mauvaise et adultère » (Mt 12, 39) dans le même sens. Segond traduit littéralement, mais un lecteur moderne risque d'entendre une catégorie démographique là où le texte prononce un jugement sur un comportement commun, partagé par des contemporains de tous âges.",
+          "aujourdhui": "Tu n'appartiens pas à une génération seulement par l'année de ta naissance, mais par les refus et les attentes que tu partages, parfois sans le choisir, avec ceux qui t'entourent. Reconnaître cela, c'est accepter que la question posée par ce verset ne vise pas une époque lointaine, mais la disposition qu'on respire aujourd'hui sans même s'en rendre compte."
+        },
+        {
+          "id": "g-sophia",
+          "lemme": "sophia",
+          "html": "Le grec <span class=\"gr\">sophia</span>, la sagesse, désigne ici l'action de Dieu qui conduit son peuple tour à tour par Jean, dans le jeûne, puis par Jésus, dans le partage du repas - deux pédagogies opposées d'une même source. Segond garde « sagesse » sans majuscule, mais le texte, en écho à la Sagesse qui parle et agit en Proverbes 8, laisse entendre une figure presque personnifiée plutôt qu'une simple qualité morale. Chrysostome, dans son homélie XXXVII sur Matthieu, défend ce verset en montrant que Jean et Jésus, par des voies différentes, poursuivaient le même but et sont justifiés ensemble par leurs œuvres respectives.",
+          "aujourdhui": "Il arrive que deux conseils contraires viennent en réalité de la même source - l'un t'invite à te dépouiller, l'autre à te réjouir - et que seule la suite montre que tous deux te voulaient du bien. Juger une parole sur sa seule forme, joyeuse ou sévère, c'est risquer de refuser la sagesse elle-même sous prétexte qu'elle a pris un visage qui ne te convenait pas ce jour-là."
+        },
+        {
+          "id": "g-dikaioo",
+          "lemme": "dikaioo",
+          "html": "Le verbe grec <span class=\"gr\">dikaioo</span>, « justifier », signifie donner raison à quelqu'un, le déclarer juste - c'est le même verbe que Paul emploiera pour la justification du pécheur par la foi (Rm 3, 24). Ici il s'applique non à une personne mais à la sagesse de Dieu elle-même, reconnue juste après coup par les œuvres qu'elle a produites, celles de Jean comme celles de Jésus. Segond traduit fidèlement « justifiée », mais le lecteur familier de Paul doit entendre un usage plus large du mot que celui, plus étroit, de la justification du croyant.",
+          "aujourdhui": "Certaines décisions ne reçoivent leur preuve que longtemps après avoir été prises, lorsque leurs fruits, invisibles au moment même, finissent par parler pour elles. Attendre cette justification par les œuvres, sans l'exiger immédiatement, est peut-être une façon concrète de faire confiance à ce qu'on ne peut pas encore vérifier."
+        }
+      ]
+    }
+  ],
+  "contexte": [
+    {
+      "titre": "Un instructeur qui parle depuis l'exil",
+      "corps_html": "Ces versets appartiennent à la seconde partie du livre d'Esaïe (chapitres 40 à 55), adressée aux exilés de Babylone au VIe siècle avant notre ère, longtemps après la prédication du prophète du VIIIe siècle dont le livre porte le nom. Le ton n'est plus celui de l'accusation mais déjà celui du regret : Dieu rappelle qu'il a enseigné pour le bien d'Israël, et que le malheur de l'exil n'a jamais été nécessaire si l'attention avait existé en face de cet enseignement."
+    },
+    {
+      "titre": "Le Psaume 1, porte d'entrée du Psautier",
+      "corps_html": "Placé en tête des cent cinquante psaumes, ce texte n'a sans doute pas été composé pour ouvrir le recueil mais choisi, lors de sa compilation après l'exil, pour en donner la clé de lecture : tout le Psautier doit être lu comme une méditation de la loi. Le Midrash Tehillim, recueil rabbinique de commentaires sur les psaumes, rapproche ce premier mot, ashrei, de l'ensemble du livre, pour souligner que la prière tout entière commence par la reconnaissance de celui qui écoute."
+    }
+  ],
+  "analogie": {
+    "titre": "Une musique à laquelle on ne répond pas",
+    "variantes": [
+      "Il y a des jours où aucune parole ne te convient : ni celle qui console, ni celle qui reprend. Tu as pu refuser la consolation parce qu'elle semblait trop légère pour ta peine, et refuser l'avertissement parce qu'il semblait trop dur pour ta fatigue - comme si rien ne pouvait avoir le ton juste. Ce n'est pas la musique qui manquait, c'est l'oreille qui n'était disponible pour aucune. Devant Dieu, ce double refus n'est pas de la lucidité : c'est la mesure de combien il faut, pour l'entendre, autre chose qu'une humeur disposée à l'écouter ce jour-là.",
+      "Tu as pu recevoir un conseil que tu n'as pas voulu suivre sur le moment, parce qu'il te coûtait trop cher ou qu'il contredisait ce que tu voulais croire de toi-même. Les années passant, sans qu'aucune nouvelle preuve ne soit venue te convaincre, ce même conseil s'est mis à porter en toi un fruit que tu n'avais pas semé volontairement - une manière de tenir, une racine que tu ne t'étais pas donnée. Ce n'est pas la mémoire qui a travaillé seule : quelque chose a continué d'arroser, même quand tu avais cessé d'y penser. Devant Dieu, ce décalage entre recevoir et comprendre est peut-être la forme ordinaire sous laquelle il instruit pour notre bien, à l'insu de notre attention.",
+      "Tu as pu prier, ou lire, sans qu'aucune émotion ne vienne confirmer que quelque chose se passait - la page restait une page, les mots restaient des mots, et tu te demandais si l'exercice servait à autre chose qu'à occuper le temps du silence. Rien, à ce moment-là, ne ressemblait à un arbre qui pousse ; tout ressemblait à de la paille qu'on remue sans but. Et c'est précisément là, dans cette absence de preuve immédiate, que se loge la question de ce que signifie vraiment être planté - non pas sentir qu'on grandit, mais être, sans le savoir, près d'une eau qui ne dépend pas de ce qu'on ressent d'elle. Devant Dieu, la fidélité sans fruit visible est peut-être moins un échec qu'une racine en train de descendre là où l'œil ne va pas."
+    ],
+    "choisi": 0
+  },
+  "invitation": {
+    "intro": "Avant de fermer cette page, un geste simple est proposé, à la mesure de ce qu'Isaïe appelle une attention.",
+    "geste": "Reste une minute en silence et demande-toi quelle instruction - un conseil, un verset, une parole d'un proche - tu as reçue sans vraiment l'accueillir ; ne la juge pas, contente-toi de la nommer devant Dieu.",
+    "note": "Rien à produire aujourd'hui : seulement nommer, et laisser reposer."
+  },
+  "question": "Quelle parole, reçue depuis longtemps, attends-tu peut-être encore de vraiment écouter ?",
+  "racines": [
+    {
+      "titre": "Chrysostome : Jean et Jésus, même but, voies différentes",
+      "corps_html": "Dans son homélie XXXVII sur Matthieu, Chrysostome défend ce passage contre l'objection qu'on pourrait tirer de l'attitude apparemment changeante de Jean envers Jésus : le prédicateur du désert et le Fils de l'homme à table poursuivent le même dessein par deux chemins opposés, l'ascèse et le partage, et l'un ne dévalorise pas l'autre. Refuser les deux, comme le fait cette génération, revient à ne vouloir être instruit par personne.",
+      "attribution": "Jean Chrysostome, Homélie XXXVII sur Matthieu"
+    },
+    {
+      "titre": "Calvin : la cause du malheur n'est jamais en Dieu",
+      "corps_html": "Commentant Esaïe 48, Calvin souligne que le verset 18 pose la responsabilité du côté de l'attention humaine et non du côté de la promesse divine : « si tu avais été attentif » ne décrit pas une hésitation de Dieu mais un rendez-vous manqué par Israël. Pour lui, cette structure conditionnelle traverse tout le livre, jusqu'à l'exil, comme preuve que l'instruction de Dieu reste intacte même lorsqu'elle n'est pas reçue.",
+      "attribution": "Jean Calvin, Commentaires bibliques, sur Esaïe 48"
+    },
+    {
+      "titre": "Augustin : l'arbre planté près des eaux",
+      "corps_html": "Commentant le Psaume 1, Augustin lit l'arbre planté non comme une image de prospérité matérielle mais comme la figure de celui qui s'enracine dans le Christ, et le pluriel hébreu rendu par « un courant d'eau » comme les canaux multiples par lesquels l'Écriture elle-même irrigue celui qui la médite jour et nuit, de tous les côtés à la fois.",
+      "attribution": "Augustin d'Hippone, Commentaires sur les Psaumes, sur le Psaume 1"
+    }
+  ],
+  "pauses": [
+    {
+      "question": "Devant quelle sagesse de Dieu refuses-tu encore de danser, ou de te lamenter ?",
+      "suite": "Reste un instant sans répondre."
+    }
+  ],
+  "videos": [
+    {
+      "id": "dFLNnAF0Kno",
+      "raison": "Une étude entièrement consacrée au texte lu aujourd'hui, le Psaume 1.",
+      "groupe": "mot"
+    },
+    {
+      "id": "1g4u57TSY0g",
+      "raison": "Le conditionnel d'Esaïe 48, 18 (« si tu avais été attentif ») repose sur le même geste d'écoute qu'étudie cette vidéo sur le mot shema.",
+      "groupe": "mot"
+    },
+    {
+      "id": "IT3LVWWuDDo",
+      "raison": "La comparaison des enfants du marché en Matthieu 11, 16-17 est elle-même une forme brève de parabole, étudiée dans cette vidéo.",
+      "groupe": "mot"
+    },
+    {
+      "id": "ztaPgwQ5j8k",
+      "raison": "Replace Esaïe 48, 17-19 dans l'ensemble des chapitres 40 à 66 dont il fait partie.",
+      "groupe": "livre"
+    },
+    {
+      "id": "wOJY7gRBkNU",
+      "raison": "Situe Matthieu 11, 16-19 dans la première moitié de l'évangile dont ce panorama donne la structure.",
+      "groupe": "livre"
+    },
+    {
+      "id": "u893rxHGrWU",
+      "raison": "Présente la place du Psaume 1 comme portique de l'ensemble du Psautier lu aujourd'hui.",
+      "groupe": "livre"
+    }
+  ],
+  "carnet": [
+    {
+      "question": "Pourquoi Jésus compare-t-il cette génération à des enfants qui ne dansent ni ne pleurent ?",
+      "reponse_html": "Parce qu'il décrit un refus symétrique : ni la joie qu'annonce un repas partagé, ni le deuil qu'impose le jeûne de Jean n'ont réussi à toucher cette génération. L'image vient des jeux d'enfants sur la place du marché, où l'un mime un mariage à la flûte et l'autre des funérailles au chant plaintif, sans que personne ne réponde, quel que soit le jeu proposé. Jean et Jésus sont ainsi mis sur le même plan : deux pédagogies différentes d'une même sagesse de Dieu, l'ascèse et le partage, aussi légitimes et aussi refusées l'une que l'autre. Chrysostome défend exactement ce point : Jean-Baptiste et le Christ tendaient au même but par des voies différentes, et condamner l'un en suivant l'autre revient à ne vouloir obéir à personne.",
+      "sources": {
+        "jour": [
+          "Mt 11, 16-19"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "chrysostome-homelies",
+            "reference": "Homélie XXXVII sur Matthieu"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Que signifie « la sagesse a été justifiée par ses œuvres » ?",
+      "reponse_html": "Le verbe grec traduit par « justifiée » (dikaioo) signifie donner raison à quelqu'un, le reconnaître juste - c'est le même mot que Paul emploiera pour la justification par la foi, mais appliqué ici non à une personne mais à l'action de Dieu lui-même. Les œuvres dont il est question sont celles de Jean, son austérité et sa prédication de conversion, et celles de Jésus, ses guérisons et ses repas avec les pécheurs. Chacune, après coup, montre qu'elle venait bien de Dieu, quels que soient les soupçons qu'elle a soulevés sur le moment.",
+      "sources": {
+        "jour": [
+          "Mt 11, 19"
+        ],
+        "tradition": []
+      }
+    },
+    {
+      "question": "Isaïe dit que Dieu instruit pour notre bien - pourquoi le verset 18 commence-t-il par un simple « si » ?",
+      "reponse_html": "Parce que le texte pose, après coup, une condition qui n'a pas été remplie : « si tu avais été attentif à mes commandements » - et c'est tout le livre d'Esaïe qui raconte comment Israël ne l'a pas été, jusqu'à l'exil. Le verset ne dit pas que Dieu a changé d'avis ou cessé d'instruire, mais que la paix promise, shalom, rendue par Segond « bien-être », ne coule que là où l'attention existe en face. Calvin insiste sur le fait que la cause du malheur d'Israël n'est jamais en Dieu mais toujours dans le refus d'écouter ce qu'il a pourtant pris la peine d'enseigner.",
+      "sources": {
+        "jour": [
+          "Is 48, 17-19"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "calvin-commentaires",
+            "reference": "sur Esaïe 48"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Pourquoi le Psaume 1 compare-t-il l'homme heureux à un arbre plutôt qu'à une maison bien bâtie ?",
+      "reponse_html": "Parce qu'un arbre ne porte pas son fruit par un effort ponctuel mais par une racine constamment nourrie - l'image retient la durée, non la performance. « Il médite jour et nuit » ne décrit pas une étude savante mais, selon le sens du verbe hébreu hagah, un murmure continuel, presque respiratoire, de la loi sur les lèvres. Planté « près d'un courant d'eau », l'arbre ne produit rien par lui-même : il reçoit, et c'est cette réception continue qui devient fruit visible en saison. Augustin, commentant ce psaume, lit précisément cet arbre comme la figure de celui qui s'enracine dans le Christ plutôt que dans sa propre force.",
+      "sources": {
+        "jour": [
+          "Ps 1, 1-2.3"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "augustin-enarrationes",
+            "reference": "sur le Psaume 1"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Le verset 6 dit que « la voie des pécheurs mène à la ruine » - est-ce une menace ?",
+      "reponse_html": "Le texte hébreu ne décrit pas tant une punition extérieure qu'une loi presque organique : la paille dispersée par le vent, au verset 4, n'est pas frappée, elle est simplement incapable de résister à ce qui, pour l'arbre enraciné, ne fait que passer. « Mène à la ruine » traduit une direction plus qu'un verdict final : une voie qui, par elle-même, ne débouche sur rien de stable. Le Psaume ne juge donc pas une faute isolée mais la direction entière d'une vie, selon ce qu'elle a choisi d'écouter ou de fuir au quotidien.",
+      "sources": {
+        "jour": [
+          "Ps 1, 4.6"
+        ],
+        "tradition": []
+      }
+    }
+  ],
+  "passages_tradition": [
+    "chrysostome-Mt-XXXVII"
+  ]
+}
