@@ -25,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from videos import CHAINE, charger_catalogue, telecharger_vignette
 from valider import charger_oeuvres
 from corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
-from sources import ECLAIRAGES, eclairages_pour, resoudre
+from sources import ATTRIBUTION_LIBRE, ECLAIRAGES, eclairages_pour, resoudre
 from scene import FILTRES, composition, fond_ouverture
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -68,6 +68,7 @@ def charger_jour(jour: str) -> dict:
     donnees["meteo"] = json.loads(METEO.read_text()) if METEO.exists() else {}
     donnees["eclairages"] = _eclairages(donnees)
     donnees["peres"] = _tradition(donnees)  # sources du fil du jour
+    resoudre_sources(donnees)
     _preparer_scenes(donnees, jour)
     return donnees
 
@@ -219,6 +220,24 @@ def contexte_du_jour(d: dict) -> dict:
                    for q in d.get("carnet") or []],
         "tradition": _tradition(d),
     }
+
+
+def resoudre_sources(d: dict) -> None:
+    """Chaque racine et chaque source du carnet reçoit son lien d'origine
+    (`lien`), lu dans le corpus ou les éclairages — jamais dans le JSON du
+    jour. `sources_verifiees` : toute attribution de la page est liée ou libre
+    (note historique, référence biblique)."""
+    verifiees = bool(d.get("racines"))
+    for r in d.get("racines") or []:
+        r["lien"] = resoudre(r.get("source"))
+        if not r["lien"] and not ATTRIBUTION_LIBRE.match(str(r.get("attribution", "")).strip()):
+            verifiees = False
+    for qr in d.get("carnet") or []:
+        for t in (qr.get("sources") or {}).get("tradition") or []:
+            t["lien"] = resoudre(t.get("source"))
+            if not t["lien"]:
+                verifiees = False
+    d["sources_verifiees"] = verifiees
 
 
 def _eclairages(d: dict) -> list[dict]:
