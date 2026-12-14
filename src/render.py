@@ -22,17 +22,16 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from refs import parser_versets
 from videos import CHAINE, charger_catalogue, telecharger_vignette
 from valider import charger_oeuvres
 from corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
+from sources import eclairages_pour, resoudre
 from scene import FILTRES, composition, fond_ouverture
 
 RACINE = Path(__file__).resolve().parent.parent
 DATA_JOURS = RACINE / "data" / "jours"
 TEMPLATE_DIR = RACINE / "template"
 DOCS = RACINE / "docs"
-ECLAIRAGES = RACINE / "data" / "eclairages.json"
 METEO = RACINE / "data" / "meteo.json"
 
 
@@ -222,66 +221,9 @@ def contexte_du_jour(d: dict) -> dict:
     }
 
 
-# Les lectures du jour arrivent parfois avec le nom du livre en toutes lettres.
-SIGLES = {
-    "Matthieu": "Mt", "Marc": "Mc", "Luc": "Lc", "Jean": "Jn", "Romains": "Rm",
-    "Galates": "Ga", "Éphésiens": "Ep", "Ép": "Ep", "Philippiens": "Ph",
-    "Psaume": "Ps", "Psaumes": "Ps", "Ézéchiel": "Ez", "Daniel": "Dn", "Siracide": "Si",
-    "Deutéronome": "Dt", "Michée": "Mi", "Genèse": "Gn", "Isaïe": "Is", "Jérémie": "Jr",
-    "Apocalypse": "Ap", "Exode": "Ex", "Job": "Jb", "Proverbes": "Pr", "Qohèleth": "Qo",
-}
-
-
-def _passage(reference: str) -> tuple[str | None, int | None, list[int]]:
-    """« Ps 22 (23), 1-6 » → ("Ps", 23, [1..6]) : pour les psaumes, la
-    numérotation hébraïque (entre parenthèses, celle de Segond) fait foi."""
-    m = re.match(r"\s*(\S+)\s+(\d+)\s*\((\d+)\)\s*,\s*(.+)", reference)
-    if m:
-        reference = f"{m.group(1)} {m.group(3)}, {m.group(4)}"
-    tete = re.match(r"\s*\S+\s+(\d+)\s*,(.*)", reference)
-    if not tete:
-        return None, None, []
-    chapitre_lu, suite = int(tete.group(1)), tete.group(2)
-    # « Mt 21, 33-22, 14 » change de chapitre : pas pris en charge. Mais
-    # « Ps 33 (34), 2-3, 4-5 » n'est qu'une suite de versets du même psaume.
-    for a, b in re.findall(r"(\d+)[a-z]*\s*-\s*(\d+)\s*,", suite):
-        if int(b) == chapitre_lu + 1 and int(b) < int(a):
-            return None, None, []
-    reference = reference[:tete.start(2)] + suite.replace(",", ".")
-    livre, chapitre, versets = parser_versets(reference)
-    return SIGLES.get(livre, livre), chapitre, versets
-
-
-def _ancre(a: list) -> tuple[str, int, set[int]]:
-    """[livre, chapitre, verset] ou [livre, chapitre, début, fin]."""
-    fin = a[3] if len(a) > 3 else a[2]
-    return a[0], a[1], set(range(a[2], fin + 1))
-
-
-MAX_ECLAIRAGES = 2
-
-
 def _eclairages(d: dict) -> list[dict]:
-    """Corpus relu, apparié à un verset effectivement présent dans les lectures.
-
-    Aucun appel au modèle : on ne lui demande pas d'inventer une attribution.
-    L'évangile passe en premier ; deux auteurs différents au plus.
-    """
-    corpus = json.loads(ECLAIRAGES.read_text(encoding="utf-8"))
-    resultat, auteurs = [], set()
-    for lecture in reversed(d.get("lectures", [])):
-        reference = lecture.get("reference", "")
-        livre, chapitre, versets = _passage(reference)
-        if not livre:
-            continue
-        for e in corpus:
-            if e["auteur"] in auteurs or any(r["id"] == e["id"] for r in resultat):
-                continue
-            if any(l == livre and c == chapitre and v & set(versets)
-                   for l, c, v in map(_ancre, e["ancrages"])):
-                resultat.append({**e, "lecture": reference})
-                auteurs.add(e["auteur"])
-    return resultat[:MAX_ECLAIRAGES]
+    """Les voix d'aujourd'hui ancrées sur les lectures (voir sources.py)."""
+    return eclairages_pour(d.get("lectures", []))
 
 
 def rendre_html(donnees: dict) -> str:
