@@ -25,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from videos import CHAINE, charger_catalogue, telecharger_vignette
 from valider import charger_oeuvres
 from corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
-from sources import eclairages_pour, resoudre
+from sources import ECLAIRAGES, eclairages_pour, resoudre
 from scene import FILTRES, composition, fond_ouverture
 
 RACINE = Path(__file__).resolve().parent.parent
