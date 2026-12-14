@@ -79,8 +79,8 @@ class TemplateCompagnonTests(unittest.TestCase):
         self.assertTrue('class="compagnon"' in html, 'Le carnet libre doit avoir son panneau sans vidéos ni questions relues')
         self.assertIn('data-porte="lire"', html)
         self.assertIn('data-porte="comprendre"', html)
-        self.assertIn("Gloses, contexte et réponses du carnet rédigés avec l'aide d'une "
-                      "intelligence artificielle : à relire et vérifier.", html)
+        self.assertIn("rédigés avec l'aide d'une IA, relus avant publication ; "
+                      "la question libre du carnet ne l'est pas.", html)
 
     def test_videos_affichees_avec_credit_et_sans_youtube_avant_clic(self) -> None:
         html = render.rendre_html(_jour([
