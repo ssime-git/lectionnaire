@@ -118,3 +118,57 @@ class PassagesValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _apres_seuil(**racine) -> dict:
+    d = copy.deepcopy(BASE)
+    d["citations"] = "sourcees"
+    d["carnet"] = []
+    base = {"titre": "T", "corps_html": "Un paragraphe.", "attribution": "Note historique"}
+    d["racines"] = [dict(base), dict(base), {**base, **racine}]
+    return d
+
+
+class RacinesSourceesTests(unittest.TestCase):
+    def _fautes(self, d: dict) -> list[str]:
+        return valider.valider_contrat(d, catalogue=CATALOGUE, oeuvres=OEUVRES)
+
+    def test_racine_avec_source_acceptee(self) -> None:
+        self.assertEqual(self._fautes(_apres_seuil(source="chrysostome-Mt-L", attribution="")), [])
+
+    def test_racine_qui_nomme_un_auteur_sans_source_refusee(self) -> None:
+        fautes = self._fautes(_apres_seuil(attribution="Jean Calvin, Commentaires"))
+        self.assertTrue(any("sans source" in f for f in fautes), fautes)
+
+    def test_note_historique_sans_source_acceptee(self) -> None:
+        self.assertEqual(self._fautes(_apres_seuil()), [])
+
+    def test_source_inconnue_refusee(self) -> None:
+        fautes = self._fautes(_apres_seuil(source="inconnu-X-1"))
+        self.assertTrue(any("source inconnue" in f for f in fautes), fautes)
+
+    def test_citation_sous_droits_limitee_a_200(self) -> None:
+        def corps(n: int) -> str:
+            a = n // 2
+            return f"<p>Lewis note : « {'a' * a} », puis « {'b' * (n - a)} ».</p>"
+        trop = self._fautes(_apres_seuil(source="lewis-charite", corps_html=corps(201)))
+        self.assertTrue(any("citation trop longue" in f for f in trop), trop)
+        self.assertEqual(self._fautes(_apres_seuil(source="lewis-charite", corps_html=corps(200))), [])
+
+    def test_citation_longue_domaine_public_acceptee(self) -> None:
+        corps = f"« {'a' * 400} »"
+        self.assertEqual(self._fautes(_apres_seuil(source="chrysostome-Mt-L", corps_html=corps)), [])
+
+    def test_carnet_par_source(self) -> None:
+        d = _apres_seuil()
+        d["carnet"] = [_qr(tradition=[{"source": "augustin-Ps-84", "reference": "§ 3"}])]
+        self.assertEqual(self._fautes(d), [])
+        d["carnet"] = [_qr(tradition=[{"oeuvre": "calvin-commentaires", "reference": "sur Luc 5"}])]
+        self.assertTrue(self._fautes(d))
+        d["carnet"] = [_qr(tradition=[{"source": "inconnu-X-1", "reference": "I"}])]
+        self.assertTrue(any("source inconnue" in f for f in self._fautes(d)))
+
+    def test_jour_ancien_inchange(self) -> None:
+        d = copy.deepcopy(BASE)
+        self.assertNotIn("citations", d)
+        self.assertEqual(self._fautes(d), [])

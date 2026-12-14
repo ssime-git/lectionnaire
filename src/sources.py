@@ -18,9 +18,14 @@ from refs import parser_versets
 RACINE = Path(__file__).resolve().parent.parent
 ECLAIRAGES = RACINE / "data" / "eclairages.json"
 
-# À partir de cette date, une racine ou une source du carnet qui nomme un
-# auteur doit renvoyer à une source enregistrée, avec son lien.
-MISE_EN_SERVICE = "2026-12-15"
+# Les pages produites par la génération sourcée portent cette marque : une
+# racine ou une source du carnet qui nomme un auteur y renvoie à une source
+# enregistrée, avec son lien. Les pages plus anciennes n'ont pas la marque.
+CITATIONS_SOURCEES = "sourcees"
+
+
+def est_sourcee(d: dict) -> bool:
+    return d.get("citations") == CITATIONS_SOURCEES
 
 # Attributions permises sans source : une note historique ou une référence
 # biblique (« Rm 8, 22 », « 1 Co 13 »).

@@ -19,6 +19,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sources import ATTRIBUTION_LIBRE, SOUS_DROITS, est_sourcee, resoudre  # noqa: E402
+
 CLES_REQUISES = {
     "date", "date_humaine", "semaine", "ferie", "liturgie", "deuterocanonique",
     "titre", "titre_html", "sous_titre", "traduction_globale",
@@ -36,6 +39,13 @@ MAX_CARNET = 5
 TEXTES_TRADITION = Path(__file__).resolve().parent.parent / "data" / "tradition" / "textes"
 SOURCES_INTERDITES = re.compile(
     r"\b(TOB|Bible de Jérusalem|Segond 21|traduction liturgique)\b", re.I)
+
+
+MAX_CITATION_SOUS_DROITS = 200
+
+
+def _sans_balises(fragment: str) -> str:
+    return re.sub(r"<[^>]+>", "", str(fragment))
 
 
 def valider(chemin: Path) -> list[str]:
@@ -144,11 +154,29 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
         fautes.append(f"source sous droits citée : {m!r}. "
                       f"Domaine public uniquement (Segond 1910, Calvin, Pères).")
 
-    # 8. Traçabilité des racines
+    # 8. Traçabilité des racines : pas de lien, pas de citation (pages
+    #    sourcées ; les pages plus anciennes gardent l'ancienne règle).
+    sourcee = est_sourcee(d)
     for r in d.get("racines", []):
-        if not r.get("attribution"):
-            fautes.append(f"racine {r.get('titre', '?')!r} : attribution manquante. "
-                          f"Le site est anonyme : son autorité vient de ses sources.")
+        nom = f"racine {r.get('titre', '?')!r}"
+        if not sourcee:
+            if not r.get("attribution"):
+                fautes.append(f"{nom} : attribution manquante. "
+                              f"Le site est anonyme : son autorité vient de ses sources.")
+            continue
+        if r.get("source"):
+            s = resoudre(r["source"])
+            if s is None:
+                fautes.append(f"{nom} : source inconnue {r['source']!r} "
+                              f"(ni passage du corpus, ni éclairage).")
+            elif s["regime"] == SOUS_DROITS:
+                cite = sum(len(x.strip()) for x in re.findall(r"«([^«»]*)»", _sans_balises(r.get("corps_html", ""))))
+                if cite > MAX_CITATION_SOUS_DROITS:
+                    fautes.append(f"{nom} : citation trop longue ({cite} caractères entre « », "
+                                  f"{MAX_CITATION_SOUS_DROITS} au plus pour un auteur sous droits).")
+        elif not ATTRIBUTION_LIBRE.match(str(r.get("attribution", "")).strip()):
+            fautes.append(f"{nom} : attribution sans source {r.get('attribution')!r}. "
+                          f"Donner une source (id du corpus ou d'éclairage), ou « Note historique ».")
 
     # 9. Vidéos (optionnelles) : uniquement le catalogue, chacune justifiée
     videos = d.get("videos") or []
@@ -188,6 +216,12 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
             if not jour and not tradition:
                 fautes.append(f"{etiquette} : réponse sans source.")
             for t in tradition:
+                if sourcee or "source" in t:
+                    if resoudre(t.get("source")) is None:
+                        fautes.append(f"{etiquette} : source inconnue {t.get('source')!r}.")
+                    if not str(t.get("reference", "")).strip():
+                        fautes.append(f"{etiquette} : référence manquante pour {t.get('source')!r}.")
+                    continue
                 if t.get("oeuvre") not in permises:
                     fautes.append(f"{etiquette} : œuvre {t.get('oeuvre')!r} hors liste blanche "
                                   f"(data/tradition/oeuvres.json).")
