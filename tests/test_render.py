@@ -389,3 +389,21 @@ class CitationsSourceesRenduTests(unittest.TestCase):
     def test_carnet_libre_non_relu_lie_a_approche(self) -> None:
         html = render.rendre_html(self._jour())
         self.assertRegex(html, r"non relue — à vérifier\.\s*<a href=\"\./approche\.html\"")
+
+
+class PageApprocheTests(unittest.TestCase):
+    def test_liens_approche(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(render, "DOCS", Path(tmp)):
+            render.reconstruire_index()
+            index = (Path(tmp) / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="./approche.html"', index)
+        html = render.rendre_html(render.charger_jour("2026-10-25"))
+        self.assertGreaterEqual(html.count('href="./approche.html"'), 3)  # fil, pied, mentions
+
+    def test_page_approche(self) -> None:
+        page = (render.DOCS / "approche.html").read_text(encoding="utf-8")
+        for attendu in ("Dt 4, 2", "Pr 30, 6", "Ap 22, 18-19", "relu", "Segond 1910",
+                        "Wikisource", "Université de Genève", "basculer-theme"):
+            with self.subTest(attendu=attendu):
+                self.assertIn(attendu, page)
+        self.assertIn('href="./approche.html"', (render.DOCS / "guide.html").read_text(encoding="utf-8"))

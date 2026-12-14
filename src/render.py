@@ -347,7 +347,7 @@ li a:hover .t{color:var(--accent)}
 <button id="basculer-theme" aria-label="Basculer entre thème clair et sombre"></button>
 <h1>Lectionnaire</h1>
 <p class="sous">Une invitation quotidienne à la découverte des Écritures.</p>
-<nav class="pages"><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a></nav>
+<nav class="pages"><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></nav>
 <ul>
 """
 
