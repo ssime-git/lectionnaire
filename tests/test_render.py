@@ -407,3 +407,10 @@ class PageApprocheTests(unittest.TestCase):
             with self.subTest(attendu=attendu):
                 self.assertIn(attendu, page)
         self.assertIn('href="./approche.html"', (render.DOCS / "guide.html").read_text(encoding="utf-8"))
+
+
+class ApprocheVeriteTests(unittest.TestCase):
+    def test_pas_de_promesse_non_tenue(self) -> None:
+        page = (render.DOCS / "approche.html").read_text(encoding="utf-8")
+        self.assertNotIn("publiée par\nl'éditeur ou les ayants droit", page)
+        self.assertNotIn("L'IA ne cite pas de mémoire. Elle", page)

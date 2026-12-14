@@ -577,3 +577,22 @@ class PassagesTraditionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RevueFinaleGenerateTests(unittest.TestCase):
+    def test_reparer_transmet_les_sources_citables(self) -> None:
+        casse = ReparerTests._casser(ReparerTests(), _contrat_valide())
+        fautes = valider.valider_contrat(casse)
+        vu = {}
+        def appel(systeme, demande):
+            vu["demande"] = generate.json.loads(demande)
+            return generate.json.dumps({k: v for k, v in _contrat_valide().items() if k != "gravure_svg"})
+        src = [{"id": "lewis-charite", "auteur": "C. S. Lewis", "titre": "t", "resume": "r", "regime": "sous_droits"}]
+        with patch("generate._appel", side_effect=appel):
+            generate._reparer(casse, fautes, permis={"lewis-charite"}, sources=src)
+        self.assertEqual(vu["demande"]["sources_citables"], src)
+
+    def test_le_modele_ne_peut_pas_ecraser_la_marque(self) -> None:
+        contenu = {"citations": "non", "titre": "x"}
+        self.assertEqual(generate._assembler({"citations": generate.CITATIONS_SOURCEES}, contenu)["citations"],
+                         generate.CITATIONS_SOURCEES)

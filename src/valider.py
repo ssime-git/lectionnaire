@@ -48,6 +48,28 @@ def _sans_balises(fragment: str) -> str:
     return re.sub(r"<[^>]+>", "", str(fragment))
 
 
+def longueur_citee(fragment: str) -> int:
+    """Caractères cités : entre « » (au niveau le plus extérieur, guillemets
+    imbriqués compris) et entre “ ”."""
+    texte, total, profondeur, morceau = _sans_balises(fragment), 0, 0, []
+    for c in texte:
+        if c == "«":
+            profondeur += 1
+            if profondeur == 1:
+                morceau = []
+                continue
+        elif c == "»" and profondeur:
+            profondeur -= 1
+            if profondeur == 0:
+                total += len("".join(morceau).strip())
+                continue
+        if profondeur:
+            morceau.append(c)
+    if profondeur:
+        total += len("".join(morceau).strip())
+    return total + sum(len(x.strip()) for x in re.findall(r"“([^”]*)”", texte))
+
+
 def valider(chemin: Path) -> list[str]:
     try:
         d = json.loads(chemin.read_text(encoding="utf-8"))
@@ -170,7 +192,7 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
                 fautes.append(f"{nom} : source inconnue {r['source']!r} "
                               f"(ni passage du corpus, ni éclairage).")
             elif s["regime"] == SOUS_DROITS:
-                cite = sum(len(x.strip()) for x in re.findall(r"«([^«»]*)»", _sans_balises(r.get("corps_html", ""))))
+                cite = longueur_citee(r.get("corps_html", ""))
                 if cite > MAX_CITATION_SOUS_DROITS:
                     fautes.append(f"{nom} : citation trop longue ({cite} caractères entre « », "
                                   f"{MAX_CITATION_SOUS_DROITS} au plus pour un auteur sous droits).")
@@ -215,6 +237,11 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
             jour, tradition = sources.get("jour") or [], sources.get("tradition") or []
             if not jour and not tradition:
                 fautes.append(f"{etiquette} : réponse sans source.")
+            if any((resoudre(t.get("source")) or {}).get("regime") == SOUS_DROITS for t in tradition):
+                cite = longueur_citee(qr.get("reponse_html", ""))
+                if cite > MAX_CITATION_SOUS_DROITS:
+                    fautes.append(f"{etiquette} : citation trop longue ({cite} caractères entre guillemets, "
+                                  f"{MAX_CITATION_SOUS_DROITS} au plus pour un auteur sous droits).")
             for t in tradition:
                 if sourcee or "source" in t:
                     if resoudre(t.get("source")) is None:

@@ -172,3 +172,24 @@ class RacinesSourceesTests(unittest.TestCase):
         d = copy.deepcopy(BASE)
         self.assertNotIn("citations", d)
         self.assertEqual(self._fautes(d), [])
+
+
+class RevueFinaleValiderTests(unittest.TestCase):
+    def _fautes(self, d: dict) -> list[str]:
+        return valider.valider_contrat(d, catalogue=CATALOGUE, oeuvres=OEUVRES)
+
+    def test_guillemets_imbriques_comptes_en_entier(self) -> None:
+        corps = f"« {'a' * 50} « {'x' * 100} » {'y' * 100} »"
+        fautes = self._fautes(_apres_seuil(source="lewis-charite", corps_html=corps))
+        self.assertTrue(any("citation trop longue" in f for f in fautes), fautes)
+
+    def test_guillemets_anglais_comptes(self) -> None:
+        corps = f"Lewis : “{'a' * 201}”."
+        fautes = self._fautes(_apres_seuil(source="lewis-charite", corps_html=corps))
+        self.assertTrue(any("citation trop longue" in f for f in fautes), fautes)
+
+    def test_carnet_citant_un_auteur_sous_droits_limite(self) -> None:
+        d = _apres_seuil()
+        d["carnet"] = [_qr(reponse=f"<p>Lewis : « {'a' * 201} ».</p>",
+                           tradition=[{"source": "lewis-charite", "reference": "III, 9"}])]
+        self.assertTrue(any("citation trop longue" in f for f in self._fautes(d)))

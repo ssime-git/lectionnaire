@@ -304,7 +304,7 @@ def _normaliser_classes(contenu: dict) -> None:
 
 def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
              catalogue: dict[str, str] | None = None,
-             permis: set[str] | None = None) -> dict:
+             permis: set[str] | None = None, sources: list[dict] | None = None) -> dict:
     """Renvoie le contrat au modèle avec ses fautes jusqu'à ce que la
     validation passe. Lève ValueError une fois les essais épuisés."""
     for essai in range(essais):
@@ -312,9 +312,10 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
               f"réparation {essai + 1}/{essais}…")
         # La gravure sort d'un circuit déjà validé : inutile de l'exposer.
         allege = {k: v for k, v in contrat.items() if k != "gravure_svg"}
-        demande = json.dumps(
-            {"json_a_reparer": allege, "fautes": fautes}, ensure_ascii=False
-        )
+        charge = {"json_a_reparer": allege, "fautes": fautes}
+        if sources is not None:
+            charge["sources_citables"] = sources  # pour remplacer une racine retirée
+        demande = json.dumps(charge, ensure_ascii=False)
         try:
             repare = _json_propre(_appel(REPARATEUR, demande))
         except (RuntimeError, json.JSONDecodeError) as exc:
@@ -476,7 +477,8 @@ def construire_json(date_iso: str) -> dict:
     _ajouter_passages(demande, candidates)
     lectures_refs = [{"reference": lec.reference_courte} for lec in jour.lectures]
     eclairages = eclairages_pour(lectures_refs, maximum=None)
-    _ajouter_sources(demande, citables(lectures_refs, candidates))
+    sources = citables(lectures_refs, candidates)
+    _ajouter_sources(demande, sources)
     _ajouter_carnet(demande)
     brut = _appel(VOIX, json.dumps(demande, ensure_ascii=False))
     contenu = _json_propre(brut)
@@ -487,7 +489,7 @@ def construire_json(date_iso: str) -> dict:
     # 3) Assemblage du contrat. Ce qui est DÉTERMINISTE ne passe pas par le LLM :
     #    la couleur vient du calendrier, les références de l'API, le texte de
     #    Segond. Le LLM ne fournit que la langue.
-    contrat = {
+    contrat = _assembler({
         "date": date_iso,
         "date_humaine": jour.informations.get("jour", date_iso),
         "semaine": jour.informations.get("semaine", ""),
@@ -501,8 +503,7 @@ def construire_json(date_iso: str) -> dict:
         # et validé strictement (g/path seulement). En cas d'échec : SVG vide,
         # la page paraît sans image — dégradé mais lisible, jamais bloquant.
         "gravure_svg": _generer_gravure(contenu.get("gravure_alt", "")),
-        **contenu,
-    }
+    }, contenu)
 
     manquantes = _cles_manquantes(contrat)
     if manquantes:
@@ -520,7 +521,7 @@ def construire_json(date_iso: str) -> dict:
     _filtrer_racines(contrat, permis)
     fautes = valider_contrat(contrat)
     if fautes:
-        contrat = _reparer(contrat, fautes, catalogue=catalogue, permis=permis)
+        contrat = _reparer(contrat, fautes, catalogue=catalogue, permis=permis, sources=sources)
     if contrat["gravure_svg"] is _GRAVURE_ABSENTE:
         print("⚠  Pas de bois gravé pour ce jour : la page paraîtra sans image. "
               "Ajoute 'gravure_svg' à la main dans le JSON.")
@@ -569,6 +570,12 @@ def _filtrer_videos(contrat: dict, catalogue: dict[str, str]) -> None:
         vues.add(vid)
         gardees.append({"id": vid, "raison": str(v["raison"]).strip(), "groupe": v["groupe"]})
     contrat["videos"] = gardees[:MAX_VIDEOS]
+
+
+def _assembler(fixes: dict, contenu: dict) -> dict:
+    """Le contrat : la langue vient du modèle, mais les champs déterministes
+    (date, couleur, marque des citations…) ne peuvent pas être écrasés."""
+    return {**contenu, **fixes}
 
 
 def _ajouter_sources(demande: dict, sources: list[dict]) -> None:
