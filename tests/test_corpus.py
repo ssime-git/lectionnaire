@@ -444,3 +444,39 @@ class AncreWikisourceTests(unittest.TestCase):
                 patch.dict(corpus.AUTEURS, {"chrysostome": faux}):
             u, = corpus._lire("chrysostome", "Mt", 14, Path(tempfile.gettempdir()))
         self.assertEqual(u["source_url"], "https://fr.wikisource.org/wiki/P#HOMÉLIE_L.")
+
+
+class CalvinCorpusTests(unittest.TestCase):
+    """Calvin est importé une fois depuis les PDF : la nuit ne lit que le dépôt."""
+
+    def test_concordance_trouvee_depuis_marc(self) -> None:
+        self.assertTrue(corpus.passages_pour("Mc 2, 1-12", corpus.charger_passages("calvin")))
+
+    def test_epitre_trouvee(self) -> None:
+        u, = corpus.passages_pour("Ga 4, 4-7", corpus.charger_passages("calvin"))[:1]
+        self.assertEqual(u["id"], "calvin-Ga-4")
+
+    def test_preparer_ne_lit_jamais_le_reseau_pour_calvin(self) -> None:
+        appels = []
+        def lire(cle, *a, **k):
+            appels.append(cle)
+            return []
+        with tempfile.TemporaryDirectory() as tmp, patch("corpus._lire", side_effect=lire):
+            choisis = corpus.preparer(["Ga 4, 4-7"], racine=Path(tmp), reseau=True)
+        self.assertNotIn("calvin", appels)
+        self.assertEqual(choisis, [])  # dépôt vide : rien, et pas de réseau
+
+    def test_calvin_dans_le_depot_choisi_sans_reseau(self) -> None:
+        def lire(cle, *a, **k):
+            self.assertNotEqual(cle, "calvin")
+            return []
+        with patch("corpus._lire", side_effect=lire):
+            choisis = corpus.preparer(["Ga 4, 4-7"], reseau=True)
+        self.assertIn("calvin-Ga-4", [c["id"] for c in choisis])
+
+    def test_lien_vers_la_page_du_pdf(self) -> None:
+        import sources
+        s = sources.resoudre("calvin-Mt-6")
+        self.assertEqual(s["auteur"], "Jean Calvin")
+        self.assertRegex(s["url"], r"^https://www\.unige\.ch/theologie/numerisation/Calvin_NT/volume1\.pdf#page=\d+$")
+        self.assertEqual(s["regime"], "domaine_public")

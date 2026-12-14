@@ -5,10 +5,10 @@ DEMO_DAYS := 2026-07-08 2026-12-17 2026-02-21
 # Moteur de rédaction : claude (abonnement Pro) ; MOTEUR=workers-ai pour Workers AI.
 MOTEUR ?= claude
 
-.PHONY: help setup test check validate render index catalogue generate serve
+.PHONY: help setup test check validate render index catalogue calvin generate serve
 
 help:
-	@echo "make setup | test | check | validate DATE=AAAA-MM-JJ | render DATE=AAAA-MM-JJ | index | catalogue | generate DATE=AAAA-MM-JJ | serve"
+	@echo "make setup | test | check | validate DATE=AAAA-MM-JJ | render DATE=AAAA-MM-JJ | index | catalogue | calvin | generate DATE=AAAA-MM-JJ | serve"
 
 setup:
 	uv sync
@@ -30,6 +30,10 @@ render:
 
 index:
 	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); import render; render.reconstruire_index()"
+
+# Importe une fois les Commentaires de Calvin (4 PDF, cache .cache/calvin, jamais commités).
+calvin:
+	$(PYTHON) src/calvin.py
 
 catalogue:
 	$(PYTHON) src/videos.py

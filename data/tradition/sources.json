@@ -6,6 +6,46 @@
     "source": "Wikisource (fr), transcription de l'édition imprimée",
     "domaine_public": "Texte grec du IVe-Ve siècle ; traduction française publiée en 1864-1867, ses traducteurs sont morts depuis plus de 70 ans.",
     "licence_transcription": "Wikisource : CC BY-SA (transcription), texte sous-jacent dans le domaine public",
-    "livres": ["Mt", "Jn", "Rm", "Ep", "1Th"]
+    "livres": [
+      "Mt",
+      "Jn",
+      "Rm",
+      "Ep",
+      "1Th"
+    ]
+  },
+  "calvin-commentaires-nt": {
+    "auteur": "Jean Calvin",
+    "edition": "Commentaires de Jehan Calvin sur le Nouveau Testament, Paris, Ch. Meyrueis, 1854-1855, 4 vol. (texte de l'édition française de 1561)",
+    "traducteurs": "Jean Calvin (version française de ses commentaires latins)",
+    "source": "Université de Genève, Faculté de théologie, numérisation PDF : https://www.unige.ch/theologie/numerisation/Calvin_NT/volume1.pdf (à volume4.pdf)",
+    "domaine_public": "Texte du XVIe siècle ; édition de 1854-1855, domaine public.",
+    "licence_transcription": "OCR de la numérisation, découpé par chapitre ; chaque passage renvoie à la page du PDF.",
+    "livres": [
+      "Mt",
+      "Mc",
+      "Lc",
+      "Jn",
+      "Ac",
+      "Rm",
+      "1Co",
+      "2Co",
+      "Ga",
+      "Ep",
+      "Ph",
+      "Col",
+      "1Th",
+      "2Th",
+      "1Tm",
+      "2Tm",
+      "Tt",
+      "Phm",
+      "He",
+      "1P",
+      "2P",
+      "1Jn",
+      "Jc",
+      "Jude"
+    ]
   }
 }

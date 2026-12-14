@@ -167,7 +167,7 @@ def _texte(fragment: str) -> str:
     return re.sub(r"\s+", " ", html_lib.unescape(sans)).strip()
 
 
-MAX_TRADITION = 4
+MAX_TRADITION = 5
 
 
 def _tradition(d: dict) -> list[dict]:

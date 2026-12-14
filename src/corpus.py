@@ -370,6 +370,9 @@ class Auteur:
     # Pages à lire pour un chapitre donné : par défaut tout le livre (les
     # références d'un commentaire suivi s'enchaînent d'une page à l'autre).
     choisir_pages: Callable[["Auteur", str, int], list[str]] | None = None
+    # Importé une fois en entier (Calvin, depuis les PDF) : la nuit ne lit
+    # que le dépôt, jamais le réseau.
+    importe: bool = False
 
     def pages_pour(self, sigle: str, chapitre: int) -> list[str]:
         if self.choisir_pages:
@@ -405,7 +408,14 @@ AUTEURS: dict[str, Auteur] = {
         titre=lambda u: f"Discours sur le psaume {u['numero']}"
                         + (f" ({u['rang']}e discours)" if u.get("rang", 1) > 1 else "")),
 }
-MAX_PAR_JOUR = 4
+import calvin as _calvin  # noqa: E402
+
+AUTEURS["calvin"] = Auteur(
+    cle="calvin", nom="Jean Calvin", oeuvre="calvin-commentaires",
+    credit="éd. Meyrueis (1854-1855), numérisation Université de Genève, domaine public",
+    livres={s: (n, []) for s, n in _calvin.NOMS.items()}, decouper=lambda *a, **k: ([], []),
+    nb_chapitres=dict(_calvin.NB_CHAPITRES), titre=lambda u: u["titre"], importe=True)
+MAX_PAR_JOUR = 5
 MAX_PAR_AUTEUR = 2
 
 
@@ -504,7 +514,7 @@ def preparer(references: list[str], racine: Path = TEXTES, cache: Path = CACHE,
             if not e or e[0] not in a.livres or pris >= MAX_PAR_AUTEUR or len(choisis) >= MAX_PAR_JOUR:
                 continue
             trouves = [(u, False) for u in passages_pour(ref, charger_passages(cle, racine))]
-            if not trouves and reseau:
+            if not trouves and reseau and not a.importe:
                 try:
                     lus = _lire(cle, e[0], e[1][0], cache)
                 except (RuntimeError, requests.RequestException) as exc:
