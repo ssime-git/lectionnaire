@@ -305,9 +305,9 @@ def _contrat_valide() -> dict:
         "invitation": {"intro": "i", "geste": "g", "note": "n"},
         "question": "Une question ?",
         "racines": [
-            {"titre": "r1", "corps_html": "c", "attribution": "Calvin"},
-            {"titre": "r2", "corps_html": "c", "attribution": "Chrysostome"},
-            {"titre": "r3", "corps_html": "c", "attribution": "Augustin"},
+            {"titre": "r1", "corps_html": "c", "attribution": "Note historique"},
+            {"titre": "r2", "corps_html": "c", "attribution": "Rm 8, 22"},
+            {"titre": "r3", "corps_html": "c", "attribution": "Note historique"},
         ],
     }
 
@@ -438,19 +438,28 @@ class VideosTests(unittest.TestCase):
 
 
 class CarnetGenerationTests(unittest.TestCase):
-    OEUVRES = {"heidelberg": "Catéchisme de Heidelberg (1563)", "augustin-confessions": "Augustin d'Hippone, Confessions (397-401)"}
+    PERMIS = {"augustin-Ps-84", "lewis-charite"}
 
     @staticmethod
-    def _qr(i: int, oeuvre: str = "heidelberg", jour: list | None = None) -> dict:
+    def _qr(i: int, source: str = "augustin-Ps-84", jour: list | None = None) -> dict:
         return {"question": f"Question {i} ?", "reponse_html": "<p>Réponse.</p>",
                 "sources": {"jour": ["Mt 22, 37"] if jour is None else jour,
-                            "tradition": [{"oeuvre": oeuvre, "reference": "Q. 4"}]}}
+                            "tradition": [{"source": source, "reference": "§ 3"}]}}
 
-    def test_filtrer_carnet_retire_oeuvre_inconnue_et_tronque(self) -> None:
+    def test_filtrer_carnet_retire_source_inconnue_et_tronque(self) -> None:
         contrat = {"carnet": [self._qr(0, "pseudo-denys")] + [self._qr(i) for i in range(1, 8)]}
-        generate._filtrer_carnet(contrat, self.OEUVRES)
+        generate._filtrer_carnet(contrat, self.PERMIS)
         self.assertEqual(len(contrat["carnet"]), 5)
         self.assertEqual(contrat["carnet"][0]["question"], "Question 1 ?")
+        self.assertEqual(contrat["carnet"][0]["sources"]["tradition"],
+                         [{"source": "augustin-Ps-84", "reference": "§ 3"}])
+
+    def test_filtrer_carnet_retire_ancien_format(self) -> None:
+        ancien = self._qr(1)
+        ancien["sources"]["tradition"] = [{"oeuvre": "heidelberg", "reference": "Q. 4"}]
+        contrat = {"carnet": [ancien, self._qr(2)]}
+        generate._filtrer_carnet(contrat, self.PERMIS)
+        self.assertEqual([q["question"] for q in contrat["carnet"]], ["Question 2 ?"])
 
     def test_filtrer_carnet_retire_entree_sans_source_ou_vide(self) -> None:
         sans = self._qr(1, jour=[])
@@ -458,20 +467,20 @@ class CarnetGenerationTests(unittest.TestCase):
         vide = self._qr(2)
         vide["reponse_html"] = " "
         contrat = {"carnet": [sans, vide, "pas un objet", self._qr(3)]}
-        generate._filtrer_carnet(contrat, self.OEUVRES)
+        generate._filtrer_carnet(contrat, self.PERMIS)
         self.assertEqual([q["question"] for q in contrat["carnet"]], ["Question 3 ?"])
 
     def test_filtrer_carnet_absent_donne_liste_vide(self) -> None:
         contrat: dict = {}
-        generate._filtrer_carnet(contrat, self.OEUVRES)
+        generate._filtrer_carnet(contrat, self.PERMIS)
         self.assertEqual(contrat["carnet"], [])
 
-    def test_demande_contient_les_oeuvres(self) -> None:
+    def test_demande_carnet_cite_par_source(self) -> None:
         demande = {"consigne": "Produis le JSON."}
-        generate._ajouter_carnet(demande, {"heidelberg": "Catéchisme de Heidelberg (1563)"})
-        self.assertEqual(demande["oeuvres_tradition"], ["heidelberg | Catéchisme de Heidelberg (1563)"])
+        generate._ajouter_carnet(demande)
         self.assertIn("carnet (3 à 5", demande["consigne"])
-        self.assertIn("sans répéter le titre de l'œuvre", demande["consigne"])
+        self.assertIn("sources_citables", demande["consigne"])
+        self.assertNotIn("oeuvres_tradition", demande)
 
     def test_reparer_refiltre_le_carnet(self) -> None:
         casse = ReparerTests._casser(ReparerTests(), _contrat_valide())
@@ -479,8 +488,54 @@ class CarnetGenerationTests(unittest.TestCase):
         repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
         repare["carnet"] = [self._qr(1, "pseudo-denys"), self._qr(2)]
         with patch("generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
-            resultat = generate._reparer(casse, fautes, oeuvres=self.OEUVRES)
+            resultat = generate._reparer(casse, fautes, permis=self.PERMIS)
         self.assertEqual([q["question"] for q in resultat["carnet"]], ["Question 2 ?"])
+
+
+class RacinesSourceesGenerationTests(unittest.TestCase):
+    PERMIS = {"chrysostome-Mt-L", "lewis-charite"}
+
+    @staticmethod
+    def _r(titre: str, **k) -> dict:
+        return {"titre": titre, "corps_html": "<p>x</p>", "attribution": k.pop("attribution", ""), **k}
+
+    def test_filtrer_racines(self) -> None:
+        contrat = {"racines": [
+            self._r("garde", source="chrysostome-Mt-L"),
+            self._r("hors liste", source="augustin-Ps-1"),
+            self._r("note", attribution="Note historique"),
+            self._r("biblique", attribution="Rm 8, 22"),
+            self._r("auteur sans source", attribution="Jean Calvin, Commentaires"),
+            "pas un objet",
+        ]}
+        generate._filtrer_racines(contrat, self.PERMIS)
+        self.assertEqual([r["titre"] for r in contrat["racines"]], ["garde", "note", "biblique"])
+
+    def test_passage_non_confirme_retire(self) -> None:
+        """Le permis se calcule après _filtrer_passages : un passage non confirmé
+        (donc oublié du corpus) ne peut plus porter une racine."""
+        candidates = [{"id": "chrysostome-Mt-L", "auteur": "chrysostome"}]
+        contrat = {"passages_tradition": [], "racines": [self._r("r", source="chrysostome-Mt-L")]}
+        with patch("generate.oublier_passage"):
+            generate._filtrer_passages(contrat, candidates)
+        generate._filtrer_racines(contrat, generate._permis(contrat, eclairages=[]))
+        self.assertEqual(contrat["racines"], [])
+
+    def test_ajouter_sources(self) -> None:
+        demande = {"consigne": "Produis le JSON."}
+        src = [{"id": "lewis-charite", "auteur": "C. S. Lewis", "titre": "Mere Christianity, III, 9",
+                "resume": "r", "regime": "sous_droits"}]
+        generate._ajouter_sources(demande, src)
+        self.assertEqual(demande["sources_citables"], src)
+        self.assertIn("source", demande["consigne"])
+        self.assertIn("200 caractères", demande["consigne"])
+        self.assertIn("Note historique", demande["consigne"])
+
+    def test_voix_ne_pousse_plus_calvin_sans_source(self) -> None:
+        self.assertNotIn("Calvin", generate.VOIX)
+
+    def test_citations_sourcees_est_deterministe(self) -> None:
+        self.assertIn("citations", generate.CHAMPS_DETERMINISTES)
 
 
 class PassagesTraditionTests(unittest.TestCase):
