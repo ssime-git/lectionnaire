@@ -38,3 +38,12 @@ class EclairagesTests(unittest.TestCase):
         self.assertIn('&lt;script&gt;test&lt;/script&gt;', render.rendre_html(d))
         d['eclairages'] = []
         self.assertNotIn('id="eclairages"', render.rendre_html(d))
+
+
+class LiensEclairagesTests(unittest.TestCase):
+    def test_url_et_verification(self):
+        import json, re
+        for e in json.loads(render.ECLAIRAGES.read_text(encoding='utf-8')):
+            with self.subTest(id=e['id']):
+                self.assertTrue(e['url'].startswith('https://'), e['url'])
+                self.assertRegex(str(e.get('verifie_le', '')), r'^\d{4}-\d{2}-\d{2}$')

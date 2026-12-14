@@ -409,14 +409,48 @@ MAX_PAR_JOUR = 4
 MAX_PAR_AUTEUR = 2
 
 
+def ids_de_titres(html: str) -> list[str]:
+    """Les ancres des intertitres d'une page Wikisource, dans l'ordre."""
+    return re.findall(r'<h\d[^>]*\bid="([^"]+)"', html)
+
+
+def _en_romain(n: int) -> str:
+    sortie = ""
+    for valeur, lettres in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"),
+                            (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= valeur:
+            sortie, n = sortie + lettres, n - valeur
+    return sortie
+
+
+def ancre_passage(u: dict, ids: list[str]) -> str | None:
+    """L'intertitre qui ouvre ce passage : le lien mène à la bonne homélie,
+    pas seulement à la page qui en regroupe dix."""
+    if u.get("auteur") == "augustin" or "numero" in u:
+        n = int(u["numero"])
+        motif = re.compile(rf"DISCOURS_SUR_LE_PSAUME_(?:{n}|{_en_romain(n)})(?:\[\d+\])?\.?$")
+        trouves = [i for i in ids if motif.search(i)]
+        return trouves[min(len(trouves), int(u.get("rang", 1))) - 1] if trouves else None
+    numero = str(u.get("homelie", ""))
+    numero = "(?:I|PREMIÈRE)" if numero == "I" else re.escape(numero)
+    motif = re.compile(rf"^HOMÉLIE_{numero}(?:\[\d+\])?\.?$")
+    return next((i for i in ids if motif.match(i)), None)
+
+
 def _lire(auteur: str, sigle: str, chapitre: int, cache: Path) -> list[dict]:
     """Les passages des pages utiles pour ce chapitre, texte compris."""
     a = AUTEURS[auteur]
     unites: list[dict] = []
     for page in a.pages_pour(sigle, chapitre):
         url = "https://fr.wikisource.org/wiki/" + page.replace(" ", "_")
-        u, _ = a.decouper(_texte_de_html(_html_de_la_page(page, cache)), sigle, url,
+        html = _html_de_la_page(page, cache)
+        u, _ = a.decouper(_texte_de_html(html), sigle, url,
                           nb_chapitres=a.nb_chapitres.get(sigle), precedentes=unites)
+        ids = ids_de_titres(html)
+        for x in u:
+            ancre = ancre_passage({**x, "auteur": auteur}, ids)
+            if ancre and "#" not in x["source_url"]:
+                x["source_url"] += "#" + ancre
         unites += u
     corrections = TEXTES / auteur / "corrections.json"
     if corrections.exists():

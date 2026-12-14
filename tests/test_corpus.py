@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import json
 import sys
 import tempfile
@@ -401,3 +402,45 @@ class PrioritePreparerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AncreWikisourceTests(unittest.TestCase):
+    """Une page Wikisource regroupe plusieurs homélies : le lien vise la bonne."""
+
+    IDS = ["headertemplate", "HOMÉLIE_XL", "ANALYSE.", "HOMÉLIE_XLI", "HOMÉLIE_L.", "HOMÉLIE_LI."]
+
+    def test_homelie_exacte(self) -> None:
+        self.assertEqual(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "L"}, self.IDS), "HOMÉLIE_L.")
+        self.assertEqual(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "XL"}, self.IDS), "HOMÉLIE_XL")
+
+    def test_appel_de_note_dans_l_ancre(self) -> None:
+        self.assertEqual(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "IX"},
+                                              ["HOMÉLIE_IX[8].", "HOMÉLIE_XIX."]), "HOMÉLIE_IX[8].")
+        self.assertEqual(corpus.ancre_passage({"auteur": "augustin", "numero": 94, "rang": 1},
+                                              ["DISCOURS_SUR_LE_PSAUME_94[191]."]), "DISCOURS_SUR_LE_PSAUME_94[191].")
+
+    def test_homelie_absente(self) -> None:
+        self.assertIsNone(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "IX"}, self.IDS))
+
+    def test_psaume_augustin_arabe_ou_romain(self) -> None:
+        ids = ["DISCOURS_SUR_LE_PSAUME_84", "SERMON_AU_PEUPLE.", "DISCOURS_SUR_LE_PSAUME_LXXXV."]
+        self.assertEqual(corpus.ancre_passage({"auteur": "augustin", "numero": 84, "rang": 1}, ids),
+                         "DISCOURS_SUR_LE_PSAUME_84")
+        self.assertEqual(corpus.ancre_passage({"auteur": "augustin", "numero": 85, "rang": 1}, ids),
+                         "DISCOURS_SUR_LE_PSAUME_LXXXV.")
+
+    def test_ids_de_titres(self) -> None:
+        html = '<h3 id="HOMÉLIE_L." class="x"><span id="HOM.C3.89LIE_L."></span> HOMÉLIE L.</h3><p id="321">'
+        self.assertEqual(corpus.ids_de_titres(html), ["HOMÉLIE_L."])
+
+    def test_lire_ancre_les_passages(self) -> None:
+        html = '<h3 id="HOMÉLIE_L.">HOMÉLIE L.</h3>'
+        unite = {"id": "chrysostome-Mt-L", "livre": "Mt", "homelie": "L", "debut": [14, 23],
+                 "fin": [14, 999], "source_url": "https://fr.wikisource.org/wiki/P"}
+        faux = dataclasses.replace(corpus.AUTEURS["chrysostome"], decouper=lambda *a, **k: ([unite], []),
+                                   choisir_pages=lambda *a: ["P"])
+        with patch("corpus._html_de_la_page", return_value=html), \
+                patch("corpus._texte_de_html", return_value=""), \
+                patch.dict(corpus.AUTEURS, {"chrysostome": faux}):
+            u, = corpus._lire("chrysostome", "Mt", 14, Path(tempfile.gettempdir()))
+        self.assertEqual(u["source_url"], "https://fr.wikisource.org/wiki/P#HOMÉLIE_L.")
