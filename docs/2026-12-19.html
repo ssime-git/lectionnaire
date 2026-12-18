@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avant de naître — samedi 19 décembre 2026</title>
+<meta name="description" content="Ce que Dieu a déjà décidé avant que nous puissions y répondre.">
+<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Direction « épurée » : beaucoup d'air, de fins filets, une seule couleur
+   d'accent (la couleur liturgique) ; la couleur vive vit dans les scènes.
+   On déclare les deux schémas : sans cela le « forced dark mode » du
+   navigateur invente son inversion. Ici le sombre est DESSINÉ, et chaud. */
+:root{
+  color-scheme:light dark;
+  --papier:var(--meteo-papier-clair,#FAF6EF);
+  --papier-creux:#F2EADD;
+  --ink:#2A221C;--ink-2:#55483D;
+  --muet:#76675A;            /* AA sur ivoire */
+  --filet:#E4D8C6;
+  --rubrique:#B4502F;        /* le crayon : cercles, petits repères */
+  --liturgie:#4C3A63;
+  --gravure-ink:#2B211B;--encre:#2B211B;
+  --c-ocre:#E9A23B;--c-rose:#E7837A;--c-terre:#C8553D;--c-bleu:#6E79B8;--c-jaune:#F2D16B;--c-lavande:#B9A3D6;--c-fond:#F6E3C6;
+  --ombre:0 24px 60px -24px rgba(70,40,20,.35);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ui:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    /* Brun cacao et terre cuite : une nuit chaude, jamais noire. */
+    --papier:var(--meteo-papier-sombre,#3B2E26);
+    --papier-creux:#47382E;
+    --ink:#F6ECDD;--ink-2:#DDCDB9;
+    --muet:#BCA892;
+    --filet:#5C4B3E;
+    --rubrique:#EBA07C;
+    /* La couleur liturgique DOIT monter en luminosité sur fond sombre. */
+    --liturgie:#9B84B8;
+    --gravure-ink:#F4EADB;--encre:#FBEFDC;
+    --c-ocre:#DE9A45;--c-rose:#D98173;--c-terre:#C9603F;--c-bleu:#7680BE;--c-jaune:#E6C468;--c-lavande:#A895C8;--c-fond:#4F3E31;
+    --ombre:0 24px 60px -24px rgba(15,8,4,.6);
+
+  }
+}
+:root[data-theme="dark"]{
+    /* Brun cacao et terre cuite : une nuit chaude, jamais noire. */
+    --papier:var(--meteo-papier-sombre,#3B2E26);
+    --papier-creux:#47382E;
+    --ink:#F6ECDD;--ink-2:#DDCDB9;
+    --muet:#BCA892;
+    --filet:#5C4B3E;
+    --rubrique:#EBA07C;
+    /* La couleur liturgique DOIT monter en luminosité sur fond sombre. */
+    --liturgie:#9B84B8;
+    --gravure-ink:#F4EADB;--encre:#FBEFDC;
+    --c-ocre:#DE9A45;--c-rose:#D98173;--c-terre:#C9603F;--c-bleu:#7680BE;--c-jaune:#E6C468;--c-lavande:#A895C8;--c-fond:#4F3E31;
+    --ombre:0 24px 60px -24px rgba(15,8,4,.6);
+
+}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+/* La météo nuance le papier et glisse la palette des scènes. */
+:root[data-meteo="soleil"]{--meteo-papier-clair:#FBF5EA;--meteo-papier-sombre:#3D2F25}
+:root[data-meteo="couvert"]{--meteo-papier-clair:#F6F1EA;--meteo-papier-sombre:#3A2F28;--c-ocre:#D3A266;--c-rose:#D79A90;--c-jaune:#E3CF95;--c-bleu:#8088B0;--c-lavande:#B8AABF}
+:root[data-meteo="pluie"]{--meteo-papier-clair:#F4EEE8;--meteo-papier-sombre:#3A2D28;--c-ocre:#C9935B;--c-rose:#C98A8C;--c-jaune:#DCC58F;--c-bleu:#5F6FAE;--c-lavande:#9C93C7}
+:root[data-meteo="neige"]{--meteo-papier-clair:#FCF9F4;--meteo-papier-sombre:#40342C;--c-ocre:#EDC184;--c-rose:#F0B3A8;--c-jaune:#F6E3A4;--c-bleu:#9CA7D6;--c-lavande:#D6C9E6}
+
+/* ---------- BASCULE DE THÈME ---------- */
+#basculer-theme{position:fixed;top:1rem;right:1rem;z-index:60;width:36px;height:36px;border:1px solid var(--filet);border-radius:50%;background:var(--papier);color:var(--ink);font-size:1rem;cursor:pointer;display:grid;place-items:center}
+#basculer-theme:hover{border-color:var(--liturgie);color:var(--liturgie)}
+#basculer-theme:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{background:var(--papier);color:var(--ink);font-family:'EB Garamond',serif;font-size:1.22rem;line-height:1.7;overflow-x:hidden;transition:background .6s,color .6s}
+svg{display:block}
+
+/* ---------- MINI-CARTE (position dans la page) ---------- */
+#carte{position:fixed;right:1rem;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+#carte a{width:6px;height:6px;border:1px solid var(--muet);border-radius:50%;transition:all .25s}
+#carte a.actif{background:var(--liturgie);border-color:var(--liturgie);transform:scale(1.5)}
+#carte a.lateral{border-radius:1px}
+#carte .fil{width:1px;height:9px;background:var(--filet)}
+@media(max-width:600px){#carte{display:none}}
+
+/* ---------- LA MESURE : une colonne de lecture, de l'air autour ---------- */
+.mesure{position:relative;max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.dedans{padding:0}
+
+/* repères : une étiquette à chasse fixe, numérotée */
+.rubrique{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muet);margin-bottom:1rem;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.rubrique .num{color:var(--liturgie)}
+.rubrique .axe{text-transform:none;letter-spacing:0;font-family:var(--ui);font-size:.75rem;color:var(--muet)}
+h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,5vw,3rem);line-height:1.08;letter-spacing:-.015em;margin-bottom:1.6rem}
+h3{font-family:'Fraunces',serif;font-weight:400}
+
+/* ---------- INCIPIT ---------- */
+.incipit{padding:4.5rem 0 1rem}
+.dateline{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muet);line-height:1.8}
+.dateline .couleur{color:var(--liturgie)}
+.dateline .couleur::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--liturgie);margin-right:.5em;vertical-align:.05em}
+.dateline .suite{display:block;font-family:'EB Garamond',serif;text-transform:none;letter-spacing:0;font-style:italic;font-size:1.02rem;margin-top:.6rem;color:var(--ink-2)}
+.badge{display:inline-block;margin-top:.8rem;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rubrique);border:1px solid currentColor;border-radius:3px;padding:.1rem .5rem}
+h1{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:300;font-size:clamp(3.2rem,11vw,6.6rem);line-height:.96;letter-spacing:-.03em;margin:1.2rem 0 .3rem}
+h1 .it{font-style:italic;color:var(--liturgie)}
+.chapeau{font-size:1.32rem;max-width:36ch;color:var(--ink-2);margin-top:1.2rem}
+.ambiance{font-family:var(--ui);font-size:.75rem;color:var(--muet);margin-top:1.2rem}
+.ambiance a{color:inherit}
+
+/* La scène d'ouverture : aplats colorés, bois gravé du jour par-dessus.
+   Elle se dévoile du haut vers le bas au chargement. */
+.scene-ouverture{position:relative;margin:2.6rem -1.25rem 0;border-radius:24px;overflow:hidden;aspect-ratio:340/150;background:var(--c-fond)}
+@media(min-width:90rem){.scene-ouverture{margin:2.8rem -6rem 0}}
+.scene-ouverture .fond-scene{position:absolute;inset:0;width:100%;height:100%}
+.gravure{position:absolute;inset:0}
+.gravure svg{display:block;width:100%;height:100%}
+.gravure svg .trait-encre,.gravure svg.trait-encre{stroke:var(--gravure-ink)}
+.gravure svg .trait-liturgie{stroke:var(--liturgie);stroke-width:2}
+.gravure svg .trait-rubrique{stroke:var(--rubrique)}
+.js .scene-ouverture{clip-path:inset(0 0 100% 0 round 24px);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1) .15s}
+.js .scene-ouverture.vu{clip-path:inset(0 0 0 0 round 24px)}
+
+/* ---------- SÉPARATION DES MOMENTS : de l'air, pas de cadres ---------- */
+section.bloc{padding:7rem 0 1rem;scroll-margin-top:2rem}
+
+/* ---------- ÉCRITURE ---------- */
+.ref{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin-bottom:.9rem}
+.ecriture{font-size:1.24rem;line-height:1.85}
+.ecriture p{margin:.45rem 0}
+.ecriture.psaume p{padding-left:1.2rem;text-indent:-1.2rem}
+.ecriture .init{font-family:'Fraunces',serif;font-weight:300;float:left;font-size:4.2rem;line-height:.74;padding:.06em .1em 0 0;color:var(--liturgie)}
+.s{font-family:var(--mono);color:var(--muet);font-size:.58em;vertical-align:.5em;margin:0 .3em 0 .1em}
+/* Mot entouré à la main. Sans JavaScript : un cercle fixe (masque) ; avec,
+   un trait qui se dessine quand le mot arrive à l'écran. */
+.mot{position:relative;display:inline;cursor:pointer;color:inherit;border:0;background:transparent;font:inherit;padding:0 .08em;margin:0 .06em;isolation:isolate}
+.mot::before{content:"";position:absolute;inset:-.14em -.28em;z-index:-1;background:var(--rubrique);pointer-events:none;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 48' preserveAspectRatio='none'%3E%3Cpath d='M143 20C139 5 100 3 67 5C29 6 3 15 5 28C7 43 47 45 84 42C119 39 151 34 145 20C141 9 115 4 93 5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.js .mot::before{display:none}
+.mot .cercle{position:absolute;left:-.3em;top:-.28em;width:calc(100% + .6em);height:calc(100% + .56em);overflow:visible;pointer-events:none;z-index:-1}
+.mot .cercle path{fill:none;stroke:var(--rubrique);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85;transition:stroke-dashoffset 1.1s cubic-bezier(.6,.1,.3,1),stroke .3s}
+.mot:hover .cercle path,.mot[aria-expanded="true"] .cercle path{stroke:var(--liturgie);stroke-width:2.2;opacity:1}
+.mot[aria-expanded="true"]{color:var(--liturgie)}
+.mot:focus-visible{outline:2px solid var(--liturgie);outline-offset:6px;border-radius:4px}
+/* La glose reste dans le document (lisible sans JS) ; avec JS elle s'ouvre
+   dans le compagnon, à droite. */
+.glose{display:block;margin:1.1rem 0 .5rem;padding:1rem 0 1rem 1.1rem;border-left:2px solid var(--rubrique);font-size:1.05rem;line-height:1.6;color:var(--ink-2)}
+.glose summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rubrique)}
+.glose[open] summary{margin-bottom:.5rem}
+.glose .gr{font-style:italic}
+.glose .aujourdhui{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--filet)}
+.js .feuillet .glose{display:none}
+.indice-mots{font-family:var(--ui);font-size:.8rem;color:var(--muet);margin-bottom:.5rem}
+.indice-mots span{color:var(--rubrique)}
+
+/* ---------- GÉNÉALOGIE : quand le texte est une liste, pas un récit ---------- */
+.chaine{list-style:none;margin:.4rem 0 0;padding:0;font-size:1.1rem;line-height:1.5}
+.chaine li{position:relative;padding:.18rem 0 .18rem 1.4rem}
+.chaine li::before{content:"";position:absolute;left:.35rem;top:0;bottom:0;width:1px;background:var(--filet)}
+.chaine li:first-child::before{top:50%}
+.chaine li:last-child::before{bottom:50%}
+.chaine li::after{content:"";position:absolute;left:.1rem;top:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--filet)}
+.chaine li.femme::after{background:var(--rubrique);width:7px;height:7px;left:.05rem;top:calc(50% - 3.5px)}
+.chaine li.femme{color:var(--rubrique)}
+.chaine li.femme em{font-style:italic}
+.chaine li.rupture::before{background:none;border-left:1px dashed var(--liturgie)}
+.chaine li.rupture::after{background:var(--liturgie);width:8px;height:8px;left:0;top:calc(50% - 4px)}
+.chaine li.rupture{font-family:'Fraunces',serif;font-size:1.18rem;padding-top:.6rem;padding-bottom:.2rem}
+.chaine .section{padding-left:0;margin:1.2rem 0 .4rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muet);font-size:.7rem}
+.chaine .section::before,.chaine .section::after{display:none}
+.compte{font-family:var(--mono);font-size:.7rem;color:var(--muet);margin-top:1rem}
+
+/* ---------- RAILS : ↓ on descend, → on explore ---------- */
+.rail-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.rail-nav{display:flex;align-items:center;gap:.5rem}
+.rail-nav button{width:36px;height:36px;border:1px solid var(--filet);background:none;border-radius:50%;cursor:pointer;color:var(--ink);font-size:.95rem;display:grid;place-items:center;transition:border-color .2s}
+.rail-nav button:hover{border-color:var(--ink)}
+.rail-nav button:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.rail{display:flex;gap:2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -1.25rem;padding:1.2rem 1.25rem 1.4rem;scroll-padding:0 1.25rem}
+.rail::-webkit-scrollbar{display:none}
+.feuillet{flex:0 0 min(100%,44rem);scroll-snap-align:start;min-width:0}
+.feuillet .ref-lat{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);border-top:1px solid var(--ink);padding-top:1rem;margin-bottom:1.2rem;flex-wrap:wrap;align-items:baseline}
+.feuillet .ref-lat b{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;text-transform:none;letter-spacing:0;color:var(--ink)}
+.rail-pied{display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin-top:.3rem}
+.points{display:flex;gap:.35rem}
+.points i{width:6px;height:6px;border-radius:50%;background:var(--filet);transition:background .3s}
+.points i.on{background:var(--liturgie)}
+
+/* Lecture continue : le contenu reste lisible sans JavaScript. */
+#r-textes,#r-racines{display:block;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+#r-textes>.feuillet{padding:0 0 3rem;min-width:0}
+#r-racines>.feuillet{padding:.7rem 0}
+#textes .rail-nav,#racines .rail-nav,#textes .points,#racines .points{display:none}
+/* Avec JavaScript, les lectures et les racines redeviennent des rails. */
+.js #r-textes,.js #r-racines{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:1.2rem 1.25rem 1rem}
+.js #r-textes>.feuillet{flex-basis:min(90%,42rem)}
+.js #r-racines>.feuillet{flex-basis:min(85%,24rem)}
+.js #textes .rail-nav,.js #racines .rail-nav,.js #textes .points,.js #racines .points{display:flex}
+#lecture-0,#r-textes>.feuillet{scroll-margin-top:4rem}
+
+/* ---------- PAUSE : la scène s'ouvre en défilant, la question s'allume ---------- */
+.pause{padding:7rem 0 1rem}
+.pause .cadre{border-radius:24px;overflow:hidden;aspect-ratio:10/3;background:var(--c-fond)}
+.pause .cadre svg{width:100%;height:100%}
+@media(min-width:90rem){.pause .cadre{margin:0 -6rem}}
+.js .pause .cadre{clip-path:inset(var(--i,12%) var(--i,12%) round 24px);will-change:clip-path}
+.pause q,.question p{display:block;quotes:none;font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:clamp(1.6rem,4.4vw,2.4rem);line-height:1.25;text-align:center;max-width:32rem;margin:2.6rem auto 0}
+.allume span{transition:opacity .5s}
+.js .allume span{opacity:.15}
+.js .allume span.on{opacity:1}
+.souffle{display:flex;justify-content:center;margin-top:1.6rem}
+.anneau{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--ui);font-size:.8rem;border:1px solid var(--filet);background:none;color:var(--ink);border-radius:99px;padding:.3rem .95rem .3rem .35rem;cursor:pointer}
+.anneau svg{width:26px;height:26px;transform:rotate(-90deg)}
+.anneau .piste{stroke:var(--filet)}.anneau .prog{stroke:var(--liturgie);stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset 30s linear}
+.anneau.encours .prog{stroke-dashoffset:0}
+.pause .suite{text-align:center;color:var(--muet);font-style:italic;margin-top:1rem}
+.js .pause .suite{opacity:0;transition:opacity .8s}
+.js .pause .suite.vue{opacity:1}
+
+/* ---------- CONTEXTE : deux colonnes, filets, pas de cartes ---------- */
+.ctx{display:grid;gap:2.4rem;grid-template-columns:1fr}
+@media(min-width:620px){.ctx{grid-template-columns:1fr 1fr}}
+.ctx>div{padding-top:1rem;border-top:1px solid var(--filet)}
+.ctx h3{font-size:1.2rem;margin-bottom:.5rem}
+.ctx p{font-size:1.06rem;color:var(--ink-2)}
+
+/* ---------- ÉCLAIRAGES : une voix d'aujourd'hui, un classique en écho ---------- */
+.eclairage{border-top:1px solid var(--ink);padding-top:1.3rem;margin-bottom:3rem}
+.eclairage .auteur{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet)}
+.eclairage .auteur b{color:var(--ink);font-weight:500}
+.eclairage h3{font-weight:300;font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.25;margin:1rem 0}
+.eclairage p{color:var(--ink-2);font-size:1.08rem}
+.eclairage p+p{margin-top:.8rem}
+.eclairage .lien-texte strong{color:var(--ink);font-weight:500}
+.eclairage .echo{margin-top:1.2rem;padding:1rem 0 0 1rem;border-left:2px solid var(--liturgie)}
+.eclairage .echo .rubrique{margin-bottom:.3rem;font-size:.7rem;color:var(--liturgie)}
+.eclairage .echo + p{margin-top:1.2rem}
+.eclairage .decouvrir{font-style:italic}
+.eclairage .limite,.eclairage .source{font-family:var(--ui);font-size:.78rem;color:var(--muet);line-height:1.5}
+.eclairage a{color:inherit;text-underline-offset:.2em}
+.eclairage a:focus-visible{outline:2px solid var(--liturgie);outline-offset:3px}
+
+/* ---------- ANALOGIE : le pont, le texte s'éclaire en défilant ---------- */
+.analogie p:not(.rubrique){font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.4rem,3.4vw,1.95rem);line-height:1.42;margin-bottom:1rem}
+.analogie em{font-style:italic}
+.js .analogie p:not(.rubrique) span{color:var(--filet);transition:color .4s}
+.js .analogie p:not(.rubrique) span.on{color:var(--ink)}
+
+/* ---------- INVITATION : le geste ---------- */
+.invitation p{color:var(--ink-2)}
+.invitation .geste{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:clamp(1.4rem,4vw,1.7rem);line-height:1.35;color:var(--ink);border-left:2px solid var(--liturgie);padding-left:1.2rem;margin:1.4rem 0}
+.invitation small{font-family:var(--ui);font-size:.8rem;color:var(--muet);display:block}
+
+/* ---------- QUESTION : la scène, puis le silence ---------- */
+.question{padding:7rem 0 2rem}
+.question .cadre{border-radius:24px;overflow:hidden;aspect-ratio:10/3;background:var(--c-fond)}
+.question .cadre svg{width:100%;height:100%}
+@media(min-width:90rem){.question .cadre{margin:0 -6rem}}
+.js .question .cadre{clip-path:inset(var(--i,12%) var(--i,12%) round 24px)}
+
+/* ---------- RACINES ---------- */
+.racine{padding-top:1rem;border-top:1px solid var(--filet)}
+.racine h3{font-size:1.2rem;margin-bottom:.5rem}
+.racine p{font-size:1.04rem;color:var(--ink-2)}
+.racine .attrib{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muet);margin-top:.7rem}
+
+footer{border-top:1px solid var(--filet);margin-top:5rem;padding:2rem 0 7rem;font-family:var(--ui);color:var(--muet);font-size:.78rem;line-height:1.8}
+footer a{color:var(--ink-2)}
+
+/* ---------- RÉVÉLATION AU DÉFILEMENT (avec JS seulement) ---------- */
+.js .reveler:not(.vu){opacity:0;transform:translateY(24px)}
+.reveler{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- PORTES & BARRE : les entrées de lecture ---------- */
+.portes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--filet);margin:2.6rem 0 0}
+@media(min-width:620px){.portes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.portes a{min-width:0;padding:1.1rem 1rem 1.1rem 0;border-bottom:1px solid var(--filet);color:var(--ink);text-decoration:none;transition:color .25s}
+.portes .n{display:block;font-family:'Fraunces',serif;font-weight:300;font-size:1.45rem;line-height:1.1}
+.portes .d{display:block;font-family:var(--ui);font-size:.75rem;color:var(--muet);margin-top:.3rem;line-height:1.35}
+.portes a:hover .n,.portes .on .n{color:var(--liturgie)}
+.portes .ouvert-voir .n,.portes .ouvert-demander .n{color:var(--liturgie)}
+.portes a:focus-visible,.barre-portes a:focus-visible,.barre-portes button:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.barre-portes{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:2px;background:color-mix(in srgb,var(--papier) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--filet);border-radius:999px;padding:4px;box-shadow:0 10px 30px -14px rgba(40,25,15,.35);font-family:var(--ui);transition:left .35s ease}
+.barre-portes a,.barre-portes button{font:inherit;font-size:.82rem;background:none;border:0;padding:.45rem .95rem;border-radius:999px;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+@media(max-width:420px){.barre-portes a,.barre-portes button{padding:.4rem .6rem}}
+.barre-portes .on,.barre-portes .ouvert-voir,.barre-portes .ouvert-demander,.barre-portes .ouvert-mot{background:var(--papier-creux)}
+.barre-portes .ask{color:var(--liturgie);font-weight:500}
+.barre-portes .avance{width:46px;height:3px;border-radius:3px;background:var(--filet);margin:0 .55rem 0 .35rem;overflow:hidden}
+.barre-portes .avance i{display:block;height:100%;width:0;background:var(--liturgie)}
+footer .mention-ia{display:block;margin-top:.6rem;color:var(--rubrique)}
+
+/* ---------- COMPAGNON : mot, vidéo, question ---------- */
+.compagnon{display:flex;flex-direction:column;position:fixed;z-index:75;background:var(--papier);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .6s}
+.compagnon .entete{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1.2rem}
+.compagnon .entete .rubrique{margin:0}
+.compagnon .replier,.fil .replier{background:none;border:1px solid var(--filet);border-radius:50%;width:32px;height:32px;color:var(--muet);cursor:pointer;font-size:1rem;flex:none}
+.compagnon .replier:hover,.fil .replier:hover{color:var(--ink);border-color:var(--ink)}
+/* le mot : l'original apparaît lettre à lettre, puis la glose, puis aujourd'hui */
+.vitre-mot .g-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.vitre-mot .g-orig{font-family:'Fraunces',serif;font-weight:300;font-size:2.4rem;line-height:1.05;display:inline-flex;flex-wrap:wrap}
+.vitre-mot .g-orig span{display:inline-block;transition:opacity .35s,transform .55s cubic-bezier(.2,1.3,.4,1)}
+.vitre-mot:not(.vivant) .g-orig span{opacity:0;transform:translateY(14px)}
+.vitre-mot .g-fr{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muet);text-align:right}
+.vitre-mot .g-fr b{display:block;font-family:'EB Garamond',serif;font-weight:400;font-size:1.15rem;text-transform:none;letter-spacing:0;color:var(--liturgie)}
+.vitre-mot .g-meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin:.8rem 0 1.2rem}
+.vitre-mot .g-prose{font-size:1.08rem;line-height:1.65;transition:opacity .6s .15s}
+.vitre-mot .g-prose .gr{font-style:italic}
+.vitre-mot .aujourdhui{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--filet);transition:opacity .6s .4s,transform .6s .4s}
+.vitre-mot .aujourdhui::before{content:"Et pour nous, aujourd'hui";display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--liturgie);margin-bottom:.4rem}
+.vitre-mot:not(.vivant) .g-prose,.vitre-mot:not(.vivant) .aujourdhui{opacity:0;transform:translateY(8px)}
+.vitre-mot .tous{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--filet)}
+.vitre-mot .tous p{width:100%;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet)}
+.vitre-mot .tous button{font:inherit;font-size:.98rem;border:1px solid var(--filet);background:none;color:var(--ink);border-radius:99px;padding:.1rem .7rem;cursor:pointer}
+.vitre-mot .tous button:hover,.vitre-mot .tous button.on{border-color:var(--rubrique)}
+.video{position:relative;aspect-ratio:16/9;background:var(--papier-creux);border-radius:14px;overflow:hidden;cursor:pointer}
+.video img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85);transition:transform .5s}
+.video:hover img,.video:focus-visible img{transform:scale(1.03)}
+.video .facade-titre{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;font-family:'Fraunces',serif;font-size:1.3rem}
+.video .lire{position:absolute;left:.8rem;bottom:.8rem;display:flex;align-items:center;gap:.5rem;background:var(--papier);color:var(--ink);padding:.3rem .8rem .3rem .35rem;border-radius:999px;font-family:var(--ui);font-size:.75rem}
+.video .lire::before{content:"▶";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--liturgie);color:#fff;font-size:.55rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video:focus-visible{outline:2px solid var(--liturgie);outline-offset:3px}
+.compteur{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin-top:.9rem}
+.vtitre{font-family:'Fraunces',serif;font-weight:400;font-size:1.25rem;margin-top:.3rem}
+.raison{font-size:1.02rem;color:var(--ink-2);margin-top:.3rem}
+.credit{font-family:var(--ui);font-size:.72rem;color:var(--muet);margin-top:.5rem}
+.credit a{color:var(--muet)}
+.pellicule{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem 0 .5rem;margin-top:1.2rem;border-top:1px solid var(--filet);scrollbar-width:thin}
+.pellicule .groupe{flex:0 0 auto;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);text-align:center}
+.pellicule button{flex:0 0 120px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit;opacity:.7;transition:opacity .2s}
+.pellicule button img,.pellicule .sans-image{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px;background:var(--papier-creux);outline:2px solid transparent;outline-offset:2px}
+.pellicule button span:last-child{display:block;font-family:var(--ui);font-size:.72rem;line-height:1.3;padding:.35rem .1rem 0}
+.pellicule button:hover,.pellicule button.on{opacity:1}
+.pellicule button.on img{outline-color:var(--liturgie)}
+
+/* ---------- LE FIL DU JOUR : volet gauche, se repérer ---------- */
+.fil{position:fixed;z-index:76;top:0;bottom:0;left:0;width:var(--fil,270px);display:flex;flex-direction:column;background:var(--papier);border-right:1px solid var(--filet);font-family:var(--ui);font-size:.82rem;transform:translateX(-105%);transition:transform .35s ease,background .6s}
+.fil.ouvert{transform:none}
+.fil .corps{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 1.4rem 2rem}
+.fil-tete{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem}
+.fil-tete .rubrique{margin:0}
+.fil h3{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--muet);margin:1.6rem 0 .5rem}
+.fil p{margin:0}
+.fil-jour .date{font-family:'Fraunces',serif;font-size:1.1rem;line-height:1.3}
+.fil-jour .temps{color:var(--muet);margin-top:.25rem}
+.fil-jour .pastille{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--liturgie);margin-right:.45rem}
+.fil-jour .suite{font-family:'EB Garamond',serif;font-style:italic;font-size:1rem;color:var(--ink-2);margin-top:.5rem;line-height:1.4}
+.fil-voisins{display:flex;justify-content:space-between;gap:.5rem;margin-top:.8rem!important}
+.fil a{color:var(--muet);text-decoration:none;transition:color .2s}
+.fil a:hover{color:var(--ink)}
+.fil ol{list-style:none;margin:0;padding:0}
+.fil ol button,.fil ol a{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-left:1px solid var(--filet);padding:.32rem .8rem;color:var(--muet);cursor:pointer;transition:color .2s,border-color .2s}
+.fil ol small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+.fil ol .on{color:var(--ink);border-left:1px solid var(--liturgie)}
+.fil-sources .groupe{border-left:1px solid var(--filet);padding:.1rem 0 .1rem .8rem;margin-bottom:.8rem;color:var(--muet);line-height:1.45;transition:border-color .2s}
+.fil-sources .groupe.on{border-left-color:var(--liturgie)}
+.fil-sources .groupe.on .nom{color:var(--ink)}
+.fil-sources .nom{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
+.fil-sources a{text-decoration:underline;text-decoration-color:var(--filet);text-underline-offset:2px}
+.fil-sources small{display:block;font-size:.7rem}
+.fil-note{font-size:.74rem;color:var(--muet);margin-top:1rem!important;line-height:1.4}
+.fil-liens{font-size:.78rem;margin-top:.8rem!important}
+.fil-ia{font-size:.74rem;color:var(--rubrique);margin-top:1rem!important}
+#ouvrir-fil{position:fixed;top:1rem;left:1rem;z-index:60;height:36px;padding:0 .9rem;border:1px solid var(--filet);border-radius:999px;background:var(--papier);color:var(--ink);font-family:var(--ui);font-size:.78rem;cursor:pointer}
+#ouvrir-fil:hover{border-color:var(--ink)}
+.fil .poignee{right:0;top:0;bottom:0;width:14px;cursor:col-resize}
+.fil .poignee span{width:3px;height:48px}
+@media(min-width:1280px){
+  body{transition:padding .35s ease,background .6s,color .6s}
+  body.fil-ouvert{padding-left:var(--fil,270px);--gauche:var(--fil,270px)}
+  body.fil-ouvert #carte{display:none}
+  /* Le fil porte déjà références, sources et mention IA. */
+  body.fil-ouvert footer{display:none}
+}
+@media(max-width:1279px){
+  .fil{z-index:95;width:min(86vw,320px);box-shadow:20px 0 40px rgba(0,0,0,.14)}
+  .fil .corps{padding-bottom:5rem}
+  .fil .poignee{display:none}
+}
+
+/* Poignée : on tire le bord du compagnon pour l'agrandir. Largeur (--panneau)
+   sur écran large, hauteur (--volet) sur mobile. */
+.compagnon .corps{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.poignee{position:absolute;z-index:2;display:grid;place-items:center;touch-action:none}
+.poignee span{display:block;background:var(--filet);border-radius:999px;transition:background .2s}
+.poignee:hover span,.poignee:focus-visible span,.poignee.tire span{background:var(--liturgie)}
+.poignee:focus-visible{outline:none}
+body.redim,body.redim *{user-select:none;-webkit-user-select:none}
+body.redim .video iframe{pointer-events:none}
+body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.redim #basculer-theme,body.redim #carte{transition:none}
+@media(min-width:1100px){
+  body{transition:padding .35s ease,background .6s,color .6s}
+  .compagnon{top:0;right:0;bottom:0;width:var(--panneau,460px);padding:4rem 1.8rem 1.6rem;border-left:1px solid var(--filet);transform:translateX(105%)}
+  .compagnon .poignee{left:0;top:0;bottom:0;width:14px;cursor:col-resize}
+  .compagnon .poignee span{width:3px;height:48px}
+  body.redim{cursor:col-resize}
+  body.panneau{padding-right:var(--panneau,460px)}
+  #basculer-theme,#carte{transition:right .35s ease}
+  body.panneau #basculer-theme,body.panneau #carte{right:calc(var(--panneau,460px) + 1rem)}
+  body.panneau{--droite:var(--panneau,460px)}
+  .barre-portes{left:calc(var(--gauche,0px) + (100vw - var(--gauche,0px) - var(--droite,0px))/2)}
+}
+@media(max-width:1099px){
+  .compagnon{left:0;right:0;bottom:0;height:var(--volet,78vh);max-height:calc(100vh - 2.5rem);padding:1.9rem 1.2rem 5rem;border-top:1px solid var(--filet);border-radius:20px 20px 0 0;box-shadow:0 -20px 40px rgba(40,25,15,.18);transform:translateY(105%)}
+  .compagnon .poignee{left:0;right:0;top:0;height:1.7rem;cursor:row-resize}
+  .compagnon .poignee span{width:44px;height:5px}
+  body.redim{cursor:row-resize}
+}
+.compagnon.ouvert{transform:none}
+.compagnon .onglets{display:flex;gap:2px;padding:3px;background:var(--papier-creux);border-radius:10px;font-family:var(--ui)}
+.compagnon .onglets button{font:inherit;font-size:.78rem;background:none;border:0;padding:.3rem .8rem;border-radius:8px;cursor:pointer;color:var(--muet);transition:background .25s,color .25s}
+.compagnon .onglets button.on{background:var(--papier);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.carnet .avert{font-family:var(--ui);font-size:.76rem;line-height:1.45;color:var(--rubrique);border:1px solid currentColor;padding:.5rem .7rem;margin:0 0 1rem;border-radius:10px}
+.carnet .qr{border-top:1px solid var(--filet)}
+.carnet .q-btn{display:block;width:100%;text-align:left;font:inherit;font-size:1.05rem;background:none;border:0;color:var(--ink);padding:.8rem 1.6rem .8rem 0;cursor:pointer;position:relative}
+.carnet .q-btn::after{content:"+";position:absolute;right:.2rem;top:.75rem;font-family:var(--ui);color:var(--rubrique)}
+.carnet .q-btn[aria-expanded=true]::after{content:"−"}
+.carnet .q-btn:hover{color:var(--liturgie)}
+.carnet .q-btn:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.carnet .r{font-size:1.02rem;color:var(--ink-2);border-left:2px solid var(--liturgie);padding:0 0 .9rem .9rem;margin-bottom:.4rem}
+.carnet .r p{margin-bottom:.5rem}
+.carnet .sources{display:grid;gap:.3rem;margin-top:.6rem}
+.carnet .sources p{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muet);margin:0}
+.carnet .sources div{display:flex;flex-wrap:wrap;gap:.3rem}
+.carnet .sources span{font-family:var(--ui);font-size:.7rem;color:var(--muet);border:1px solid var(--filet);padding:.05rem .5rem;border-radius:99px}
+.carnet .sources .trad span{border-color:var(--rubrique);color:var(--rubrique)}
+.carnet .sources .trad a{color:inherit;text-decoration:none}
+.carnet .sources .trad a:hover{text-decoration:underline}
+.carnet .ia{font-family:var(--ui);font-size:.72rem;color:var(--muet);margin-top:.5rem}
+.carnet-libre{border-top:1px solid var(--filet);padding-top:1rem;margin-top:.4rem}
+.carnet-libre .libre-titre{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--liturgie);margin-bottom:.5rem}
+.carnet-libre .libre-saisie{display:flex;gap:.5rem}
+.carnet-libre input{flex:1;font-family:var(--ui);font-size:.9rem;background:var(--papier-creux);border:1px solid var(--filet);border-radius:12px;color:var(--ink);padding:.55rem .8rem}
+.carnet-libre input:focus{outline:none;border-color:var(--liturgie)}
+.carnet-libre button{font-family:var(--ui);font-size:.82rem;background:var(--liturgie);border:0;border-radius:12px;color:#fff;padding:.2rem .9rem;cursor:pointer}
+.carnet-libre button:disabled{opacity:.5;cursor:wait}
+.carnet-libre .libre-turnstile{margin-top:.7rem}
+.carnet-libre .libre-etat{font-family:var(--ui);font-size:.78rem;color:var(--muet);margin-top:.5rem}
+.carnet-libre .libre-reponse{margin-top:.7rem}
+.carnet .libre-ferme{font-style:italic;color:var(--muet);border-top:1px solid var(--filet);padding-top:.9rem;margin-top:.4rem}
+
+/* ---------- MÉTÉO DANS LES SCÈNES ---------- */
+.m{opacity:0;transition:opacity .9s}
+:root[data-meteo="soleil"] .m-soleil,:root[data-meteo="couvert"] .m-nuage,:root[data-meteo="pluie"] .m-nuage,:root[data-meteo="pluie"] .m-pluie,:root[data-meteo="neige"] .m-neige{opacity:1}
+.spirale{transform-box:fill-box;transform-origin:center;animation:tourne 50s linear infinite}
+.goutte{animation:pluie 1.3s linear infinite}
+.flocon{animation:neige 9s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes pluie{from{transform:translate(0,-8%)}to{transform:translate(-3%,110%)}}
+@keyframes neige{from{transform:translate(0,-4%)}to{transform:translate(2.5%,110%)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none!important;transition:none!important}
+  .js .reveler:not(.vu){opacity:1;transform:none}
+  .js .scene-ouverture,.js .pause .cadre,.js .question .cadre{clip-path:none}
+  .js .allume span,.js .analogie p span{opacity:1;color:inherit}
+}
+@media print{
+  .js .reveler:not(.vu){opacity:1;transform:none}
+  .js .scene-ouverture,.js .pause .cadre,.js .question .cadre{clip-path:none}
+  .js .allume span,.js .analogie p span{opacity:1;color:inherit}
+  .js .feuillet .glose{display:block}
+  .barre-portes,.compagnon,.fil,#ouvrir-fil,#basculer-theme,#carte{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="pastel" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="3" result="onde"/><feDisplacementMap in="SourceGraphic" in2="onde" scale="10" xChannelSelector="R" yChannelSelector="G" result="forme"/><feTurbulence type="fractalNoise" baseFrequency=".9 .22" numOctaves="2" seed="8" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.85" result="masque"/><feComposite in="forme" in2="masque" operator="in"/></filter><filter id="encre" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+
+<button id="basculer-theme" aria-label="Basculer entre thème clair et sombre"></button>
+
+<nav id="carte" aria-label="Position dans la page">
+  <a href="#haut" title="L'image"></a><span class="fil"></span>
+  <a href="#textes" class="lateral" title="Les textes"></a><span class="fil"></span>
+  <a href="#contexte" title="Le contexte"></a><span class="fil"></span>
+<a href="#eclairages" title="Éclairages contemporains"></a><span class="fil"></span>  <a href="#analogie" title="L'analogie"></a><span class="fil"></span>
+  <a href="#invitation" title="Le geste"></a><span class="fil"></span>
+  <a href="#question" title="La question"></a><span class="fil"></span>
+  <a href="#racines" class="lateral" title="Les racines"></a>
+</nav>
+
+<!-- LE FIL DU JOUR : volet gauche pour se repérer. Repliable, redimensionnable. -->
+<button id="ouvrir-fil" aria-controls="fil" aria-expanded="false" hidden>☰ Le fil</button>
+<aside class="fil" id="fil" aria-label="Le fil du jour">
+  <div class="poignee" role="separator" tabindex="0" aria-controls="fil" aria-label="Élargir ou réduire le fil du jour (glisser, flèches ; double-clic pour la taille d'origine)" title="Glisser pour élargir"><span></span></div>
+  <div class="fil-tete"><p class="rubrique">Le fil du jour</p><button class="replier" aria-label="Replier le fil du jour">←</button></div>
+  <div class="corps">
+    <div class="fil-jour">
+      <p class="date">samedi 19 décembre 2026</p>
+      <p class="temps"><span class="pastille"></span>None</p>
+      <p class="fil-voisins"><a id="fil-veille" hidden>← la veille</a><a href="./">archive</a><a id="fil-lendemain" hidden>le lendemain →</a></p>
+    </div>
+    <h3>Les lectures</h3>
+    <ol class="fil-lectures">
+<li><button data-lecture="0" class="on"><small>Première lecture</small>Jg 13, 2-7.24-25a</button></li>
+<li><button data-lecture="1"><small>Psaume</small>Ps 70 (71), 1-2, 3, 5a.6, 16.17</button></li>
+<li><button data-lecture="2"><small>Évangile</small>Lc 1, 5-25</button></li>
+    </ol>
+    <h3>La page</h3>
+    <ol class="fil-plan">
+      <li><a href="#textes" data-plan>Le texte</a></li>
+      <li><a href="#contexte" data-plan>Le sol</a></li>
+<li><a href="#eclairages" data-plan>Éclairages contemporains</a></li>      <li><a href="#analogie" data-plan>Le pont</a></li>
+      <li><a href="#invitation" data-plan>Le geste</a></li>
+      <li><a href="#question" data-plan>La question</a></li>
+      <li><a href="#racines" data-plan>Les racines</a></li>
+    </ol>
+    <h3>Les sources</h3>
+    <div class="fil-sources">
+      <div class="groupe" data-pour="textes"><p class="nom">Textes</p>
+<p>Segond 1910, domaine public</p>        <p><a href="https://www.aelf.org/2026-12-19/romain/messe" target="_blank" rel="noopener">Lectionnaire romain (AELF)</a></p>
+      </div>
+<div class="groupe" data-pour="racines contexte"><p class="nom">Les anciens</p>
+<p>Augustin d'Hippone, Discours sur le psaume 70</p><p>Nombres 6, 1-21 (note historique)</p><p>note historique — numérotation du Psautier</p><p><a href="https://fr.wikisource.org/wiki/Discours_sur_les_psaumes_(Augustin)/Psaumes_LXI_à_LXX" target="_blank" rel="noopener">Augustin d’Hippone, Discours sur le psaume 70</a> <small>éd. Raulx (1864), Wikisource, CC BY-SA</small></p>      </div><div class="groupe" data-pour="voir"><p class="nom">Vidéos</p><p><a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a></p></div>      <p class="fil-note">Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
+<div class="groupe" data-pour="eclairages"><p class="nom">En dialogue</p>
+<p>Timothy Keller, Entretien avec Matt Smethurst sur Hidden Christmas · « Tim Keller Wants You to Stop Underestimating Christmas », The Gospel Coalition, 5 décembre 2016</p><p>Joseph Ratzinger / Benoît XVI, Angélus de la solennité de la Nativité de saint Jean-Baptiste · Angélus du 24 juin 2012</p>      </div>      <p class="fil-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</p>
+      <p class="fil-liens"><a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a></p>
+    </div>
+  </div>
+</aside>
+
+<div class="mesure">
+<div class="dedans">
+
+  <!-- ① INCIPIT -->
+  <header class="incipit" id="haut">
+    <p class="dateline">samedi 19 décembre 2026 · None · <span class="couleur">violet · Férie de l'Avent</span>
+</p>
+    <h1>Avant <span class="it">de naître</span></h1>
+    <p class="chapeau">Ce que Dieu a déjà décidé avant que nous puissions y répondre.</p>
+    <p class="ambiance" id="ambiance" aria-live="polite">Une lumière douce pour lire.</p>
+    <figure class="scene-ouverture" aria-label="Un prêtre immobile devant un autel d'où s'élève un mince filet de fumée ; à sa droite une silhouette ailée qui ne projette pas d'ombre ; au fond, par la porte entrouverte, la foule masse ses silhouettes penchées, attendant une parole qui ne vient pas."><svg class="fond-scene" viewBox="0 0 340 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="150" fill="var(--c-fond)"/><g filter="url(#pastel)"><path d="M0 0H110L96 150H0Z" fill="var(--c-ocre)" opacity=".5"/><path d="M110 0H240L261 150H96Z" fill="var(--c-lavande)" opacity=".5"/><path d="M240 0H340V150H261Z" fill="var(--c-rose)" opacity=".5"/><circle cx="63" cy="58" r="23" fill="var(--c-jaune)" opacity=".55"/></g><g class="m m-soleil" filter="url(#encre)"><g class="spirale"><path d="M299 30 m-14 0 a14 14 0 1 1 27 0 a30 30 0 1 1 -60 0 a49 49 0 1 1 98 0 a71 71 0 1 1 -141 0" fill="none" stroke="var(--c-terre)" stroke-width="2.0" stroke-linecap="round"/></g></g><g class="m m-nuage" fill="var(--c-fond)" filter="url(#pastel)" opacity=".9"><ellipse cx="41" cy="21" rx="61" ry="17"/><ellipse cx="68" cy="15" rx="41" ry="11"/><ellipse cx="231" cy="24" rx="75" ry="21"/><ellipse cx="258" cy="16" rx="44" ry="12"/></g><g class="m m-pluie" stroke="var(--c-bleu)" stroke-width="2.0" stroke-linecap="round"><path class="goutte" style="animation-delay:-0.48s" d="M203 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.88s" d="M233 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.42s" d="M314 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.30s" d="M229 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.15s" d="M111 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.41s" d="M352 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.03s" d="M92 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.91s" d="M233 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.03s" d="M268 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.18s" d="M79 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.31s" d="M67 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.93s" d="M282 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.92s" d="M115 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.18s" d="M132 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.79s" d="M337 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.11s" d="M48 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.81s" d="M0 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.40s" d="M65 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.34s" d="M311 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.40s" d="M250 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.35s" d="M274 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.31s" d="M220 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.11s" d="M86 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.18s" d="M343 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-1.19s" d="M88 0 l-6.8 18.7"/><path class="goutte" style="animation-delay:-0.53s" d="M155 0 l-6.8 18.7"/></g><g class="m m-neige" fill="#fff"><circle class="flocon" style="animation-delay:-6.03s" cx="292" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-3.12s" cx="284" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-7.99s" cx="67" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-5.46s" cx="35" cy="0" r="3.2"/><circle class="flocon" style="animation-delay:-7.48s" cx="253" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-0.64s" cx="263" cy="0" r="3.2"/><circle class="flocon" style="animation-delay:-1.65s" cx="98" cy="0" r="1.8"/><circle class="flocon" style="animation-delay:-0.95s" cx="83" cy="0" r="2.0"/><circle class="flocon" style="animation-delay:-4.99s" cx="205" cy="0" r="2.0"/><circle class="flocon" style="animation-delay:-7.85s" cx="135" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-8.97s" cx="170" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-5.60s" cx="16" cy="0" r="2.0"/><circle class="flocon" style="animation-delay:-0.87s" cx="252" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-0.64s" cx="96" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-2.20s" cx="49" cy="0" r="2.7"/><circle class="flocon" style="animation-delay:-6.36s" cx="41" cy="0" r="1.5"/><circle class="flocon" style="animation-delay:-6.58s" cx="229" cy="0" r="2.7"/><circle class="flocon" style="animation-delay:-0.62s" cx="122" cy="0" r="2.3"/><circle class="flocon" style="animation-delay:-8.75s" cx="136" cy="0" r="2.7"/><circle class="flocon" style="animation-delay:-1.05s" cx="282" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-0.14s" cx="150" cy="0" r="2.0"/><circle class="flocon" style="animation-delay:-8.19s" cx="165" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-3.64s" cx="36" cy="0" r="3.3"/><circle class="flocon" style="animation-delay:-7.85s" cx="291" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-1.83s" cx="150" cy="0" r="1.8"/><circle class="flocon" style="animation-delay:-2.32s" cx="5" cy="0" r="3.3"/><circle class="flocon" style="animation-delay:-6.28s" cx="256" cy="0" r="2.0"/><circle class="flocon" style="animation-delay:-8.03s" cx="175" cy="0" r="1.4"/><circle class="flocon" style="animation-delay:-3.52s" cx="144" cy="0" r="2.4"/><circle class="flocon" style="animation-delay:-7.79s" cx="130" cy="0" r="2.8"/></g></svg><div class="gravure"><svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><g class="trait-encre"><path d="M6 120 h328"/><path d="M72 50 q6 -8 12 0 q-6 8 -12 0"/><path d="M72 58 l-8 62 h28 l-8 -62 z"/><path d="M74 82 h8"/><path d="M150 120 v-18 h28 v18"/><path d="M310 35 h-30 v85"/><path d="M280 35 l18 8 v72 l-18 5"/><path d="M288 120 q2 -16 9 -16 q7 0 9 16"/><path d="M300 120 q2 -18 10 -18 q8 0 10 18"/><path d="M314 120 q2 -15 8 -15 q6 0 8 15"/></g><g class="trait-rubrique"><path d="M206 46 q6 -8 12 0 q-6 8 -12 0"/><path d="M206 54 l-6 54 h26 l-6 -54 z"/><path d="M206 58 q-16 -6 -20 10 q9 -1 16 -6"/><path d="M218 58 q16 -6 20 10 q-9 -1 -16 -6"/></g><g class="trait-liturgie"><path d="M164 102 q-7 -12 1 -22 q7 -9 -1 -20 q-6 -10 2 -17"/></g></svg></div></figure>
+    <nav class="portes" aria-label="Entrées de lecture">
+      <a href="#textes" data-porte="lire"><span class="n">Lire</span><span class="d">les textes, mot à mot</span></a>
+<a href="#" data-porte="voir" class="voir" aria-controls="compagnon" aria-expanded="false"><span class="n">Voir</span><span class="d">4 vidéos pour ce jour</span></a>      <a href="#contexte" data-porte="comprendre"><span class="n">Comprendre</span><span class="d">le sol et les anciens</span></a>
+      <a href="#" data-porte="demander" class="ask" aria-controls="compagnon" aria-expanded="false"><span class="n">Demander</span><span class="d">questions sur ces textes</span></a>
+    </nav>
+  </header>
+
+  <!-- ② TEXTES (rail) -->
+  <section class="bloc reveler" id="textes">
+    <div class="rail-tete">
+      <div>
+        <p class="rubrique"><span class="num">01</span> La rencontre <span class="axe">↓ profondeur · → exploration</span></p>
+        <h2>Ce que dit le texte</h2>
+      </div>
+      <div class="rail-nav"><button data-rail="r-textes" data-dir="-1" aria-label="Précédent">←</button><button data-rail="r-textes" data-dir="1" aria-label="Suivant">→</button></div>
+    </div>
+    <p class="indice-mots">Touchez un <span>mot entouré</span> pour explorer son sens.</p>
+    <div class="rail" id="r-textes" data-points="p-textes">
+      <article class="feuillet " id="lecture-0">
+        <p class="ref-lat"><b>Première lecture</b><span>Jg 13, 2-7.24-25a · Segond 1910</span></p>
+        <div class="ecriture "><p><span class="s">2</span> Il y avait un homme de Tsorea, de la famille des Danites, et qui s'appelait Manoach. Sa femme était <button class="mot" data-g="g-aqara">stérile</button>, et n'enfantait pas.</p><p><span class="s">3</span> Un ange de l'Éternel apparut à cette femme, et lui dit: Voici, tu es stérile, et tu n'as point d'enfants; tu deviendras enceinte, et tu enfanteras un fils.</p><p><span class="s">4</span> Maintenant prends bien garde de ne pas boire de vin ni de liqueur forte, et de ne manger rien d'impur.</p><p><span class="s">5</span> Car tu vas devenir enceinte et tu enfanteras un fils. Aucun rasoir ne passera sur sa tête, parce que cet enfant sera <button class="mot" data-g="g-consacre">consacré à Dieu</button> dès le ventre de sa mère; et ce sera lui qui commencera à délivrer Israël de la main des Philistins.</p><p><span class="s">6</span> Cette femme alla dire à son mari: Un homme de Dieu est venu vers moi, et il avait l'aspect d'un ange de Dieu, un aspect redoutable. Je ne lui ai pas demandé d'où il était, et il ne m'a pas fait connaître son nom.</p><p><span class="s">7</span> Mais il m'a dit: Tu vas devenir enceinte, et tu enfanteras un fils; et maintenant ne bois point de vin ni de liqueur forte, et ne mange rien d'impur, parce que cet enfant sera consacré à Dieu dès le ventre de sa mère jusqu'au jour de sa mort.</p><p><span class="s">24</span> La femme enfanta un fils, et lui donna le nom de Samson. L'enfant grandit, et l'Éternel le bénit.</p><p><span class="s">25</span> Et l'esprit de l'Éternel commença à l'<button class="mot" data-g="g-paam">agiter</button> à Machané-Dan.</p></div>
+        <details class="glose" id="g-aqara" data-lemme="ʿaqarah" data-lecture="Jg 13, 2-7.24-25a"><summary>ʿaqarah</summary><div class="g-prose"><span class="gr">ʿaqarah</span> désigne la femme sans descendance, d'une racine qui évoque la roche nue ou la souche coupée : une lignée sans avenir visible, plus qu'une simple donnée biologique. Segond traduit sobrement « stérile », ce qui est juste mais efface l'image végétale sous-jacente. Le mot revient, presque formulaire, pour Sara, Rébecca, Rachel, puis ici la femme de Manoach : les rabbins ont relevé que chaque fois ce terme ouvre un récit où l'enfant à venir ne devra rien à la nature, mais tout à une parole reçue.</div><p class="aujourdhui">Il y a des zones de ta vie où tu as fait depuis longtemps le deuil silencieux d&#39;un fruit que tu ne croyais plus voir venir. Le texte ne nie pas cette aridité, il la nomme avant de dire ce que Dieu en fera. Ce n&#39;est pas en travaillant plus cette terre-là qu&#39;elle porte un jour, mais en recevant une parole qui n&#39;était inscrite à aucun programme.</p></details>
+        <details class="glose" id="g-consacre" data-lemme="nazir" data-lecture="Jg 13, 2-7.24-25a"><summary>nazir</summary><div class="g-prose">Le texte hébreu emploie le substantif <span class="gr">nazir</span>, de la racine <span class="gr">nazar</span>, « séparer, vouer » — le mot technique du vœu décrit en Nombres 6 : pas de rasoir, pas de vin, pas de contact avec un mort. Segond traduit par « consacré à Dieu » plutôt que de transcrire « naziréen », ce qui est défendable sur le sens mais efface le lien technique avec cette loi précise, et donc la radicalité du signe. Les commentateurs juifs ont noté que Samson est le seul naziréen biblique consacré non par son propre vœu, comme Nombres 6 le prévoit pour tout autre cas, mais par une décision prise sur lui avant même sa naissance.</div><p class="aujourdhui">Certaines appartenances ne viennent pas d&#39;un choix dont tu te souviens avoir fait l&#39;acte : un prénom donné, une promesse prononcée sur toi à ton baptême, une vocation pressentie par d&#39;autres avant que tu ne la reconnaisses toi-même. Tu peux chercher longtemps d&#39;où vient cette contrainte intérieure que tu n&#39;as jamais signée. Le texte dit qu&#39;elle peut venir d&#39;avant toi, sans être moins vraie pour cela.</p></details>
+        <details class="glose" id="g-paam" data-lemme="paʿam" data-lecture="Jg 13, 2-7.24-25a"><summary>paʿam</summary><div class="g-prose">Le verbe hébreu <span class="gr">paʿam</span> signifie d'abord « battre, cogner » : il décrit ailleurs un cœur qui s'affole, comme celui de Nabuchodonosor « troublé » en Daniel 2, ou le tintement du grelot cousu au bas de la robe du grand prêtre en Exode 28. Segond traduit « agiter », qui rend bien ce battement, mais ce n'est pas le même verbe que celui employé plus tard pour Samson, quand « l'esprit de l'Éternel le saisit » avec violence (Juges 14 et 15, racine <span class="gr">tsalaḥ</span>, « fondre sur »). Ici, à Mahané-Dan, ce n'est encore qu'un pouls qui commence : la vocation se met en route avant la force elle-même.</div><p class="aujourdhui">Avant qu&#39;une conviction devienne un acte, elle est souvent ce battement sourd, presque physique, qui te tient éveillé sans que tu saches encore le nommer. Tu n&#39;as rien décidé, rien accompli ; quelque chose a seulement commencé à remuer en toi, et il faudra du temps avant que cela devienne un geste reconnaissable. Ce commencement discret compte déjà devant Dieu, avant toute preuve.</p></details>
+      </article>
+      <article class="feuillet psaume" id="lecture-1">
+        <p class="ref-lat"><b>Psaume</b><span>Ps 70 (71), 1-2, 3, 5a.6, 16.17 · Segond 1910</span></p>
+        <div class="ecriture psaume"><p><span class="s">1</span> Éternel! je cherche en toi mon <button class="mot" data-g="g-machase">refuge</button>: que jamais je ne sois confondu!</p><p><span class="s">2</span> Dans ta justice, sauve-moi, délivre-moi! Incline vers moi ton oreille, et sauve-moi!</p><p><span class="s">3</span> Sois pour moi un rocher qui me serve d'asile, où je puisse toujours me retirer! Tu as résolu de me sauver, car tu es mon rocher et ma forteresse.</p><p><span class="s">5</span> Car tu es mon espérance, Seigneur Éternel! Tu es ma <button class="mot" data-g="g-mibtah">confiance</button> dès ma jeunesse.</p><p><span class="s">6</span> Dès le ventre maternel je m'appuie sur toi; c'est toi qui m'as fait sortir du sein de ma mère: tu es sans cesse l'objet de mes louanges.</p><p><span class="s">16</span> Je dirai tes œuvres puissantes, Seigneur Éternel! Je rappellerai ta justice, la tienne seule.</p><p><span class="s">17</span> O Dieu! tu m'as <button class="mot" data-g="g-lamad">instruit</button> dès ma jeunesse, et jusqu'à présent j'annonce tes merveilles.</p></div>
+        <details class="glose" id="g-machase" data-lemme="maḥaseh" data-lecture="Ps 70 (71), 1-2, 3, 5a.6, 16.17"><summary>maḥaseh</summary><div class="g-prose"><span class="gr">maḥaseh</span> ne désigne pas une forteresse qu'on bâtit mais un abri où l'on se jette en urgence, le rocher creux ou la grotte où le fugitif se cache — le mot sert ailleurs pour la retraite de David à En-Guédi. Segond traduit « refuge », fidèle au sens, mais le français perd la nuance de la fuite : on ne choisit pas cet abri par confort, on s'y précipite parce qu'on est poursuivi. Calvin, commentant ce psaume, insiste sur le fait que cette confiance n'est pas une vertu acquise par le priant mais le seul geste qui reste à qui n'a plus d'autre appui.</div><p class="aujourdhui">Il y a des jours où prier ressemble moins à une démarche sereine qu&#39;à une fuite : tu te jettes vers Dieu parce que tu n&#39;as plus d&#39;autre endroit où aller, pas parce que tu as organisé ta confiance. Le psaume ne reproche pas cette urgence, il la prend pour point de départ. Se réfugier n&#39;est pas un aveu de faiblesse spirituelle, c&#39;est souvent la prière la plus honnête qui existe.</p></details>
+        <details class="glose" id="g-mibtah" data-lemme="mibtaḥ" data-lecture="Ps 70 (71), 1-2, 3, 5a.6, 16.17"><summary>mibtaḥ</summary><div class="g-prose">Le substantif <span class="gr">mibtaḥ</span>, que Segond rend par « confiance », vient de la racine <span class="gr">bataḥ</span>, qui décrit l'attitude du corps s'appuyant de tout son poids sur un support, comme on s'étend sans crainte sur un sol qu'on sait solide. Ce n'est donc pas un sentiment fluctuant mais un point d'appui vérifié par l'usage ; « dès ma jeunesse » indique que cette confiance a une histoire, elle n'est pas née aujourd'hui. Calvin relève que le psalmiste ne loue pas sa propre fidélité mais la constance de Dieu à travers tout son âge.</div><p class="aujourdhui">Il y a une différence entre croire ce matin et pouvoir dire : cela fait trente ans que je m&#39;appuie là, et ça n&#39;a jamais cédé. Cette confiance-là ne se décrète pas dans un instant de ferveur, elle se vérifie dans la durée, souvent sans que tu l&#39;aies vue se construire. Le psaume donne le droit de dire « depuis toujours » même quand on ne se souvient pas du premier jour.</p></details>
+        <details class="glose" id="g-lamad" data-lemme="lamad" data-lecture="Ps 70 (71), 1-2, 3, 5a.6, 16.17"><summary>lamad</summary><div class="g-prose">Le verbe <span class="gr">lamad</span>, « instruire, enseigner », est la racine du mot <span class="gr">talmid</span>, « disciple », celui qui apprend dans la durée, par répétition et par vie commune, non par une leçon unique. Segond traduit « tu m'as instruit », ce qui est exact, mais il faut entendre que le psalmiste ne parle pas d'une information reçue une fois pour toutes : « dès ma jeunesse... jusqu'à présent » dessine un apprentissage continu, qui dure encore au moment où il écrit. Les rabbins ont fait de cette racine le cœur de toute pédagogie spirituelle juive, où apprendre et vivre ne se séparent jamais.</div><p class="aujourdhui">Ce que tu sais de Dieu aujourd&#39;hui n&#39;est pas arrivé d&#39;un coup : c&#39;est une leçon reprise, année après année, parfois les mêmes versets relus avec un sens différent selon ce que tu traversais. Tu ne finis jamais d&#39;être instruit par ce que tu croyais déjà savoir. C&#39;est cette reprise patiente, et non une révélation spectaculaire, que le psaume appelle instruction.</p></details>
+      </article>
+      <article class="feuillet evangile" id="lecture-2">
+        <p class="ref-lat"><b>Évangile</b><span>Lc 1, 5-25 · Segond 1910</span></p>
+        <div class="ecriture evangile"><p><span class="s">5</span> Du temps d'Hérode, roi de Judée, il y avait un sacrificateur, nommé Zacharie, de la classe d'Abia; sa femme était d'entre les filles d'Aaron, et s'appelait Élisabeth.</p><p><span class="s">6</span> Tous deux étaient <button class="mot" data-g="g-dikaioi">justes</button> devant Dieu, observant d'une manière irréprochable tous les commandements et toutes les ordonnances du Seigneur.</p><p><span class="s">7</span> Ils n'avaient point d'enfants, parce qu'Élisabeth était stérile; et ils étaient l'un et l'autre avancés en âge.</p><p><span class="s">8</span> Or, pendant qu'il s'acquittait de ses fonctions devant Dieu, selon le tour de sa classe, il fut appelé par le sort, d'après la coutume du sacerdoce,</p><p><span class="s">9</span> à entrer dans le temple du Seigneur pour offrir le parfum.</p><p><span class="s">10</span> Toute la multitude du peuple était dehors en prière, à l'heure du parfum.</p><p><span class="s">11</span> Alors un ange du Seigneur apparut à Zacharie, et se tint debout à droite de l'autel des parfums.</p><p><span class="s">12</span> Zacharie fut troublé en le voyant, et la frayeur s'empara de lui.</p><p><span class="s">13</span> Mais l'ange lui dit: Ne crains point, Zacharie; car ta prière a été exaucée. Ta femme Élisabeth t'enfantera un fils, et tu lui donneras le nom de Jean.</p><p><span class="s">14</span> Il sera pour toi un sujet de joie et d'allégresse, et plusieurs se réjouiront de sa naissance.</p><p><span class="s">15</span> Car il sera grand devant le Seigneur. Il ne boira ni vin, ni liqueur enivrante, et il sera rempli de l'<button class="mot" data-g="g-pneuma">Esprit-Saint</button> dès le sein de sa mère;</p><p><span class="s">16</span> il ramènera plusieurs des fils d'Israël au Seigneur, leur Dieu;</p><p><span class="s">17</span> il marchera devant Dieu avec l'esprit et la puissance d'Élie, pour ramener les cœurs des pères vers les enfants, et les rebelles à la sagesse des justes, afin de préparer au Seigneur un peuple bien disposé.</p><p><span class="s">18</span> Zacharie dit à l'ange: À quoi reconnaîtrai-je cela? Car je suis vieux, et ma femme est avancée en âge.</p><p><span class="s">19</span> L'ange lui répondit: Je suis <button class="mot" data-g="g-gabriel">Gabriel</button>, je me tiens devant Dieu; j'ai été envoyé pour te parler, et pour t'annoncer cette bonne nouvelle.</p><p><span class="s">20</span> Et voici, tu seras muet, et tu ne pourras parler jusqu'au jour où ces choses arriveront, parce que tu n'as pas cru à mes paroles, qui s'accompliront en leur temps.</p><p><span class="s">21</span> Cependant, le peuple attendait Zacharie, s'étonnant de ce qu'il restait si longtemps dans le temple.</p><p><span class="s">22</span> Quand il sortit, il ne put leur parler, et ils comprirent qu'il avait eu une vision dans le temple; il leur faisait des signes, et il resta <button class="mot" data-g="g-kophos">muet</button>.</p><p><span class="s">23</span> Lorsque ses jours de service furent écoulés, il s'en alla chez lui.</p><p><span class="s">24</span> Quelque temps après, Élisabeth, sa femme, devint enceinte. Elle se cacha pendant cinq mois, disant:</p><p><span class="s">25</span> C'est la grâce que le Seigneur m'a faite, quand il a jeté les yeux sur moi pour ôter mon opprobre parmi les hommes.</p></div>
+        <details class="glose" id="g-dikaioi" data-lemme="dikaioi" data-lecture="Lc 1, 5-25"><summary>dikaioi</summary><div class="g-prose">Le grec <span class="gr">dikaioi</span>, « justes », que Segond traduit littéralement, reprend un mot déjà chargé dans la Septante : c'est celui qui qualifie Noé, « homme juste et intègre » (Genèse 6, 9), seul épargné au milieu d'un monde stérile en bonté. Luc applique ce même qualificatif à Zacharie et Élisabeth juste avant de préciser qu'ils n'ont pas d'enfant : association volontaire, qui avertit le lecteur que le silence du ciel n'est pas ici la preuve d'une faute cachée.</div><p class="aujourdhui">Tu peux avoir fait tout ce qui dépendait de toi, être resté fidèle sans faille repérable, et continuer pourtant d&#39;attendre une chose qui ne vient pas. Le texte refuse l&#39;équation qui voudrait que l&#39;attente non comblée soit un verdict sur ta droiture. Il arrive que la fidélité et le silence de Dieu cohabitent longtemps, sans que l&#39;un explique l&#39;autre.</p></details>
+        <details class="glose" id="g-pneuma" data-lemme="pneuma hagion" data-lecture="Lc 1, 5-25"><summary>pneuma hagion</summary><div class="g-prose">L'expression grecque <span class="gr">pneuma hagion</span>, « Esprit saint », est rattachée ici à la même clause qui interdit à Jean le vin et la boisson forte : Luc calque délibérément cette annonce sur le vocabulaire du naziréen de Juges 13. Là où l'ange imposait à Samson l'abstinence comme seul signe extérieur, l'ange de Luc ajoute un remplissage intérieur « dès le sein de sa mère », faisant de l'ascèse non plus le but mais le vêtement visible d'une présence déjà donnée avant toute conscience. Les Pères, lisant Jean comme le dernier des prophètes rempli de l'Esprit avant même de naître, y voyaient l'aube de la Pentecôte.</div><p class="aujourdhui">Ce qui t&#39;habite le plus profondément n&#39;a peut-être jamais fait l&#39;objet d&#39;un moment inaugural que tu pourrais raconter avec précision, sans date, sans expérience fondatrice à citer. Et pourtant cela te travaille depuis plus longtemps que ta mémoire ne remonte. Le texte ose dire qu&#39;une présence peut précéder de loin la conscience qu&#39;on en prend.</p></details>
+        <details class="glose" id="g-gabriel" data-lemme="Gavriel" data-lecture="Lc 1, 5-25"><summary>Gavriel</summary><div class="g-prose"><span class="gr">Gavriel</span> signifie « homme de Dieu » ou « force de Dieu » ; ce n'est pas un messager anonyme mais l'ange déjà nommé deux fois dans le livre de Daniel (8, 16 et 9, 21), où il vient expliquer la durée fixée avant l'accomplissement, les « soixante-dix semaines » qui doivent précéder le Messie. En faisant reparaître ce nom précis, Luc signale aux lecteurs familiers de Daniel que le délai annoncé touche à sa fin — ce n'est pas une extrapolation, c'est le texte grec lui-même qui reprend le nom propre.</div><p class="aujourdhui">Certaines attentes très anciennes, que tu croyais rangées dans un passé révolu, peuvent ressurgir avec les mêmes termes exacts que ceux sous lesquels elles t&#39;avaient d&#39;abord été promises. Ce retour du même nom est parfois le signe que rien ne s&#39;est perdu entre-temps. Dieu ne recommence pas de zéro ; il reprend le fil là où la promesse avait été déposée.</p></details>
+        <details class="glose" id="g-kophos" data-lemme="kōphos" data-lecture="Lc 1, 5-25"><summary>kōphos</summary><div class="g-prose">Le grec <span class="gr">kōphos</span>, employé au verset 22, peut signifier aussi bien « muet » que « sourd » ; le même mot sert pour les deux infirmités associées en Marc 7, 32. Segond tranche pour « muet », cohérent avec le verset 20 qui précise que Zacharie « ne pourra parler », mais le texte grec seul laisse ouverte la question de savoir s'il a aussi cessé d'entendre pendant ces mois. Quelle que soit l'étendue exacte du signe, son sens reste clair : celui qui a opposé sa propre évidence à la parole de l'ange en est réduit, pour un temps, à ne plus pouvoir en proférer aucune lui-même.</div><p class="aujourdhui">Il arrive qu&#39;un doute exprimé à voix haute ferme quelque chose en toi pour longtemps, non comme une punition calculée mais comme la conséquence naturelle d&#39;avoir opposé ta propre évidence à une parole reçue. Le silence qui suit n&#39;est pas forcément un châtiment ; il peut être le seul espace où, faute de pouvoir parler, tu es enfin contraint d&#39;écouter ce qui se prépare.</p></details>
+      </article>
+    </div>
+    <div class="rail-pied"><span class="points" id="p-textes"><i class="on"></i><i ></i><i ></i></span> 3 textes, un fil</div>
+  </section>
+
+  <section class="pause reveler" aria-label="Une pause">
+    <div class="cadre"><svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="300" fill="var(--c-fond)"/><g filter="url(#pastel)"><path d="M0 0H381L361 300H0Z" fill="var(--c-jaune)" opacity=".6"/><path d="M381 0H696L672 300H361Z" fill="var(--c-bleu)" opacity=".6"/><path d="M696 0H1000V300H672Z" fill="var(--c-ocre)" opacity=".6"/><circle cx="314" cy="144" r="88" fill="var(--c-rose)"/><circle cx="314" cy="144" r="53" fill="var(--c-lavande)" opacity=".85"/><circle cx="314" cy="144" r="25" fill="var(--c-jaune)"/><path d="M649 40 C719 40 749 90 751 130 L779 160 L749 170 C751 210 719 250 649 260Z" fill="var(--c-bleu)"/><path d="M649 40 C579 40 559 110 564 160 C569 220 609 260 649 260Z" fill="var(--c-ocre)"/><path d="M80 258 C350 218 600 288 940 238" stroke="var(--liturgie)" stroke-width="9" fill="none" stroke-linecap="round"/></g><g class="m m-soleil" filter="url(#encre)"><g class="spirale"><path d="M880 60 m-16 0 a16 16 0 1 1 32 0 a35 35 0 1 1 -70 0 a58 58 0 1 1 115 0 a83 83 0 1 1 -166 0" fill="none" stroke="var(--c-terre)" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="m m-nuage" fill="var(--c-fond)" filter="url(#pastel)" opacity=".9"><ellipse cx="120" cy="42" rx="72" ry="20"/><ellipse cx="200" cy="30" rx="48" ry="13"/><ellipse cx="680" cy="48" rx="88" ry="25"/><ellipse cx="760" cy="33" rx="52" ry="15"/></g><g class="m m-pluie" stroke="var(--c-bleu)" stroke-width="2.4" stroke-linecap="round"><path class="goutte" style="animation-delay:-0.90s" d="M998 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.57s" d="M147 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.21s" d="M897 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.28s" d="M660 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.42s" d="M223 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.13s" d="M838 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.21s" d="M227 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.16s" d="M306 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.45s" d="M54 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.05s" d="M205 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.12s" d="M412 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.15s" d="M46 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.10s" d="M442 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.39s" d="M142 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.80s" d="M550 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.81s" d="M71 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.33s" d="M331 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.00s" d="M14 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.24s" d="M496 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.75s" d="M896 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.32s" d="M611 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.13s" d="M230 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.18s" d="M511 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.85s" d="M230 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.00s" d="M669 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.24s" d="M779 0 l-8.0 22.0"/></g><g class="m m-neige" fill="#fff"><circle class="flocon" style="animation-delay:-1.67s" cx="379" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-6.41s" cx="377" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-8.06s" cx="50" cy="0" r="4.0"/><circle class="flocon" style="animation-delay:-6.25s" cx="137" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-0.48s" cx="465" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-7.59s" cx="583" cy="0" r="2.9"/><circle class="flocon" style="animation-delay:-5.00s" cx="680" cy="0" r="3.9"/><circle class="flocon" style="animation-delay:-6.65s" cx="972" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-3.69s" cx="880" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-8.74s" cx="497" cy="0" r="2.1"/><circle class="flocon" style="animation-delay:-8.67s" cx="334" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-1.23s" cx="804" cy="0" r="3.6"/><circle class="flocon" style="animation-delay:-8.61s" cx="17" cy="0" r="3.4"/><circle class="flocon" style="animation-delay:-2.97s" cx="452" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-2.05s" cx="30" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-3.26s" cx="841" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-6.98s" cx="968" cy="0" r="4.0"/><circle class="flocon" style="animation-delay:-6.59s" cx="773" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-7.91s" cx="906" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-5.86s" cx="513" cy="0" r="2.2"/><circle class="flocon" style="animation-delay:-3.38s" cx="603" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-0.11s" cx="220" cy="0" r="2.4"/><circle class="flocon" style="animation-delay:-4.72s" cx="618" cy="0" r="2.3"/><circle class="flocon" style="animation-delay:-2.15s" cx="814" cy="0" r="2.3"/><circle class="flocon" style="animation-delay:-6.10s" cx="335" cy="0" r="2.3"/><circle class="flocon" style="animation-delay:-3.86s" cx="917" cy="0" r="3.4"/><circle class="flocon" style="animation-delay:-7.43s" cx="965" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-2.66s" cx="271" cy="0" r="2.5"/><circle class="flocon" style="animation-delay:-8.41s" cx="869" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-0.57s" cx="523" cy="0" r="3.4"/></g><g filter="url(#encre)" stroke="var(--encre)" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="314" cy="144" r="88"/><path d="M679 125 Q701 108 723 125 Q701 140 679 125Z" fill="var(--c-fond)"/><circle cx="702" cy="125" r="6" fill="var(--encre)"/><path d="M649 40 C719 40 749 90 751 130 L779 160 L749 170 C751 210 719 250 649 260"/></g></svg></div>
+    <q class="allume">Qu&#39;est-ce que cela change de savoir que Dieu a pu décider de toi avant que tu existes toi-même pour en décider ?</q>
+    <div class="souffle"><button class="anneau" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="piste" cx="16" cy="16" r="14" fill="none" stroke-width="3"/><circle class="prog" cx="16" cy="16" r="14" fill="none" stroke-width="3" stroke-linecap="round"/></svg><span>Je m'arrête 30 secondes</span></button></div>
+<p class="suite">Reste là, sans réponse à produire.</p>  </section>
+
+  <!-- ③ CONTEXTE -->
+  <section class="bloc reveler" id="contexte">
+    <p class="rubrique"><span class="num">02</span> Le sol</p>
+    <h2>D'où parlent ces textes</h2>
+    <div class="ctx">
+      <div><h3>Deux annonces à mille ans d'écart</h3><p><p>Le lectionnaire place côte à côte deux récits d'annonce angélique à un couple sans enfant, séparés par plus de mille ans : Manoach au temps des Juges, Zacharie sous Hérode. Les deux enfants annoncés reçoivent la même clause, « ni vin, ni liqueur forte », signe du vœu nazoréen de Nombres 6. Mais Samson, consacré de la même façon, trahira ce vœu à plusieurs reprises (Juges 14 et 16), tandis que Jean, dit l'ange, sera « rempli de l'Esprit-Saint dès le sein de sa mère » : la même forme extérieure de consécration reçoit ici un contenu intérieur qu'elle n'avait pas encore chez Samson.</p></p></div>
+      <div><h3>Le sort tombe sur Zacharie</h3><p><p>Au temps du second Temple, les sacrificateurs étaient répartis en vingt-quatre classes selon 1 Chroniques 24 ; chaque classe ne montait au Temple que deux semaines par an, et parmi les prêtres présents on tirait au sort, chaque jour, celui qui offrirait le parfum — une charge si convoitée que, selon la coutume rapportée, un prêtre ne pouvait l'exercer qu'une seule fois dans sa vie. Que le sort tombe ce jour-là sur Zacharie, après des décennies de service, situe l'annonce de l'ange au moment le plus solennel et le plus improbable de toute sa carrière sacerdotale.</p></p></div>
+    </div>
+  </section>
+
+  <section class="bloc reveler" id="eclairages">
+    <p class="rubrique"><span class="num">03</span> En dialogue <span class="axe">des voix d'aujourd'hui, en écho aux classiques</span></p>
+    <h2>Une voix d'aujourd'hui</h2>
+    <article class="eclairage">
+      <p class="auteur"><span><b>Timothy Keller</b> · 2016 · réformé</span><span>Relire Lc 1, 5-25</span></p>
+      <h3>Zacharie et Marie, deux manières de douter</h3>
+      <p>Keller rapproche deux scènes : Zacharie et Marie objectent à l&#39;ange Gabriel presque dans les mêmes mots, mais seul Zacharie est puni de son doute, tandis que Marie reçoit une explication. Il en conclut que leurs doutes n&#39;avaient pas le même ressort intérieur. Il y a un doute qui cherche à comprendre et voudrait croire si c&#39;est possible, et un doute qui cherche une issue pour ne pas se soumettre et garder la maîtrise de sa vie.</p>
+      <p class="lien-texte"><strong>Relire Lc 1, 5-25.</strong> Devant une promesse qui nous dépasse, la question n&#39;est pas d&#39;avoir des doutes, mais de savoir ce qu&#39;ils protègent.</p>
+<p class="decouvrir">À découvrir : Entretien avec Matt Smethurst sur Hidden Christmas. Hidden Christmas relit les récits de Matthieu, Luc et Jean pour montrer que Noël est plus merveilleux, et plus dérangeant, que la fête familière ne le laisse croire.</p>      <p class="limite">Commentaire direct de Lc 1, 18-20 et 1, 34, donné en entretien à propos du livre.</p>
+      <p class="source">Reformulation éditoriale · Entretien avec Matt Smethurst sur Hidden Christmas · « Tim Keller Wants You to Stop Underestimating Christmas », The Gospel Coalition, 5 décembre 2016.<br><a href="https://www.thegospelcoalition.org/article/tim-keller-wants-you-to-stop-underestimating-christmas/" target="_blank" rel="noopener">Consulter la source</a></p>
+    </article>
+    <article class="eclairage">
+      <p class="auteur"><span><b>Joseph Ratzinger / Benoît XVI</b> · 2012 · catholique</span><span>Relire Lc 1, 5-25</span></p>
+      <h3>Jean, un nom qui dit : le Seigneur fait grâce</h3>
+      <p>Benoît XVI rattache la naissance de Jean à l&#39;Incarnation : précurseur dès le sein de sa mère, Jean est aussi le signe donné à Marie que rien n&#39;est impossible à Dieu. Zacharie, prêtre de l&#39;ancienne Alliance, n&#39;a pas cru d&#39;emblée à une paternité qu&#39;il n&#39;espérait plus, et il reste muet jusqu&#39;à la circoncision de l&#39;enfant. On donne alors à celui-ci le nom voulu par Dieu, Jean, qui signifie « le Seigneur fait grâce », et Zacharie, rempli de l&#39;Esprit, annonce la mission de son fils, prophète du Très-Haut qui marchera devant le Seigneur.</p>
+      <p class="lien-texte"><strong>Relire Lc 1, 5-25.</strong> Le silence de Zacharie s&#39;achève sur un nom reçu : la parole revient quand on laisse Dieu nommer ce qu&#39;il donne.</p>
+<p class="decouvrir">À découvrir : Angélus de la solennité de la Nativité de saint Jean-Baptiste. Les Angélus de Benoît XVI condensent en quelques paragraphes une exégèse précise ; on prolonge ce texte avec L&#39;enfance de Jésus (2012), où il reprend les récits de Luc.</p>      <p class="limite">Commentaire direct de Lc 1, 57-79 et du doute de Zacharie (Lc 1, 18-22) ; du Benedictus, seuls les versets 76-77 sont cités.</p>
+      <p class="source">Reformulation éditoriale · Angélus de la solennité de la Nativité de saint Jean-Baptiste · Angélus du 24 juin 2012.<br><a href="https://www.vatican.va/content/benedict-xvi/fr/angelus/2012/documents/hf_ben-xvi_ang_20120624.html" target="_blank" rel="noopener">Consulter la source</a></p>
+    </article>
+  </section>
+
+  <!-- ④ ANALOGIE -->
+  <section class="bloc reveler analogie" id="analogie">
+    <p class="rubrique"><span class="num">04</span> Le pont</p>
+    <h2>Ce qui mûrit avant la parole</h2>
+<p>Il t'est peut-être arrivé de devoir te taire longtemps — par obéissance, par incapacité, ou par une circonstance qui t'imposait de ne rien dire alors que tu aurais eu tant à objecter — et de découvrir, à l'intérieur de ce silence forcé, un travail que tu n'aurais pas laissé se faire si tu avais pu continuer à parler. Ce n'est pas que le silence ait une vertu en lui-même ; c'est qu'il arrête l'agitation par laquelle tu aurais discuté, négocié, repris la main. Devant Dieu, ce mutisme-là n'est pas la fin d'une histoire mais la condition discrète sous laquelle une promesse continue de mûrir, sans toi, pendant que tu te crois seulement réduit au silence.</p>  </section>
+
+  <!-- ⑤ INVITATION -->
+  <section class="bloc reveler" id="invitation">
+    <p class="rubrique"><span class="num">05</span> Le geste</p>
+    <h2>Se laisser rejoindre</h2>
+    <div class="invitation">
+      <p>Avant de demander quoi que ce soit aujourd'hui, reste un instant devant ce que le texte affirme : que Dieu a pu te rejoindre avant même que tu saches formuler une demande.</p>
+      <p class="geste">Assieds-toi en silence quelques minutes, sans rien dire à Dieu ; relis seulement, lentement, le verset 6 du psaume : « Dès le ventre maternel je m'appuie sur toi. »</p>
+      <small>Si rien ne se passe pendant ce temps, ce n'est pas un échec : le texte de ce jour parle justement de ce qui se prépare sans encore se montrer.</small>
+    </div>
+  </section>
+
+  <!-- ⑥ QUESTION -->
+  <section class="reveler question" id="question">
+    <div class="cadre"><svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="300" fill="var(--c-fond)"/><g filter="url(#pastel)"><path d="M0 0H376L323 300H0Z" fill="var(--c-rose)" opacity=".6"/><path d="M376 0H655L618 300H323Z" fill="var(--c-lavande)" opacity=".6"/><path d="M655 0H1000V300H618Z" fill="var(--c-terre)" opacity=".6"/><circle cx="238" cy="143" r="88" fill="var(--c-jaune)"/><circle cx="238" cy="143" r="53" fill="var(--c-rose)" opacity=".85"/><circle cx="238" cy="143" r="25" fill="var(--c-lavande)"/><rect x="637" y="50" width="85" height="90" fill="none"/><rect x="732" y="50" width="85" height="90" fill="var(--c-lavande)"/><rect x="637" y="155" width="85" height="90" fill="var(--c-lavande)"/><rect x="732" y="155" width="85" height="90" fill="none"/><path d="M80 249 C350 209 600 279 940 229" stroke="var(--liturgie)" stroke-width="9" fill="none" stroke-linecap="round"/></g><g class="m m-soleil" filter="url(#encre)"><g class="spirale"><path d="M880 60 m-16 0 a16 16 0 1 1 32 0 a35 35 0 1 1 -70 0 a58 58 0 1 1 115 0 a83 83 0 1 1 -166 0" fill="none" stroke="var(--c-terre)" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="m m-nuage" fill="var(--c-fond)" filter="url(#pastel)" opacity=".9"><ellipse cx="120" cy="42" rx="72" ry="20"/><ellipse cx="200" cy="30" rx="48" ry="13"/><ellipse cx="680" cy="48" rx="88" ry="25"/><ellipse cx="760" cy="33" rx="52" ry="15"/></g><g class="m m-pluie" stroke="var(--c-bleu)" stroke-width="2.4" stroke-linecap="round"><path class="goutte" style="animation-delay:-1.00s" d="M750 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.14s" d="M368 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.63s" d="M224 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.75s" d="M77 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.11s" d="M79 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.32s" d="M888 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.30s" d="M42 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.10s" d="M505 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.65s" d="M71 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.65s" d="M509 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.34s" d="M604 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.76s" d="M469 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.23s" d="M1037 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.00s" d="M15 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.13s" d="M939 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.36s" d="M872 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.23s" d="M524 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.97s" d="M431 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.73s" d="M69 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.41s" d="M440 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.48s" d="M205 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.09s" d="M727 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.32s" d="M1008 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.28s" d="M625 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-0.01s" d="M151 0 l-8.0 22.0"/><path class="goutte" style="animation-delay:-1.01s" d="M737 0 l-8.0 22.0"/></g><g class="m m-neige" fill="#fff"><circle class="flocon" style="animation-delay:-5.23s" cx="963" cy="0" r="3.5"/><circle class="flocon" style="animation-delay:-8.83s" cx="998" cy="0" r="1.7"/><circle class="flocon" style="animation-delay:-1.50s" cx="109" cy="0" r="1.9"/><circle class="flocon" style="animation-delay:-0.80s" cx="344" cy="0" r="3.5"/><circle class="flocon" style="animation-delay:-3.94s" cx="755" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-6.71s" cx="636" cy="0" r="3.6"/><circle class="flocon" style="animation-delay:-0.88s" cx="865" cy="0" r="3.2"/><circle class="flocon" style="animation-delay:-3.20s" cx="78" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-6.92s" cx="178" cy="0" r="2.1"/><circle class="flocon" style="animation-delay:-8.02s" cx="504" cy="0" r="3.7"/><circle class="flocon" style="animation-delay:-7.96s" cx="178" cy="0" r="3.7"/><circle class="flocon" style="animation-delay:-3.10s" cx="767" cy="0" r="2.7"/><circle class="flocon" style="animation-delay:-8.04s" cx="254" cy="0" r="2.7"/><circle class="flocon" style="animation-delay:-2.73s" cx="589" cy="0" r="3.3"/><circle class="flocon" style="animation-delay:-3.12s" cx="21" cy="0" r="2.0"/><circle class="flocon" style="animation-delay:-4.65s" cx="191" cy="0" r="3.4"/><circle class="flocon" style="animation-delay:-4.58s" cx="181" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-0.42s" cx="612" cy="0" r="1.8"/><circle class="flocon" style="animation-delay:-0.83s" cx="148" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-3.12s" cx="625" cy="0" r="2.3"/><circle class="flocon" style="animation-delay:-2.99s" cx="301" cy="0" r="2.8"/><circle class="flocon" style="animation-delay:-0.69s" cx="335" cy="0" r="3.1"/><circle class="flocon" style="animation-delay:-3.80s" cx="413" cy="0" r="2.1"/><circle class="flocon" style="animation-delay:-4.69s" cx="324" cy="0" r="3.0"/><circle class="flocon" style="animation-delay:-8.12s" cx="144" cy="0" r="3.7"/><circle class="flocon" style="animation-delay:-4.20s" cx="347" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-6.86s" cx="359" cy="0" r="2.6"/><circle class="flocon" style="animation-delay:-6.60s" cx="316" cy="0" r="3.8"/><circle class="flocon" style="animation-delay:-4.34s" cx="177" cy="0" r="3.3"/><circle class="flocon" style="animation-delay:-2.33s" cx="662" cy="0" r="3.6"/></g><g filter="url(#encre)" stroke="var(--encre)" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="238" cy="143" r="88"/><rect x="637" y="50" width="85" height="90" stroke-dasharray="6 6"/><rect x="732" y="50" width="85" height="90"/><rect x="637" y="155" width="85" height="90"/><rect x="732" y="155" width="85" height="90" stroke-dasharray="6 6"/></g></svg></div>
+    <p class="allume">Qu'est-ce qui, en toi, a peut-être déjà commencé à remuer avant que tu ne t'en aperçoives ?</p>
+  </section>
+
+  <!-- ⑦ RACINES (rail) -->
+  <section class="bloc reveler" id="racines">
+    <div class="rail-tete">
+      <div>
+        <p class="rubrique"><span class="num">06</span> Les racines <span class="axe">→ exploration</span></p>
+        <h2>Ce que les anciens y ont lu</h2>
+      </div>
+      <div class="rail-nav"><button data-rail="r-racines" data-dir="-1" aria-label="Précédent">←</button><button data-rail="r-racines" data-dir="1" aria-label="Suivant">→</button></div>
+    </div>
+    <div class="rail" id="r-racines" data-points="p-racines">
+      <article class="feuillet">
+        <div class="racine">
+          <h3>Rien que par Dieu</h3>
+          <p><p>Commentant ce psaume, Augustin insiste sur le fait que la confiance du priant ne s'appuie pas sur son propre mérite : nous ne sommes rien que par Dieu, rappelle-t-il, Paul lui-même ayant été justifié par une miséricorde qu'il n'avait pas méritée. Que le psalmiste dise s'appuyer sur Dieu « dès le ventre maternel » n'est donc pas une fierté de naissance, mais l'aveu qu'aucune étape de sa vie, pas même la première, ne lui doit quoi que ce soit en propre.</p></p>
+<p class="attrib">Augustin d'Hippone, Discours sur le psaume 70</p>        </div>
+      </article>
+      <article class="feuillet">
+        <div class="racine">
+          <h3>Un vœu qu'on n'a pas choisi</h3>
+          <p><p>Nombres 6 détaille le vœu nazoréen : pas de vin ni de rien tiré de la vigne, pas de rasoir, pas de contact avec un mort — un vœu normalement volontaire, pour un temps limité, que la personne choisit elle-même. Ce qui frappe dans les deux annonces lues aujourd'hui, c'est que ni Samson ni Jean n'ont choisi ce vœu : il leur est imposé avant leur naissance, et pour Jean il n'est même plus temporaire mais signe d'un état permanent, « rempli de l'Esprit » et non simple abstinence.</p></p>
+<p class="attrib">Nombres 6, 1-21 (note historique)</p>        </div>
+      </article>
+      <article class="feuillet">
+        <div class="racine">
+          <h3>Un psaume compté deux fois</h3>
+          <p><p>Le lectionnaire cite ce psaume « 70 (71) », selon la numérotation de la Septante et de la Vulgate, reprise par l'Église catholique ; Segond, comme la tradition protestante, suit la numérotation hébraïque et l'appelle Psaume 71. Cet écart d'une unité, qui court sur presque tout le Psautier à partir du psaume 9, n'affecte jamais le texte lui-même : il rappelle seulement que la Bible a été comptée et citée par des traditions différentes avant de nous parvenir, sans que cela touche à ce qu'elle dit.</p></p>
+<p class="attrib">note historique — numérotation du Psautier</p>        </div>
+      </article>
+    </div>
+    <div class="rail-pied"><span class="points" id="p-racines"><i class="on"></i><i ></i><i ></i></span> 3 racines</div>
+  </section>
+
+  <footer>
+    Références : lectionnaire romain (AELF), None — Jg 13, 2-7.24-25a ; Lc 1, 5-25.<br>
+    Texte : Louis Segond 1910, domaine public. Objet d'étude, pas une autorité — chaque affirmation reste traçable.<br>
+    <a href="./">Archive</a> · <a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a>
+    <span class="mention-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</span>
+  </footer>
+
+</div>
+</div>
+
+<nav class="barre-portes" aria-label="Entrées de lecture">
+  <a href="#textes" data-porte="lire">Lire</a>
+<button data-porte="voir" aria-controls="compagnon" aria-expanded="false">Voir</button>  <a href="#contexte" data-porte="comprendre">Comprendre</a>
+  <button data-porte="demander" class="ask" aria-controls="compagnon" aria-expanded="false">✦ Demander</button>
+  <span class="avance" aria-hidden="true"><i></i></span>
+</nav>
+
+<!-- COMPAGNON : Voir (vidéos) et Demander (questions relues). Repliable. -->
+<aside class="compagnon" id="compagnon" aria-label="Compagnon de lecture">
+  <div class="poignee" role="separator" tabindex="0" aria-controls="compagnon" aria-label="Agrandir ou réduire le compagnon (glisser, flèches ; double-clic pour la taille d'origine)" title="Glisser pour agrandir"><span></span></div>
+  <div class="entete">
+<div class="onglets" role="tablist"><button data-onglet="mot" role="tab" hidden>Mot</button><button data-onglet="voir" role="tab">Voir</button><button data-onglet="demander" role="tab">✦ Demander</button></div>
+    <button class="replier" aria-label="Replier">→</button>
+  </div>
+  <div class="corps">
+  <div class="vitre vitre-mot" data-vitre="mot" hidden aria-live="polite">
+    <div class="g-tete"><div class="g-orig"></div><div class="g-fr"><span class="g-lemme"></span><b></b></div></div>
+    <p class="g-meta"></p>
+    <div class="g-cible"></div>
+    <div class="tous"><p>Les mots du jour</p><button type="button" data-g="g-aqara">ʿaqarah</button><button type="button" data-g="g-consacre">nazir</button><button type="button" data-g="g-paam">paʿam</button><button type="button" data-g="g-machase">maḥaseh</button><button type="button" data-g="g-mibtah">mibtaḥ</button><button type="button" data-g="g-lamad">lamad</button><button type="button" data-g="g-dikaioi">dikaioi</button><button type="button" data-g="g-pneuma">pneuma hagion</button><button type="button" data-g="g-gabriel">Gavriel</button><button type="button" data-g="g-kophos">kōphos</button></div>
+  </div>
+  <div class="vitre" data-vitre="voir">
+    <div class="video" id="ecran" role="button" tabindex="0" data-yt="bvEGTiISqd8" data-titre="L’Esprit de Dieu" data-vignette="vignettes/bvEGTiISqd8.jpg" aria-label="Lire la vidéo L’Esprit de Dieu"><img src="vignettes/bvEGTiISqd8.jpg" alt=""><span class="lire">Regarder</span></div>
+<p class="compteur" id="compteur">Vidéo 1 sur 4</p>    <p class="vtitre" id="ecran-titre">L’Esprit de Dieu</p>
+    <p class="raison" id="ecran-raison">Pour entendre ce que l'Écriture entend par « rempli de l'Esprit-Saint dès le sein de sa mère » en Luc 1, 15.</p>
+    <p class="credit">Vidéo : <a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a> · <a id="ecran-yt" href="https://www.youtube.com/watch?v=bvEGTiISqd8" target="_blank" rel="noopener">voir sur YouTube</a></p>
+    <div class="pellicule" aria-label="Autres vidéos du jour">
+<span class="groupe">Les mots du jour</span>      <button data-i="0" data-yt="bvEGTiISqd8" data-titre="L’Esprit de Dieu" data-raison="Pour entendre ce que l&#39;Écriture entend par « rempli de l&#39;Esprit-Saint dès le sein de sa mère » en Luc 1, 15." data-vignette="vignettes/bvEGTiISqd8.jpg" class="on"><img src="vignettes/bvEGTiISqd8.jpg" alt="" loading="lazy"><span>L’Esprit de Dieu</span></button>
+<span class="groupe">Situer les livres</span>      <button data-i="1" data-yt="CJhCzmboXSQ" data-titre="Juges - Panorama" data-raison="Pour situer l&#39;épisode de Manoach et de la naissance de Samson dans l&#39;ensemble du livre des Juges." data-vignette="vignettes/CJhCzmboXSQ.jpg"><img src="vignettes/CJhCzmboXSQ.jpg" alt="" loading="lazy"><span>Juges - Panorama</span></button>
+      <button data-i="2" data-yt="Bo46uU2IF9w" data-titre="Luc 1–9 - Panorama" data-raison="Pour replacer l&#39;annonce à Zacharie en Luc 1 dans la structure des premiers chapitres de l&#39;Évangile de Luc." data-vignette="vignettes/Bo46uU2IF9w.jpg"><img src="vignettes/Bo46uU2IF9w.jpg" alt="" loading="lazy"><span>Luc 1–9 - Panorama</span></button>
+      <button data-i="3" data-yt="T-DvRiiLS1Y" data-titre="Psaumes - Panorama" data-raison="Pour entendre comment le Psaume 71, prière d&#39;un homme âgé, s&#39;inscrit dans l&#39;ensemble du Psautier." data-vignette="vignettes/T-DvRiiLS1Y.jpg"><img src="vignettes/T-DvRiiLS1Y.jpg" alt="" loading="lazy"><span>Psaumes - Panorama</span></button>
+    </div>
+  </div>
+  <div class="vitre carnet" data-vitre="demander">
+    <p class="avert">Généré par intelligence artificielle. Les réponses peuvent se tromper : relis-les et vérifie toujours dans les textes cités.</p>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-1">Pourquoi Dieu choisit-il si souvent des femmes stériles pour ses plus grandes annonces ?</button>
+      <div class="r" id="r-1" hidden>
+        <p>Le motif n'est pas que Dieu affectionne la stérilité en elle-même, mais qu'elle rend impossible toute confusion sur l'origine de l'enfant annoncé : ni Manoach ni Zacharie ne peuvent attribuer la naissance à venir à leur propre fécondité. Le psaume lu aujourd'hui dit la même chose autrement, en affirmant que l'appui du croyant remonte « dès le ventre maternel », avant tout mérite possible. Augustin, commentant ce psaume, rappelle que nous ne sommes rien que par Dieu et que la grâce, pour être grâce, doit être donnée sans condition remplie d'avance. La stérilité des deux récits sert donc moins l'intrigue que la théologie : elle force à reconnaître un don là où l'on cherchait une explication naturelle.</p>
+        <div class="sources">
+<p>Textes du jour</p><div><span>Juges 13, 2-3</span><span>Luc 1, 7</span><span>Psaume 71, 6</span></div><p>Pères et Réformateurs</p><div class="trad"><span>Augustin d&#39;Hippone, Commentaires sur les Psaumes (392-422), Discours sur le psaume 70</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-2">Jean devait-il respecter exactement le même vœu que Samson, le naziréen ?</button>
+      <div class="r" id="r-2" hidden>
+        <p>Le texte de Luc reprend très précisément la formule de l'ange à la mère de Samson, « ni vin, ni liqueur enivrante », ce qui situe délibérément Jean dans la même catégorie rituelle que les naziréens de Nombres 6. Mais Luc ajoute une clause absente de Juges 13 : Jean sera « rempli de l'Esprit-Saint dès le sein de sa mère », ce qui déplace le centre du vœu de l'abstinence extérieure vers une présence intérieure permanente. Samson perdra sa force précisément en trahissant les signes extérieurs de son vœu (Juges 16) ; rien de tel n'est annoncé pour Jean, dont la fidélité semble assise ailleurs que dans le seul respect d'un interdit alimentaire. L'ascèse demeure, mais elle n'est plus le lieu où se joue l'essentiel.</p>
+        <div class="sources">
+<p>Textes du jour</p><div><span>Luc 1, 15</span><span>Juges 13, 4-5</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-3">Pourquoi Zacharie est-il réduit au silence alors que Marie, qui pose elle aussi une question à l&#39;ange, ne l&#39;est pas ?</button>
+      <div class="r" id="r-3" hidden>
+        <p>La différence ne tient pas à la présence ou l'absence d'un doute, puisque les deux posent une question à l'ange, mais à la forme de cette question : Zacharie demande une preuve, « à quoi reconnaîtrai-je cela », quand Marie, plus loin dans le même chapitre, demande seulement comment la chose adviendra, « comment cela se fera-t-il ». Calvin, commentant ce passage, relève cette nuance et refuse de réduire la faute de Zacharie à un simple manque de foi : c'est l'exigence d'un signe extérieur, de la part d'un sacrificateur rompu pourtant à la parole de Dieu, qui est ici sanctionnée. Le silence imposé n'est donc pas une punition arbitraire, mais la conséquence logique : à qui réclame un signe au lieu de croire la parole, la parole est provisoirement retirée.</p>
+        <div class="sources">
+<p>Textes du jour</p><div><span>Luc 1, 18</span><span>Luc 1, 20</span></div><p>Pères et Réformateurs</p><div class="trad"><span>Jean Calvin, Commentaires bibliques, sur Luc 1, 18-20</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <div class="qr">
+      <button class="q-btn" aria-expanded="false" aria-controls="r-4">Que signifie que le peuple attendait Zacharie dehors ?</button>
+      <div class="r" id="r-4" hidden>
+        <p>La prière du peuple dehors et l'encens offert dedans sont liées par un rite précis : après avoir offert le parfum dans le lieu saint, le sacrificateur ressortait prononcer sur l'assemblée la bénédiction sacerdotale de Nombres 6, 24-27, « Que l'Éternel te bénisse et te garde ». C'est ce moment que la foule attend ; et c'est justement ce moment-là que Zacharie, devenu muet, ne peut plus accomplir : il sort, fait des signes, mais ne peut prononcer la parole attendue de lui. Le silence du sacrificateur n'est donc pas un détail privé, il prive littéralement l'assemblée de la bénédiction rituelle du jour.</p>
+        <div class="sources">
+<p>Textes du jour</p><div><span>Luc 1, 10</span><span>Luc 1, 21-22</span></div>        </div>
+        <p class="ia">Réponse générée par IA — à vérifier.</p>
+      </div>
+    </div>
+    <!-- Question libre : visible seulement si /api/carnet est ouvert (voir JS). -->
+    <form class="carnet-libre" hidden data-date="2026-12-19">
+      <p class="libre-titre">Ta question sur les textes du jour</p>
+      <div class="libre-saisie"><input name="question" maxlength="400" minlength="3" required placeholder="Pourquoi… ?" aria-label="Ta question sur les textes du jour"><button type="submit">Poser</button></div>
+      <div class="libre-turnstile"></div>
+      <p class="libre-etat" aria-live="polite"></p>
+      <div class="libre-reponse r" hidden><div class="libre-texte"></div><div class="libre-sources sources" hidden></div><p class="ia">Réponse générée par IA, non relue — à vérifier.</p></div>
+    </form>
+    <p class="libre-ferme" hidden></p>
+  </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var b=document.getElementById('basculer-theme');
+  function courant(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+  function icone(){b.textContent=courant()==='dark'?'☀':'☾'}
+  b.addEventListener('click',function(){var t=courant()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}icone()});
+  icone();
+})();
+// Un mot entouré s'ouvre dans le compagnon (vitre « mot ») ; sans
+// compagnon, la glose se déplie sous le texte comme avant.
+document.querySelectorAll('.mot').forEach(function(b){
+  var g=document.getElementById(b.dataset.g);if(!g)return;
+  b.setAttribute('aria-controls',b.dataset.g);b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',function(){
+    if(window.ouvrirMot){window.ouvrirMot(b.dataset.g);return}
+    g.open=!g.open;b.setAttribute('aria-expanded',g.open?'true':'false');if(g.open)g.scrollIntoView({behavior:'smooth',block:'nearest'})});
+});
+document.querySelectorAll('.rail').forEach(function(rail){
+  var pts=document.getElementById(rail.dataset.points);if(!pts)return;
+  var dots=pts.querySelectorAll('i');
+  rail.addEventListener('scroll',function(){
+    var idx=Math.min(dots.length-1,Math.round(rail.scrollLeft/(rail.firstElementChild.offsetWidth+32)));
+    dots.forEach(function(d,k){d.classList.toggle('on',k===idx)});
+  },{passive:true});
+});
+document.querySelectorAll('.rail-nav button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var rail=document.getElementById(btn.dataset.rail);
+    rail.scrollBy({left:(rail.firstElementChild.offsetWidth+32)*parseInt(btn.dataset.dir,10),behavior:'smooth'});
+  });
+});
+var liens=document.querySelectorAll('#carte a');
+var cibles=[...liens].map(function(a){return document.querySelector(a.getAttribute('href'))});
+var obsCarte=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      var i=cibles.indexOf(e.target);
+      liens.forEach(function(l,k){l.classList.toggle('actif',k===i)});
+    }
+  });
+},{rootMargin:'-40% 0px -50% 0px'});
+cibles.forEach(function(c){if(c)obsCarte.observe(c)});
+// Le fil du jour : ouvert sur grand écran (sauf si on l'a replié), tiroir sur
+// mobile. Il suit la lecture (lecture affichée, section, sources) et trouve la
+// veille et le lendemain dans jours.json.
+(function(){
+  var fil=document.getElementById('fil'),btn=document.getElementById('ouvrir-fil');if(!fil)return;
+  var large=matchMedia('(min-width:1280px)'),rac=document.documentElement;
+  function lire(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function ecrire(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+  function etat(o){fil.classList.toggle('ouvert',o);document.body.classList.toggle('fil-ouvert',o&&large.matches);
+    btn.hidden=o;btn.setAttribute('aria-expanded',o?'true':'false')}
+  function defaut(){etat(large.matches&&lire('fil')!=='replie')}
+  defaut();large.addEventListener('change',defaut);
+  btn.addEventListener('click',function(){etat(true);if(large.matches)ecrire('fil',null)});
+  fil.querySelector('.replier').addEventListener('click',function(){etat(false);if(large.matches)ecrire('fil','replie')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!large.matches&&fil.classList.contains('ouvert'))etat(false)});
+  document.addEventListener('click',function(e){if(!large.matches&&fil.classList.contains('ouvert')&&!fil.contains(e.target)&&e.target!==btn)etat(false)});
+  // Toutes les lectures sont visibles ; le fil amène au texte demandé.
+  var rail=document.getElementById('r-textes'),lecs=fil.querySelectorAll('[data-lecture]');
+  lecs.forEach(function(b){b.addEventListener('click',function(){
+    var texte=document.getElementById('lecture-'+b.dataset.lecture);
+    if(texte)texte.scrollIntoView({behavior:'smooth'});
+    lecs.forEach(function(x){x.classList.toggle('on',x===b)});if(!large.matches)etat(false)})});
+  // Plan et sources : suivent la section à l'écran.
+  var plan=fil.querySelectorAll('[data-plan]'),groupes=fil.querySelectorAll('.fil-sources .groupe');
+  plan.forEach(function(a){a.addEventListener('click',function(){if(!large.matches)etat(false)})});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;
+    plan.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+    groupes.forEach(function(g){g.classList.toggle('on',g.dataset.pour.split(' ').indexOf(id)>=0)})})},{rootMargin:'-40% 0px -50% 0px'});
+  ['haut','textes','contexte','eclairages','analogie','invitation','question','racines'].forEach(function(id){var s=document.getElementById(id);if(s)obs.observe(s)});
+  // Veille et lendemain parmi les jours publiés.
+  var ici=location.pathname.split('/').pop().replace('.html','');
+  fetch('jours.json').then(function(r){return r.ok?r.json():[]}).then(function(js){var i=js.indexOf(ici);if(i<0)return;
+    [['fil-veille',js[i-1]],['fil-lendemain',js[i+1]]].forEach(function(x){var a=document.getElementById(x[0]);
+      if(x[1]){a.href='./'+x[1]+'.html';a.hidden=false}})}).catch(function(){});
+  // Poignée (grand écran) : glisser pour élargir, double-clic pour revenir.
+  var poignee=fil.querySelector('.poignee'),depart=null;
+  function poser(v){v=Math.min(Math.max(220,innerWidth*.3),Math.max(220,v));rac.style.setProperty('--fil',v+'px');return v}
+  var garde=lire('fil-largeur');if(garde)poser(+garde);
+  poignee.addEventListener('pointerdown',function(e){e.preventDefault();depart={x:e.clientX,t:fil.offsetWidth};
+    poignee.setPointerCapture(e.pointerId);poignee.classList.add('tire');document.body.classList.add('redim')});
+  poignee.addEventListener('pointermove',function(e){if(depart)poser(depart.t+e.clientX-depart.x)});
+  function lacher(){if(!depart)return;depart=null;poignee.classList.remove('tire');document.body.classList.remove('redim');ecrire('fil-largeur',fil.offsetWidth)}
+  poignee.addEventListener('pointerup',lacher);poignee.addEventListener('pointercancel',lacher);
+  poignee.addEventListener('dblclick',function(){rac.style.removeProperty('--fil');ecrire('fil-largeur',null)});
+  poignee.addEventListener('keydown',function(e){var d={ArrowLeft:-30,ArrowRight:30}[e.key];if(!d)return;
+    e.preventDefault();ecrire('fil-largeur',poser(fil.offsetWidth+d))});
+})();
+// threshold 0 : une section plus haute que dix écrans (la Passion) doit aussi apparaître.
+var rev=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');rev.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveler').forEach(function(s){rev.observe(s)});
+// Portes : la pastille suit la position (Lire / Comprendre) et le clic ;
+// Voir et Demander sont des interrupteurs qui déplient ou replient le
+// compagnon ; passer de l'un à l'autre change d'onglet sans replier.
+(function(){
+  var portes=document.querySelectorAll('[data-porte]');
+  var comp=document.getElementById('compagnon'),ecran=document.getElementById('ecran');
+  var mq=matchMedia('(min-width:1100px)');
+  var ouvert=null,position='lire',verrou=0;
+  function peindre(){portes.forEach(function(e){var p=e.dataset.porte;
+    e.classList.toggle('on',!ouvert&&p===position);
+    e.classList.toggle('ouvert-voir',ouvert==='voir'&&p==='voir');
+    e.classList.toggle('ouvert-demander',ouvert==='demander'&&p==='demander');
+    if(p==='voir'||p==='demander')e.setAttribute('aria-expanded',ouvert===p?'true':'false')});
+    if(!comp)return;
+    comp.querySelectorAll('[data-vitre]').forEach(function(v){v.hidden=!!ouvert&&v.dataset.vitre!==ouvert});
+    comp.querySelectorAll('[data-onglet]').forEach(function(b){var on=b.dataset.onglet===ouvert;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    var t=document.getElementById('titre-vitre');if(t)t.textContent=ouvert==='mot'?'Le mot':'Demander';
+    if(ouvert!=='mot')document.querySelectorAll('.mot[aria-expanded="true"]').forEach(function(m){m.setAttribute('aria-expanded','false')})}
+  function facade(){var src=ecran.dataset.vignette;ecran.textContent='';
+    var f;if(src){f=document.createElement('img');f.src=src;f.alt=''}
+    else{f=document.createElement('span');f.className='facade-titre';f.textContent=ecran.dataset.titre}
+    var l=document.createElement('span');l.className='lire';l.textContent='Regarder';ecran.appendChild(f);ecran.appendChild(l)}
+  function ouvrir(o){ouvert=o;
+    if(comp){comp.classList.toggle('ouvert',!!o);document.body.classList.toggle('panneau',!!o&&mq.matches);
+      if(o!=='voir'&&ecran&&ecran.querySelector('iframe'))facade();  // quitter Voir coupe la vidéo
+      if(o==='demander')initLibre()}
+    peindre()}
+  portes.forEach(function(e){e.addEventListener('click',function(ev){var p=e.dataset.porte;
+    if(p==='voir'||p==='demander'){ev.preventDefault();ouvrir(ouvert===p?null:p);return}
+    position=p;verrou=Date.now();if(!mq.matches&&ouvert)ouvrir(null);peindre()})});
+  var zones={haut:'lire',textes:'lire',contexte:'comprendre',eclairages:'comprendre',analogie:'comprendre',invitation:'comprendre',question:'comprendre',racines:'comprendre'};
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&Date.now()-verrou>900){position=zones[e.target.id];peindre()}})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(zones).forEach(function(id){var s=document.getElementById(id);if(s)obs.observe(s)});
+  peindre();
+  if(!comp)return;
+  // La vitre « mot » : l'original s'écrit lettre à lettre, puis la glose,
+  // puis ce que le mot dit pour nous aujourd'hui.
+  var vitreMot=comp.querySelector('[data-vitre="mot"]');
+  window.ouvrirMot=function(id){
+    var g=document.getElementById(id);if(!g||!vitreMot)return;
+    var lemme=g.dataset.lemme||'',mots=document.querySelectorAll('.mot[data-g="'+id+'"]');
+    vitreMot.classList.remove('vivant');
+    var o=vitreMot.querySelector('.g-orig');o.textContent='';
+    (lemme.match(/\P{M}\p{M}*/gu)||[]).forEach(function(c,i){var s=document.createElement('span');s.textContent=c;s.style.transitionDelay=(i*45+80)+'ms';o.appendChild(s)});
+    vitreMot.querySelector('.g-fr b').textContent=mots[0]?'« '+mots[0].textContent.trim()+' »':'';
+    vitreMot.querySelector('.g-meta').textContent=g.dataset.lecture||'';
+    var cible=vitreMot.querySelector('.g-cible');cible.textContent='';
+    g.querySelectorAll('.g-prose,.aujourdhui').forEach(function(n){cible.appendChild(n.cloneNode(true))});
+    vitreMot.querySelectorAll('.tous button').forEach(function(x){x.classList.toggle('on',x.dataset.g===id)});
+    var onglet=comp.querySelector('[data-onglet="mot"]');if(onglet)onglet.hidden=false;
+    ouvrir('mot');
+    document.querySelectorAll('.mot').forEach(function(m){m.setAttribute('aria-expanded',m.dataset.g===id?'true':'false')});
+    comp.querySelector('.corps').scrollTop=0;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){vitreMot.classList.add('vivant')})});
+  };
+  if(vitreMot)vitreMot.querySelectorAll('.tous button').forEach(function(b){b.addEventListener('click',function(){
+    window.ouvrirMot(b.dataset.g);var m=document.querySelector('.mot[data-g="'+b.dataset.g+'"]');
+    if(m)m.scrollIntoView({behavior:'smooth',block:'center'})})});
+  var replier=comp.querySelector('.replier');
+  function fleche(){replier.textContent=mq.matches?'→':'↓';document.body.classList.toggle('panneau',!!ouvert&&mq.matches)}
+  fleche();mq.addEventListener('change',fleche);
+  replier.addEventListener('click',function(){ouvrir(null)});
+  // Poignée : glisser pour agrandir ; sur mobile, un tap bascule mi-hauteur /
+  // plein écran, le relâcher s'aimante à 45, 78 ou 92 % et tirer tout en bas
+  // replie. Double-clic : taille d'origine. Flèches au clavier. Taille gardée.
+  var poignee=comp.querySelector('.poignee'),rac=document.documentElement,depart=null;
+  function cle(){return mq.matches?'panneau':'volet'}
+  function poser(v){var large=mq.matches,min=large?340:15,max=large?Math.max(340,innerWidth*.7):92;
+    v=Math.min(max,Math.max(min,v));rac.style.setProperty('--'+cle(),v+(large?'px':'vh'));return v}
+  function garder(v){try{localStorage.setItem('compagnon-'+cle(),Math.round(v))}catch(e){}}
+  function taille(){return mq.matches?comp.offsetWidth:comp.offsetHeight/innerHeight*100}
+  function retrouver(){try{var v=localStorage.getItem('compagnon-'+cle());if(v)poser(+v)}catch(e){}}
+  retrouver();mq.addEventListener('change',retrouver);
+  poignee.addEventListener('pointerdown',function(e){e.preventDefault();depart={x:e.clientX,y:e.clientY,t:taille()};
+    poignee.setPointerCapture(e.pointerId);poignee.classList.add('tire');document.body.classList.add('redim')});
+  poignee.addEventListener('pointermove',function(e){if(!depart)return;
+    poser(mq.matches?depart.t+depart.x-e.clientX:depart.t+(depart.y-e.clientY)/innerHeight*100)});
+  function lacher(e){if(!depart)return;var d=depart;depart=null;
+    poignee.classList.remove('tire');document.body.classList.remove('redim');
+    if(mq.matches){garder(taille());return}
+    var h=d.t+(d.y-e.clientY)/innerHeight*100,tap=Math.abs(d.y-e.clientY)<6;
+    if(tap)h=d.t>70?45:92;
+    else if(h<30){poser(d.t);ouvrir(null);return}
+    else h=[45,78,92].reduce(function(a,b){return Math.abs(b-h)<Math.abs(a-h)?b:a});
+    garder(poser(h))}
+  poignee.addEventListener('pointerup',lacher);poignee.addEventListener('pointercancel',lacher);
+  poignee.addEventListener('dblclick',function(){rac.style.removeProperty('--'+cle());try{localStorage.removeItem('compagnon-'+cle())}catch(e){}});
+  poignee.addEventListener('keydown',function(e){var pas={ArrowLeft:40,ArrowRight:-40,ArrowUp:8,ArrowDown:-8}[e.key];
+    if(!pas||(mq.matches!==(e.key==='ArrowLeft'||e.key==='ArrowRight')))return;
+    e.preventDefault();garder(poser(taille()+pas))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ouvert)ouvrir(null)});
+  comp.querySelectorAll('[data-onglet]').forEach(function(b){b.addEventListener('click',function(){ouvrir(b.dataset.onglet)})});
+  var qs=comp.querySelectorAll('.q-btn');
+  qs.forEach(function(b){b.addEventListener('click',function(){var ouvre=b.getAttribute('aria-expanded')!=='true';
+    qs.forEach(function(x){x.setAttribute('aria-expanded','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
+    if(ouvre){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
+  // Question libre : on demande d'abord si le carnet est ouvert ; Turnstile
+  // n'est chargé qu'à ce moment-là, jamais à l'ouverture de la page.
+  var libre=comp.querySelector('.carnet-libre'),demande=false,widget=null;
+  function fermeLibre(msg){var f=comp.querySelector('.libre-ferme');if(libre)libre.hidden=true;if(msg&&f){f.textContent=msg;f.hidden=false}}
+  function initLibre(){if(!libre||demande)return;demande=true;
+    fetch('/api/carnet',{headers:{'Accept':'application/json'}}).then(function(r){return r.ok?r.json():null}).then(function(e){
+      if(!e||!e.ouvert){fermeLibre(e&&e.message||'Les questions en direct ne sont pas disponibles pour le moment.');return}
+      var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+      s.onload=function(){widget=window.turnstile.render(libre.querySelector('.libre-turnstile'),{sitekey:e.sitekey,size:'flexible'});libre.hidden=false};
+      document.head.appendChild(s)}).catch(function(){fermeLibre('Les questions en direct ne sont pas disponibles pour le moment.')})}
+  if(libre)libre.addEventListener('submit',function(ev){ev.preventDefault();
+    var etat=libre.querySelector('.libre-etat'),btn=libre.querySelector('button'),q=libre.question.value.trim();
+    var jeton=window.turnstile&&widget!==null?window.turnstile.getResponse(widget):'';
+    if(!jeton){etat.textContent='Merci de valider la vérification anti-robot.';return}
+    btn.disabled=true;etat.textContent='Le carnet cherche dans les textes du jour…';
+    fetch('/api/carnet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:libre.dataset.date,question:q,jeton:jeton})})
+      .then(function(r){return r.json().then(function(c){return {s:r.status,c:c}})}).then(function(x){
+        if(x.c.raison==='plafond'){fermeLibre(x.c.message);return}
+        if(x.s!==200){etat.textContent='Le carnet n\'a pas pu répondre. Réessaie dans un instant.';return}
+        var zone=libre.querySelector('.libre-texte');zone.textContent='';
+        x.c.reponse.split(/\n\s*\n/).forEach(function(par){var p=document.createElement('p');p.textContent=par.trim();zone.appendChild(p)});
+        var src=libre.querySelector('.libre-sources');src.textContent='';
+        if(x.c.sources&&x.c.sources.length){var t=document.createElement('p');t.textContent='Pères et Réformateurs';src.appendChild(t);
+          var l=document.createElement('div');l.className='trad';
+          x.c.sources.forEach(function(s){var a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';
+            a.textContent=s.titre+' ('+s.credit+')';var sp=document.createElement('span');sp.appendChild(a);l.appendChild(sp)});
+          src.appendChild(l);src.hidden=false}else{src.hidden=true}
+        libre.querySelector('.libre-reponse').hidden=false;
+        etat.textContent=x.c.restant>0?'Encore '+x.c.restant+' question'+(x.c.restant>1?'s':'')+' aujourd\'hui.':'C\'était ta dernière question pour aujourd\'hui.';
+        if(x.c.restant<=0)libre.querySelector('.libre-saisie').hidden=true})
+      .catch(function(){etat.textContent='Le carnet n\'a pas pu répondre. Réessaie dans un instant.'})
+      .then(function(){btn.disabled=false;if(window.turnstile&&widget!==null)window.turnstile.reset(widget)})});
+  if(!ecran)return;
+  function lancer(){var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ecran.dataset.yt)+'?autoplay=1&rel=0&hl=fr';
+    f.title=ecran.dataset.titre;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+    ecran.textContent='';ecran.appendChild(f)}
+  ecran.addEventListener('click',function(){if(!ecran.querySelector('iframe'))lancer()});
+  ecran.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!ecran.querySelector('iframe')){e.preventDefault();lancer()}});
+  var films=comp.querySelectorAll('.pellicule button');
+  films.forEach(function(b){b.addEventListener('click',function(){
+    ['yt','titre','vignette'].forEach(function(k){ecran.dataset[k]=b.dataset[k]});lancer();
+    document.getElementById('ecran-titre').textContent=b.dataset.titre;
+    document.getElementById('ecran-raison').textContent=b.dataset.raison;
+    document.getElementById('ecran-yt').href='https://www.youtube.com/watch?v='+encodeURIComponent(b.dataset.yt);
+    document.getElementById('compteur').textContent='Vidéo '+(+b.dataset.i+1)+' sur '+films.length;
+    films.forEach(function(x){x.classList.toggle('on',x===b)})})});
+})();
+</script>
+<script>
+// Mise en mouvement : rien ici n'est nécessaire pour lire la page.
+(function(){
+  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ① la scène d'ouverture se dévoile
+  var ouv=document.querySelector('.scene-ouverture');
+  if(ouv)requestAnimationFrame(function(){requestAnimationFrame(function(){ouv.classList.add('vu')})});
+  // ② les mots entourés à la main : jamais deux fois le même trait
+  function cercle(){var pts=[],a0=-2.4+Math.random()*.6,tours=1.12+Math.random()*.1,N=48;
+    for(var i=0;i<=N;i++){var t=i/N,a=a0+t*tours*2*Math.PI,g=1+t*.06,w=Math.sin(a*3+Math.random())*1.2;
+      pts.push((50+Math.cos(a)*(47+w)*g).toFixed(1)+' '+(20+Math.sin(a)*(17+w*.6)*g).toFixed(1))}
+    return 'M'+pts.join(' L')}
+  var NS='http://www.w3.org/2000/svg',mots=[].slice.call(document.querySelectorAll('.mot'));
+  mots.forEach(function(m){var svg=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
+    svg.setAttribute('class','cercle');svg.setAttribute('viewBox','0 0 100 40');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+    p.setAttribute('d',cercle());svg.appendChild(p);m.appendChild(svg);
+    var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=calme?0:L});
+  var vus=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    var p=e.target.querySelector('.cercle path');setTimeout(function(){p.style.strokeDashoffset=0},200+Math.random()*450);vus.unobserve(e.target)})},{threshold:1});
+  mots.forEach(function(m){vus.observe(m)});
+  // ③ texte qui s'allume mot à mot (analogie, questions)
+  function couper(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+    ns.forEach(function(n){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(x){
+      if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}
+      var s=document.createElement('span');s.textContent=x;f.appendChild(s)});n.parentNode.replaceChild(f,n)})}
+  var allumes=[].slice.call(document.querySelectorAll('.analogie p:not(.rubrique),.allume'));allumes.forEach(couper);
+  var cadres=[].slice.call(document.querySelectorAll('.pause .cadre,.question .cadre')),barre=document.querySelector('.barre-portes .avance i');
+  function progres(el,debut,fin){var r=el.getBoundingClientRect(),h=innerHeight;return Math.min(1,Math.max(0,(h*debut-r.top)/(r.height+h*(debut-fin))))}
+  var attente=false;
+  function defile(){attente=false;
+    var fond=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+    allumes.forEach(function(el){var sp=el.querySelectorAll('span'),n=calme||fond?sp.length:Math.round(progres(el,.85,.5)*sp.length);
+      sp.forEach(function(s,i){s.classList.toggle('on',i<n)})});
+    cadres.forEach(function(c){c.style.setProperty('--i',(calme?0:(1-progres(c,1,.45))*12).toFixed(2)+'%')});
+    if(barre){var tot=document.documentElement.scrollHeight-innerHeight;barre.style.width=(tot>0?Math.min(100,scrollY/tot*100):0)+'%'}}
+  addEventListener('scroll',function(){if(!attente){attente=true;requestAnimationFrame(defile)}},{passive:true});
+  addEventListener('resize',defile);defile();
+  // ④ la pause : un anneau de trente secondes
+  document.querySelectorAll('.anneau').forEach(function(b){b.addEventListener('click',function(){
+    if(b.classList.contains('encours'))return;b.classList.add('encours');var t=30,s=b.querySelector('span');s.textContent='Respire… 30';
+    var iv=setInterval(function(){t--;s.textContent=t>0?'Respire… '+t:'Merci';
+      if(t<=0){clearInterval(iv);var suite=b.closest('.pause').querySelector('.suite');if(suite)suite.classList.add('vue')}},1000)})});
+})();
+</script>
+<script id="meteo-config" type="application/json">{}</script>
+<script>
+(function(){
+  var c=JSON.parse(document.getElementById('meteo-config').textContent);
+  if(!c.ville||!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude))return;
+  var status=document.getElementById('ambiance');
+  var p=new URLSearchParams({latitude:c.latitude,longitude:c.longitude,current:'weather_code',timezone:'auto',forecast_days:1});
+  fetch('https://api.open-meteo.com/v1/forecast?'+p,{signal:AbortSignal.timeout(6000)})
+  .then(function(r){if(!r.ok)throw Error('meteo');return r.json()})
+  .then(function(d){
+    var code=d.current&&d.current.weather_code;if(!Number.isInteger(code))throw Error('meteo');
+    var neige=[71,73,75,77,85,86].includes(code);
+    var pluie=[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,97,99].includes(code);
+    var a=neige?'neige':pluie?'pluie':code<=1?'soleil':'couvert';
+    var noms={soleil:'Lumière de miel',couvert:'Lin sous les nuages',pluie:'Terre après la pluie',neige:'Ivoire d’hiver'};
+    document.documentElement.dataset.meteo=a;
+    status.textContent=c.ville+' · '+noms[a]+' · météo du '+d.current.time.replace('T',' à ')+'. ';
+    var source=document.createElement('a');source.href='https://open-meteo.com/';source.textContent='Open-Meteo';status.appendChild(source);
+  }).catch(function(){status.textContent='Une lumière douce pour lire · météo indisponible.'});
+})();
+</script>
+
+</body>
+</html>
