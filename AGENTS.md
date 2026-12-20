@@ -41,22 +41,16 @@ docs/            site publié ; les pages datées sont produites par `make rende
 
 ## Génération et vérification
 
-RIEN n'est inventé. Chaque page marquée `preuves: "strictes"` suit ce déroulé :
+RIEN n'est inventé. Le déroulé est dans le [README](README.md#le-workflow), les
+fichiers de chaque étape dans [documentation/reference.md](documentation/reference.md).
+À respecter dans le code :
 
-1. références du jour (AELF) ;
-2. dossier de preuves monté par le programme (`controle/dossier.py`) : lectures,
-   mots hébreux et grecs, lexique, versets voisins, veille, extraits des auteurs ;
-3. rédaction à partir de ce seul dossier (`redaction/generate.py`) ;
-4. contrôles du programme (`controle/preuves.py`) : citations, mots originaux,
-   références, autorités nommées, dates ;
-5. seconde lecture phrase par phrase (`controle/verifier.py`) : chaque affirmation
-   a un extrait, que le programme retrouve dans le dossier ;
-6. réécriture des blocs refusés, puis retrait (`redaction/verification.py`).
-
-Sans vérification aboutie, aucune page n'est écrite. Un texte modifié ensuite
-change d'empreinte et `make validate` le refuse jusqu'au prochain `make verifier`.
-Tout nouveau champ rédigé par le modèle s'ajoute à `controle/blocs.py`, sinon il
-échappe au contrôle.
+- sans vérification aboutie, aucune page n'est écrite ;
+- tout nouveau champ rédigé par le modèle s'ajoute à `controle/blocs.py`, sinon il
+  échappe au contrôle ;
+- toute nouvelle source passe par `controle/dossier.py` : le rédacteur et le
+  vérificateur lisent le même dossier ;
+- un texte modifié change d'empreinte : relance `make verifier`.
 
 ## Règles
 
