@@ -447,7 +447,9 @@ class CalvinCorpusTests(unittest.TestCase):
     """Calvin est importé une fois depuis les PDF : la nuit ne lit que le dépôt."""
 
     def test_concordance_trouvee_depuis_marc(self) -> None:
-        self.assertTrue(corpus.passages_pour("Mc 2, 1-12", corpus.charger_passages("calvin")))
+        # Mc 2, 1-12 servait d'exemple : ce passage avait ses deux colonnes mêlées
+        # et n'est plus importé. Mc 10, 13-16 est lu proprement.
+        self.assertTrue(corpus.passages_pour("Mc 10, 13-16", corpus.charger_passages("calvin")))
 
     def test_epitre_trouvee(self) -> None:
         u, = corpus.passages_pour("Ga 4, 4-7", corpus.charger_passages("calvin"))[:1]

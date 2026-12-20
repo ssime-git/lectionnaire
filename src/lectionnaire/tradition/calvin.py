@@ -10,11 +10,17 @@ corpus = un de ces blocs, lié à la page du PDF où il s'ouvre (#page=N). Un bl
 dont on ne sait pas lire le livre ou le chapitre est laissé de côté, jamais
 deviné.
 
+La couche texte de ces PDF mêle les deux colonnes de chaque page. Les blocs se
+repèrent dans ce texte brut (`pages`) ; le commentaire enregistré est repris
+dans la page relue par la position des mots (`colonnes`), pour que chaque
+phrase de Calvin s'y suive et qu'une citation s'y retrouve mot pour mot.
+
     python -m lectionnaire.tradition.calvin          # importe les 4 tomes dans data/tradition/textes/calvin
 """
 
 from __future__ import annotations
 
+import html
 import json
 import math
 import re
@@ -22,7 +28,9 @@ import shutil
 import subprocess
 import unicodedata
 import urllib.request
+from bisect import bisect_right
 from collections import Counter
+from itertools import accumulate
 from pathlib import Path
 from typing import Callable
 
@@ -36,6 +44,7 @@ RESSEMBLANCE, MARGE = 0.25, 1.4  # seuils réglés sur les 4 tomes le 2026-12-20
 Identificateur = Callable[[list[tuple[int, str]], set[str]], "tuple[str, int] | None"]
 MAX_TEXTE = 4000  # ce que lisent le rédacteur et le vérificateur (verifier.EXTRAIT)
 MIN_TEXTE = 300  # en deçà, le commentaire n'a pas été retrouvé : passage écarté
+MELE = 2.0  # césures perdues pour mille caractères : au-delà, les colonnes sont restées mêlées
 
 # Ordre des livres dans chaque tome, avec le motif de leur titre courant
 # (« SUR L'EPISTRE AUX ROMAINS. »). Relevé sur les PDF le 2026-12-14.
@@ -101,6 +110,16 @@ def romain(s: str, maximum: int | None = None) -> int | None:
     return n
 
 
+# « magni-⏎ fique » : le mot coupé en fin de ligne se recolle. Devant une majuscule
+# (« Jésus-⏎ Christ »), le trait d'union est un vrai trait d'union.
+_CESURE = re.compile(r"(?<=[^\W\d_])-\n(?=[a-zà-ÿ])")
+_TRAIT = re.compile(r"(?<=[^\W\d_])-\n(?=[A-ZÀ-Ý])")
+
+
+def _recoller(texte: str) -> str:
+    return _TRAIT.sub("-", _CESURE.sub("", texte))
+
+
 def _haut(page: str, n: int = 4) -> list[str]:
     return [l.strip() for l in page.split("\n") if l.strip()][:n]
 
@@ -117,7 +136,7 @@ def _unite(sigle: str, chapitre: int, page: int, tome: int, texte: str,
         "titre": f"Commentaire sur {NOMS[sigle]} {chapitre}{plage}"
                  + (" (Harmonie évangélique)" if tome == 1 else ""),
         "page_pdf": page, "source_url": URL_TOME.format(n=tome) + f"#page={page}",
-        "texte": re.sub(r"\s+", " ", texte).strip()[:MAX_TEXTE],
+        "texte": re.sub(r"\s+", " ", _recoller(texte)).strip()[:MAX_TEXTE],
     }
 
 
@@ -277,10 +296,53 @@ def identificateur(segond: dict[tuple[str, int], dict[int, str]]) -> Identificat
     return identifier
 
 
+def _amorce(ligne: str) -> str:
+    return re.sub(r"\s+", "", ligne)[:14]
+
+
+def _relecture(pages: list[str], lecture: list[str]) -> Callable[[int, int], "str | None"]:
+    """Les blocs sont repérés dans le texte brut, où les deux colonnes sont
+    mêlées ; leur commentaire est repris dans la page relue en colonnes. Le
+    passage se fait par le début de la ligne, le même des deux côtés."""
+    brut = [p.split("\n") for p in pages]
+    lu = [p.split("\n") for p in lecture]
+    departs = [0, *accumulate(len(p) for p in brut)]
+    departs_lus = [0, *accumulate(len(p) for p in lu)]
+
+    def repere(ligne: int) -> int | None:
+        """Numéro de ligne du texte brut (à partir de 1) → rang dans le texte relu."""
+        if ligne > departs[-1]:
+            return departs_lus[-1]
+        page = bisect_right(departs, ligne - 1) - 1
+        rang = ligne - 1 - departs[page]
+        amorce = _amorce(brut[page][rang])
+        if len(amorce) < 3 or page >= len(lu):
+            return None
+        deja = sum(1 for l in brut[page][:rang] if _amorce(l) == amorce)
+        serrees = [re.sub(r"\s+", "", l) for l in lu[page]]
+        memes = [j for j, a in enumerate(serrees) if a.startswith(amorce)]
+        if not memes:
+            # Une ligne relue plus courte que l'amorce : la colonne est étroite. Le
+            # texte brut recolle aussi les césures (« est-⏎ il » y devient « estil »).
+            memes = [j for j, a in enumerate(serrees)
+                     if len(a) >= 6 and amorce.startswith(a.removesuffix("-"))]
+        # La même amorce revient (le verset, puis sa reprise dans le commentaire) :
+        # on garde le même rang des deux côtés.
+        return departs_lus[page] + memes[min(deja, len(memes) - 1)] if memes else None
+
+    lignes = [l for p in lu for l in p]
+
+    def relire(debut: int, fin: int) -> str | None:
+        a, b = repere(debut), repere(fin)
+        return None if a is None or b is None or b <= a else "\n".join(lignes[a:b])
+    return relire
+
+
 def decouper(pages: list[str], tome: int, livres: list[tuple[str, str]] | None = None,
-             identifier: Identificateur | None = None) -> list[dict]:
+             identifier: Identificateur | None = None, lecture: list[str] | None = None) -> list[dict]:
     """Un passage par bloc de versets commenté (index 0 = page PDF 1). Avec
-    `identifier`, seuls restent les blocs reconnus par leur texte."""
+    `identifier`, seuls restent les blocs reconnus par leur texte. Avec
+    `lecture` (les mêmes pages, relues en colonnes), le commentaire en vient."""
     suites = _suites(_jetons(pages, tome, livres))
     lignes = [l for p in pages for l in p.split("\n")]
     reperes = [l for s in suites for _, l in s["lignes"]]
@@ -332,10 +394,16 @@ def decouper(pages: list[str], tome: int, livres: list[tuple[str, str]] | None =
         else:
             i += 1
 
+    relire = _relecture(pages, lecture) if lecture is not None else None
     unites: dict[str, dict] = {}
     for k, bloc in enumerate(blocs):
         fin = blocs[k + 1]["ligne"] if k + 1 < len(blocs) else len(lignes) + 1
-        texte = "\n".join(lignes[bloc["commentaire"] - 1: fin - 1])
+        if relire:
+            texte = relire(bloc["commentaire"], fin)
+            if texte is None:  # repère introuvable : pas de texte mêlé dans le corpus
+                continue
+        else:
+            texte = "\n".join(lignes[bloc["commentaire"] - 1: fin - 1])
         for (sigle, chapitre), a, b in bloc["versets"]:
             u = _unite(sigle, chapitre, bloc["page"], tome, texte, (a, b))
             unites.setdefault(u["id"], u)
@@ -367,11 +435,146 @@ def telecharger(n: int, cache: Path = CACHE) -> Path:
     return cible
 
 
+# --------- Les colonnes : la couche texte des PDF les mêle ----------
+# Dans ces numérisations, une « ligne » de la couche texte court sur toute la
+# largeur : la moitié gauche appartient à la première colonne, la moitié droite
+# à la seconde. Lue telle quelle, une phrase de Calvin n'existe jamais d'un seul
+# tenant. On relit donc chaque page par la position des mots.
+_PAGE = re.compile(r'<page width="([\d.]+)" height="[\d.]+">(.*?)</page>', re.S)
+_LIGNE = re.compile(r"<line [^>]*>(.*?)</line>", re.S)
+_MOT = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="[\d.]+">(.*?)</word>')
+Mot = tuple[float, float, str]  # bord gauche, bord droit, texte
+CORPS = 15          # en deçà de tant de lignes, une page n'a pas de colonnes à chercher
+GOUTTIERE_VIDE = 0.45  # part des lignes qui peuvent couvrir la gouttière (versets en pleine largeur)
+LARGE = 0.8         # une ligne qui va d'une marge à l'autre
+SAUT = 1.4          # un blanc vertical plus haut que l'interligne sépare deux bandes
+RENTRE = 0.3        # une ligne de colonne commence près de la marge, pas au tiers de la colonne
+VERSETS = 0.4       # part de lignes hors colonnes à partir de laquelle une bande est un bloc de versets
+TITRE = 4           # un titre courant (« CHAP. XIV. », « COMMENTAIRES ») tient en peu de mots
+Ligne = tuple[float, list[Mot]]  # hauteur sur la page, mots de gauche à droite
+
+
+def _axe(lignes: list[list[Mot]], largeur: float) -> float | None:
+    """Le milieu du blanc entre les deux colonnes, ou None si la page n'en a
+    qu'une. Les espaces de la couche texte sont trop réguliers pour le chercher
+    ligne par ligne : il se lit sur la page entière."""
+    corps = [l for l in lignes if len(l) >= 3]
+    if len(corps) < CORPS:
+        return None
+    occupe: Counter[int] = Counter()
+    for ligne in corps:
+        for gauche, droite, _ in ligne:
+            occupe.update(range(int(gauche), int(droite) + 1))
+    centre = range(int(largeur * 0.35), int(largeur * 0.65))
+    milieu = min(centre, key=lambda x: (occupe[x], abs(x - largeur / 2)))
+    if occupe[milieu] > GOUTTIERE_VIDE * len(corps):
+        return None
+    return milieu + 0.5
+
+
+def _ordonner(lignes: list[Ligne]) -> list[Ligne]:
+    """De haut en bas ; à la même hauteur, de gauche à droite."""
+    rangees: list[list[Ligne]] = []
+    for ligne in sorted(lignes, key=lambda l: l[0]):
+        if rangees and ligne[0] - rangees[-1][0][0] < 3:
+            rangees[-1].append(ligne)
+        else:
+            rangees.append([ligne])
+    return [l for r in rangees for l in sorted(r, key=lambda l: l[1][0][0])]
+
+
+def _bandes(corps: list[Ligne]) -> list[list[list[Mot]]]:
+    """Les lignes groupées entre deux blancs verticaux : un bloc de versets est
+    toujours détaché du commentaire qui l'entoure."""
+    pas = sorted(b[0] - a[0] for a, b in zip(corps, corps[1:]) if b[0] - a[0] >= 3)
+    interligne = pas[len(pas) // 2] if pas else 0.0
+    bandes: list[list[list[Mot]]] = []
+    for i, (y, mots) in enumerate(corps):
+        if i == 0 or (interligne and y - corps[i - 1][0] > SAUT * interligne):
+            bandes.append([])
+        bandes[-1].append(mots)
+    return bandes
+
+
+def _en_colonnes(lignes: list[Ligne], largeur: float) -> str:
+    """Le texte d'une page dans l'ordre où on le lit. Une bande de commentaire
+    se lit colonne gauche puis colonne droite ; un bloc de versets, un titre,
+    se lisent tels qu'ils sont imprimés."""
+    lignes = _ordonner(lignes)
+    entier = lambda mots: " ".join(m[2] for m in mots)  # noqa: E731
+    # Le titre courant et le folio (« 520 COMMENTAIRES CHAP. V. ») couperaient
+    # une phrase qui passe d'une page à l'autre : ils ne sont pas du texte.
+    haut = lignes[0][0] + 6
+    corps = [l for l in lignes if l[0] > haut or len(l[1]) > TITRE]
+    sortie: list[str] = []
+    axe = _axe([mots for _, mots in corps], largeur)
+    if axe is None or not corps:
+        return "\n".join(entier(mots) for _, mots in corps)
+    marge = min(mots[0][0] for _, mots in corps)
+    etendue = max(mots[-1][1] for _, mots in corps) - marge
+    rentre = marge + RENTRE * (axe - marge)
+
+    def hors_colonnes(mots: list[Mot]) -> bool:
+        """Un mot enjambe l'axe, ou la ligne commence au milieu de la colonne gauche."""
+        return any(g < axe < d for g, d, _ in mots) or rentre < mots[0][0] < axe
+
+    for bande in _bandes(corps):
+        ecarts = [hors_colonnes(mots) for mots in bande]
+        if sum(ecarts) >= VERSETS * len(bande):
+            sortie.extend(entier(mots) for mots in bande)
+            continue
+        gauche: list[str] = []
+        droite: list[str] = []
+        for mots, ecart in zip(bande, ecarts):
+            # Dans le commentaire, une ligne entière qui enjambe l'axe est une
+            # erreur de lecture : on la coupe quand même. Un intertitre reste entier.
+            if ecart and mots[-1][1] - mots[0][0] < LARGE * etendue:
+                sortie.extend(gauche + droite + [entier(mots)])
+                gauche, droite = [], []
+                continue
+            a = " ".join(m[2] for m in mots if (m[0] + m[1]) / 2 < axe)
+            b = " ".join(m[2] for m in mots if (m[0] + m[1]) / 2 >= axe)
+            gauche += [a] if a else []
+            droite += [b] if b else []
+        sortie.extend(gauche + droite)
+    return "\n".join(sortie)
+
+
+def lire_pages(xml: str) -> list[str]:
+    """Le texte de chaque page, depuis la sortie de `pdftotext -bbox-layout`."""
+    sortie = []
+    for largeur, corps in _PAGE.findall(xml):
+        lignes = []
+        for ligne in _LIGNE.findall(corps):
+            mots = sorted((float(g), float(d), html.unescape(t)) for g, _, d, t in _MOT.findall(ligne))
+            if mots:
+                y = min(float(y) for _, y, _, _ in _MOT.findall(ligne))
+                lignes.append((y, mots))
+        sortie.append(_en_colonnes(lignes, float(largeur)) if lignes else "")
+    return sortie
+
+
 def pages(pdf: Path) -> list[str]:
-    """Texte de chaque page (pdftotext, sans -layout : l'ordre des colonnes
-    est meilleur). Index 0 = page PDF 1."""
+    """Texte brut de chaque page (index 0 = page PDF 1) : les deux colonnes y
+    sont mêlées, mais c'est sur lui que le repérage des blocs est réglé."""
     texte = subprocess.run(["pdftotext", str(pdf), "-"], check=True, capture_output=True).stdout
     return texte.decode("utf-8", errors="replace").split("\f")
+
+
+def colonnes(pdf: Path) -> list[str]:
+    """Les mêmes pages, relues colonne par colonne : le texte qu'on enregistre."""
+    xml = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], check=True, capture_output=True).stdout
+    return lire_pages(xml.decode("utf-8", errors="replace"))
+
+
+_CESURE_PERDUE = re.compile(r"[a-zà-ÿ]{2,}- [a-zà-ÿ]{2,}")
+
+
+def melange(texte: str) -> float:
+    """Césures restées au milieu du texte, pour mille caractères. Une césure de
+    fin de ligne se recolle ; celle qui reste (« ma- Christ ») signale que deux
+    colonnes sont encore mêlées. Avant la relecture en colonnes : 2,4 en moyenne."""
+    return 1000 * len(_CESURE_PERDUE.findall(texte)) / max(len(texte), 1)
 
 
 def segond_nt(cache: Path = CACHE) -> dict[tuple[str, int], dict[int, str]]:
@@ -402,12 +605,14 @@ def importer(cache: Path = CACHE, racine: Path | None = None) -> int:
     total = 0
     identifier = identificateur(segond_nt(cache))
     for n in TOMES:
-        unites = decouper(pages(telecharger(n, cache)), n, identifier=identifier)
+        pdf = telecharger(n, cache)
+        unites = decouper(pages(pdf), n, identifier=identifier, lecture=colonnes(pdf))
         unites = [u for u in unites if len(u["texte"]) >= MIN_TEXTE]
-        for u in unites:
+        lisibles = [u for u in unites if melange(u["texte"]) < MELE]
+        for u in lisibles:
             _enregistrer(u, racine)
-        print(f"✓ tome {n} : {len(unites)} passages")
-        total += len(unites)
+        print(f"✓ tome {n} : {len(lisibles)} passages ({len(unites) - len(lisibles)} écartés, colonnes mêlées)")
+        total += len(lisibles)
     return total
 
 

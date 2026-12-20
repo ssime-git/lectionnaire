@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 import unittest
 
 from lectionnaire.tradition import calvin
+from lectionnaire.tradition.corpus import TEXTES, texte_passage
 
 
 def _page(*lignes: str) -> str:
@@ -174,6 +176,126 @@ class IdentifierTests(unittest.TestCase):
         self.assertEqual([u["id"] for u in bon], ["calvin-Ga-2-1"])
         faux = calvin.decouper([_page("CHAPITRE PREMIER.", *bloc)], 3, livres=[("Ga", r"GALAT")], identifier=idf)
         self.assertEqual(faux, [])
+
+
+def _ligne(y: float, *mots: tuple[float, float, str]) -> str:
+    corps = "".join(f'<word xMin="{g}" yMin="{y}" xMax="{d}" yMax="{y + 8}">{t}</word>' for g, d, t in mots)
+    return f'<line xMin="0" yMin="{y}" xMax="0" yMax="{y + 8}">{corps}</line>'
+
+
+def _feuille(*lignes: str) -> str:
+    return f'<page width="340.0" height="600.0"><flow><block>{"".join(lignes)}</block></flow></page>'
+
+
+class ColonnesTests(unittest.TestCase):
+    """La couche texte des PDF range sur une même ligne un morceau de chaque
+    colonne. Lue telle quelle, aucune phrase de Calvin ne se suit."""
+
+    @staticmethod
+    def _double(y: float, i: int) -> str:
+        """Une ligne de la couche texte : colonne gauche (20-160) et droite (180-320)."""
+        return _ligne(y, (20, 60, f"g{i}"), (65, 110, "du"), (115, 160, "texte-"),
+                      (180, 230, f"d{i}"), (235, 280, "du"), (285, 320, "texte"))
+
+    def _page(self) -> list[str]:
+        haut = [_ligne(10, (20, 30, "28")), _ligne(10, (130, 210, "COMMENTAIRES"))]
+        avant = [self._double(30 + 10 * i, i) for i in range(10)]
+        # Un bloc de versets, détaché du commentaire, imprimé au milieu de la page.
+        versets = [_ligne(150 + 10 * i, (100, 140, f"{i + 1}"), (145, 200, "Et"), (205, 260, f"verset{i}"))
+                   for i in range(3)]
+        apres = [self._double(200 + 10 * i, 10 + i) for i in range(10)]
+        return calvin.lire_pages(_feuille(*haut, *avant, *versets, *apres))[0].split("\n")
+
+    def test_colonne_gauche_puis_colonne_droite(self) -> None:
+        lignes = self._page()
+        gauches = [f"g{i} du texte-" for i in range(10)]
+        droites = [f"d{i} du texte" for i in range(10)]
+        self.assertEqual(lignes[:20], gauches + droites)
+
+    def test_le_bloc_de_versets_reste_entier_entre_deux_commentaires(self) -> None:
+        lignes = self._page()
+        self.assertEqual(lignes[20:23], ["1 Et verset0", "2 Et verset1", "3 Et verset2"])
+        self.assertEqual(lignes[23], "g10 du texte-")
+        self.assertEqual(lignes[-1], "d19 du texte")
+
+    def test_le_titre_courant_n_est_pas_du_texte(self) -> None:
+        self.assertNotIn("COMMENTAIRES", " ".join(self._page()))
+
+    def test_ligne_mal_lue_coupee_quand_meme(self) -> None:
+        """Un mot à cheval sur l'axe, au milieu du commentaire : l'OCR a collé
+        deux mots. La ligne reste dans ses deux colonnes."""
+        corps = [self._double(30 + 10 * i, i) for i in range(16)]
+        corps[5] = _ligne(80, (20, 60, "g5"), (65, 150, "du"), (155, 183, "colle"), (190, 320, "d5"))
+        lignes = calvin.lire_pages(_feuille(*corps))[0].split("\n")
+        self.assertEqual(lignes[5], "g5 du colle")
+        self.assertEqual(lignes[16 + 5], "d5")
+
+    def test_page_sur_une_colonne_laissee_telle_quelle(self) -> None:
+        # Les blancs entre les mots ne tombent jamais au même endroit d'une ligne à l'autre.
+        corps = [_ligne(30 + 10 * i, (20, 40, f"a{i}"), (45, 90 + 9 * i, "ligne"), (95 + 9 * i, 150 + 9 * i, "en"),
+                        (155 + 9 * i, 300, "pleine"), (305, 320, "largeur")) for i in range(16)]
+        lignes = calvin.lire_pages(_feuille(*corps))[0].split("\n")
+        self.assertEqual(lignes[3], "a3 ligne en pleine largeur")
+
+    def test_cesure_de_fin_de_ligne_recollee(self) -> None:
+        u = calvin._unite("Lc", 1, 54, 1, "evidente et ma-\ngnifique, par Jésus-\nChrist", (41, 45))
+        self.assertEqual(u["texte"], "evidente et magnifique, par Jésus-Christ")
+
+    def test_melange_compte_les_cesures_restees_dans_le_texte(self) -> None:
+        self.assertEqual(calvin.melange("un texte qui se suit, sans rien de coupé"), 0)
+        self.assertGreater(calvin.melange("plus évidente et ma- Christ toutesfois gni- nommée fique"), calvin.MELE)
+
+
+class RelectureTests(unittest.TestCase):
+    """Les blocs se repèrent dans le texte brut ; leur commentaire se prend
+    dans la page relue en colonnes."""
+
+    BRUT = [_page("SUR L'EPISTRE AUX GALATIENS.", "CHAPITRE PREMIER.", "1 Paul apostre", "2 Et tous les freres",
+                  "3 Grace vous soit", "1 Paul apostre. Il use de ce droite un", "titre pour estre droite deux"),
+            _page("4 Qui s'est donné", "5 Auquel soit gloire", "6 Je m'esmerveille", "4 Qui s'est donné. Il loue.")]
+    LU = [_page("CHAPITRE PREMIER.", "1 Paul apostre", "2 Et tous les freres", "3 Grace vous soit",
+                "1 Paul apostre. Il use de ce", "titre pour estre", "droite un", "droite deux"),
+          _page("4 Qui s'est donné", "5 Auquel soit gloire", "6 Je m'esmerveille", "4 Qui s'est donné. Il loue.")]
+
+    def test_le_commentaire_vient_de_la_page_relue(self) -> None:
+        u = {x["id"]: x for x in calvin.decouper(self.BRUT, 3, livres=[("Ga", r"GALAT")], lecture=self.LU)}
+        self.assertEqual(u["calvin-Ga-1-1"]["texte"],
+                         "1 Paul apostre. Il use de ce titre pour estre droite un droite deux")
+        self.assertEqual(u["calvin-Ga-1-4"]["texte"], "4 Qui s'est donné. Il loue.")
+
+    def test_cesure_recollee_par_le_texte_brut(self) -> None:
+        """Le texte brut écrit « estil » là où la page relue garde « est- »."""
+        brut = [_page("CHAPITRE PREMIER.", "1 Paul apostre", "2 Et tous", "3 Grace", "1 Paul estil apostre. Il use")]
+        lu = [_page("CHAPITRE PREMIER.", "1 Paul apostre", "2 Et tous", "3 Grace", "1 Paul est-", "il apostre. Il use")]
+        u, = calvin.decouper(brut, 3, livres=[("Ga", r"GALAT")], lecture=lu)
+        self.assertEqual(u["texte"], "1 Paul estil apostre. Il use")
+
+    def test_repere_introuvable_pas_de_passage(self) -> None:
+        """Plutôt aucun texte qu'un texte dont on ne sait pas où il commence."""
+        lu = [_page("tout autre chose"), _page("encore autre chose")]
+        self.assertEqual(calvin.decouper(self.BRUT, 3, livres=[("Ga", r"GALAT")], lecture=lu), [])
+
+
+class CorpusTests(unittest.TestCase):
+    """Le corpus enregistré : une citation ne se retrouve mot pour mot que si
+    les phrases de Calvin s'y suivent."""
+
+    def test_phrases_temoins_d_un_seul_tenant(self) -> None:
+        temoins = {
+            "calvin-Lc-1-41": "C'est bien une chose naturelle, que quand il survient quelque joye soudaine "
+                              "à la femme grosse, l'enfant se remue dedans son ventre",
+            "calvin-2Co-11-16": "Ainsi, il démonstre derechef à quelle fin il s'est glorifié jusques à présent",
+            "calvin-Ga-2-6": "S. Paul ne se contente point encore, sinon que les Galatiens sçachent aussi "
+                             "qu'il n'a rien apprins de Pierre, ne des autres Apostres",
+        }
+        for ident, phrase in temoins.items():
+            with self.subTest(ident=ident):
+                self.assertIn(phrase, texte_passage(ident) or "")
+
+    def test_aucun_passage_aux_colonnes_melees(self) -> None:
+        meles = [f.stem for f in sorted((TEXTES / "calvin" / "passages").glob("*.json"))
+                 if calvin.melange(json.loads(f.read_text(encoding="utf-8"))["texte"]) >= calvin.MELE]
+        self.assertEqual(meles, [])
 
 
 if __name__ == "__main__":
