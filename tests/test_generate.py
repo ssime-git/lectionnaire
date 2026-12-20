@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import json
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from lectionnaire.bible import ecriture
@@ -180,16 +183,40 @@ class ClaudeFallbackTests(unittest.TestCase):
         resultat = Mock(returncode=1, stdout="", stderr="Invalid OAuth token")
         with (
             patch.dict(os.environ, self.SECRETS_CLAUDE, clear=True),
-            patch("lectionnaire.redaction.moteurs.subprocess.run", return_value=resultat),
+            patch("lectionnaire.redaction.moteurs.subprocess.run", return_value=resultat) as run,
+            patch("lectionnaire.redaction.moteurs.time.sleep") as attente,
         ):
             with self.assertRaisesRegex(RuntimeError, "Invalid OAuth token"):
                 generate._appel("système", "user")
+        self.assertEqual(run.call_count, len(moteurs.ATTENTES_CLAUDE) + 1)
+        self.assertEqual([c.args[0] for c in attente.call_args_list], list(moteurs.ATTENTES_CLAUDE))
+
+    def test_appel_claude_relance_un_echec_passager(self) -> None:
+        echec = Mock(returncode=1, stdout="", stderr="")
+        reussite = Mock(returncode=0, stdout='{"titre": "Sonnet"}', stderr="")
+        with (
+            patch.dict(os.environ, self.SECRETS_CLAUDE, clear=True),
+            patch("lectionnaire.redaction.moteurs.subprocess.run", side_effect=[echec, reussite]),
+            patch("lectionnaire.redaction.moteurs.time.sleep"),
+        ):
+            self.assertEqual(generate._appel("système", "user"), '{"titre": "Sonnet"}')
+
+    def test_appel_claude_ne_relance_pas_un_delai_depasse(self) -> None:
+        with (
+            patch.dict(os.environ, self.SECRETS_CLAUDE, clear=True),
+            patch("lectionnaire.redaction.moteurs.subprocess.run",
+                  side_effect=moteurs.subprocess.TimeoutExpired("claude", 900)) as run,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "15 minutes"):
+                generate._appel("système", "user")
+        self.assertEqual(run.call_count, 1)
 
     def test_appel_claude_refuse_une_sortie_vide(self) -> None:
         resultat = Mock(returncode=0, stdout="   ", stderr="")
         with (
             patch.dict(os.environ, self.SECRETS_CLAUDE, clear=True),
             patch("lectionnaire.redaction.moteurs.subprocess.run", return_value=resultat),
+            patch("lectionnaire.redaction.moteurs.time.sleep"),
         ):
             with self.assertRaisesRegex(RuntimeError, "aucun texte"):
                 generate._appel("système", "user")
@@ -641,6 +668,43 @@ class RienDeMemoireTests(unittest.TestCase):
 
     def test_repere_absent_de_la_source_efface(self) -> None:
         self.assertEqual(composition._reperage({"source": "lewis-charite", "reference": "chapitre 987"}), "")
+
+
+class BoucleDeLaNuitTests(unittest.TestCase):
+    """Générer, tester, recommencer : trois essais au plus, rien d'écrit si tout échoue."""
+
+    def _lancer(self, construire, tester=None):
+        with tempfile.TemporaryDirectory() as t, \
+                patch.object(generate, "JOURS", Path(t)), \
+                patch.object(generate, "construire_json", side_effect=construire) as appels, \
+                patch.object(generate, "tester", side_effect=tester or (lambda _: [])), \
+                patch("lectionnaire.redaction.generate.time.sleep"):
+            fichier = Path(t) / "2026-12-22.json"
+            try:
+                return generate.generer("2026-12-22"), appels.call_count, fichier.exists() and json.loads(
+                    fichier.read_text(encoding="utf-8"))
+            except RuntimeError as exc:
+                return exc, appels.call_count, fichier.exists()
+
+    def test_un_echec_passager_puis_la_page(self) -> None:
+        contrat, appels, ecrit = self._lancer([RuntimeError("Claude en panne"), {"verification": {}}])
+        self.assertEqual(appels, 2)
+        self.assertEqual(contrat["verification"]["essais"]["nombre"], 2)
+        self.assertIn("Claude en panne", contrat["verification"]["essais"]["echecs"][0])
+        self.assertEqual(ecrit, contrat)
+
+    def test_un_test_echoue_relance_la_generation(self) -> None:
+        resultats = iter([["rendu impossible"], []])
+        contrat, appels, _ = self._lancer(lambda _: {"verification": {}}, lambda _: next(resultats))
+        self.assertEqual(appels, 2)
+        self.assertIn("rendu impossible", contrat["verification"]["essais"]["echecs"][0])
+
+    def test_trois_echecs_aucune_page(self) -> None:
+        erreur, appels, ecrit = self._lancer(lambda _: {"verification": {}}, lambda _: ["contrat invalide"])
+        self.assertIsInstance(erreur, RuntimeError)
+        self.assertEqual(appels, generate.ESSAIS)
+        self.assertIn("contrat invalide", str(erreur))
+        self.assertFalse(ecrit)
 
 
 if __name__ == "__main__":

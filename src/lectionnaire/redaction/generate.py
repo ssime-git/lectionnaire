@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import unicodedata
 from datetime import date, timedelta
 
@@ -27,7 +28,7 @@ from lectionnaire.bible.refs import recuperer
 from lectionnaire.chemins import JOURS, RACINE
 from lectionnaire.controle.blocs import nu
 from lectionnaire.controle.dossier import monter
-from lectionnaire.controle.valider import CLASSES_CONNUES, valider_contrat
+from lectionnaire.controle.valider import CLASSES_CONNUES, valider, valider_contrat
 from lectionnaire.liturgie import depuis_aelf
 from lectionnaire.redaction.composition import (
     _ajouter_carnet,
@@ -47,6 +48,15 @@ from lectionnaire.redaction.verification import derouler
 from lectionnaire.tradition.corpus import preparer as preparer_passages
 from lectionnaire.tradition.sources import CITATIONS_SOURCEES, PREUVES_STRICTES, citables, eclairages_pour
 from lectionnaire.videos import charger_catalogue
+
+# Ce que la machine a dû laisser de côté ou dégrader pendant la génération :
+# chaque alerte devient un point à trancher dans le compte rendu de la PR.
+ALERTES: list[str] = []
+
+
+def _alerte(message: str) -> None:
+    print(f"⚠  {message}")
+    ALERTES.append(message)
 
 # --------- La gravure : un second appel, plus court, dédié au dessin -------
 GRAVEUR = """Tu graves des bois pour un lectionnaire : des illustrations SVG \
@@ -171,7 +181,7 @@ def _fixer_references(contrat: dict, references: list[str]) -> None:
     a fusionné ou ajouté, on garde les siennes et on le signale."""
     lectures = contrat.get("lectures") or []
     if len(lectures) != len(references):
-        print(f"⚠  {len(lectures)} lecture(s) rendues par le modèle, {len(references)} attendues.")
+        _alerte(f"{len(lectures)} lecture(s) rendues par le modèle, {len(references)} attendues.")
         return
     for lec, reference in zip(lectures, references):
         lec["reference"] = reference
@@ -218,7 +228,7 @@ def _veille(date_iso: str) -> list[str]:
     try:
         jour = recuperer((date.fromisoformat(date_iso) - timedelta(days=1)).isoformat())
     except Exception as exc:  # l'API ou le réseau : la page se passe de cette phrase
-        print(f"⚠  Lectures de la veille indisponibles ({exc}) : pas de lien avec hier.")
+        _alerte(f"Lectures de la veille indisponibles ({exc}) : pas de lien avec hier.")
         return []
     return [lec.reference_courte for lec in jour.lectures]
 
@@ -236,7 +246,7 @@ def _poser_textes(contrat: dict, abandonner: bool = False) -> None:
             gardees = [g for g in lec.get("gloses", []) if f'data-g="{g.get("id")}"' in corps]
             for g in lec.get("gloses", []):
                 if g not in gardees:
-                    print(f"⚠  Glose retirée, mot absent du verset : {g.get('lemme')}")
+                    _alerte(f"Glose « {g.get('lemme')} » retirée : son mot n'est pas dans le verset.")
             lec["gloses"] = gardees
 
 
@@ -325,6 +335,7 @@ Tu réponds STRICTEMENT en JSON valide, sans texte autour."""
 
 
 def construire_json(date_iso: str) -> dict:
+    ALERTES.clear()
     jour = recuperer(date_iso)
 
     references = [lec.reference_courte for lec in jour.lectures]
@@ -491,8 +502,9 @@ def construire_json(date_iso: str) -> dict:
     if fautes := valider_contrat(contrat):
         raise ValueError("Page refusée après vérification : " + " ; ".join(fautes))
     if contrat["gravure_svg"] is _GRAVURE_ABSENTE:
-        print("⚠  Pas de bois gravé pour ce jour : la page paraîtra sans image. "
-              "Ajoute 'gravure_svg' à la main dans le JSON.")
+        _alerte("Pas de bois gravé pour ce jour : la page paraîtra sans image. "
+                "Ajoute 'gravure_svg' à la main dans le JSON.")
+    contrat["verification"]["alertes"] = list(ALERTES)
     return contrat
 
 
@@ -502,12 +514,60 @@ def construire_json(date_iso: str) -> dict:
 _GRAVURE_ABSENTE = '<svg viewBox="0 0 340 8" aria-hidden="true"></svg>'
 
 
+# --------- La boucle de la nuit : générer, tester, recommencer -----------
+# Chaque essai repart de zéro (un nouvel appel au modèle, une nouvelle
+# vérification). Le plafond protège l'abonnement : trois pages au plus par nuit.
+ESSAIS = 3
+PAUSE_ENTRE_ESSAIS = 60  # secondes : une panne passagère a le temps de passer
+
+
+def tester(date_iso: str) -> list[str]:
+    """Ce que la CI refera derrière : le contrat écrit est valide, sa
+    vérification à jour, et la page se rend. Rien n'est écrit dans docs/."""
+    from lectionnaire.rendu.render import charger_jour, rendre_html
+
+    fautes = valider(JOURS / f"{date_iso}.json")
+    if fautes:
+        return fautes
+    try:
+        rendre_html(charger_jour(date_iso))
+    except Exception as exc:  # le gabarit sur un contrat inattendu
+        return [f"rendu impossible : {type(exc).__name__} : {exc}"]
+    return []
+
+
+def generer(date_iso: str, essais: int = ESSAIS) -> dict:
+    """Génère la page, la teste, et recommence tant qu'elle échoue. Après le
+    dernier essai, aucun fichier ne reste et l'erreur remonte."""
+    sortie = JOURS / f"{date_iso}.json"
+    echecs: list[str] = []
+    for essai in range(1, essais + 1):
+        print(f"── Essai {essai}/{essais} pour le {date_iso}")
+        try:
+            contrat = construire_json(date_iso)
+            sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
+            if fautes := tester(date_iso):
+                raise ValueError("test de la page échoué : " + " ; ".join(fautes))
+        except Exception as exc:  # tout échec du modèle ou de l'API relève d'un nouvel essai
+            sortie.unlink(missing_ok=True)
+            echecs.append(f"essai {essai} : {type(exc).__name__} : {str(exc)[:600]}")
+            print(f"✗ {echecs[-1]}")
+            if essai < essais:
+                time.sleep(PAUSE_ENTRE_ESSAIS)
+            continue
+        contrat["verification"]["essais"] = {"nombre": essai, "echecs": echecs}
+        sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
+        return contrat
+    raise RuntimeError(f"Aucune page pour le {date_iso} après {essais} essais :\n" + "\n".join(echecs))
+
+
 if __name__ == "__main__":
     import sys
     d = sys.argv[1] if len(sys.argv) > 1 else "2026-07-08"
-    contrat = construire_json(d)
-    sortie = JOURS / f"{d}.json"
-    sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2),
-                      encoding="utf-8")
-    print(f"✓ {sortie.relative_to(RACINE)} généré. "
-          f"Relis-le, choisis l'analogie, puis : python -m lectionnaire.rendu.render {d}")
+    try:
+        generer(d)
+    except RuntimeError as exc:
+        print(f"✗ {exc}")
+        raise SystemExit(1) from None
+    print(f"✓ {(JOURS / f'{d}.json').relative_to(RACINE)} généré et testé. "
+          f"Relis-le, choisis l'analogie, puis : make render DATE={d}")

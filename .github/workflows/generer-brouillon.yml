@@ -16,11 +16,15 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   generer:
     name: Générer et proposer le brouillon
     runs-on: ubuntu-latest
+    # Trois essais complets au plus (voir `generer` dans generate.py) : au-delà,
+    # quelque chose est bloqué et l'abonnement n'a pas à payer l'attente.
+    timeout-minutes: 150
     steps:
       - name: Déterminer la date à générer
         id: date
@@ -75,6 +79,8 @@ jobs:
         if: steps.existe.outputs.deja == 'false'
         run: make test
 
+      # `make generate` génère, vérifie et teste la page (validation et rendu),
+      # et recommence de zéro en cas d'échec, trois essais au plus.
       # Moteur unique : Claude Code headless, couvert par l'abonnement Claude
       # Pro (token `claude setup-token` dans le secret CLAUDE_CODE_OAUTH_TOKEN).
       # Kimi K2.6 sur Workers AI exige désormais un moyen de paiement : sur
@@ -125,7 +131,8 @@ jobs:
           commit-message: "Brouillon du lectionnaire pour le ${{ steps.date.outputs.date }}"
           body: |
             Brouillon généré automatiquement (`${{ steps.date.outputs.date }}`),
-            validé puis rendu.
+            vérifié, testé puis rendu. Le compte rendu ci-dessous dit ce que la
+            machine a vérifié, et la courte liste de ce qu'il te reste à trancher.
 
             [Relire la page du jour](https://draft-${{ steps.date.outputs.date }}.lectionnaire.pages.dev/${{ steps.date.outputs.date }}.html)
 
@@ -134,18 +141,6 @@ jobs:
             sera actualisé après fusion.
 
             ${{ steps.verification.outputs.rapport }}
-
-            ## Checklist de relecture
-
-            - [ ] Exactitude biblique : références, versets ; texte Segond repris du dépôt (voir le compte rendu pour les exceptions)
-            - [ ] Gloses : le sens donné au mot original correspond à la preuve citée dans le compte rendu
-            - [ ] Racines : chaque lien ouvert, le texte dit bien ce que la racine lui prête
-            - [ ] Analogie : choisir la variante (`analogie.choisi` : 0, 1 ou 2)
-            - [ ] Ton : sobre, sans formules creuses
-            - [ ] Gravure : vérifier le bois gravé (généré ; le retoucher à la main si besoin)
-            - [ ] Vidéos : chaque vidéo a un lien réel avec le jour (sinon la retirer de `videos`)
-            - [ ] Carnet : réponses justes, sources de la tradition vérifiées (rien d'inventé)
-            - [ ] Pères et Calvin : les passages retenus (`passages_tradition`) commentent bien les lectures du jour
 
             Pour corriger : éditer `data/jours/${{ steps.date.outputs.date }}.json`
             directement dans la PR — le HTML est re-rendu automatiquement à
@@ -160,3 +155,18 @@ jobs:
             docs/vignettes/
             docs/contexte/${{ steps.date.outputs.date }}.json
             data/tradition/textes/
+
+      # Trois essais n'ont pas suffi : une issue le dit le matin même, avec le
+      # lien vers le journal, plutôt qu'un jour qui manque sans bruit.
+      - name: Signaler l'échec de la nuit
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATE: ${{ steps.date.outputs.date }}
+          JOURNAL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Génération du ${DATE:-jour} échouée" \
+            --body "La génération du brouillon du ${DATE:-jour} a échoué après ses essais. Journal : $JOURNAL
+
+          Pour relancer : Actions → « Générer un brouillon du lectionnaire » → Run workflow, date \`${DATE:-AAAA-MM-JJ}\`."
