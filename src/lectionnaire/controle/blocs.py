@@ -116,9 +116,9 @@ def blocs(d: dict) -> list[Bloc]:
         tradition = _liste((q.get("sources") or {}).get("tradition"))
         sortie.append(Bloc(f"carnet-{i}", SAVOIR, f"carnet « {q.get('question')} »", q, ("question", "reponse_html"),
                            sources=[t["source"] for t in tradition if t.get("source")], retirer=_ote(d["carnet"], q)))
-    for v in _liste(d.get("videos")):
-        sortie.append(Bloc(f"video-{v.get('id')}", ADRESSE, f"vidéo {v.get('id')}", v, ("raison",),
-                           retirer=_ote(d["videos"], v)))
+    # Les vidéos n'ont pas de bloc : leur « raison » est composée par le programme
+    # (videos.raison_video) à partir du titre du catalogue et de la lecture, et
+    # n'affirme rien d'autre. Elle reste dans l'empreinte (voir plus bas).
     sortie.append(Bloc("suite_hier", SAVOIR, "lien avec la veille", d, ("suite_hier",),
                        retirer=_ote_champ(d, "suite_hier")))
     sortie.append(Bloc("ouverture", ADRESSE, "titre et sous-titre", d, ("titre", "sous_titre")))
@@ -143,4 +143,5 @@ def empreinte(d: dict) -> str:
     contenu.append([r.get("attribution") for r in _liste(d.get("racines"))])
     contenu.append([(q.get("sources") or {}) for q in _liste(d.get("carnet"))])
     contenu.append([d.get("titre_html"), d.get("veille")])
+    contenu.append([[v.get("id"), v.get("lecture"), v.get("raison")] for v in _liste(d.get("videos"))])
     return hashlib.sha256(json.dumps(contenu, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]

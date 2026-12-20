@@ -24,16 +24,17 @@ class RattrapageTests(unittest.TestCase):
 
     def test_seuls_les_jours_sans_cle_videos_sont_completes_et_filtres(self) -> None:
         reponse = json.dumps({"2026-01-01": [
-            {"id": "bbb", "raison": "Mt 22, 37 : aimer Dieu.", "groupe": "mot"},
-            {"id": "inventee", "raison": "x", "groupe": "mot"},
-            {"id": "aaa", "raison": "", "groupe": "livre"}]})
+            {"id": "bbb", "lecture": "Mt 22, 34-40", "raison": "inventée par le modèle", "groupe": "mot"},
+            {"id": "inventee", "lecture": "Mt 22, 34-40", "groupe": "mot"},
+            {"id": "aaa", "lecture": "Jn 3, 16", "groupe": "livre"}]})
         with patch("lectionnaire.redaction.rattraper_videos._appel", return_value=reponse) as appel:
             faits = rattraper_videos.rattraper(self.jours, CATALOGUE)
         self.assertEqual(faits, ["2026-01-01"])
         demande = json.loads(appel.call_args[0][1])
         self.assertEqual([j["date"] for j in demande["jours"]], ["2026-01-01"])
         d = json.loads((self.jours / "2026-01-01.json").read_text(encoding="utf-8"))
-        self.assertEqual(d["videos"], [{"id": "bbb", "raison": "Mt 22, 37 : aimer Dieu.", "groupe": "mot"}])
+        self.assertEqual(d["videos"], [{"id": "bbb", "lecture": "Mt 22, 34-40",
+                                       "raison": "En lien avec Mt 22, 34-40 : « Agape / Amour »", "groupe": "mot"}])
         self.assertEqual(json.loads((self.jours / "2026-01-02.json").read_text(encoding="utf-8"))["videos"], [])
 
     def test_jour_absent_de_la_reponse_reste_a_faire(self) -> None:

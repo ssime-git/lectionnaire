@@ -46,6 +46,12 @@ def charger_catalogue(chemin: Path = CATALOGUE) -> dict[str, str]:
     return {v["id"]: v["titre"] for v in d.get("videos", [])}
 
 
+def raison_video(lecture: str, titre: str) -> str:
+    """La « raison » d'une vidéo, composée par le programme : ni le modèle ni le
+    vérificateur n'y touchent, elle n'affirme que le lien et le titre du catalogue."""
+    return f"En lien avec {lecture} : « {titre} »"
+
+
 def telecharger_vignette(vid: str, dossier: Path) -> Path | None:
     """Vignette servie depuis le site : le lecteur ne contacte Google qu'en
     cliquant. Jamais d'exception — sans image, la façade affiche le titre."""

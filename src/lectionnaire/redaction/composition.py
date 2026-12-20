@@ -10,6 +10,7 @@ from lectionnaire.controle.valider import GROUPES_VIDEO, MAX_CARNET, MAX_VIDEOS
 from lectionnaire.tradition.corpus import AUTEURS
 from lectionnaire.tradition.corpus import oublier as oublier_passage
 from lectionnaire.tradition.sources import ATTRIBUTION_LIBRE, resoudre
+from lectionnaire.videos import raison_video
 
 CLES_REQUISES = {
     "gravure_svg",
@@ -24,29 +25,36 @@ def _ajouter_catalogue(demande: dict, catalogue: dict[str, str]) -> None:
     """Donne au rédacteur le catalogue des vidéos : il ne choisit que dedans."""
     demande["catalogue_videos"] = [f"{i} | {t}" for i, t in catalogue.items()]
     demande["consigne"] += (
-        " Ajoute aussi la clé videos (0 à 8 {id, raison, groupe: 'mot'|'livre'}) : "
+        " Ajoute aussi la clé videos (0 à 8 {id, lecture, groupe: 'mot'|'livre'}) : "
         "uniquement des ids de catalogue_videos (BibleProject - Français) ; "
         "'mot' pour une étude de mot ou un thème qui touche un verset précis du "
-        "jour, 'livre' pour le panorama d'un livre lu ce jour ; raison = une "
-        "phrase qui relie la vidéo à un verset ou à un livre du jour. Une liste "
-        "vide vaut mieux qu'une vidéo sans lien réel avec les textes."
+        "jour, 'livre' pour le panorama d'un livre lu ce jour ; lecture = la "
+        "référence EXACTE de la lecture du jour que la vidéo éclaire, recopiée de "
+        "lectures. N'écris aucune raison : le programme la compose avec le titre "
+        "de la vidéo. Une liste vide vaut mieux qu'une vidéo sans lien réel avec "
+        "les textes."
     )
 
 
 def _filtrer_videos(contrat: dict, catalogue: dict[str, str]) -> None:
     """Ce qui n'existe pas ne passe pas : ids hors catalogue, doublons, vidéos
-    sans raison ou de groupe inconnu sont retirés avant la validation. Le titre
-    viendra du catalogue au rendu, jamais du modèle."""
+    dont la lecture n'est pas une lecture du jour ou de groupe inconnu sont
+    retirés avant la validation. Le modèle ne choisit que la vidéo et la lecture :
+    la raison est recomposée ici (celle qu'il aurait écrite est ignorée) et le
+    titre vient du catalogue, jamais de lui."""
+    lectures = {str(lec.get("reference", "")).strip() for lec in contrat.get("lectures") or []
+                if isinstance(lec, dict)}
     gardees, vues = [], set()
     for v in contrat.get("videos") or []:
         if not isinstance(v, dict):
             continue
-        vid = v.get("id")
-        if (vid not in catalogue or vid in vues or not str(v.get("raison", "")).strip()
+        vid, lecture = v.get("id"), str(v.get("lecture", "")).strip()
+        if (vid not in catalogue or vid in vues or lecture not in lectures
                 or v.get("groupe") not in GROUPES_VIDEO):
             continue
         vues.add(vid)
-        gardees.append({"id": vid, "raison": str(v["raison"]).strip(), "groupe": v["groupe"]})
+        gardees.append({"id": vid, "lecture": lecture, "raison": raison_video(lecture, catalogue[vid]),
+                        "groupe": v["groupe"]})
     contrat["videos"] = gardees[:MAX_VIDEOS]
 
 

@@ -26,8 +26,8 @@ from lectionnaire.bible.ecriture import mots, poser
 from lectionnaire.bible.refs import recuperer
 from lectionnaire.chemins import JOURS, RACINE
 from lectionnaire.controle.blocs import nu
-from lectionnaire.controle.dossier import monter
-from lectionnaire.controle.valider import CLASSES_CONNUES, valider, valider_contrat
+from lectionnaire.controle.dossier import depuis_contrat, monter
+from lectionnaire.controle.valider import CLASSES_CONNUES, fautes_de_sections, minimum_section, valider, valider_contrat
 from lectionnaire.liturgie import depuis_aelf
 from lectionnaire.redaction.composition import (
     _ajouter_carnet,
@@ -43,9 +43,10 @@ from lectionnaire.redaction.composition import (
     _permis,
 )
 from lectionnaire.redaction.moteurs import _appel, _json_propre
+from lectionnaire.redaction.sections import produire_section
 from lectionnaire.redaction.verification import PageRefusee, derouler
 from lectionnaire.tradition.corpus import preparer as preparer_passages
-from lectionnaire.tradition.sources import CITATIONS_SOURCEES, PREUVES_STRICTES, citables, eclairages_pour
+from lectionnaire.tradition.sources import CITATIONS_SOURCEES, PREUVES_STRICTES, citables, eclairages_pour, est_stricte
 from lectionnaire.videos import charger_catalogue
 
 
@@ -159,7 +160,7 @@ Tu réponds STRICTEMENT avec le JSON complet corrigé, sans texte autour."""
 # Ce qui ne vient pas du modèle n'est jamais repris de sa réponse.
 CHAMPS_DETERMINISTES = (
     "date", "date_humaine", "semaine", "ferie", "liturgie", "deuterocanonique",
-    "references_brutes", "traduction_globale", "gravure_svg", "passages_tradition",
+    "references_brutes", "traduction_globale", "gravure_svg", "passages_tradition", "jour_liturgique",
     "citations", "preuves", "veille", "verification",
 )
 
@@ -227,6 +228,14 @@ def _fixer_lemmes(contrat: dict) -> None:
                 g["lemme"] = nu(m[1])
 
 
+def jour_liturgique(informations: dict) -> str:
+    """« 4e dimanche de l'Avent — année C », d'après l'AELF seule ; vide si elle
+    ne le donne pas. Le modèle ne l'écrit jamais : c'est un fait du calendrier."""
+    nom = str(informations.get("jour_liturgique_nom") or "").strip()
+    annee = str(informations.get("annee") or "").strip()
+    return " — ".join(p for p in (nom, f"année {annee}" if nom and annee else "") if p)
+
+
 def _veille(date_iso: str) -> list[str]:
     """Les références de la veille, pour que « suite_hier » parle d'un vrai texte."""
     try:
@@ -254,6 +263,20 @@ def _poser_textes(contrat: dict, abandonner: bool = False) -> None:
             lec["gloses"] = gardees
 
 
+def _appel_json(systeme: str, demande: str) -> dict:
+    """Un appel qui rend du JSON ; ValueError s'il est illisible. Les tentatives
+    d'un appel sont déjà comptées dans moteurs.py : aucune relance ici."""
+    return _json_propre(_appel(systeme, demande))
+
+
+def _sections_a_refaire(contrat: dict, fautes: list[str]) -> list[str]:
+    """Les sections sous leur minimum, si ce sont les SEULES fautes du contrat."""
+    stricte = est_stricte(contrat)
+    manquantes = {c: f for c, f in fautes_de_sections(contrat).items()
+                  if len(contrat.get(c) or []) < minimum_section(c, stricte)}
+    return sorted(manquantes) if manquantes and sorted(fautes) == sorted(manquantes.values()) else []
+
+
 def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
              catalogue: dict[str, str] | None = None,
              permis: set[str] | None = None, sources: list[dict] | None = None) -> dict:
@@ -262,6 +285,20 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
     for essai in range(essais):
         print(f"⚠  Contrat refusé ({len(fautes)} faute(s)), "
               f"réparation {essai + 1}/{essais}…")
+        if a_refaire := _sections_a_refaire(contrat, fautes):
+            # Seule une section manque : on ne demande qu'elle, pas toute la page.
+            try:
+                dossier = depuis_contrat(contrat)
+                for nom in a_refaire:
+                    contrat[nom] = (contrat.get(nom) or []) + produire_section(nom, dossier, _appel_json, sources)
+            except ValueError as exc:  # JSON illisible, ou section inutilisable
+                print(f"⚠  Section {', '.join(a_refaire)} : réponse inutilisable ({exc}).")
+                continue
+            fautes = valider_contrat(contrat)
+            if not fautes:
+                print(f"✓ Contrat réparé : section {', '.join(a_refaire)}.")
+                return contrat
+            continue
         # La gravure sort d'un circuit déjà validé : inutile de l'exposer.
         allege = {k: v for k, v in contrat.items() if k != "gravure_svg"}
         charge = {"json_a_reparer": allege, "fautes": fautes}
@@ -271,7 +308,7 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
         # Une panne de Claude (RuntimeError) remonte : elle n'a rien à voir avec
         # le brouillon et ne doit pas le faire régénérer.
         try:
-            repare = _json_propre(_appel(REPARATEUR, demande))
+            repare = _appel_json(REPARATEUR, demande)
         except json.JSONDecodeError as exc:
             print(f"⚠  Réparation {essai + 1} illisible ({exc}).")
             continue
@@ -343,7 +380,9 @@ après, servir sans voir de fruit) et le conduit devant Dieu.
 pas de formules creuses, pas d'emphase automatique. Prose française soignée.
 - Texte biblique : tu recopies la lecture mot pour mot. Le programme remet de \
 toute façon le texte exact : un bouton posé sur un mot absent du verset est perdu.
-- Tu ne choisis AUCUNE couleur : elle vient du calendrier liturgique.
+- Tu ne choisis AUCUNE couleur : elle vient du calendrier liturgique. Le jour \
+liturgique (« 4e dimanche de l'Avent », l'année A, B ou C) vient lui aussi de \
+l'AELF : ni le titre ni le sous-titre ne le disent.
 Tu réponds STRICTEMENT en JSON valide, sans texte autour."""
 
 
@@ -375,7 +414,8 @@ def construire_json(date_iso: str) -> dict:
             "titre (un seul mot ou syntagme court), "
             "titre_html (le titre, avec la 2e moitié dans <span class=\"it\"> "
             "pour l'italique), "
-            "sous_titre, "
+            "sous_titre (une phrase sur les textes ; sans le jour liturgique, "
+            "le temps ni l'année liturgique : le programme les écrit), "
             "suite_hier (une phrase reliant à un texte de la clé veille, ou null), "
             "gravure_alt (description du bois gravé à dessiner), "
             "lectures (liste, une par lecture reçue, {reference, "
@@ -472,6 +512,7 @@ def construire_json(date_iso: str) -> dict:
         "date_humaine": jour.informations.get("jour") or date_iso,
         "semaine": jour.informations.get("semaine") or jour.informations.get("jour_liturgique_nom") or "",
         "ferie": jour.informations.get("degre") or "férie",
+        "jour_liturgique": jour_liturgique(jour.informations),
         "liturgie": depuis_aelf(jour.informations).as_dict(),
         "deuterocanonique": jour.deuterocanonique,
         "references_brutes": jour.references_brutes,

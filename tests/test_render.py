@@ -434,3 +434,17 @@ class ApprocheVeriteTests(unittest.TestCase):
         # Segond n'est pas encore dans le dépôt : le modèle écrit le texte.
         self.assertNotIn("n'écrit jamais le texte biblique", page)
         self.assertNotIn("reprise telle quelle", " ".join(page.split()))
+
+
+class JourLiturgiqueTests(unittest.TestCase):
+    def test_sans_le_champ_la_page_garde_sa_semaine(self) -> None:
+        d = _jour([])
+        self.assertNotIn("jour_liturgique", d)   # pages écrites avant le champ
+        html = render.rendre_html(d)
+        self.assertIn(f'<p class="semaine">{d["semaine"]}', html)
+
+    def test_le_champ_remplace_la_semaine_dans_l_en_tete(self) -> None:
+        d = _jour([])
+        d["jour_liturgique"] = "4e dimanche de l'Avent — année C"
+        html = render.rendre_html(d)
+        self.assertIn('<p class="semaine">4e dimanche de l\'Avent — année C, vert', html)
