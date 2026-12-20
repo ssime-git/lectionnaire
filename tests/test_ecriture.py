@@ -7,6 +7,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "src"))
 
 import ecriture  # noqa: E402
+import importer_crampon  # noqa: E402
 import importer_segond  # noqa: E402
 import refs  # noqa: E402
 import valider  # noqa: E402
@@ -71,12 +72,21 @@ class VersetsTests(unittest.TestCase):
 
     def test_lecture_incomplete_vaut_absente(self) -> None:
         self.assertEqual(ecriture.versets("Dn 3, 52-56")[0], [])  # cantique grec
-        self.assertEqual(ecriture.versets("Si 48, 1-4")[0], [])
+        self.assertEqual(ecriture.versets("Tb 3, 1-6")[0], [])  # numérotation incertaine
         self.assertEqual(ecriture.versets("Lc 1, 79-95")[0], [])
 
     def test_crampon_pour_les_deuterocanoniques(self) -> None:
         textes, traduction = ecriture.versets("Si 15, 1-6")
         self.assertEqual((len(textes), traduction), (6, "Crampon 1923"))
+        self.assertEqual(len(ecriture.versets("Sg 1, 13-15 ; 2, 23-24")[0]), 5)
+
+    def test_numerotation_de_crampon(self) -> None:
+        # L'AELF compte un verset de plus que Crampon dans Si 3, puis deux.
+        textes, _ = ecriture.versets("Si 3, 17-18.20.28-29")
+        self.assertEqual([n for n, _ in textes], [17, 18, 20, 28, 29])
+        self.assertTrue(textes[2][1].startswith("car la puissance du Seigneur est grande"))
+        self.assertTrue(textes[4][1].startswith("Le cœur de l’homme intelligent"))
+        self.assertEqual(ecriture.versets("Si 3, 19")[0], [])  # verset absent de Crampon
 
     def test_refs_lit_les_livres_numerotes(self) -> None:
         self.assertEqual(refs.texte_lecture("2 S 7, 16"), (
@@ -95,6 +105,23 @@ class CorpusTests(unittest.TestCase):
                     self.assertTrue(texte)
                     self.assertNotRegex(texte, r"[\\|*<>]")
         self.assertEqual(total, importer_segond.NB_VERSETS)
+
+    def test_deuterocanoniques_complets(self) -> None:
+        for fichier, _ in ecriture.DEUTEROS.values():
+            livre = json.loads((RACINE / "data/crampon1923" / f"{fichier}.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(livre), importer_crampon.CHAPITRES[fichier])
+            for chapitre in livre.values():
+                self.assertEqual([*map(int, chapitre)], list(range(1, len(chapitre) + 1)))
+                for texte in chapitre.values():
+                    self.assertTrue(texte)
+                    self.assertNotRegex(texte, r"[\\|*<>0-9]")
+
+    def test_lire_wikisource(self) -> None:
+        numero = '<span id="1-{0}"><sup class="verset-num">{0}<span>. </span></sup></span>'
+        page = ('<h3>PREMIÈRE PARTIE</h3><p><i>Résumé</i> (<span class="sc">i</span>, 1-2)</p><p>'
+                + numero.format(1) + 'Aimez<sup class="reference">[1]</sup> la <i>justice</i>,<br/>vous les juges.</p>'
+                '<h3>TITRE</h3><p>' + numero.format(2) + 'Suite.</p><span id="CH02"></span><div>2</div>')
+        self.assertEqual(importer_crampon.lire_page(page), {"1": {"1": "Aimez la justice, vous les juges.", "2": "Suite."}})
 
     def test_lire_usfm(self) -> None:
         usfm = ("\\c 3\n\\s1 Titre ajouté\n\\q1\n\\v 1 \\x a \\xo 3.1 \\xt Ro 1. \\x*\\w Le|strong=\"H1\"\\w* "
@@ -128,7 +155,7 @@ class PoserTests(unittest.TestCase):
         self.assertNotIn("button", lec["corps_html"])
 
     def test_lecture_absente_du_depot_inchangee(self) -> None:
-        lec = self.lecture(reference="Sg 3, 1-6.9", texte_biblique="depot")
+        lec = self.lecture(reference="Tb 3, 1-6", texte_biblique="depot")
         avant = lec["corps_html"]
         self.assertFalse(ecriture.poser(lec))
         self.assertEqual(lec["corps_html"], avant)

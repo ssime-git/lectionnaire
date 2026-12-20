@@ -67,7 +67,7 @@ LIVRES: dict[str, tuple[str, str, str]] = {
     "3Jn": ("jean3", "3JN", "3 Jean"), "Jude": ("jude", "JUD", "Jude"),
     "Ap": ("apocalypse", "REV", "Apocalypse"),
 }
-# Absents de Segond ; data/crampon1923/ n'en contient encore que des extraits.
+# Absents de Segond : Crampon 1923.
 DEUTEROS = {
     "Tb": ("tobie", "Tobie"), "Jdt": ("judith", "Judith"), "Sg": ("sagesse", "Sagesse"),
     "Si": ("siracide", "Siracide"), "Ba": ("baruch", "Baruch"),
@@ -208,6 +208,20 @@ _DECALAGES: dict[str, list[tuple[int, int, int, int, int]]] = {
     "Jl": [(3, 1, 5, 2, 27), (4, 1, 21, 3, 0)],
     "Za": [(2, 1, 4, 1, 17), (2, 5, 17, 2, -4)],
     "Ml": [(3, 19, 24, 4, -18)],
+    # Crampon suit un autre texte grec : les versets qu'elle n'a pas → chapitre 0.
+    "Si": [(3, 19, 19, 0, 0), (3, 20, 24, 3, -1), (3, 25, 25, 0, 0), (3, 26, 31, 3, -2),
+           (10, 21, 21, 0, 0), (10, 22, 31, 10, -1),
+           (11, 15, 16, 0, 0), (11, 17, 34, 11, -2), (13, 14, 14, 0, 0), (13, 15, 26, 13, -1),
+           (16, 15, 16, 0, 0), (16, 17, 30, 16, -2), (48, 24, 25, 0, 0)],
+}
+
+# Chapitres où Crampon et l'AELF ne numérotent pas les mêmes versets, sans
+# décalage simple : aucun texte plutôt qu'un verset à côté. Tobie et Judith y
+# sont traduits d'un autre texte (la Vulgate).
+NUMEROTATION_INCERTAINE: dict[str, set[int]] = {
+    "Tb": set(range(1, 15)), "Jdt": set(range(1, 17)), "Ba": {6},
+    "Si": {1, 17, 18, 19, 20, 22, 23, 24, 25, 26, 29, 32, 33, 34, 36, 39, 50},
+    "1M": {1, 13}, "2M": {2, 15},
 }
 
 
@@ -244,6 +258,8 @@ def _dossier(sigle: str) -> tuple[str, str]:
 
 
 def _texte(sigle: str, chapitre: int, verset: int) -> str | None:
+    if chapitre in NUMEROTATION_INCERTAINE.get(sigle, ()):
+        return None
     dossier, fichier = _dossier(sigle)
     c, v = vers_segond(sigle, chapitre, verset)
     return _livre(DATA / dossier / f"{fichier}.json").get(str(c), {}).get(str(v))

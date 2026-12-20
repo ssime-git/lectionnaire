@@ -49,7 +49,7 @@
         {
           "id": "g-epoptai",
           "lemme": "epoptai",
-          "html": "Le grec <span class=\"gr\">ἐπόπται</span>, epoptai, est un mot rare et choisi avec soin : il désigne, dans le vocabulaire des mystères d'Éleusis, celui qui a atteint le degré ultime de l'initiation et contemplé de ses yeux ce qui restait caché aux autres. Segond traduit prudemment par « témoins oculaires », ce qui est juste mais efface la résonance presque technique du terme grec, qui dit une vision reçue, pas seulement constatée. Pierre choisit délibérément ce mot pour opposer l'expérience réelle de la montagne aux « fables habilement conçues ». Jean Chrysostome, dans ses homélies sur cette épître, appuie sur ce contraste entre la fable et le témoignage oculaire comme fondement de l'autorité apostolique."
+          "html": "Le grec <span class=\"gr\">ἐπόπται</span>, epoptai, est un mot rare et choisi avec soin : il désigne, dans le vocabulaire des mystères d'Éleusis, celui qui a atteint le degré ultime de l'initiation et contemplé de ses yeux ce qui restait caché aux autres. Segond traduit prudemment par « ayant vu sa majesté de nos propres yeux », ce qui est juste mais efface la résonance presque technique du terme grec, qui dit une vision reçue, pas seulement constatée. Pierre choisit délibérément ce mot pour opposer l'expérience réelle de la montagne aux « fables habilement conçues ». Jean Chrysostome, dans ses homélies sur cette épître, appuie sur ce contraste entre la fable et le témoignage oculaire comme fondement de l'autorité apostolique."
         },
         {
           "id": "g-logos",
@@ -61,22 +61,28 @@
     },
     {
       "etiquette": "Psaume",
-      "reference": "Psaume 96, 1-2, 4-5, 6.9",
-      "traduction": "Segond, 1910",
+      "reference": "Ps 96 (97), 1-2, 4-5, 6.9",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">1</span> Chantez à l'Éternel un <button class=\"mot\" data-g=\"g-shir\">cantique nouveau</button> ! Chantez à l'Éternel, vous tous, habitants de la terre ! <span class=\"s\">2</span> Chantez à l'Éternel, bénissez son nom, annoncez de jour en jour son salut ! <span class=\"s\">4</span> Car l'Éternel est grand et très digne de louange, il est <button class=\"mot\" data-g=\"g-nora\">redoutable</button> par-dessus tous les dieux ; <span class=\"s\">5</span> car tous les dieux des peuples sont des idoles, et l'Éternel a fait les cieux. <span class=\"s\">6</span> La splendeur et la magnificence sont devant sa face, la gloire et la majesté sont dans son sanctuaire. <span class=\"s\">9</span> Prosternez-vous devant l'Éternel avec des ornements sacrés, tremblez devant lui, vous tous, habitants de la terre !",
+      "corps_html": "<p><span class=\"s\">1</span> L’Éternel <button class=\"mot\" data-g=\"g-malakh\">règne</button>: que la terre soit dans l’allégresse, Que les îles nombreuses se réjouissent!</p><p><span class=\"s\">2</span> <button class=\"mot\" data-g=\"g-anan\">Les nuages et l’obscurité</button> l’environnent, La justice et l’équité sont la base de son trône.</p><p><span class=\"s\">4</span> Ses éclairs illuminent le monde, La terre le voit et tremble;</p><p><span class=\"s\">5</span> Les montagnes se fondent comme la cire devant l’Éternel, Devant le Seigneur de toute la terre.</p><p><span class=\"s\">6</span> Les cieux publient sa justice, Et tous les peuples voient sa gloire.</p><p><span class=\"s\">9</span> Car toi, Éternel! Tu es le <button class=\"mot\" data-g=\"g-elyon\">Très-Haut</button> sur toute la terre, Tu es souverainement élevé au-dessus de tous les dieux.</p>",
       "gloses": [
         {
-          "id": "g-shir",
-          "lemme": "shir chadash",
-          "html": "<span class=\"gr\">שִׁיר חָדָשׁ</span>, shir chadash, revient plusieurs fois dans le psautier pour introduire un chant de louange devant une action nouvelle de Dieu — souvent après une délivrance ou devant l'annonce de son règne universel. Segond traduit fidèlement « cantique nouveau », mais l'adjectif chadash porte en hébreu l'idée d'un renouvellement radical, pas d'une simple nouveauté chronologique. Les rabbins ont associé ce psaume au chant qu'entonneront les nations à la venue du Messie, lecture que les premiers chrétiens reprendront pour l'appliquer à la gloire du Christ manifestée sur la montagne."
+          "id": "g-malakh",
+          "lemme": "malakh",
+          "html": "<span class=\"gr\">יְהוָה מָלָךְ</span>, <span class=\"gr\">Adonaï malakh</span> : « L'Éternel règne ». Le psaume 93 commence par les mêmes mots. C'est une acclamation, comme celle d'un peuple devant son roi. Lue le jour de la Transfiguration, elle répond à Daniel 7 : le règne appartient à celui dont les disciples entrevoient la gloire."
         },
         {
-          "id": "g-nora",
-          "lemme": "nora",
-          "html": "<span class=\"gr\">נוֹרָא</span>, nora, vient de la racine yare, craindre, et dit littéralement « celui devant qui l'on doit trembler ». Segond choisit « redoutable », traduction forte et juste, mais qui en français moderne penche vers l'effroi plutôt que vers cette crainte révérencielle, mélange d'admiration et de tremblement, que porte l'hébreu biblique. Calvin, commentant ce psaume, rappelle que cette crainte n'exclut pas la louange qui l'entoure de toutes parts dans le texte : on tremble devant l'Éternel précisément parce qu'on chante sa gloire, non malgré elle."
+          "id": "g-anan",
+          "lemme": "anan va-arafel",
+          "html": "<span class=\"gr\">עָנָן וַעֲרָפֶל</span>, <span class=\"gr\">anan va-arafel</span>, la nuée et l'obscurité épaisse : les deux mots décrivent le Sinaï quand Dieu parle à Moïse (Dt 4, 11). La nuée montre que Dieu est là, et elle le cache en même temps. Dans l'évangile de ce jour, « une nuée lumineuse » couvre les disciples, et une voix en sort."
+        },
+        {
+          "id": "g-elyon",
+          "lemme": "elyon",
+          "html": "<span class=\"gr\">עֶלְיוֹן</span>, <span class=\"gr\">elyon</span>, « le Très-Haut », vient du verbe <span class=\"gr\">alah</span>, « monter ». Le psaume reprend aussitôt la même racine : Segond traduit « souverainement élevé ». Le titre ne décrit pas une distance, mais un rang : aucun autre pouvoir n'est au-dessus de lui."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",

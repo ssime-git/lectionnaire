@@ -125,7 +125,7 @@ def rapport(contrat: dict) -> str:
     sans_texte = [l.get("reference", "") for l in contrat.get("lectures") or []
                   if l.get("texte_biblique") != DEPOT]
     if len(sans_texte) < len(contrat.get("lectures") or []):
-        lignes += ["", "✅ Texte biblique repris mot pour mot du dépôt (Segond 1910)"
+        lignes += ["", "✅ Texte biblique repris mot pour mot du dépôt (Segond 1910, Crampon 1923)"
                    + (", sauf exception ci-dessous." if sans_texte else ".")]
     if sans_texte:
         lignes += ["", "⚠️ Texte biblique écrit par le modèle, à comparer à une Bible (absent du dépôt) : "

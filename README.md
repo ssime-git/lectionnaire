@@ -232,9 +232,11 @@ Texte biblique : **Louis Segond 1910**, complète dans `data/segond1910/`
 (31 170 versets, domaine public, importée d'[eBible.org](https://ebible.org/fraLSG/)
 par `make segond`). `src/ecriture.py` pose ce texte sur la page à la place de
 celui du modèle, et `valider.py` refuse toute différence (`texte_biblique: "depot"`).
-`make ecarts` compare toutes les pages au corpus. Les deutérocanoniques viendront
-de la **Crampon 1923** : `data/crampon1923/` n'a encore qu'un extrait du
-Siracide, ailleurs le modèle écrit le texte et le compte rendu le signale.
+`make ecarts` compare toutes les pages au corpus. Les deutérocanoniques viennent
+de la **Crampon 1923** (Wikisource, domaine public, `make crampon`). Crampon ne
+numérote pas toujours les versets comme l'AELF : les décalages sûrs sont
+convertis ; les chapitres incertains (Tobie, Judith, une partie du Siracide…)
+ne sont pas posés, le modèle écrit alors le texte et le compte rendu le signale.
 
 Commentaires : **Calvin**, **Chrysostome**, Pères de l'Église — domaine public.
 L'API **AELF** ne sert qu'aux *références* : sa traduction liturgique est sous
