@@ -4,7 +4,7 @@ importer_segond.py — met la Bible Segond 1910 complète dans data/segond1910/.
 Source : eBible.org, « Louis Segond 1910 » (fraLSG), domaine public, fichiers
 USFM. À relancer seulement pour refaire l'import :
 
-    python src/importer_segond.py      (ou : make segond)
+    python -m lectionnaire.bible.importer_segond      (ou : make segond)
 
 Un fichier par livre : {chapitre: {verset: texte}}. Sont laissés de côté les
 intertitres, renvois et numéros Strong, ajoutés par les éditeurs, et le signe
@@ -18,9 +18,9 @@ import json
 import re
 import urllib.request
 import zipfile
-from pathlib import Path
 
-from ecriture import DATA, LIVRES
+from lectionnaire.bible.livres import LIVRES
+from lectionnaire.chemins import DATA
 
 URL = "https://ebible.org/Scriptures/fraLSG_usfm.zip"
 PAGE = "https://ebible.org/fraLSG/"

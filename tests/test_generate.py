@@ -1,16 +1,12 @@
 from __future__ import annotations
 
 import os
-import sys
 import unittest
-from pathlib import Path
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-import ecriture  # noqa: E402
-import generate  # noqa: E402
-import valider  # noqa: E402
+from lectionnaire.bible import ecriture
+from lectionnaire.controle import valider
+from lectionnaire.redaction import composition, generate, moteurs
 
 SECRETS = {
     "CLOUDFLARE_ACCOUNT_ID": "account-id",
@@ -34,7 +30,7 @@ class WorkersAiCallTests(unittest.TestCase):
         )
         with (
             patch.dict(os.environ, SECRETS, clear=True),
-            patch("generate.requests.post", return_value=response) as post,
+            patch("lectionnaire.redaction.moteurs.requests.post", return_value=response) as post,
         ):
             self.assertEqual(generate._appel("system", "user"), '{"titre": "Essai"}')
 
@@ -67,7 +63,7 @@ class WorkersAiCallTests(unittest.TestCase):
         )
         with (
             patch.dict(os.environ, SECRETS, clear=True),
-            patch("generate.requests.post", return_value=response),
+            patch("lectionnaire.redaction.moteurs.requests.post", return_value=response),
         ):
             self.assertEqual(generate._appel("system", "user"), '{"titre": "Kimi"}')
 
@@ -84,25 +80,25 @@ class WorkersAiCallTests(unittest.TestCase):
 
     def test_appel_traduit_le_refus_http_de_l_api(self) -> None:
         response = Mock()
-        response.raise_for_status.side_effect = generate.requests.HTTPError(
+        response.raise_for_status.side_effect = moteurs.requests.HTTPError(
             "403 Client Error"
         )
         with (
             patch.dict(os.environ, SECRETS, clear=True),
-            patch("generate.requests.post", return_value=response),
+            patch("lectionnaire.redaction.moteurs.requests.post", return_value=response),
         ):
             with self.assertRaisesRegex(RuntimeError, "Échec de l'appel Workers AI"):
                 generate._appel("system", "user")
 
     def test_appel_reessaie_puis_explique_le_429(self) -> None:
         reponse_http = Mock(status_code=429, text='{"errors": ["capacity"]}')
-        erreur = generate.requests.HTTPError("429", response=reponse_http)
+        erreur = moteurs.requests.HTTPError("429", response=reponse_http)
         response = Mock()
         response.raise_for_status.side_effect = erreur
         with (
             patch.dict(os.environ, SECRETS, clear=True),
-            patch("generate.requests.post", return_value=response) as post,
-            patch("generate.time.sleep") as sleep,
+            patch("lectionnaire.redaction.moteurs.requests.post", return_value=response) as post,
+            patch("lectionnaire.redaction.moteurs.time.sleep") as sleep,
         ):
             with self.assertRaisesRegex(RuntimeError, "429 après plusieurs"):
                 generate._appel("system", "user")
@@ -111,7 +107,7 @@ class WorkersAiCallTests(unittest.TestCase):
 
     def test_appel_se_remet_d_un_429_passager(self) -> None:
         reponse_http = Mock(status_code=429, text="capacity")
-        erreur = generate.requests.HTTPError("429", response=reponse_http)
+        erreur = moteurs.requests.HTTPError("429", response=reponse_http)
         rate_limited = Mock()
         rate_limited.raise_for_status.side_effect = erreur
         ok = _reponse_sse(
@@ -119,8 +115,8 @@ class WorkersAiCallTests(unittest.TestCase):
         )
         with (
             patch.dict(os.environ, SECRETS, clear=True),
-            patch("generate.requests.post", side_effect=[rate_limited, ok]) as post,
-            patch("generate.time.sleep"),
+            patch("lectionnaire.redaction.moteurs.requests.post", side_effect=[rate_limited, ok]) as post,
+            patch("lectionnaire.redaction.moteurs.time.sleep"),
         ):
             self.assertEqual(generate._appel("system", "user"), '{"titre": "Essai"}')
         self.assertEqual(post.call_count, 2)
@@ -129,7 +125,7 @@ class WorkersAiCallTests(unittest.TestCase):
         response = _reponse_sse(["data: [DONE]"])
         with (
             patch.dict(os.environ, SECRETS, clear=True),
-            patch("generate.requests.post", return_value=response),
+            patch("lectionnaire.redaction.moteurs.requests.post", return_value=response),
         ):
             with self.assertRaisesRegex(RuntimeError, "aucun token"):
                 generate._appel("system", "user")
@@ -141,8 +137,8 @@ class WorkersAiCallTests(unittest.TestCase):
         with (
             patch.dict(os.environ, SECRETS, clear=True),
             patch(
-                "generate.requests.post",
-                side_effect=[generate.requests.Timeout("lent"), response],
+                "lectionnaire.redaction.moteurs.requests.post",
+                side_effect=[moteurs.requests.Timeout("lent"), response],
             ) as post,
         ):
             self.assertEqual(generate._appel("system", "user"), '{"titre": "Essai"}')
@@ -152,8 +148,8 @@ class WorkersAiCallTests(unittest.TestCase):
         with (
             patch.dict(os.environ, SECRETS, clear=True),
             patch(
-                "generate.requests.post",
-                side_effect=generate.requests.Timeout("toujours lent"),
+                "lectionnaire.redaction.moteurs.requests.post",
+                side_effect=moteurs.requests.Timeout("toujours lent"),
             ) as post,
         ):
             with self.assertRaisesRegex(RuntimeError, "Échec de l'appel Workers AI"):
@@ -168,8 +164,8 @@ class ClaudeFallbackTests(unittest.TestCase):
         resultat = Mock(returncode=0, stdout='{"titre": "Sonnet"}', stderr="")
         with (
             patch.dict(os.environ, self.SECRETS_CLAUDE, clear=True),
-            patch("generate.subprocess.run", return_value=resultat) as run,
-            patch("generate.requests.post") as post,
+            patch("lectionnaire.redaction.moteurs.subprocess.run", return_value=resultat) as run,
+            patch("lectionnaire.redaction.moteurs.requests.post") as post,
         ):
             self.assertEqual(generate._appel("système", "user"), '{"titre": "Sonnet"}')
         post.assert_not_called()
@@ -184,7 +180,7 @@ class ClaudeFallbackTests(unittest.TestCase):
         resultat = Mock(returncode=1, stdout="", stderr="Invalid OAuth token")
         with (
             patch.dict(os.environ, self.SECRETS_CLAUDE, clear=True),
-            patch("generate.subprocess.run", return_value=resultat),
+            patch("lectionnaire.redaction.moteurs.subprocess.run", return_value=resultat),
         ):
             with self.assertRaisesRegex(RuntimeError, "Invalid OAuth token"):
                 generate._appel("système", "user")
@@ -193,7 +189,7 @@ class ClaudeFallbackTests(unittest.TestCase):
         resultat = Mock(returncode=0, stdout="   ", stderr="")
         with (
             patch.dict(os.environ, self.SECRETS_CLAUDE, clear=True),
-            patch("generate.subprocess.run", return_value=resultat),
+            patch("lectionnaire.redaction.moteurs.subprocess.run", return_value=resultat),
         ):
             with self.assertRaisesRegex(RuntimeError, "aucun texte"):
                 generate._appel("système", "user")
@@ -204,8 +200,8 @@ class ClaudeFallbackTests(unittest.TestCase):
         )
         with (
             patch.dict(os.environ, SECRETS, clear=True),
-            patch("generate.requests.post", return_value=response),
-            patch("generate.subprocess.run") as run,
+            patch("lectionnaire.redaction.moteurs.requests.post", return_value=response),
+            patch("lectionnaire.redaction.moteurs.subprocess.run") as run,
         ):
             self.assertEqual(generate._appel("système", "user"), '{"titre": "Kimi"}')
         run.assert_not_called()
@@ -221,7 +217,7 @@ class LireFluxTests(unittest.TestCase):
              "data: [DONE]",
              'data: {"response": "après done, jamais lu"}']
         )
-        texte, echantillon = generate._lire_flux(r)
+        texte, echantillon = moteurs._lire_flux(r)
         self.assertEqual(texte, "ok")
         self.assertTrue(echantillon)
 
@@ -250,14 +246,14 @@ class GravureTests(unittest.TestCase):
 
     def test_generer_gravure_retourne_le_svg_valide(self) -> None:
         reponse = f'{{"gravure_svg": {generate.json.dumps(self.SVG_VALIDE)}}}'
-        with patch("generate._appel", return_value=reponse):
+        with patch("lectionnaire.redaction.generate._appel", return_value=reponse):
             self.assertEqual(generate._generer_gravure("une vigne"), self.SVG_VALIDE)
 
     def test_generer_gravure_retombe_sur_le_placeholder(self) -> None:
         cas = [
-            patch("generate._appel", return_value='{"gravure_svg": "<svg>cassé"}'),
-            patch("generate._appel", return_value="pas du json"),
-            patch("generate._appel", side_effect=RuntimeError("api en panne")),
+            patch("lectionnaire.redaction.generate._appel", return_value='{"gravure_svg": "<svg>cassé"}'),
+            patch("lectionnaire.redaction.generate._appel", return_value="pas du json"),
+            patch("lectionnaire.redaction.generate._appel", side_effect=RuntimeError("api en panne")),
         ]
         for scenario in cas:
             with scenario:
@@ -306,9 +302,9 @@ def _contrat_valide() -> dict:
         "invitation": {"intro": "i", "geste": "g", "note": "n"},
         "question": "Une question ?",
         "racines": [
-            {"titre": "r1", "corps_html": "c", "attribution": "Note historique"},
+            {"titre": "r1", "corps_html": "c", "attribution": "Rm 10, 17"},
             {"titre": "r2", "corps_html": "c", "attribution": "Rm 8, 22"},
-            {"titre": "r3", "corps_html": "c", "attribution": "Note historique"},
+            {"titre": "r3", "corps_html": "c", "attribution": "Is 7, 9"},
         ],
     }
 
@@ -342,7 +338,7 @@ class ReparerTests(unittest.TestCase):
         self.assertTrue(fautes)
         repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
         with patch(
-            "generate._appel",
+            "lectionnaire.redaction.generate._appel",
             return_value=generate.json.dumps(repare, ensure_ascii=False),
         ) as appel:
             resultat = generate._reparer(casse, fautes)
@@ -361,7 +357,7 @@ class ReparerTests(unittest.TestCase):
         repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
         repare["videos"] = [{"id": "inventee123", "raison": "x", "groupe": "mot"},
                             {"id": "1g4u57TSY0g", "raison": 7, "groupe": "mot"}]
-        with patch("generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
+        with patch("lectionnaire.redaction.generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
             resultat = generate._reparer(casse, fautes, catalogue={"1g4u57TSY0g": "Shema / Écouter"})
         self.assertEqual(resultat["videos"], [{"id": "1g4u57TSY0g", "raison": "7", "groupe": "mot"}])
 
@@ -372,7 +368,7 @@ class ReparerTests(unittest.TestCase):
         repare["liturgie"] = {"nom": "violet"}
         repare["date"] = "1999-01-01"
         with patch(
-            "generate._appel",
+            "lectionnaire.redaction.generate._appel",
             return_value=generate.json.dumps(repare, ensure_ascii=False),
         ):
             resultat = generate._reparer(casse, fautes)
@@ -383,7 +379,7 @@ class ReparerTests(unittest.TestCase):
     def test_glose_sans_mot_dans_le_verset_retiree_au_dernier_essai(self) -> None:
         casse = self._casser(_contrat_valide())
         repare = {k: v for k, v in self._casser(_contrat_valide()).items() if k != "gravure_svg"}
-        with patch("generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)) as appel:
+        with patch("lectionnaire.redaction.generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)) as appel:
             resultat = generate._reparer(casse, valider.valider_contrat(casse))
         self.assertEqual(appel.call_count, 2)
         self.assertEqual(resultat["lectures"][0]["gloses"], [])
@@ -392,7 +388,7 @@ class ReparerTests(unittest.TestCase):
         casse = self._casser(_contrat_valide())
         repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
         repare["lectures"][0]["reference"] = "Mt 5, 1"
-        with patch("generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
+        with patch("lectionnaire.redaction.generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
             lec = generate._reparer(casse, valider.valider_contrat(casse))["lectures"][0]
         self.assertEqual(lec["reference"], "Mt 11, 25-27")
         self.assertIn("Je te <button class=\"mot\" data-g=\"g-loue\">loue</button>, Père", lec["corps_html"])
@@ -403,7 +399,7 @@ class ReparerTests(unittest.TestCase):
         fautes = valider.valider_contrat(casse)
         toujours_casse = {k: v for k, v in casse.items() if k != "gravure_svg"}
         with patch(
-            "generate._appel",
+            "lectionnaire.redaction.generate._appel",
             return_value=generate.json.dumps(toujours_casse, ensure_ascii=False),
         ) as appel:
             with self.assertRaisesRegex(ValueError, "toujours invalide"):
@@ -413,7 +409,7 @@ class ReparerTests(unittest.TestCase):
 
 class ContratTests(unittest.TestCase):
     def test_cles_manquantes_detecte_les_trous(self) -> None:
-        contrat = {cle: "x" for cle in generate.CLES_REQUISES}
+        contrat = {cle: "x" for cle in composition.CLES_REQUISES}
         self.assertEqual(generate._cles_manquantes(contrat), [])
         del contrat["titre"]
         del contrat["analogie"]
@@ -503,7 +499,7 @@ class CarnetGenerationTests(unittest.TestCase):
         fautes = valider.valider_contrat(casse)
         repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
         repare["carnet"] = [self._qr(1, "pseudo-denys"), self._qr(2)]
-        with patch("generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
+        with patch("lectionnaire.redaction.generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
             resultat = generate._reparer(casse, fautes, permis=self.PERMIS)
         self.assertEqual([q["question"] for q in resultat["carnet"]], ["Question 2 ?"])
 
@@ -525,14 +521,14 @@ class RacinesSourceesGenerationTests(unittest.TestCase):
             "pas un objet",
         ]}
         generate._filtrer_racines(contrat, self.PERMIS)
-        self.assertEqual([r["titre"] for r in contrat["racines"]], ["garde", "note", "biblique"])
+        self.assertEqual([r["titre"] for r in contrat["racines"]], ["garde", "biblique"])
 
     def test_passage_non_confirme_retire(self) -> None:
         """Le permis se calcule après _filtrer_passages : un passage non confirmé
         (donc oublié du corpus) ne peut plus porter une racine."""
         candidates = [{"id": "chrysostome-Mt-L", "auteur": "chrysostome"}]
         contrat = {"passages_tradition": [], "racines": [self._r("r", source="chrysostome-Mt-L")]}
-        with patch("generate.oublier_passage"):
+        with patch("lectionnaire.redaction.composition.oublier_passage"):
             generate._filtrer_passages(contrat, candidates)
         generate._filtrer_racines(contrat, generate._permis(contrat, eclairages=[]))
         self.assertEqual(contrat["racines"], [])
@@ -545,7 +541,7 @@ class RacinesSourceesGenerationTests(unittest.TestCase):
         self.assertEqual(demande["sources_citables"], src)
         self.assertIn("source", demande["consigne"])
         self.assertIn("200 caractères", demande["consigne"])
-        self.assertIn("Note historique", demande["consigne"])
+        self.assertNotIn("Note historique", demande["consigne"])  # rien de mémoire
 
     def test_voix_ne_pousse_plus_calvin_sans_source(self) -> None:
         self.assertNotIn("Calvin", generate.VOIX)
@@ -571,7 +567,7 @@ class PassagesTraditionTests(unittest.TestCase):
         self.assertEqual(p[0]["titre"], "Jean Chrysostome, Homélie LXXI sur Matthieu")
         self.assertEqual(p[1]["titre"], "Augustin d’Hippone, Discours sur le psaume 17")
         self.assertIn("PHARISIENS", p[0]["verset_cite"])
-        self.assertLessEqual(len(p[0]["extrait"]), generate.EXTRAIT)
+        self.assertNotIn("extrait", p[0])  # il est dans sources_citables
         self.assertNotIn("oeuvre", p[0])
         self.assertNotIn("oeuvre", demande["consigne"])
         self.assertIn("passages_tradition (liste des id", demande["consigne"])
@@ -589,12 +585,10 @@ class PassagesTraditionTests(unittest.TestCase):
     def test_nouveaux_passages_non_confirmes_oublies(self) -> None:
         candidates = [{**self.CANDIDATES[0], "nouveau": True}, {**self.CANDIDATES[1], "nouveau": True}]
         contrat = {"passages_tradition": ["augustin-Ps-17"]}
-        with patch("generate.oublier_passage") as oublier:
+        with patch("lectionnaire.redaction.composition.oublier_passage") as oublier:
             generate._filtrer_passages(contrat, candidates)
         oublier.assert_called_once_with("chrysostome-Mt-LXXI")
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class RevueFinaleGenerateTests(unittest.TestCase):
@@ -606,7 +600,7 @@ class RevueFinaleGenerateTests(unittest.TestCase):
             vu["demande"] = generate.json.loads(demande)
             return generate.json.dumps({k: v for k, v in _contrat_valide().items() if k != "gravure_svg"})
         src = [{"id": "lewis-charite", "auteur": "C. S. Lewis", "titre": "t", "resume": "r", "regime": "sous_droits"}]
-        with patch("generate._appel", side_effect=appel):
+        with patch("lectionnaire.redaction.generate._appel", side_effect=appel):
             generate._reparer(casse, fautes, permis={"lewis-charite"}, sources=src)
         self.assertEqual(vu["demande"]["sources_citables"], src)
 
@@ -614,3 +608,40 @@ class RevueFinaleGenerateTests(unittest.TestCase):
         contenu = {"citations": "non", "titre": "x"}
         self.assertEqual(generate._assembler({"citations": generate.CITATIONS_SOURCEES}, contenu)["citations"],
                          generate.CITATIONS_SOURCEES)
+
+
+class RienDeMemoireTests(unittest.TestCase):
+    def test_la_voix_interdit_la_memoire(self) -> None:
+        self.assertIn("RIEN N'EST INVENTÉ", generate.VOIX)
+        self.assertNotIn("cite la réception", generate.VOIX)
+
+    def test_texte_absent_jamais_ecrit_par_le_modele(self) -> None:
+        contrat = {"lectures": [{"reference": "Tb 3, 1", "corps_html": "Texte du modèle.",
+                                 "gloses": [{"id": "g"}]}]}
+        generate._poser_textes(contrat)
+        lec = contrat["lectures"][0]
+        self.assertEqual((lec["corps_html"], lec["traduction"], lec["gloses"]), (generate.TEXTE_ABSENT, "", []))
+
+    def test_libelles_fixes(self) -> None:
+        contrat = {"titre": "Tenir", "titre_html": "Tenir selon Calvin",
+                   "lectures": [{"etiquette": "x", "classe": "évangile"}]}
+        generate._fixer_libelles(contrat, ["evangile"])
+        self.assertEqual(contrat["titre_html"], "Tenir")
+        self.assertEqual(contrat["lectures"][0], {"etiquette": "Évangile", "classe": "evangile"})
+
+    def test_lemme_hors_du_verset_remplace_par_le_mot_pose(self) -> None:
+        contrat = {"lectures": [{"corps_html": 'Je te <button class="mot" data-g="g">loue</button>',
+                                 "gloses": [{"id": "g", "lemme": "magnifier"}]}]}
+        generate._fixer_lemmes(contrat)
+        self.assertEqual(contrat["lectures"][0]["gloses"][0]["lemme"], "loue")
+
+    def test_veille_indisponible(self) -> None:
+        with patch("lectionnaire.redaction.generate.recuperer", side_effect=OSError("réseau")):
+            self.assertEqual(generate._veille("2026-12-22"), [])
+
+    def test_repere_absent_de_la_source_efface(self) -> None:
+        self.assertEqual(composition._reperage({"source": "lewis-charite", "reference": "chapitre 987"}), "")
+
+
+if __name__ == "__main__":
+    unittest.main()

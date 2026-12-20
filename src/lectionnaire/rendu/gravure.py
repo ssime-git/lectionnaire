@@ -21,11 +21,12 @@ Trois classes de trait, jamais de hex :
     trait-rubrique   le rouge de missel — à réserver aux accents
 
 Usage :
-    from gravure import composer
+    from lectionnaire.rendu.gravure import composer
     svg = composer({"gauche": {...}, "droite": {...}, "sol": "...", "ciel": {...}})
 """
 
 from __future__ import annotations
+
 from typing import Callable
 
 L, H = 340, 150          # grille fixe

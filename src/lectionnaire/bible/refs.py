@@ -14,6 +14,7 @@ Endpoint documenté : https://api.aelf.org  (voir la page « API » du site AELF
 """
 
 from __future__ import annotations
+
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -21,7 +22,7 @@ from typing import Optional
 
 import requests
 
-from ecriture import analyser, versets
+from lectionnaire.bible.ecriture import analyser, versets
 
 AELF_URL = "https://api.aelf.org/v1/messes/{date}/{zone}"
 

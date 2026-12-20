@@ -1,16 +1,11 @@
 import json
-import sys
 import unittest
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RACINE / "src"))
 
-import ecriture  # noqa: E402
-import importer_crampon  # noqa: E402
-import importer_segond  # noqa: E402
-import refs  # noqa: E402
-import valider  # noqa: E402
+from lectionnaire.bible import ecriture, importer_crampon, importer_segond, livres, refs
+from lectionnaire.controle import valider
 
 
 def lus(reference: str) -> list[str]:
@@ -97,7 +92,7 @@ class VersetsTests(unittest.TestCase):
 class CorpusTests(unittest.TestCase):
     def test_bible_complete(self) -> None:
         total = 0
-        for fichier, _, _ in ecriture.LIVRES.values():
+        for fichier, _, _ in livres.LIVRES.values():
             livre = json.loads((RACINE / "data/segond1910" / f"{fichier}.json").read_text(encoding="utf-8"))
             for chapitre in livre.values():
                 total += len(chapitre)
@@ -107,7 +102,7 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(total, importer_segond.NB_VERSETS)
 
     def test_deuterocanoniques_complets(self) -> None:
-        for fichier, _ in ecriture.DEUTEROS.values():
+        for fichier, _ in livres.DEUTEROS.values():
             livre = json.loads((RACINE / "data/crampon1923" / f"{fichier}.json").read_text(encoding="utf-8"))
             self.assertEqual(len(livre), importer_crampon.CHAPITRES[fichier])
             for chapitre in livre.values():

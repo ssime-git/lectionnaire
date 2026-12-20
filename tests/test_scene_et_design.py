@@ -1,14 +1,11 @@
 from __future__ import annotations
 
-import sys
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-import render
-import scene
-import valider
+from lectionnaire.controle import valider
+from lectionnaire.rendu import render, scene
+from lectionnaire.tradition import sources
 
 
 class SceneTests(unittest.TestCase):
@@ -35,7 +32,7 @@ class EclairagesAppariementTests(unittest.TestCase):
     ]
 
     def _avec(self, lectures):
-        with patch('render.json.loads', side_effect=[self.CORPUS]):
+        with patch('lectionnaire.rendu.render.json.loads', side_effect=[self.CORPUS]):
             return [e['id'] for e in render._eclairages({'lectures': lectures})]
 
     def test_plage_de_versets_et_nom_de_livre_en_toutes_lettres(self):
@@ -54,7 +51,7 @@ class EclairagesAppariementTests(unittest.TestCase):
 
     def test_corpus_reel_bien_forme(self):
         import json
-        corpus = json.loads(render.ECLAIRAGES.read_text(encoding='utf-8'))
+        corpus = json.loads(sources.ECLAIRAGES.read_text(encoding='utf-8'))
         ids = [e['id'] for e in corpus]
         self.assertEqual(len(ids), len(set(ids)))
         for e in corpus:

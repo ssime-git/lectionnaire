@@ -14,14 +14,16 @@ vert un jour de carême).
 """
 
 from __future__ import annotations
+
 import json
 import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ecriture import DEPOT, ecarts  # noqa: E402
-from sources import ATTRIBUTION_LIBRE, SOUS_DROITS, est_sourcee, resoudre  # noqa: E402
+from lectionnaire.bible.ecriture import DEPOT, ecarts, versets
+from lectionnaire.chemins import DATA, TRADITION
+from lectionnaire.controle.blocs import empreinte
+from lectionnaire.tradition.sources import ATTRIBUTION_LIBRE, SOUS_DROITS, est_sourcee, est_stricte, resoudre
 
 CLES_REQUISES = {
     "date", "date_humaine", "semaine", "ferie", "liturgie", "deuterocanonique",
@@ -34,10 +36,10 @@ CLASSES_CONNUES = {"", "psaume", "evangile", "genealogie"}
 TRAITS_AUTORISES = {"trait-encre", "trait-liturgie", "trait-rubrique"}
 GROUPES_VIDEO = {"mot", "livre"}
 MAX_VIDEOS = 8
-CATALOGUE_VIDEOS = Path(__file__).resolve().parent.parent / "data" / "videos.json"
-OEUVRES_TRADITION = Path(__file__).resolve().parent.parent / "data" / "tradition" / "oeuvres.json"
+CATALOGUE_VIDEOS = DATA / "videos.json"
+OEUVRES_TRADITION = TRADITION / "oeuvres.json"
 MAX_CARNET = 5
-TEXTES_TRADITION = Path(__file__).resolve().parent.parent / "data" / "tradition" / "textes"
+TEXTES_TRADITION = TRADITION / "textes"
 SOURCES_INTERDITES = re.compile(
     r"\b(TOB|Bible de Jérusalem|Segond 21|traduction liturgique)\b", re.I)
 
@@ -76,7 +78,19 @@ def valider(chemin: Path) -> list[str]:
         d = json.loads(chemin.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         return [f"JSON invalide : {e}"]
-    return valider_contrat(d)
+    return valider_contrat(d) + _verification_absente(d)
+
+
+def _verification_absente(d: dict) -> list[str]:
+    """Une page stricte n'est publiable que vérifiée, et inchangée depuis."""
+    if not est_stricte(d):
+        return []
+    v = d.get("verification") or {}
+    if v.get("etat") != "faite":
+        return ["page non vérifiée : lancer « make verifier DATE=… »"]
+    if v.get("empreinte") != empreinte(d):
+        return ["texte modifié depuis sa vérification : lancer « make verifier DATE=… »"]
+    return []
 
 
 def _ids_du_catalogue() -> set[str]:
@@ -172,10 +186,22 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
                           f"Indiquer la variante à publier (0 à {len(variantes)-1}).")
 
     # 6. Contexte et racines : les comptes attendus par le template
-    if len(d.get("contexte", [])) != 2:
-        fautes.append(f"contexte : {len(d.get('contexte', []))} entrées, 2 attendues")
-    if len(d.get("racines", [])) != 3:
-        fautes.append(f"racines : {len(d.get('racines', []))} entrées, 3 attendues")
+    #    Une page stricte en a parfois moins : on ne remplit pas pour remplir.
+    stricte = est_stricte(d)
+    for champ, plein in (("contexte", 2), ("racines", 3)):
+        n = len(d.get(champ) or [])
+        if not (1 if stricte else plein) <= n <= plein:
+            fautes.append(f"{champ} : {n} entrées, {'1 à ' if stricte else ''}{plein} attendues")
+    if stricte:
+        for lec in d.get("lectures", []):
+            for g in lec.get("gloses") or []:
+                if not g.get("mots"):
+                    fautes.append(f"{lec.get('reference')} : glose {g.get('id')!r} sans mot original "
+                                  f"(clé mots : [numéros Strong de cette lecture])")
+        for c in d.get("contexte") or []:
+            for s in c.get("sources") or []:
+                if resoudre(s) is None:
+                    fautes.append(f"contexte {c.get('titre', '?')!r} : source inconnue {s!r}")
 
     # 7. Sources sous droits
     texte_entier = json.dumps(d, ensure_ascii=False)
@@ -203,6 +229,9 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
                 if cite > MAX_CITATION_SOUS_DROITS:
                     fautes.append(f"{nom} : citation trop longue ({cite} caractères entre « », "
                                   f"{MAX_CITATION_SOUS_DROITS} au plus pour un auteur sous droits).")
+        elif stricte and not versets(str(r.get("attribution", "")))[0]:
+            fautes.append(f"{nom} : ni source ni référence biblique lisible dans le dépôt "
+                          f"({r.get('attribution')!r}).")
         elif not ATTRIBUTION_LIBRE.match(str(r.get("attribution", "")).strip()):
             fautes.append(f"{nom} : attribution sans source {r.get('attribution')!r}. "
                           f"Donner une source (id du corpus ou d'éclairage), ou « Note historique ».")
@@ -253,7 +282,7 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
                 if sourcee or "source" in t:
                     if resoudre(t.get("source")) is None:
                         fautes.append(f"{etiquette} : source inconnue {t.get('source')!r}.")
-                    if not str(t.get("reference", "")).strip():
+                    if not stricte and not str(t.get("reference", "")).strip():
                         fautes.append(f"{etiquette} : référence manquante pour {t.get('source')!r}.")
                     continue
                 if t.get("oeuvre") not in permises:

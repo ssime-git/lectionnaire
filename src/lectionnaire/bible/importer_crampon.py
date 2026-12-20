@@ -5,7 +5,7 @@ data/crampon1923/.
 Source : Wikisource, « Bible Crampon 1923 », texte du domaine public. Segond
 n'a pas ces sept livres. À relancer seulement pour refaire l'import :
 
-    python src/importer_crampon.py      (ou : make crampon)
+    python -m lectionnaire.bible.importer_crampon      (ou : make crampon)
 
 Un fichier par livre : {chapitre: {verset: texte}}. Sont laissés de côté les
 sommaires de chapitre, intertitres et appels de note ; les mots en italique
@@ -20,7 +20,8 @@ import re
 import urllib.parse
 import urllib.request
 
-from ecriture import DATA, DEUTEROS
+from lectionnaire.bible.livres import DEUTEROS
+from lectionnaire.chemins import DATA
 
 API = "https://fr.wikisource.org/w/api.php?action=parse&format=json&prop=text&redirects=1&page="
 PAGES = {

@@ -17,6 +17,7 @@ ordinaire) plutôt que d'inventer.
 """
 
 from __future__ import annotations
+
 from dataclasses import dataclass
 
 

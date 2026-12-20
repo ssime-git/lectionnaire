@@ -4,7 +4,7 @@ render.py — JSON du jour + template Jinja2 → page HTML statique.
 C'est le cœur de l'étape 1 : il ne dépend d'AUCUN LLM.
 Tu écris (ou génères) un JSON dans data/jours/AAAA-MM-JJ.json, tu lances :
 
-    python src/render.py 2026-07-08
+    python -m lectionnaire.rendu.render 2026-07-08
 
 et tu obtiens docs/2026-07-08.html + la mise à jour de docs/index.html.
 
@@ -13,6 +13,7 @@ main, le template est validé. Ensuite seulement on branche generate.py.
 """
 
 from __future__ import annotations
+
 import html as html_lib
 import json
 import re
@@ -22,14 +23,13 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from videos import CHAINE, charger_catalogue, telecharger_vignette
-from valider import charger_oeuvres
-from corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
-from sources import ATTRIBUTION_LIBRE, ECLAIRAGES, eclairages_pour, est_sourcee, resoudre
-from scene import FILTRES, composition, fond_ouverture
+from lectionnaire.chemins import JOURS, RACINE
+from lectionnaire.controle.valider import charger_oeuvres
+from lectionnaire.rendu.scene import FILTRES, composition, fond_ouverture
+from lectionnaire.tradition.corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
+from lectionnaire.tradition.sources import ATTRIBUTION_LIBRE, eclairages_pour, est_sourcee, resoudre
+from lectionnaire.videos import CHAINE, charger_catalogue, telecharger_vignette
 
-RACINE = Path(__file__).resolve().parent.parent
-DATA_JOURS = RACINE / "data" / "jours"
 TEMPLATE_DIR = RACINE / "template"
 DOCS = RACINE / "docs"
 METEO = RACINE / "data" / "meteo.json"
@@ -52,7 +52,7 @@ def _date_complete(jour_iso: str) -> str:
 
 
 def charger_jour(jour: str) -> dict:
-    chemin = DATA_JOURS / f"{jour}.json"
+    chemin = JOURS / f"{jour}.json"
     if not chemin.exists():
         raise FileNotFoundError(
             f"Pas de JSON pour {jour} ({chemin}). "
@@ -296,7 +296,7 @@ def reconstruire_index() -> None:
     liens = []
     for j in jours:
         titre = ""
-        jp = DATA_JOURS / f"{j}.json"
+        jp = JOURS / f"{j}.json"
         if jp.exists():
             d = json.loads(jp.read_text(encoding="utf-8"))
             titre = d.get("titre", "")

@@ -10,7 +10,7 @@ corpus = un de ces blocs, lié à la page du PDF où il s'ouvre (#page=N). Un bl
 dont on ne sait pas lire le livre ou le chapitre est laissé de côté, jamais
 deviné.
 
-    python src/calvin.py          # importe les 4 tomes dans data/tradition/textes/calvin
+    python -m lectionnaire.tradition.calvin          # importe les 4 tomes dans data/tradition/textes/calvin
 """
 
 from __future__ import annotations
@@ -20,14 +20,14 @@ import math
 import re
 import shutil
 import subprocess
-import sys
 import unicodedata
 import urllib.request
 from collections import Counter
 from pathlib import Path
 from typing import Callable
 
-RACINE = Path(__file__).resolve().parent.parent
+from lectionnaire.chemins import RACINE
+
 CACHE = RACINE / ".cache" / "calvin"
 URL_TOME = "https://www.unige.ch/theologie/numerisation/Calvin_NT/volume{n}.pdf"
 TOMES = (1, 2, 3, 4)
@@ -393,7 +393,7 @@ def segond_nt(cache: Path = CACHE) -> dict[tuple[str, int], dict[int, str]]:
 
 
 def importer(cache: Path = CACHE, racine: Path | None = None) -> int:
-    from corpus import TEXTES, _enregistrer
+    from lectionnaire.tradition.corpus import TEXTES, _enregistrer
     racine = TEXTES if racine is None else racine
     dossier = racine / "calvin" / "passages"
     if dossier.exists():
@@ -412,5 +412,4 @@ def importer(cache: Path = CACHE, racine: Path | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
     print(f"{importer()} passages Calvin enregistrés.")

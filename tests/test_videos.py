@@ -1,15 +1,12 @@
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-import videos  # noqa: E402
+from lectionnaire import videos
 
 
 class ExtraireTests(unittest.TestCase):
@@ -42,7 +39,7 @@ class CatalogueTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             chemin = Path(tmp) / "videos.json"
             chemin.write_text("ancien", encoding="utf-8")
-            with patch("videos._recuperer_tout", return_value={"a" * 11: "x"}):
+            with patch("lectionnaire.videos._recuperer_tout", return_value={"a" * 11: "x"}):
                 with self.assertRaisesRegex(RuntimeError, "100"):
                     videos.rafraichir(chemin, minimum=100)
             self.assertEqual(chemin.read_text(encoding="utf-8"), "ancien")
@@ -50,7 +47,7 @@ class CatalogueTests(unittest.TestCase):
     def test_rafraichir_ecrit_trie_par_titre(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             chemin = Path(tmp) / "videos.json"
-            with patch("videos._recuperer_tout", return_value={"b" * 11: "Zacharie", "a" * 11: "Amos"}):
+            with patch("lectionnaire.videos._recuperer_tout", return_value={"b" * 11: "Zacharie", "a" * 11: "Amos"}):
                 self.assertEqual(videos.rafraichir(chemin, minimum=2), 2)
             d = json.loads(chemin.read_text(encoding="utf-8"))
             self.assertEqual(d["chaine"], videos.CHAINE)
@@ -61,25 +58,25 @@ class VignetteTests(unittest.TestCase):
     def test_telecharger_ne_retelecharge_pas(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "1g4u57TSY0g.jpg").write_bytes(b"jpg")
-            with patch("videos.requests.get") as get:
+            with patch("lectionnaire.videos.requests.get") as get:
                 self.assertEqual(videos.telecharger_vignette("1g4u57TSY0g", Path(tmp)),
                                  Path(tmp) / "1g4u57TSY0g.jpg")
             get.assert_not_called()
 
     def test_telecharger_ecrit_le_fichier(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            with patch("videos.requests.get", return_value=Mock(content=b"jpg", status_code=200)) as get:
+            with patch("lectionnaire.videos.requests.get", return_value=Mock(content=b"jpg", status_code=200)) as get:
                 chemin = videos.telecharger_vignette("1g4u57TSY0g", Path(tmp) / "vignettes")
             self.assertEqual(chemin.read_bytes(), b"jpg")
             self.assertEqual(get.call_args.args[0], "https://i.ytimg.com/vi/1g4u57TSY0g/hqdefault.jpg")
 
     def test_telecharger_renvoie_none_sur_erreur(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            with patch("videos.requests.get", side_effect=videos.requests.ConnectionError("hors ligne")):
+            with patch("lectionnaire.videos.requests.get", side_effect=videos.requests.ConnectionError("hors ligne")):
                 self.assertIsNone(videos.telecharger_vignette("1g4u57TSY0g", Path(tmp)))
             erreur = Mock(status_code=404)
             erreur.raise_for_status.side_effect = videos.requests.HTTPError("404")
-            with patch("videos.requests.get", return_value=erreur):
+            with patch("lectionnaire.videos.requests.get", return_value=erreur):
                 self.assertIsNone(videos.telecharger_vignette("1g4u57TSY0g", Path(tmp)))
 
 
@@ -90,7 +87,7 @@ class RecupererTests(unittest.TestCase):
                 '"title": {"simpleText": "Shema / Écouter"}}};</script>'
                 '"INNERTUBE_API_KEY":"k","INNERTUBE_CLIENT_VERSION":"v"')
         reponse = Mock(text=page, status_code=200)
-        with patch("videos.requests.get", return_value=reponse) as get:
+        with patch("lectionnaire.videos.requests.get", return_value=reponse) as get:
             self.assertEqual(videos._recuperer_tout(), {"1g4u57TSY0g": "Shema / Écouter"})
         self.assertIn("SOCS=", get.call_args.kwargs["headers"].get("Cookie", ""))
 

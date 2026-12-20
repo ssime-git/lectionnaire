@@ -12,10 +12,10 @@ import json
 import re
 from pathlib import Path
 
-from corpus import AUTEURS, TEXTES
-from refs import parser_versets
+from lectionnaire.bible.refs import parser_versets
+from lectionnaire.chemins import RACINE
+from lectionnaire.tradition.corpus import AUTEURS, TEXTES
 
-RACINE = Path(__file__).resolve().parent.parent
 ECLAIRAGES = RACINE / "data" / "eclairages.json"
 
 # Les pages produites par la génération sourcée portent cette marque : une
@@ -26,6 +26,15 @@ CITATIONS_SOURCEES = "sourcees"
 
 def est_sourcee(d: dict) -> bool:
     return d.get("citations") == CITATIONS_SOURCEES
+
+# Les pages dont chaque bloc a été écrit depuis un dossier de preuves, puis
+# vérifié (voir redaction/verification.py), portent en plus celle-ci.
+PREUVES_STRICTES = "strictes"
+
+
+def est_stricte(d: dict) -> bool:
+    return d.get("preuves") == PREUVES_STRICTES
+
 
 # Attributions permises sans source : une note historique ou une référence
 # biblique (« Rm 8, 22 », « 1 Co 13 »).

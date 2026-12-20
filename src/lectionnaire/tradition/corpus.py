@@ -18,17 +18,19 @@ n'est jamais devinée : le passage reste hors index.
 """
 
 from __future__ import annotations
+
 import json
 import re
 import time
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Callable
 
 import requests
 
-RACINE = Path(__file__).resolve().parent.parent
+from lectionnaire.chemins import RACINE
+
 TEXTES = RACINE / "data" / "tradition" / "textes"  # un dossier par auteur
 CACHE = RACINE / ".cache" / "wikisource"
 API = "https://fr.wikisource.org/w/api.php"
@@ -410,7 +412,7 @@ AUTEURS: dict[str, Auteur] = {
         titre=lambda u: f"Discours sur le psaume {u['numero']}"
                         + (f" ({u['rang']}e discours)" if u.get("rang", 1) > 1 else "")),
 }
-import calvin as _calvin  # noqa: E402
+from lectionnaire.tradition import calvin as _calvin  # noqa: E402
 
 AUTEURS["calvin"] = Auteur(
     cle="calvin", nom="Jean Calvin", oeuvre="calvin-commentaires",

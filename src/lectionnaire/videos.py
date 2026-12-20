@@ -7,10 +7,11 @@ le brouillon de nuit choisit dedans, le validateur refuse ce qui n'y est pas,
 le rendu y reprend les titres. Il se rafraîchit en lisant la page publique de
 la chaîne — pas d'API YouTube Data, donc ni clé ni quota.
 
-    python src/videos.py        # rafraîchit data/videos.json
+    python -m lectionnaire.videos        # rafraîchit data/videos.json
 """
 
 from __future__ import annotations
+
 import json
 import re
 from pathlib import Path
@@ -18,7 +19,8 @@ from typing import Any
 
 import requests
 
-RACINE = Path(__file__).resolve().parent.parent
+from lectionnaire.chemins import RACINE
+
 CATALOGUE = RACINE / "data" / "videos.json"
 CHAINE = {
     "nom": "BibleProject - Français",

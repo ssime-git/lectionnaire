@@ -88,10 +88,7 @@ Pour comprendre le pipeline et les trois étapes de travail :
 Pour publier le site en ligne, pas à pas :
 **[docs-projet/MISE-EN-LIGNE.md](docs-projet/MISE-EN-LIGNE.md)**.
 
-Pour **laisser Claude Code faire le setup à ta place** (création du dépôt avec
-`gh`, tests, push, activation de Pages) : ouvre le projet dans Claude Code et
-suis **[CLAUDE.md](CLAUDE.md)** — il s'arrête pour te demander avant chaque action
-publique.
+Les agents de code (Claude Code et autres) suivent **[AGENTS.md](AGENTS.md)**.
 
 ## Architecture de l'automatisation
 
@@ -103,8 +100,14 @@ brouillon JSON, qui doit être relu dans son aperçu HTML avant toute fusion.
 cron nocturne (02:20 UTC, J+1)          Run workflow manuel (toute date)
         └───────────────┬───────────────────────┘
                         ▼
-        make generate ── Workers AI (Kimi K2.6, quota gratuit)
-                            └─ échec → Claude Sonnet 5 (abonnement Pro)
+        make generate (Claude Sonnet 5, abonnement Pro)
+          1. références du jour (AELF)
+          2. dossier de preuves : lectures, mots originaux, lexique, sources
+          3. rédaction à partir de ce seul dossier
+          4. contrôles du programme
+          5. seconde lecture, phrase par phrase, extrait à l'appui
+          6. réécriture ou retrait de ce qui n'est pas prouvé
+             (vérification inaboutie → aucune page, aucune PR)
                         ▼
         make validate → make render
                         ▼
@@ -123,8 +126,8 @@ Trois workflows GitHub :
 | Workflow | Déclencheur | Rôle |
 |---|---|---|
 | `generer-brouillon.yml` | cron 02:20 UTC (J+1) ou manuel (date au choix) | tests → génération → validation → rendu → PR |
-| `claude-feedback.yml` | commentaire `/claude-feedback …` sur une PR draft | Claude retravaille le JSON selon les consignes |
-| `rendre-brouillon.yml` | commit humain sur `data/jours/*.json` d'une branche draft | re-valide et re-rend la page |
+| `claude-feedback.yml` | commentaire `/claude-feedback …` sur une PR draft | Claude retravaille le JSON selon les consignes, puis chaque bloc est revérifié |
+| `rendre-brouillon.yml` | commit humain sur `data/jours/*.json` d'une branche draft | revérifie le texte modifié, re-valide et re-rend la page |
 
 ## Générer un brouillon
 
@@ -134,8 +137,8 @@ restent des gestes humains. Pour une autre date, lance le workflow à la main :
 
 1. Dans GitHub, ouvre **Actions** → **Générer un brouillon du lectionnaire** →
    **Run workflow**, puis indique une date au format `AAAA-MM-JJ`.
-2. L'action interroge Workers AI, valide le JSON, rend le HTML et ouvre une pull
-   request `draft/AAAA-MM-JJ`.
+2. L'action rédige, vérifie, valide le JSON, rend le HTML et ouvre une pull
+   request `draft/AAAA-MM-JJ`, avec la preuve de chaque affirmation.
 3. Ouvre l'URL Cloudflare Pages affichée dans les checks de la PR pour relire
    la page telle qu'elle sera servie. Choisis notamment la variante d'analogie
    (`analogie.choisi`).
@@ -178,7 +181,7 @@ d'aperçu, chaque merge redéploie le site.
 | `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_AI_API_TOKEN` | — | requis pour le moteur Workers AI |
 | `CLAUDE_CODE_OAUTH_TOKEN` | — | requis pour le moteur `claude` en CI |
 
-Les modèles se règlent dans [src/generate.py](src/generate.py) :
+Les modèles se règlent dans [src/lectionnaire/redaction/moteurs.py](src/lectionnaire/redaction/moteurs.py) :
 `MODELE_REDACTION` (`@cf/moonshotai/kimi-k2.6`, ~2 000 neurons/page sur les
 10 000 gratuits/jour) et `MODELE_CLAUDE` (`claude-sonnet-5`).
 
@@ -208,14 +211,16 @@ data/
   jours/                   un JSON par jour — le contenu
   segond1910/              texte canonique (domaine public)
   crampon1923/             texte deutérocanonique (domaine public)
-src/
-  refs.py                  références du jour (AELF)
-  ecriture.py              texte biblique du dépôt, posé et contrôlé
+  mots/                    mots hébreux et grecs, lexique (STEPBible, CC BY 4.0)
+src/lectionnaire/
+  chemins.py               emplacements du dépôt
+  bible/                   références AELF, numérotation, texte du dépôt, imports
+  tradition/               Pères et Réformateurs, registre des sources
+  redaction/               moteurs, rédaction, boucle de vérification
+  controle/                contrat du jour, dossier de preuves, seconde lecture
+  rendu/                   JSON + template → HTML, bois gravé, scènes
   liturgie.py              couleur liturgique du jour
-  gravure.py               moteur de bois gravé (lexique de motifs)
-  render.py                JSON + template → HTML + archive
-  valider.py               refuse un contrat bancal
-  generate.py              remplit le JSON via inférence (2 moteurs)
+  videos.py                catalogue de vidéos
 tests/                     tests unitaires de la génération
 docs/                      sortie publiée par Cloudflare Pages
 .github/workflows/
@@ -230,13 +235,17 @@ docs/                      sortie publiée par Cloudflare Pages
 
 Texte biblique : **Louis Segond 1910**, complète dans `data/segond1910/`
 (31 170 versets, domaine public, importée d'[eBible.org](https://ebible.org/fraLSG/)
-par `make segond`). `src/ecriture.py` pose ce texte sur la page à la place de
+par `make segond`). `src/lectionnaire/bible/ecriture.py` pose ce texte sur la page à la place de
 celui du modèle, et `valider.py` refuse toute différence (`texte_biblique: "depot"`).
 `make ecarts` compare toutes les pages au corpus. Les deutérocanoniques viennent
 de la **Crampon 1923** (Wikisource, domaine public, `make crampon`). Crampon ne
 numérote pas toujours les versets comme l'AELF : les décalages sûrs sont
 convertis ; les chapitres incertains (Tobie, Judith, une partie du Siracide…)
-ne sont pas posés, le modèle écrit alors le texte et le compte rendu le signale.
+ne sont pas posés, et la page renvoie alors le lecteur à sa Bible.
+
+Mots hébreux et grecs, définitions : **STEPBible** (Tyndale House, Cambridge),
+TAHOT, TAGNT, TBESH et TBESG, licence CC BY 4.0, [source](https://github.com/STEPBible/STEPBible-Data),
+importés par `make mots`. Les définitions sont abrégées à l'import.
 
 Commentaires : **Calvin**, **Chrysostome**, Pères de l'Église — domaine public.
 L'API **AELF** ne sert qu'aux *références* : sa traduction liturgique est sous
@@ -251,7 +260,7 @@ Direction « épurée » : beaucoup d'air, de fins filets, une seule couleur
 d'accent (la couleur liturgique) ; la couleur vive vit dans les scènes. Le thème
 sombre est un brun cacao chaud, jamais noir.
 
-- **Scènes** : `src/scene.py` compose, sans modèle ni réseau, des aplats
+- **Scènes** : `src/lectionnaire/rendu/scene.py` compose, sans modèle ni réseau, des aplats
   colorés au pastel derrière le bois gravé du jour, et une scène abstraite pour
   la question finale (et la pause, si le JSON en porte une). Même date, même
   image ; couleurs en variables CSS que la météo et le thème font glisser.

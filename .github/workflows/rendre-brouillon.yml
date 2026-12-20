@@ -5,9 +5,8 @@ name: Rendre le brouillon après édition
 # puis commite le résultat sur la même branche : l'aperçu Cloudflare Pages
 # se met à jour tout seul.
 #
-# Pas de boucle possible : le commit de rendu ne touche que docs/, et le
-# déclencheur ne surveille que data/jours/. Les pushes du bot de génération
-# (GITHUB_TOKEN) ne déclenchent de toute façon aucun workflow.
+# Pas de boucle possible : les pushes faits avec GITHUB_TOKEN ne déclenchent
+# aucun workflow.
 
 on:
   push:
@@ -36,6 +35,16 @@ jobs:
       - name: Installer les dépendances verrouillées
         run: uv sync --locked
 
+      # Sans appel au modèle si rien de vérifié n'a changé (choix de l'analogie,
+      # par exemple). Le texte d'un relecteur n'est jamais réécrit : une
+      # affirmation sans preuve fait échouer l'étape, avec la liste.
+      - name: Revérifier le texte corrigé
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          make verifier DATE=$DATE
+
       - name: Valider le contrat corrigé
         run: make validate DATE=$DATE
 
@@ -46,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "docs/$DATE.html" docs/vignettes/ "docs/contexte/$DATE.json"
+          git add "data/jours/$DATE.json" "docs/$DATE.html" docs/vignettes/ "docs/contexte/$DATE.json"
           if git diff --cached --quiet; then
             echo "Rendu inchangé, rien à commiter."
           else

@@ -62,15 +62,17 @@ jobs:
           DATE: ${{ steps.pr.outputs.date }}
         run: |
           npm install -g @anthropic-ai/claude-code
+          make --silent dossier DATE="$DATE" > dossier-de-preuves.json
           CONSIGNE=$(printf '%s' "$RETOUR" | sed 's|^/claude-feedback[[:space:]]*||')
           {
             printf 'Tu es le rédacteur du lectionnaire. Retravaille le fichier data/jours/%s.json selon le retour de relecture ci-dessous.\n\n' "$DATE"
             cat <<'REGLES'
           Règles strictes :
           - Modifie UNIQUEMENT le fichier JSON du jour indiqué (aucun autre fichier).
-          - Conserve toutes les clés et la structure exacte du contrat : le fichier doit rester un JSON valide qui passe src/valider.py.
-          - Voix du projet : prose française soignée, rigueur exégétique (texte, sens, application), sources du domaine public réelles et nommées (Segond 1910, Chrysostome, Calvin) — jamais d'invention. Gloses : mot original hébreu/grec, choix de traduction de Segond, réception. Analogies : expérience spirituelle intérieure adressée au lecteur, qui le conduit devant Dieu — jamais de saynète anecdotique qui rejoue le texte. Pas de listes à puces, pas de formules creuses.
+          - Conserve toutes les clés et la structure exacte du contrat : le fichier doit rester un JSON valide qui passe src/lectionnaire/controle/valider.py.
+          - Voix du projet : prose française soignée, rigueur exégétique (texte, sens, application), RIEN n'est inventé. Tu n'affirmes que ce que dit le fichier dossier-de-preuves.json (lectures, mots originaux, lexique, alentours, veille, sources) : lis-le d'abord. Ni auteur, ni tradition, ni date, ni usage antique de mémoire, même si le retour le demande. Gloses : mot original hébreu/grec et sa définition au lexique, avec son numéro Strong dans la clé mots. Analogies : expérience spirituelle intérieure adressée au lecteur, qui le conduit devant Dieu — jamais de saynète anecdotique qui rejoue le texte. Pas de listes à puces, pas de formules creuses.
           - Ne touche ni aux couleurs ni au bloc liturgie (déterministes), sauf si le retour le demande explicitement.
+          - Ne touche jamais aux clés verification, preuves, veille et citations : le programme les écrit.
           - Si le retour ne concerne qu'une partie, ne réécris que cette partie — laisse le reste strictement intact.
 
           Retour du relecteur :
@@ -78,6 +80,14 @@ jobs:
             printf '%s\n' "$CONSIGNE"
           } | claude -p --model claude-sonnet-5 \
             --allowedTools "Read,Edit,Write"
+          rm -f dossier-de-preuves.json
+
+      # Même boucle qu'à la génération : contrôles, seconde lecture, réécriture
+      # ou retrait. Si elle n'aboutit pas, rien n'est poussé.
+      - name: Vérifier chaque bloc retravaillé
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: make verifier DATE=${{ steps.pr.outputs.date }} REECRIRE=1
 
       - name: Valider le contrat retravaillé
         run: make validate DATE=${{ steps.pr.outputs.date }}
@@ -103,7 +113,7 @@ jobs:
         run: |
           gh pr comment ${{ github.event.issue.number }} \
             --repo ${{ github.repository }} \
-            --body "♻️ Brouillon retravaillé selon le retour, contrat validé, aperçu Cloudflare Pages en cours de mise à jour."
+            --body "♻️ Brouillon retravaillé selon le retour, chaque bloc revérifié, aperçu Cloudflare Pages en cours de mise à jour."
 
       - name: Signaler un échec sur la PR
         if: failure()

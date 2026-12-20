@@ -1,6 +1,6 @@
 """Rattrape les vidéos des jours publiés avant le compagnon (phase 1).
 
-    LECTIONNAIRE_MOTEUR=claude python src/rattraper_videos.py
+    LECTIONNAIRE_MOTEUR=claude python -m lectionnaire.redaction.rattraper_videos
 
 Seuls les jours sans clé « videos » sont traités, par lots (un appel pour
 plusieurs jours, pour ménager le quota). Mêmes règles que la nuit : ids du
@@ -13,10 +13,12 @@ import json
 import sys
 from pathlib import Path
 
-from generate import MAX_VIDEOS, _appel, _filtrer_videos, _json_propre  # type: ignore
-from videos import charger_catalogue
+from lectionnaire.chemins import JOURS
+from lectionnaire.controle.valider import MAX_VIDEOS
+from lectionnaire.redaction.composition import _filtrer_videos
+from lectionnaire.redaction.moteurs import _appel, _json_propre
+from lectionnaire.videos import charger_catalogue
 
-JOURS = Path(__file__).resolve().parent.parent / "data" / "jours"
 LOT = 10
 
 CONSIGNE = (

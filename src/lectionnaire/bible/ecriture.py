@@ -9,11 +9,11 @@ ecriture.py — le texte biblique vient du dépôt, jamais du modèle.
 - `ecarts(lecture)` compare une page au corpus, verset par verset.
 
 L'AELF suit la numérotation hébraïque ; Segond s'en écarte par endroits
-(Jl 4 = Jl 3, Ml 3, 19 = Ml 4, 1…). `vers_segond` fait la conversion. Le numéro
+(Jl 4 = Jl 3, Ml 3, 19 = Ml 4, 1…). `vers_depot` fait la conversion. Le numéro
 affiché reste celui de la référence du jour.
 
-    python src/ecriture.py                    # écarts de toutes les pages
-    python src/ecriture.py 2026-12-20         # écarts d'un jour
+    python -m lectionnaire.bible.ecriture                    # écarts de toutes les pages
+    python -m lectionnaire.bible.ecriture 2026-12-20         # écarts d'un jour
 """
 
 from __future__ import annotations
@@ -26,54 +26,11 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-DEPOT = "depot"  # valeur de lecture["texte_biblique"] quand le corpus fait foi
-TRADUCTIONS = {"segond1910": "Segond 1910", "crampon1923": "Crampon 1923"}
+from lectionnaire.bible.livres import DEUTEROS, LIVRES, TRADUCTIONS, UN_SEUL_CHAPITRE
+from lectionnaire.bible.numerotation import DECALAGES, NUMEROTATION_INCERTAINE, psaume_hebreu, vers_depot
+from lectionnaire.chemins import DATA
 
-# sigle AELF sans espace → (fichier, code USFM, noms en toutes lettres)
-LIVRES: dict[str, tuple[str, str, str]] = {
-    "Gn": ("genese", "GEN", "Genèse"), "Ex": ("exode", "EXO", "Exode"),
-    "Lv": ("levitique", "LEV", "Lévitique"), "Nb": ("nombres", "NUM", "Nombres"),
-    "Dt": ("deuteronome", "DEU", "Deutéronome"), "Jos": ("josue", "JOS", "Josué"),
-    "Jg": ("juges", "JDG", "Juges"), "Rt": ("ruth", "RUT", "Ruth"),
-    "1S": ("samuel1", "1SA", "1 Samuel"), "2S": ("samuel2", "2SA", "2 Samuel"),
-    "1R": ("rois1", "1KI", "1 Rois"), "2R": ("rois2", "2KI", "2 Rois"),
-    "1Ch": ("chroniques1", "1CH", "1 Chroniques"), "2Ch": ("chroniques2", "2CH", "2 Chroniques"),
-    "Esd": ("esdras", "EZR", "Esdras"), "Ne": ("nehemie", "NEH", "Néhémie"),
-    "Est": ("esther", "EST", "Esther"), "Jb": ("job", "JOB", "Job"),
-    "Ps": ("psaumes", "PSA", "Psaume"), "Pr": ("proverbes", "PRO", "Proverbes"),
-    "Qo": ("ecclesiaste", "ECC", "Ecclésiaste"), "Ct": ("cantique", "SNG", "Cantique"),
-    "Is": ("esaie", "ISA", "Ésaïe|Isaïe"), "Jr": ("jeremie", "JER", "Jérémie"),
-    "Lm": ("lamentations", "LAM", "Lamentations"), "Ez": ("ezechiel", "EZK", "Ézéchiel"),
-    "Dn": ("daniel", "DAN", "Daniel"), "Os": ("osee", "HOS", "Osée"),
-    "Jl": ("joel", "JOL", "Joël"), "Am": ("amos", "AMO", "Amos"),
-    "Ab": ("abdias", "OBA", "Abdias"), "Jon": ("jonas", "JON", "Jonas"),
-    "Mi": ("michee", "MIC", "Michée"), "Na": ("nahum", "NAM", "Nahum"),
-    "Ha": ("habacuc", "HAB", "Habacuc"), "So": ("sophonie", "ZEP", "Sophonie"),
-    "Ag": ("aggee", "HAG", "Aggée"), "Za": ("zacharie", "ZEC", "Zacharie"),
-    "Ml": ("malachie", "MAL", "Malachie"), "Mt": ("matthieu", "MAT", "Matthieu"),
-    "Mc": ("marc", "MRK", "Marc"), "Lc": ("luc", "LUK", "Luc"), "Jn": ("jean", "JHN", "Jean"),
-    "Ac": ("actes", "ACT", "Actes"), "Rm": ("romains", "ROM", "Romains"),
-    "1Co": ("corinthiens1", "1CO", "1 Corinthiens"), "2Co": ("corinthiens2", "2CO", "2 Corinthiens"),
-    "Ga": ("galates", "GAL", "Galates"), "Ep": ("ephesiens", "EPH", "Éphésiens"),
-    "Ph": ("philippiens", "PHP", "Philippiens"), "Col": ("colossiens", "COL", "Colossiens"),
-    "1Th": ("thessaloniciens1", "1TH", "1 Thessaloniciens"),
-    "2Th": ("thessaloniciens2", "2TH", "2 Thessaloniciens"),
-    "1Tm": ("timothee1", "1TI", "1 Timothée"), "2Tm": ("timothee2", "2TI", "2 Timothée"),
-    "Tt": ("tite", "TIT", "Tite"), "Phm": ("philemon", "PHM", "Philémon"),
-    "He": ("hebreux", "HEB", "Hébreux"), "Jc": ("jacques", "JAS", "Jacques"),
-    "1P": ("pierre1", "1PE", "1 Pierre"), "2P": ("pierre2", "2PE", "2 Pierre"),
-    "1Jn": ("jean1", "1JN", "1 Jean"), "2Jn": ("jean2", "2JN", "2 Jean"),
-    "3Jn": ("jean3", "3JN", "3 Jean"), "Jude": ("jude", "JUD", "Jude"),
-    "Ap": ("apocalypse", "REV", "Apocalypse"),
-}
-# Absents de Segond : Crampon 1923.
-DEUTEROS = {
-    "Tb": ("tobie", "Tobie"), "Jdt": ("judith", "Judith"), "Sg": ("sagesse", "Sagesse"),
-    "Si": ("siracide", "Siracide"), "Ba": ("baruch", "Baruch"),
-    "1M": ("maccabees1", "1 Maccabées"), "2M": ("maccabees2", "2 Maccabées"),
-}
-UN_SEUL_CHAPITRE = {"Phm", "2Jn", "3Jn", "Jude", "Ab"}
+DEPOT = "depot"  # valeur de lecture["texte_biblique"] quand le corpus fait foi
 
 
 def _plat(s: str) -> str:
@@ -87,18 +44,6 @@ for _s, (*_, _noms) in (*LIVRES.items(), *DEUTEROS.items()):
 
 
 # --------- Lire une référence ----------
-
-def _psaume_hebreu(nombre: int, lettre: str) -> int:
-    """Psaume donné sous son seul numéro liturgique (grec) → numéro hébreu."""
-    if nombre == 9:
-        return 10 if lettre == "b" else 9
-    if nombre == 113:
-        return 115 if lettre == "b" else 114
-    if nombre in (114, 115):
-        return 116
-    if nombre in (146, 147):
-        return 147
-    return nombre + 1 if 10 <= nombre <= 145 else nombre
 
 
 def analyser(reference: str) -> tuple[str, list[tuple[int, int]]] | None:
@@ -123,7 +68,7 @@ def analyser(reference: str) -> tuple[str, list[tuple[int, int]]] | None:
             return None
         a, b = int(m[1]), int(m[3]) if m[3] else None
         # La liturgie écrit « 88 (89) » ; certaines pages « 89 (88) ».
-        chapitre = max(a, b) if b else _psaume_hebreu(a, (m[2] or "").lower())
+        chapitre = max(a, b) if b else psaume_hebreu(a, (m[2] or "").lower())
         corps = m[4]
     elif sigle in UN_SEUL_CHAPITRE and "," not in reste.split("-")[0]:
         chapitre, corps = 1, reste
@@ -181,65 +126,14 @@ def _lire_versets(sigle: str, chapitre: int, corps: str) -> tuple[str, list[tupl
     return sigle, list(dict.fromkeys(sortie))
 
 
-# --------- Numérotation hébraïque (AELF) → Segond ----------
-
-# (livre, chapitre, premier verset, dernier verset) → (chapitre Segond, décalage)
-_DECALAGES: dict[str, list[tuple[int, int, int, int, int]]] = {
-    "Gn": [(32, 1, 1, 31, 54), (32, 2, 33, 32, -1)],
-    "Ex": [(21, 37, 37, 22, -36), (22, 1, 30, 22, 1)],
-    "Nb": [(17, 1, 15, 16, 35), (17, 16, 28, 17, -15)],
-    "Dt": [(13, 1, 1, 12, 31), (13, 2, 19, 13, -1), (23, 1, 1, 22, 29), (23, 2, 26, 23, -1),
-           (28, 69, 69, 29, -68), (29, 1, 28, 29, 1)],
-    "1S": [(21, 1, 1, 20, 42), (21, 2, 16, 21, -1)],
-    "2S": [(19, 1, 1, 18, 32), (19, 2, 44, 19, -1)],
-    "1R": [(5, 1, 14, 4, 20), (5, 15, 32, 5, -14)],
-    "2R": [(12, 1, 1, 11, 20), (12, 2, 22, 12, -1)],
-    "1Ch": [(5, 27, 41, 6, -26), (6, 1, 66, 6, 15), (12, 5, 41, 12, -1)],
-    "2Ch": [(1, 18, 18, 2, -17), (2, 1, 17, 2, 1)],
-    "Ne": [(3, 33, 38, 4, -32), (4, 1, 17, 4, 6), (10, 1, 1, 9, 37), (10, 2, 40, 10, -1)],
-    "Jb": [(38, 39, 41, 39, -38), (39, 1, 30, 39, 3), (40, 1, 5, 39, 33), (40, 6, 32, 40, -5),
-           (41, 1, 1, 40, 27), (41, 2, 26, 41, -1)],
-    "Qo": [(11, 9, 10, 12, -8), (12, 1, 14, 12, 2)],
-    "Jr": [(8, 23, 23, 9, -22), (9, 1, 25, 9, 1)],
-    # Dn 3, 24-90 : prière et cantique grecs, absents de Segond (chapitre 0 → aucun texte).
-    "Dn": [(3, 24, 90, 0, 0), (3, 91, 97, 3, -67), (3, 98, 100, 4, -97), (4, 1, 34, 4, 3),
-           (6, 1, 1, 5, 30), (6, 2, 29, 6, -1)],
-    "Os": [(14, 1, 1, 13, 15), (14, 2, 10, 14, -1)],
-    "Jl": [(3, 1, 5, 2, 27), (4, 1, 21, 3, 0)],
-    "Za": [(2, 1, 4, 1, 17), (2, 5, 17, 2, -4)],
-    "Ml": [(3, 19, 24, 4, -18)],
-    # Crampon suit un autre texte grec : les versets qu'elle n'a pas → chapitre 0.
-    "Si": [(3, 19, 19, 0, 0), (3, 20, 24, 3, -1), (3, 25, 25, 0, 0), (3, 26, 31, 3, -2),
-           (10, 21, 21, 0, 0), (10, 22, 31, 10, -1),
-           (11, 15, 16, 0, 0), (11, 17, 34, 11, -2), (13, 14, 14, 0, 0), (13, 15, 26, 13, -1),
-           (16, 15, 16, 0, 0), (16, 17, 30, 16, -2), (48, 24, 25, 0, 0)],
-}
-
-# Chapitres où Crampon et l'AELF ne numérotent pas les mêmes versets, sans
-# décalage simple : aucun texte plutôt qu'un verset à côté. Tobie et Judith y
-# sont traduits d'un autre texte (la Vulgate).
-NUMEROTATION_INCERTAINE: dict[str, set[int]] = {
-    "Tb": set(range(1, 15)), "Jdt": set(range(1, 17)), "Ba": {6},
-    "Si": {1, 17, 18, 19, 20, 22, 23, 24, 25, 26, 29, 32, 33, 34, 36, 39, 50},
-    "1M": {1, 13}, "2M": {2, 15},
-}
-
-
-def vers_segond(sigle: str, chapitre: int, verset: int) -> tuple[int, int]:
-    for ch, debut, fin, cible, decalage in _DECALAGES.get(sigle, ()):
-        if ch == chapitre and debut <= verset <= fin:
-            return cible, verset + decalage
-    return chapitre, verset
-
-
 def dernier_verset(sigle: str, chapitre: int) -> int:
     """Dernier verset du chapitre, dans la numérotation de l'AELF."""
     # Versets de Segond que l'AELF range dans un autre chapitre (2 S 18, 33 = 19, 1).
-    ailleurs = {(cible, v + d) for ch, a, b, cible, d in _DECALAGES.get(sigle, ())
+    ailleurs = {(cible, v + d) for ch, a, b, cible, d in DECALAGES.get(sigle, ())
                 if ch != chapitre for v in range(a, b + 1)}
     v = 0
     while _texte(sigle, chapitre, v + 1) is not None and \
-            vers_segond(sigle, chapitre, v + 1) not in ailleurs:
+            vers_depot(sigle, chapitre, v + 1) not in ailleurs:
         v += 1
     return v
 
@@ -261,7 +155,7 @@ def _texte(sigle: str, chapitre: int, verset: int) -> str | None:
     if chapitre in NUMEROTATION_INCERTAINE.get(sigle, ()):
         return None
     dossier, fichier = _dossier(sigle)
-    c, v = vers_segond(sigle, chapitre, verset)
+    c, v = vers_depot(sigle, chapitre, verset)
     return _livre(DATA / dossier / f"{fichier}.json").get(str(c), {}).get(str(v))
 
 

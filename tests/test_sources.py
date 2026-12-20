@@ -1,14 +1,12 @@
 from __future__ import annotations
 
 import json
-import sys
 import unittest
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RACINE / "src"))
 
-import sources  # noqa: E402
+from lectionnaire.tradition import sources
 
 
 class ResoudreTests(unittest.TestCase):

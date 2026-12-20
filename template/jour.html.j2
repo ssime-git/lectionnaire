@@ -509,7 +509,7 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
     <h3>Les sources</h3>
     <div class="fil-sources">
       <div class="groupe" data-pour="textes"><p class="nom">Textes</p>
-        {% for t in lectures | map(attribute='traduction') | unique %}<p>{{ t }}, domaine public</p>{% endfor %}
+        {% for t in lectures | map(attribute='traduction') | unique if t %}<p>{{ t }}, domaine public</p>{% endfor %}
         <p><a href="https://www.aelf.org/{{ date | e }}/romain/messe" target="_blank" rel="noopener">Lectionnaire romain (AELF)</a></p>
       </div>
       {% if racines or peres %}<div class="groupe" data-pour="racines contexte"><p class="nom">Les anciens</p>
@@ -560,7 +560,7 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
     <div class="rail" id="r-textes" data-points="p-textes">
       {% for lec in lectures %}
       <article class="feuillet {{ lec.classe }}" id="lecture-{{ loop.index0 }}">
-        <p class="ref-lat"><b>{{ lec.etiquette }}</b><span>{{ lec.reference }} · {{ lec.traduction }}</span></p>
+        <p class="ref-lat"><b>{{ lec.etiquette }}</b><span>{{ lec.reference }}{% if lec.traduction %} · {{ lec.traduction }}{% endif %}</span></p>
         <div class="ecriture {{ lec.classe }}">{{ lec.corps_html | safe }}</div>
         {% for g in lec.gloses %}
         <details class="glose" id="{{ g.id }}" data-lemme="{{ g.lemme | default('') | e }}" data-lecture="{{ lec.reference | e }}"><summary>{{ g.lemme | default("Explorer ce mot") }}</summary><div class="g-prose">{{ g.html | safe }}</div>{% if g.aujourdhui %}<p class="aujourdhui">{{ g.aujourdhui | e }}</p>{% endif %}</details>
@@ -720,7 +720,7 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
         {{ qr.reponse_html | safe }}
         <div class="sources">
           {% if qr.sources.jour %}<p>Textes du jour</p><div>{% for s in qr.sources.jour %}<span>{{ s | e }}</span>{% endfor %}</div>{% endif %}
-          {% if qr.sources.tradition %}<p>Pères et Réformateurs</p><div class="trad">{% for t in qr.sources.tradition %}{% if t.lien %}<a href="{{ t.lien.url | e }}" target="_blank" rel="noopener"><span>{{ t.lien.auteur | e }}, {{ t.lien.titre | e }}, {{ t.reference | e }}</span></a>{% else %}<span>{{ oeuvres.get(t.oeuvre, t.oeuvre) | e }}, {{ t.reference | e }}</span>{% endif %}{% endfor %}</div>{% endif %}
+          {% if qr.sources.tradition %}<p>Pères et Réformateurs</p><div class="trad">{% for t in qr.sources.tradition %}{% if t.lien %}<a href="{{ t.lien.url | e }}" target="_blank" rel="noopener"><span>{{ t.lien.auteur | e }}, {{ t.lien.titre | e }}{% if t.reference %}, {{ t.reference | e }}{% endif %}</span></a>{% else %}<span>{{ oeuvres.get(t.oeuvre, t.oeuvre) | e }}, {{ t.reference | e }}</span>{% endif %}{% endfor %}</div>{% endif %}
         </div>
         <p class="ia">Réponse générée par IA — à vérifier.</p>
       </div>
