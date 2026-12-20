@@ -193,19 +193,19 @@ class SecondeLectureTests(unittest.TestCase):
         return verifier.controler(blocs.blocs(page), dossier.depuis_contrat(page), appel)
 
     def test_tout_prouve(self) -> None:
-        refus, trouvees = self._controler(_verificateur())
+        refus, trouvees, _ = self._controler(_verificateur())
         self.assertEqual(refus, {})
         self.assertEqual(trouvees["glose-0-g-c"][0]["extrait"], "La Samarie est la tête d’Éphraïm")
 
     def test_extrait_absent_du_dossier_refuse(self) -> None:
-        refus, _ = self._controler(_verificateur(extrait="une preuve que le modèle invente"))
+        refus, *_ = self._controler(_verificateur(extrait="une preuve que le modèle invente"))
         self.assertIn("preuve introuvable", refus["glose-0-g-c"][0])
 
     def test_mot_seul_ne_prouve_rien(self) -> None:
         self.assertIn("glose-0-g-c", self._controler(_verificateur(extrait="Samarie"))[0])
 
     def test_phrase_sans_verdict_refusee(self) -> None:
-        refus, _ = self._controler(lambda *_: {"blocs": [{"cle": "question", "phrases": []}]})
+        refus, *_ = self._controler(lambda *_: {"blocs": [{"cle": "question", "phrases": []}]})
         self.assertIn("question", refus)
         self.assertIn("glose-0-g-c", refus)
 
@@ -219,7 +219,7 @@ class SecondeLectureTests(unittest.TestCase):
             return {"blocs": sortie}
         page = _page()
         page["contexte"][0]["corps_html"] = "Le verset nomme Samarie. On peut y voir une ville fière."
-        refus, trouvees = verifier.controler(blocs.blocs(page), dossier.depuis_contrat(page), mixte)
+        refus, trouvees, _ = verifier.controler(blocs.blocs(page), dossier.depuis_contrat(page), mixte)
         self.assertNotIn("contexte-0", refus)
         self.assertEqual(trouvees["contexte-0"][-1], {"phrase": "On peut y voir une ville fière.", "libre": True})
 
@@ -227,7 +227,7 @@ class SecondeLectureTests(unittest.TestCase):
         def libre(_, demande):
             return {"blocs": [{"cle": b["cle"], "phrases": [{"n": n, "verdict": "libre"} for n in b["phrases"]]}
                               for b in json.loads(demande)["blocs"]]}
-        refus, _ = self._controler(libre)
+        refus, *_ = self._controler(libre)
         self.assertEqual(set(refus), {"glose-0-g-c", "contexte-0", "racine-0"})
 
     def test_reponse_illisible_leve(self) -> None:
@@ -309,6 +309,117 @@ class BoucleTests(unittest.TestCase):
 
     def test_champs_deterministes(self) -> None:
         self.assertLessEqual({"verification", "preuves", "veille"}, set(generate.CHAMPS_DETERMINISTES))
+
+
+class MemoireTests(unittest.TestCase):
+    """Les verdicts acquis survivent d'un lancement à l'autre ; second avis avant refus."""
+
+    def _compteur(self, refuser: str = "", premier_refus: str = ""):
+        """Un faux appel qui compte les blocs envoyés au vérificateur. `refuser` : refus à chaque fois ;
+        `premier_refus` : refus la première fois seulement (un avis qui diverge)."""
+        base, deja = _verificateur(refuser), set()
+        self.jugements: list[str] = []
+        self.reecritures = 0
+
+        def appel(systeme: str, demande: str) -> dict:
+            if systeme == verification.REECRIVAIN:
+                self.reecritures += 1
+                return {"blocs": [{"cle": b["cle"], "textes": b["textes"]} for b in json.loads(demande)["blocs"]]}
+            charge = json.loads(demande)
+            self.jugements += [b["cle"] for b in charge["blocs"]]
+            if premier_refus and premier_refus not in deja:
+                deja.add(premier_refus)
+                return _verificateur(premier_refus)(systeme, demande)
+            return base(systeme, demande)
+        return appel
+
+    def _verifiee(self) -> dict:
+        return verification.derouler(_page(), _verificateur())
+
+    def test_page_inchangee_sans_appel(self) -> None:
+        page = self._verifiee()
+        avant = copy.deepcopy(page)
+        appel = self._compteur()
+        verification.derouler(page, appel)
+        self.assertEqual(self.jugements, [])
+        self.assertEqual(page, avant)
+
+    def test_format_des_signatures(self) -> None:
+        v = self._verifiee()["verification"]
+        self.assertEqual(set(v["signatures"]), set(v["preuves"]))
+        self.assertTrue(all(len(h) == 16 for h in v["signatures"].values()))
+        self.assertEqual(v["divergences"], [])
+
+    def test_bloc_retouche_seul_rejuge(self) -> None:
+        page = self._verifiee()
+        page["contexte"][0]["corps_html"] = "Le verset nomme Samarie encore."
+        verification.derouler(page, self._compteur())
+        self.assertEqual(self.jugements, ["contexte-0"])
+
+    def test_extrait_disparu_du_dossier_rejuge(self) -> None:
+        page = self._verifiee()
+        page["verification"]["preuves"]["contexte-0"][0]["extrait"] = "un extrait qui n'est plus là"
+        verification.derouler(page, self._compteur())
+        self.assertEqual(self.jugements, ["contexte-0"])
+
+    def test_refus_du_modele_contredit_par_le_second_avis(self) -> None:
+        page = _page()
+        appel = self._compteur(premier_refus="Samarie")
+        verification.derouler(page, appel)
+        self.assertEqual(self.reecritures, 0)
+        v = page["verification"]
+        self.assertEqual(v["retires"], [])
+        self.assertEqual([d["quoi"] for d in v["divergences"]], ["contexte « Samarie »"])
+        self.assertIn("absent", v["divergences"][0]["motif"])
+        self.assertEqual(self.jugements.count("contexte-0"), 2)
+        # La divergence survit à une revérification sans changement.
+        verification.derouler(page, self._compteur())
+        self.assertEqual(len(page["verification"]["divergences"]), 1)
+
+    def test_refus_confirme_par_les_deux_avis(self) -> None:
+        page = _page()
+        page["lectures"][0]["gloses"][0]["html"] = "Une INVENTION."
+        verification.derouler(page, self._compteur("INVENTION"))
+        self.assertEqual(self.reecritures, verification.TOURS - 1)
+        self.assertEqual(page["lectures"][0]["gloses"], [])
+        self.assertEqual(page["verification"]["divergences"], [])
+        # un premier avis + un second, à chaque tour
+        self.assertEqual(self.jugements.count("glose-0-g-c"), 2 * verification.TOURS)
+
+    def test_refus_du_programme_sans_second_avis(self) -> None:
+        page = _page()
+        page["racines"][0] = {"titre": "Note", "corps_html": "Un usage ancien.", "attribution": "Note historique"}
+        with self.assertRaises(verification.PageRefusee) as ctx:
+            verification.derouler(page, self._compteur(), reecrire=False)
+        self.assertEqual(ctx.exception.refuses, ["racine-0"])
+        self.assertNotIn("racine-0", self.jugements)
+
+    def test_extrait_introuvable_est_un_refus_du_programme(self) -> None:
+        page = _page()
+        refus, _, par_modele = verifier.controler(
+            blocs.blocs(page), dossier.depuis_contrat(page), _verificateur(extrait="une preuve inventée"))
+        self.assertIn("glose-0-g-c", refus)
+        self.assertEqual(par_modele, set())
+
+    def test_rapport_affiche_les_divergences(self) -> None:
+        page = _page()
+        verification.derouler(page, self._compteur(premier_refus="Samarie"))
+        texte = verifier.rapport(page)
+        self.assertIn("- [ ] Gardé malgré un premier refus du vérificateur, contexte « Samarie »", texte)
+        self.assertIn("absent", texte)
+
+    def test_stabilite(self) -> None:
+        self.assertEqual(verification.stabilite(_page(), self._compteur()), [])
+        # Le contexte est refusé aux deux avis du premier passage seulement.
+        jugements, base = [], _verificateur("Samarie")
+
+        def appel(systeme: str, demande: str) -> dict:
+            if any(b["cle"] == "contexte-0" for b in json.loads(demande)["blocs"]):
+                jugements.append(1)
+                if len(jugements) > 2:
+                    return _verificateur()(systeme, demande)
+            return base(systeme, demande)
+        self.assertEqual(verification.stabilite(_page(), appel), ["contexte « Samarie »"])
 
 
 class CommandeTests(unittest.TestCase):

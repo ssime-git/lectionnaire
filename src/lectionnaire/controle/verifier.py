@@ -68,14 +68,16 @@ def _recevable(extrait: str, corpus: str) -> bool:
     return contient(corpus, extrait)
 
 
-def _juger(bloc: Bloc, verdict: dict, dossier: Dossier) -> tuple[list[str], list[dict]]:
-    """(motifs de refus, preuves). Une phrase sans verdict clair est refusée :
-    le doute ne profite pas à la page. Dans un bloc de savoir, une phrase
-    jugée « libre » est gardée sans extrait : c'est elle que l'humain tranche."""
+def _juger(bloc: Bloc, verdict: dict, dossier: Dossier) -> tuple[list[str], list[str], list[dict]]:
+    """(motifs du programme, motifs du modèle, preuves). Une phrase sans verdict
+    clair est refusée : le doute ne profite pas à la page. Un extrait introuvable
+    est un refus du programme, définitif ; un « refusee » du modèle peut être
+    remis en question. Dans un bloc de savoir, une phrase jugée « libre » est
+    gardée sans extrait : c'est elle que l'humain tranche."""
     corpus = corpus_du_bloc(bloc, dossier)
     recus = verdict.get("phrases")
     par_numero = {str(v.get("n")): v for v in recus if isinstance(v, dict)} if isinstance(recus, list) else {}
-    motifs, preuves = [], []
+    programme, modele, preuves = [], [], []
     for n, phrase in enumerate(bloc.phrases, 1):
         v = par_numero.get(str(n), {})
         extrait = str(v.get("extrait") or "").strip()
@@ -83,19 +85,23 @@ def _juger(bloc: Bloc, verdict: dict, dossier: Dossier) -> tuple[list[str], list
             if _recevable(extrait, corpus):
                 preuves.append({"phrase": phrase, "extrait": extrait})
             else:
-                motifs.append(f"« {phrase} » : preuve introuvable dans le dossier ({extrait or 'aucun extrait'})")
+                programme.append(f"« {phrase} » : preuve introuvable dans le dossier ({extrait or 'aucun extrait'})")
         elif v.get("verdict") != "libre":
-            motifs.append(f"« {phrase} » : {v.get('motif') or 'aucun verdict clair'}")
+            modele.append(f"« {phrase} » : {v.get('motif') or 'aucun verdict clair'}")
         elif bloc.nature == SAVOIR:
             preuves.append({"phrase": phrase, "libre": True})
-    if bloc.nature == SAVOIR and not any("extrait" in p for p in preuves) and not motifs:
-        motifs.append("aucune phrase de ce bloc ne s'appuie sur une preuve")
-    return motifs, preuves
+    if bloc.nature == SAVOIR and not any("extrait" in p for p in preuves) and not programme and not modele:
+        modele.append("aucune phrase de ce bloc ne s'appuie sur une preuve")
+    return programme, modele, preuves
 
 
-def controler(a_voir: list[Bloc], dossier: Dossier, appel: Appel) -> tuple[dict[str, list[str]], dict[str, list[dict]]]:
-    """(clé → motifs) pour les blocs refusés, (clé → preuves) pour les autres."""
+def controler(a_voir: list[Bloc], dossier: Dossier,
+              appel: Appel) -> tuple[dict[str, list[str]], dict[str, list[dict]], set[str]]:
+    """(clé → motifs) pour les blocs refusés, (clé → preuves) pour les autres,
+    et les clés refusées par le seul jugement du modèle. Les autres refus sont
+    ceux du programme : immédiats et définitifs."""
     refus = {b.cle: f for b in a_voir if (f := fautes(b, dossier))}
+    par_modele: set[str] = set()
     preuves: dict[str, list[dict]] = {}
     restants = [b for b in a_voir if b.cle not in refus]
     for i in range(0, len(restants), PAR_APPEL):
@@ -110,12 +116,14 @@ def controler(a_voir: list[Bloc], dossier: Dossier, appel: Appel) -> tuple[dict[
             raise VerificationIndisponible("réponse du vérificateur illisible")
         verdicts = {v.get("cle"): v for v in reponse["blocs"] if isinstance(v, dict)}
         for b in lot:
-            motifs, trouvees = _juger(b, verdicts.get(b.cle, {}), dossier)
-            if motifs:
-                refus[b.cle] = motifs
+            programme, modele, trouvees = _juger(b, verdicts.get(b.cle, {}), dossier)
+            if programme or modele:
+                refus[b.cle] = programme + modele
+                if not programme:
+                    par_modele.add(b.cle)
             else:
                 preuves[b.cle] = trouvees
-    return refus, preuves
+    return refus, preuves, par_modele
 
 
 # --------- Le compte rendu ----------
@@ -178,6 +186,8 @@ def rapport(contrat: dict) -> str:
         suite = "la page renvoie le lecteur à sa Bible" if stricte else "écrit par le modèle, à comparer à une Bible"
         points.append(f"Texte absent du dépôt, {suite} : {' ; '.join(sans_texte)}.")
     points += list(v.get("alertes") or [])
+    points += [f"Gardé malgré un premier refus du vérificateur, {d['quoi']} : un second avis l'a accepté. "
+               f"Premier avis : {d['motif']}" for d in v.get("divergences") or []]
     for cle, phrases_libres in libres.items():
         if phrases_libres:
             points.append(f"Sans preuve, jugé interprétation par le vérificateur, {noms.get(cle, cle)} : "
