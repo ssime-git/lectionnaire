@@ -209,7 +209,8 @@ data/
   segond1910/              texte canonique (domaine public)
   crampon1923/             texte deutérocanonique (domaine public)
 src/
-  refs.py                  références AELF + routage Segond/Crampon
+  refs.py                  références du jour (AELF)
+  ecriture.py              texte biblique du dépôt, posé et contrôlé
   liturgie.py              couleur liturgique du jour
   gravure.py               moteur de bois gravé (lexique de motifs)
   render.py                JSON + template → HTML + archive
@@ -227,11 +228,17 @@ docs/                      sortie publiée par Cloudflare Pages
 
 ## Sources & droits
 
-Texte biblique : **Louis Segond 1910** (canonique) et **Crampon 1923**
-(deutérocanoniques), tous deux en domaine public. Commentaires : **Calvin**,
-**Chrysostome**, Pères de l'Église — domaine public. L'API **AELF** ne sert
-qu'aux *références* : sa traduction liturgique est sous droits et n'est jamais
-reproduite.
+Texte biblique : **Louis Segond 1910**, complète dans `data/segond1910/`
+(31 170 versets, domaine public, importée d'[eBible.org](https://ebible.org/fraLSG/)
+par `make segond`). `src/ecriture.py` pose ce texte sur la page à la place de
+celui du modèle, et `valider.py` refuse toute différence (`texte_biblique: "depot"`).
+`make ecarts` compare toutes les pages au corpus. Les deutérocanoniques viendront
+de la **Crampon 1923** : `data/crampon1923/` n'a encore qu'un extrait du
+Siracide, ailleurs le modèle écrit le texte et le compte rendu le signale.
+
+Commentaires : **Calvin**, **Chrysostome**, Pères de l'Église — domaine public.
+L'API **AELF** ne sert qu'aux *références* : sa traduction liturgique est sous
+droits et n'est jamais reproduite.
 
 Le site est un **objet d'étude, pas une autorité**. Son honnêteté tient à une
 règle : chaque affirmation reste traçable vers sa source. 

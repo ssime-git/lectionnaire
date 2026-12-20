@@ -14,17 +14,14 @@ Endpoint documenté : https://api.aelf.org  (voir la page « API » du site AELF
 """
 
 from __future__ import annotations
-import json
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Optional
 
 import requests
 
-RACINE = Path(__file__).resolve().parent.parent
-SEGOND_DIR = RACINE / "data" / "segond1910"
+from ecriture import analyser, versets
 
 AELF_URL = "https://api.aelf.org/v1/messes/{date}/{zone}"
 
@@ -40,33 +37,6 @@ DEUTEROCANONIQUES = {
     "1M", "2M",  # Maccabées
     # Ajouts grecs à Daniel et Esther : cas partiels, à affiner si besoin.
 }
-
-# Mapping sigle AELF → clé de fichier Segond (data/segond1910/<clé>.json).
-# À compléter avec l'ensemble des livres ; extrait représentatif ici.
-SIGLE_VERS_LIVRE = {
-    "Gn": "genese", "Ex": "exode", "Ps": "psaumes",
-    "Os": "osee", "Jl": "joel", "Am": "amos",
-    "Mt": "matthieu", "Mc": "marc", "Lc": "luc", "Jn": "jean",
-    "Ac": "actes", "Rm": "romains",
-}
-
-# Deutérocanoniques : absents de Segond, présents dans la Crampon 1923
-# (domaine public). data/crampon1923/<clé>.json.
-SIGLE_VERS_DEUTERO = {
-    "Tb": "tobie", "Jdt": "judith", "Sg": "sagesse", "Si": "siracide",
-    "Ba": "baruch", "1M": "maccabees1", "2M": "maccabees2",
-}
-
-
-def source_du_livre(sigle: str) -> tuple[str, str] | tuple[None, None]:
-    """Retourne (dossier, clé_fichier) pour un sigle, ou (None, None).
-    Aiguille vers Segond (canonique) ou Crampon (deutérocanonique)."""
-    if sigle in SIGLE_VERS_LIVRE:
-        return "segond1910", SIGLE_VERS_LIVRE[sigle]
-    if sigle in SIGLE_VERS_DEUTERO:
-        return "crampon1923", SIGLE_VERS_DEUTERO[sigle]
-    return None, None
-
 
 @dataclass
 class Lecture:
@@ -123,7 +93,7 @@ def _parse_aelf(date_iso: str, data: dict) -> JourLiturgique:
             sigle=sigle,
             reference=ref_longue,
             reference_courte=ref_courte,
-            deuterocanonique=sigle in DEUTEROCANONIQUES,
+            deuterocanonique=((analyser(ref_longue) or (sigle,))[0] in DEUTEROCANONIQUES),
         ))
     return JourLiturgique(date=date_iso, informations=informations,
                           lectures=lectures)
@@ -185,29 +155,15 @@ def parser_versets(reference_courte: str) -> tuple[Optional[str], Optional[int],
 
 
 def texte_lecture(reference_courte: str) -> tuple[list[str], str]:
-    """Retourne (versets, nom_traduction) pour une référence.
-    Aiguille automatiquement Segond (canonique) / Crampon (deutérocanonique).
-    Traduction vide et liste vide si le livre n'est pas dans le corpus."""
-    sigle, chap, versets = parser_versets(reference_courte)
-    if not sigle or not chap:
-        return [], ""
-    dossier, cle = source_du_livre(sigle)
-    if not cle:
-        return [], ""
-    chemin = RACINE / "data" / dossier / f"{cle}.json"
-    if not chemin.exists():
-        return [], ""
-    livre = json.loads(chemin.read_text(encoding="utf-8"))
-    chap_data = livre.get(str(chap), {})
-    sortie = [chap_data[str(v)] for v in versets if str(v) in chap_data]
-    traduction = "Crampon 1923" if dossier == "crampon1923" else "Louis Segond 1910"
-    return sortie, traduction
+    """(versets, traduction) depuis le dépôt ; ([], "") si la lecture n'y est
+    pas en entier. Voir ecriture.versets."""
+    numerotes, traduction = versets(reference_courte)
+    return [t for _, t in numerotes], traduction
 
 
 def texte_segond(reference_courte: str) -> list[str]:
     """Compat : renvoie seulement les versets (Segond ou Crampon selon le livre)."""
-    versets, _ = texte_lecture(reference_courte)
-    return versets
+    return texte_lecture(reference_courte)[0]
 
 
 if __name__ == "__main__":

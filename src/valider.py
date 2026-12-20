@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ecriture import DEPOT, ecarts  # noqa: E402
 from sources import ATTRIBUTION_LIBRE, SOUS_DROITS, est_sourcee, resoudre  # noqa: E402
 
 CLES_REQUISES = {
@@ -134,6 +135,12 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
                           f"Si le texte ne rentre pas, proposer une variante "
                           f"plutôt que de le forcer.")
         corps = lec.get("corps_html", "")
+        if lec.get("texte_biblique") == DEPOT:
+            differents = ecarts(lec)
+            if differents is None:
+                fautes.append(f"{ref} : marquée « {DEPOT} », mais ce texte n'est pas dans le dépôt")
+            for e in differents or []:
+                fautes.append(f"{ref} : texte biblique différent du dépôt, {e}")
         boutons = set(re.findall(r'data-g="([^"]+)"', corps))
         gloses = {g.get("id") for g in lec.get("gloses", [])}
         for orph in sorted(gloses - boutons):

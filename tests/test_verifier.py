@@ -143,6 +143,13 @@ class RapportTests(unittest.TestCase):
         self.assertIn("https://fr.wikisource.org/", r)
         self.assertIn("Lc 1, 26-38", r)  # texte biblique non contrôlé
 
+    def test_rapport_texte_du_depot(self) -> None:
+        r = verifier.rapport({**_contrat(), "lectures": [
+            {"reference": "Lc 1, 26-38", "texte_biblique": "depot"}, {"reference": "Sg 3, 1-6.9"}]})
+        self.assertIn("repris mot pour mot du dépôt", r)
+        self.assertNotIn("Lc 1, 26-38", r)
+        self.assertIn("Sg 3, 1-6.9", r)
+
     def test_rapport_indisponible(self) -> None:
         r = verifier.rapport({**_contrat(), "lectures": [], "verification": {"etat": "indisponible"}})
         self.assertIn("NON VÉRIFIÉ", r)
