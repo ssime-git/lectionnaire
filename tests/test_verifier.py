@@ -287,12 +287,18 @@ class BoucleTests(unittest.TestCase):
             verification.derouler(page, self._appel("INVENTION", None), reecrire=False)
         self.assertEqual(page, avant)
 
-    def test_panne_du_verificateur_leve(self) -> None:
-        with (patch("lectionnaire.redaction.verification._appel", side_effect=RuntimeError("panne")) as appel,
-              patch("lectionnaire.redaction.verification.time.sleep")):
+    def test_panne_du_verificateur_leve_sans_seconde_relance(self) -> None:
+        # Les relances d'une panne de Claude vivent dans moteurs.py : pas ici.
+        with patch("lectionnaire.redaction.verification._appel", side_effect=RuntimeError("panne")) as appel:
             with self.assertRaises(verifier.VerificationIndisponible):
                 verification.derouler(_page())
-        self.assertEqual(appel.call_count, 3)
+        self.assertEqual(appel.call_count, 1)
+
+    def test_reponse_illisible_redemandee(self) -> None:
+        with patch("lectionnaire.redaction.verification._appel", return_value="pas du JSON") as appel:
+            with self.assertRaises(verifier.VerificationIndisponible):
+                verification.derouler(_page())
+        self.assertEqual(appel.call_count, verification.RELECTURES_JSON + 1)
 
     def test_champs_deterministes(self) -> None:
         self.assertLessEqual({"verification", "preuves", "veille"}, set(generate.CHAMPS_DETERMINISTES))

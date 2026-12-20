@@ -22,9 +22,9 @@ jobs:
   generer:
     name: Générer et proposer le brouillon
     runs-on: ubuntu-latest
-    # Trois essais complets au plus (voir `generer` dans generate.py) : au-delà,
+    # Deux brouillons au plus (voir `generer` dans generate.py) : au-delà,
     # quelque chose est bloqué et l'abonnement n'a pas à payer l'attente.
-    timeout-minutes: 150
+    timeout-minutes: 120
     steps:
       - name: Déterminer la date à générer
         id: date
@@ -79,8 +79,8 @@ jobs:
         if: steps.existe.outputs.deja == 'false'
         run: make test
 
-      # `make generate` génère, vérifie et teste la page (validation et rendu),
-      # et recommence de zéro en cas d'échec, trois essais au plus.
+      # `make generate` génère, vérifie et teste la page (validation et rendu).
+      # Un brouillon rejeté est refait une fois ; une panne ou un bug arrête tout.
       # Moteur unique : Claude Code headless, couvert par l'abonnement Claude
       # Pro (token `claude setup-token` dans le secret CLAUDE_CODE_OAUTH_TOKEN).
       # Kimi K2.6 sur Workers AI exige désormais un moyen de paiement : sur
@@ -156,7 +156,7 @@ jobs:
             docs/contexte/${{ steps.date.outputs.date }}.json
             data/tradition/textes/
 
-      # Trois essais n'ont pas suffi : une issue le dit le matin même, avec le
+      # Pas de page cette nuit : une issue le dit le matin même, avec le
       # lien vers le journal, plutôt qu'un jour qui manque sans bruit.
       - name: Signaler l'échec de la nuit
         if: failure()
@@ -167,6 +167,6 @@ jobs:
         run: |
           gh issue create --repo "$GITHUB_REPOSITORY" \
             --title "Génération du ${DATE:-jour} échouée" \
-            --body "La génération du brouillon du ${DATE:-jour} a échoué après ses essais. Journal : $JOURNAL
+            --body "La génération du brouillon du ${DATE:-jour} a échoué. Journal : $JOURNAL
 
           Pour relancer : Actions → « Générer un brouillon du lectionnaire » → Run workflow, date \`${DATE:-AAAA-MM-JJ}\`."

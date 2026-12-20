@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from lectionnaire.bible import ecriture
+from lectionnaire.bible import ecriture, refs
 from lectionnaire.controle import valider
 from lectionnaire.redaction import composition, generate, moteurs
 
@@ -670,15 +670,46 @@ class RienDeMemoireTests(unittest.TestCase):
         self.assertEqual(composition._reperage({"source": "lewis-charite", "reference": "chapitre 987"}), "")
 
 
+class AelfTests(unittest.TestCase):
+    """Une panne de l'API se relance sur place ; une date refusée (4xx), non."""
+
+    def _reponse(self, statut: int) -> Mock:
+        r = Mock(status_code=statut)
+        r.raise_for_status.side_effect = (refs.requests.HTTPError(response=r) if statut >= 400 else None)
+        r.json.return_value = {}
+        return r
+
+    def test_panne_relancee_puis_reussie(self) -> None:
+        with patch("lectionnaire.bible.refs.requests.get",
+                   side_effect=[refs.requests.ConnectionError("réseau"), self._reponse(200)]) as get, \
+                patch("lectionnaire.bible.refs.time.sleep"), \
+                patch("lectionnaire.bible.refs._parse_aelf", return_value="jour"):
+            self.assertEqual(refs.recuperer("2026-12-22"), "jour")
+        self.assertEqual(get.call_count, 2)
+
+    def test_erreur_5xx_epuise_les_relances(self) -> None:
+        with patch("lectionnaire.bible.refs.requests.get", return_value=self._reponse(503)) as get, \
+                patch("lectionnaire.bible.refs.time.sleep"):
+            with self.assertRaises(refs.requests.HTTPError):
+                refs.recuperer("2026-12-22")
+        self.assertEqual(get.call_count, len(refs.ATTENTES_AELF) + 1)
+
+    def test_erreur_4xx_non_relancee(self) -> None:
+        with patch("lectionnaire.bible.refs.requests.get", return_value=self._reponse(404)) as get, \
+                patch("lectionnaire.bible.refs.time.sleep"):
+            with self.assertRaises(refs.requests.HTTPError):
+                refs.recuperer("2026-12-22")
+        self.assertEqual(get.call_count, 1)
+
+
 class BoucleDeLaNuitTests(unittest.TestCase):
-    """Générer, tester, recommencer : trois essais au plus, rien d'écrit si tout échoue."""
+    """Seul un brouillon rejeté est refait ; une panne ou un bug arrête tout, sans fichier."""
 
     def _lancer(self, construire, tester=None):
         with tempfile.TemporaryDirectory() as t, \
                 patch.object(generate, "JOURS", Path(t)), \
                 patch.object(generate, "construire_json", side_effect=construire) as appels, \
-                patch.object(generate, "tester", side_effect=tester or (lambda _: [])), \
-                patch("lectionnaire.redaction.generate.time.sleep"):
+                patch.object(generate, "tester", side_effect=tester or (lambda _: [])):
             fichier = Path(t) / "2026-12-22.json"
             try:
                 return generate.generer("2026-12-22"), appels.call_count, fichier.exists() and json.loads(
@@ -686,26 +717,37 @@ class BoucleDeLaNuitTests(unittest.TestCase):
             except RuntimeError as exc:
                 return exc, appels.call_count, fichier.exists()
 
-    def test_un_echec_passager_puis_la_page(self) -> None:
-        contrat, appels, ecrit = self._lancer([RuntimeError("Claude en panne"), {"verification": {}}])
+    def test_brouillon_rejete_puis_la_page(self) -> None:
+        contrat, appels, ecrit = self._lancer([generate.BrouillonRejete("contrat invalide"), {"verification": {}}])
         self.assertEqual(appels, 2)
         self.assertEqual(contrat["verification"]["essais"]["nombre"], 2)
-        self.assertIn("Claude en panne", contrat["verification"]["essais"]["echecs"][0])
+        self.assertIn("contrat invalide", contrat["verification"]["essais"]["echecs"][0])
         self.assertEqual(ecrit, contrat)
 
-    def test_un_test_echoue_relance_la_generation(self) -> None:
-        resultats = iter([["rendu impossible"], []])
-        contrat, appels, _ = self._lancer(lambda _: {"verification": {}}, lambda _: next(resultats))
-        self.assertEqual(appels, 2)
-        self.assertIn("rendu impossible", contrat["verification"]["essais"]["echecs"][0])
+    def test_page_refusee_ou_json_illisible_sont_des_rejets(self) -> None:
+        for rejet in (generate.PageRefusee("sans preuve"), json.JSONDecodeError("illisible", "x", 0)):
+            contrat, appels, _ = self._lancer([rejet, {"verification": {}}])
+            self.assertEqual(appels, 2)
 
-    def test_trois_echecs_aucune_page(self) -> None:
-        erreur, appels, ecrit = self._lancer(lambda _: {"verification": {}}, lambda _: ["contrat invalide"])
+    def test_deux_rejets_aucune_page(self) -> None:
+        erreur, appels, ecrit = self._lancer(generate.BrouillonRejete("contrat invalide"))
         self.assertIsInstance(erreur, RuntimeError)
         self.assertEqual(appels, generate.ESSAIS)
+        self.assertEqual(generate.ESSAIS, 2)
         self.assertIn("contrat invalide", str(erreur))
         self.assertFalse(ecrit)
 
+    def test_une_panne_ne_regenere_pas(self) -> None:
+        erreur, appels, ecrit = self._lancer(RuntimeError("Claude en panne"))
+        self.assertEqual(appels, 1)
+        self.assertIn("Claude en panne", str(erreur))
+        self.assertFalse(ecrit)
+
+    def test_un_test_echoue_arrete_sans_regenerer(self) -> None:
+        erreur, appels, ecrit = self._lancer(lambda _: {"verification": {}}, lambda _: ["rendu impossible"])
+        self.assertEqual(appels, 1)
+        self.assertIn("bug de code", str(erreur))
+        self.assertFalse(ecrit)
 
 if __name__ == "__main__":
     unittest.main()

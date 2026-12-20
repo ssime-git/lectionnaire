@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import json
 import sys
-import time
 
 from lectionnaire.chemins import JOURS
 from lectionnaire.controle.blocs import Bloc, blocs, empreinte
@@ -24,7 +23,9 @@ from lectionnaire.redaction.moteurs import _appel, _json_propre
 from lectionnaire.tradition.sources import est_stricte
 
 TOURS = 3
-ATTENTES = (15, 90)  # secondes entre deux essais : une panne passagère ne perd pas la page
+# Une réponse illisible (JSON cassé) se redemande, deux fois au plus. Une panne
+# de Claude, elle, est déjà relancée par moteurs.py : pas de seconde couche.
+RELECTURES_JSON = 2
 
 REECRIVAIN = """Tu corriges des blocs d'une page d'étude biblique, refusés parce \
 qu'ils affirment des choses sans preuve. Pour chaque bloc tu reçois ses textes, \
@@ -48,16 +49,16 @@ class PageRefusee(ValueError):
 
 
 def appel_json(systeme: str, demande: str) -> dict:
-    erreur: Exception | None = None
-    for attente in (*ATTENTES, None):
+    for essai in range(1, RELECTURES_JSON + 2):
         try:
-            return _json_propre(_appel(systeme, demande))
-        except (RuntimeError, ValueError) as exc:  # JSONDecodeError comprise
-            erreur = exc
-            print(f"⚠  Vérification : appel échoué ({exc}).")
-            if attente is not None:
-                time.sleep(attente)
-    raise VerificationIndisponible(str(erreur))
+            brut = _appel(systeme, demande)
+        except RuntimeError as exc:
+            raise VerificationIndisponible(str(exc)) from exc
+        try:
+            return _json_propre(brut)
+        except ValueError as exc:  # JSONDecodeError comprise
+            print(f"⚠  Vérification : réponse illisible ({exc}), essai {essai}/{RELECTURES_JSON + 1}.")
+    raise VerificationIndisponible("réponse du vérificateur illisible")
 
 
 def _signature(b: Bloc) -> str:

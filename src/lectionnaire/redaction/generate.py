@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import json
 import re
-import time
 import unicodedata
 from datetime import date, timedelta
 
@@ -44,10 +43,15 @@ from lectionnaire.redaction.composition import (
     _permis,
 )
 from lectionnaire.redaction.moteurs import _appel, _json_propre
-from lectionnaire.redaction.verification import derouler
+from lectionnaire.redaction.verification import PageRefusee, derouler
 from lectionnaire.tradition.corpus import preparer as preparer_passages
 from lectionnaire.tradition.sources import CITATIONS_SOURCEES, PREUVES_STRICTES, citables, eclairages_pour
 from lectionnaire.videos import charger_catalogue
+
+
+class BrouillonRejete(ValueError):
+    """Le modèle a rendu un brouillon inutilisable : un nouveau brouillon a ses chances."""
+
 
 # Ce que la machine a dû laisser de côté ou dégrader pendant la génération :
 # chaque alerte devient un point à trancher dans le compte rendu de la PR.
@@ -285,7 +289,7 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
         if not fautes:
             print("✓ Contrat réparé.")
             return contrat
-    raise ValueError(
+    raise BrouillonRejete(
         "Contrat toujours invalide après réparation : " + " ; ".join(fautes)
     )
 
@@ -472,14 +476,14 @@ def construire_json(date_iso: str) -> dict:
 
     manquantes = _cles_manquantes(contrat)
     if manquantes:
-        raise ValueError(
+        raise BrouillonRejete(
             f"Contrat incomplet, le rendu échouerait : {', '.join(manquantes)}. "
             f"Le modèle n'a pas respecté la consigne — relancer ou corriger à la main."
         )
     # 4) Le validateur passe AVANT l'écriture : ce qu'il refuse part en
     #    réparation, au lieu de faire échouer le workflow deux étapes plus loin.
     if len(contrat.get("lectures") or []) != len(references):
-        raise ValueError(f"{len(contrat.get('lectures') or [])} lecture(s) rendues, {len(references)} attendues.")
+        raise BrouillonRejete(f"{len(contrat.get('lectures') or [])} lecture(s) rendues, {len(references)} attendues.")
     _fixer_references(contrat, references)
     _fixer_libelles(contrat, [lec.type for lec in jour.lectures])
     _normaliser_classes(contrat)
@@ -500,7 +504,7 @@ def construire_json(date_iso: str) -> dict:
     #    ne peut pas être vérifiée : rien n'est alors écrit.
     contrat = derouler(contrat)
     if fautes := valider_contrat(contrat):
-        raise ValueError("Page refusée après vérification : " + " ; ".join(fautes))
+        raise BrouillonRejete("Page refusée après vérification : " + " ; ".join(fautes))
     if contrat["gravure_svg"] is _GRAVURE_ABSENTE:
         _alerte("Pas de bois gravé pour ce jour : la page paraîtra sans image. "
                 "Ajoute 'gravure_svg' à la main dans le JSON.")
@@ -515,10 +519,12 @@ _GRAVURE_ABSENTE = '<svg viewBox="0 0 340 8" aria-hidden="true"></svg>'
 
 
 # --------- La boucle de la nuit : générer, tester, recommencer -----------
-# Chaque essai repart de zéro (un nouvel appel au modèle, une nouvelle
-# vérification). Le plafond protège l'abonnement : trois pages au plus par nuit.
-ESSAIS = 3
-PAUSE_ENTRE_ESSAIS = 60  # secondes : une panne passagère a le temps de passer
+# Seul un brouillon rejeté (contrat invalide, page refusée, JSON illisible) est
+# refait de zéro : un nouveau tirage du modèle peut réussir. Une panne (Claude,
+# API AELF) est déjà relancée là où elle se produit ; un échec du test est un
+# bug de code. Dans ces deux cas, régénérer brûlerait l'abonnement pour rien.
+ESSAIS = 2
+REJETS = (BrouillonRejete, PageRefusee, json.JSONDecodeError)
 
 
 def tester(date_iso: str) -> list[str]:
@@ -537,28 +543,30 @@ def tester(date_iso: str) -> list[str]:
 
 
 def generer(date_iso: str, essais: int = ESSAIS) -> dict:
-    """Génère la page, la teste, et recommence tant qu'elle échoue. Après le
-    dernier essai, aucun fichier ne reste et l'erreur remonte."""
+    """Génère et teste la page. Un brouillon rejeté est refait, `essais` fois
+    au plus ; toute autre erreur arrête tout. Sans page, aucun fichier ne reste."""
     sortie = JOURS / f"{date_iso}.json"
     echecs: list[str] = []
     for essai in range(1, essais + 1):
         print(f"── Essai {essai}/{essais} pour le {date_iso}")
         try:
             contrat = construire_json(date_iso)
-            sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
-            if fautes := tester(date_iso):
-                raise ValueError("test de la page échoué : " + " ; ".join(fautes))
-        except Exception as exc:  # tout échec du modèle ou de l'API relève d'un nouvel essai
-            sortie.unlink(missing_ok=True)
-            echecs.append(f"essai {essai} : {type(exc).__name__} : {str(exc)[:600]}")
+        except REJETS as exc:
+            echecs.append(f"essai {essai} : brouillon rejeté : {str(exc)[:600]}")
             print(f"✗ {echecs[-1]}")
-            if essai < essais:
-                time.sleep(PAUSE_ENTRE_ESSAIS)
             continue
+        except Exception as exc:
+            raise RuntimeError(f"Génération du {date_iso} arrêtée, ce n'est pas le brouillon "
+                               f"qui est en cause : {type(exc).__name__} : {exc}") from exc
+        sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
+        if fautes := tester(date_iso):
+            sortie.unlink(missing_ok=True)
+            raise RuntimeError(f"La page du {date_iso} a passé la vérification mais échoue au test, "
+                               "c'est un bug de code : " + " ; ".join(fautes))
         contrat["verification"]["essais"] = {"nombre": essai, "echecs": echecs}
         sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
         return contrat
-    raise RuntimeError(f"Aucune page pour le {date_iso} après {essais} essais :\n" + "\n".join(echecs))
+    raise RuntimeError(f"Aucune page pour le {date_iso} après {essais} brouillons rejetés :\n" + "\n".join(echecs))
 
 
 if __name__ == "__main__":

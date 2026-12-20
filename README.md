@@ -33,9 +33,11 @@ flowchart TD
   est bien dans le dossier.
 - **Trois tours au plus.** Un bloc toujours refusé est retiré. S'il est
   indispensable (la question finale, par exemple), tout s'arrête.
-- **Trois essais au plus.** Une page refusée, invalide ou qui ne se rend pas
-  est jetée et régénérée de zéro. Après le troisième échec, rien n'est écrit
-  et une issue « Génération du … échouée » s'ouvre avec le lien du journal.
+- **Deux brouillons au plus.** Un brouillon rejeté (contrat invalide, page
+  refusée, JSON illisible) est refait de zéro, une fois. Une panne de Claude ou
+  de l'API AELF est relancée sur place, sans régénérer ; un échec du rendu est
+  un bug de code et arrête tout. Sans page, rien n'est écrit et une issue
+  « Génération du … échouée » s'ouvre avec le lien du journal.
 
 La seconde lecture reste une IA : elle aide la relecture humaine, elle ne la
 remplace pas. Les pages générées avant la fin décembre 2026 n'ont pas suivi ce
