@@ -1,14 +1,11 @@
 """Rattrapage des vidéos des jours publiés avant la phase 1."""
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-
-import rattraper_videos  # noqa: E402
+from lectionnaire.redaction import rattraper_videos
 
 CATALOGUE = {"aaa": "Matthieu 1–13 - Panorama", "bbb": "Agape / Amour"}
 
@@ -30,7 +27,7 @@ class RattrapageTests(unittest.TestCase):
             {"id": "bbb", "raison": "Mt 22, 37 : aimer Dieu.", "groupe": "mot"},
             {"id": "inventee", "raison": "x", "groupe": "mot"},
             {"id": "aaa", "raison": "", "groupe": "livre"}]})
-        with patch("rattraper_videos._appel", return_value=reponse) as appel:
+        with patch("lectionnaire.redaction.rattraper_videos._appel", return_value=reponse) as appel:
             faits = rattraper_videos.rattraper(self.jours, CATALOGUE)
         self.assertEqual(faits, ["2026-01-01"])
         demande = json.loads(appel.call_args[0][1])
@@ -40,7 +37,7 @@ class RattrapageTests(unittest.TestCase):
         self.assertEqual(json.loads((self.jours / "2026-01-02.json").read_text(encoding="utf-8"))["videos"], [])
 
     def test_jour_absent_de_la_reponse_reste_a_faire(self) -> None:
-        with patch("rattraper_videos._appel", return_value="{}"):
+        with patch("lectionnaire.redaction.rattraper_videos._appel", return_value="{}"):
             self.assertEqual(rattraper_videos.rattraper(self.jours, CATALOGUE), [])
         self.assertNotIn("videos", json.loads((self.jours / "2026-01-01.json").read_text(encoding="utf-8")))
 

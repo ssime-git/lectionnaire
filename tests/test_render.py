@@ -1,15 +1,12 @@
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-import render  # noqa: E402
+from lectionnaire.rendu import render
 
 
 class DateCompleteTests(unittest.TestCase):
@@ -34,7 +31,7 @@ class PreparerVideosTests(unittest.TestCase):
             {"id": "cXwM1xW8LEI", "raison": "Me'od.", "groupe": "mot"},
         ]}
         with tempfile.TemporaryDirectory() as tmp, \
-                patch("render.telecharger_vignette", side_effect=lambda vid, dossier: dossier / f"{vid}.jpg"):
+                patch("lectionnaire.rendu.render.telecharger_vignette", side_effect=lambda vid, dossier: dossier / f"{vid}.jpg"):
             render._preparer_videos(d, CATALOGUE, Path(tmp))
         self.assertEqual([v["id"] for v in d["videos"]], ["1g4u57TSY0g", "cXwM1xW8LEI", "GIdz46OiA5s"])
         self.assertEqual(d["videos"][0]["titre"], "Shema / Écouter")
@@ -43,7 +40,7 @@ class PreparerVideosTests(unittest.TestCase):
 
     def test_vignette_absente_ne_bloque_pas(self) -> None:
         d = {"videos": [{"id": "1g4u57TSY0g", "raison": "Le Shema.", "groupe": "mot"}]}
-        with tempfile.TemporaryDirectory() as tmp, patch("render.telecharger_vignette", return_value=None):
+        with tempfile.TemporaryDirectory() as tmp, patch("lectionnaire.rendu.render.telecharger_vignette", return_value=None):
             render._preparer_videos(d, CATALOGUE, Path(tmp))
         self.assertIsNone(d["videos"][0]["vignette"])
         self.assertEqual(d["videos"][0]["titre"], "Shema / Écouter")
@@ -183,8 +180,8 @@ class ContexteTests(unittest.TestCase):
         self.assertTrue(any(g["lemme"] == "ger" for g in c["gloses"]))
 
     def test_rendre_ecrit_le_contexte(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp, patch("render.DOCS", Path(tmp)), \
-                patch("render.RACINE", Path(tmp)), patch("render.reconstruire_index"):
+        with tempfile.TemporaryDirectory() as tmp, patch("lectionnaire.rendu.render.DOCS", Path(tmp)), \
+                patch("lectionnaire.rendu.render.RACINE", Path(tmp)), patch("lectionnaire.rendu.render.reconstruire_index"):
             render.rendre("2026-10-25")
             c = json.loads((Path(tmp) / "contexte" / "2026-10-25.json").read_text(encoding="utf-8"))
         self.assertEqual(c["titre"], "Un seul amour")
@@ -228,7 +225,7 @@ class ContexteTraditionTests(unittest.TestCase):
     def _contexte(self, d: dict) -> dict:
         stock = {a: {s: [{**u, "texte": self.TEXTES[u["id"]]} for u in us] for s, us in livres.items()}
                  for a, livres in self.INDEX.items()}
-        with patch("render.charger_passages", side_effect=lambda a: stock.get(a, {})):
+        with patch("lectionnaire.rendu.render.charger_passages", side_effect=lambda a: stock.get(a, {})):
             return render.contexte_du_jour(d)
 
     def test_plusieurs_auteurs_sur_un_meme_jour(self) -> None:
@@ -252,7 +249,7 @@ class ContexteTraditionTests(unittest.TestCase):
 
     def test_sans_index_tradition_vide(self) -> None:
         d = render.charger_jour("2026-10-25")
-        with patch("render.charger_passages", return_value={}):
+        with patch("lectionnaire.rendu.render.charger_passages", return_value={}):
             self.assertEqual(render.contexte_du_jour(d)["tradition"], [])
 
 class PrioriteEvangileTests(unittest.TestCase):
@@ -266,7 +263,7 @@ class PrioriteEvangileTests(unittest.TestCase):
                    u("chrysostome-Ep-VI", "Ep", [2, 17], [3, 8])],
             "Mt": [u("chrysostome-Mt-LXXI", "Mt", [22, 34], [22, 999]),
                    u("chrysostome-Mt-LXX", "Mt", [22, 15], [22, 34])]}}
-        with patch("render.charger_passages", side_effect=lambda a: stock.get(a, {})):
+        with patch("lectionnaire.rendu.render.charger_passages", side_effect=lambda a: stock.get(a, {})):
             ids = [t["id"] for t in render.contexte_du_jour(d)["tradition"]]
         self.assertEqual(ids, ["chrysostome-Mt-LXXI", "chrysostome-Ep-IV"])
 
@@ -317,7 +314,7 @@ class ListeDesJoursTests(unittest.TestCase):
             docs = Path(tmp)
             for j in ("2026-10-24", "2026-10-25"):
                 (docs / f"{j}.html").write_text("x", encoding="utf-8")
-            with patch("render.DOCS", docs):
+            with patch("lectionnaire.rendu.render.DOCS", docs):
                 render.reconstruire_index()
             self.assertEqual(json.loads((docs / "jours.json").read_text(encoding="utf-8")),
                              ["2026-10-24", "2026-10-25"])

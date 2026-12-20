@@ -1,158 +1,359 @@
+"""RIEN n'est inventé : blocs, contrôles du programme, seconde lecture, boucle."""
+
 from __future__ import annotations
 
 import copy
 import json
-import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-import generate  # noqa: E402
-import render  # noqa: E402
-import verifier  # noqa: E402
+from lectionnaire.bible import mots
+from lectionnaire.bible.ecriture import poser
+from lectionnaire.controle import blocs, dossier, preuves, valider, verifier
+from lectionnaire.redaction import generate, verification
+from lectionnaire.rendu import render
 
 SOURCE = "chrysostome-Mt-L"
 
 
-def _contrat() -> dict:
-    note = {"titre": "Note", "corps_html": "x", "attribution": "Note historique"}
+def _page() -> dict:
+    """Une page stricte, petite mais complète, sur És 7, 9."""
+    lecture = {
+        "reference": "Is 7, 9", "classe": "", "etiquette": "Première lecture",
+        "corps_html": '<span class="s">9</span> <button class="mot" data-g="g-c">croyez</button>',
+        "gloses": [{"id": "g-c", "lemme": "croyez", "mots": ["H0539"],
+                    "html": 'Le verbe <span class="gr">aman</span> veut dire soutenir.',
+                    "aujourdhui": "Sur quoi t'appuies-tu ?"}],
+    }
+    poser(lecture)
     return {
-        "racines": [{"titre": "Le trouble de Marie", "corps_html": "Il parle de <em>Zacharie</em>.",
-                     "source": SOURCE, "attribution": ""}, dict(note), dict(note)],
-        "carnet": [
-            {"question": "Q1 ?", "reponse_html": "<p>R1</p>", "sources": {
-                "jour": ["Lc 1, 26"], "tradition": [{"source": "lewis-charite", "reference": "III, 9"}]}},
-            {"question": "Q2 ?", "reponse_html": "<p>R2</p>", "sources": {"jour": ["Lc 1, 26"], "tradition": []}},
-        ],
+        "date": "2026-12-22", "date_humaine": "22 décembre", "semaine": "", "ferie": "férie",
+        "liturgie": {"nom": "violet", "hex": "#000000", "hex_sombre": "#ffffff"}, "deuterocanonique": False,
+        "titre": "Tenir", "titre_html": "Tenir", "sous_titre": "Croire, c'est tenir.",
+        "traduction_globale": "Louis Segond 1910", "references_brutes": "Is 7, 9",
+        "gravure_alt": "un pilier", "gravure_svg": "", "citations": "sourcees", "preuves": "strictes",
+        "veille": [], "suite_hier": None, "lectures": [lecture],
+        "contexte": [{"titre": "Samarie", "corps_html": "Le verset nomme Samarie."}],
+        "analogie": {"titre": "Appui", "variantes": ["Tu doutes.", "Tu attends.", "Tu pries."], "choisi": 0},
+        "invitation": {"intro": "Lis.", "geste": "Écris.", "note": "Garde."}, "question": "Où tiens-tu ?",
+        "racines": [{"titre": "La foi", "corps_html": "La foi vient de ce qu'on entend.", "attribution": "Rm 10, 17"}],
+        "carnet": [], "videos": [], "pauses": [], "passages_tradition": [],
     }
 
 
-def _verdicts(**fideles: bool) -> dict:
-    return {"verdicts": [{"cle": k.replace("_", "-"), "fidele": v, "motif": "hors sujet" if not v else ""}
-                         for k, v in fideles.items()]}
+def _glose(page: dict, html: str) -> list[str]:
+    page["lectures"][0]["gloses"][0]["html"] = html
+    bloc = next(b for b in blocs.blocs(page) if b.cle == "glose-0-g-c")
+    return preuves.fautes(bloc, dossier.depuis_contrat(page))
 
 
-class ElementsTests(unittest.TestCase):
-    def test_seulement_ce_qui_cite_un_auteur(self) -> None:
-        e = verifier.elements(_contrat())
-        self.assertEqual([x["cle"] for x in e], ["racine-0", "carnet-0"])
-        self.assertIn("Le trouble de Marie", e[0]["affirmation"])
-        self.assertIn("Zacharie", e[0]["affirmation"])
-        self.assertNotIn("<em>", e[0]["affirmation"])
+def _verificateur(refuser: str = "", extrait: str = "La Samarie est la tête d’Éphraïm"):
+    """Un faux vérificateur : prouve les savoirs, refuse les phrases qui contiennent `refuser`."""
+    def appel(systeme: str, demande: str) -> dict:
+        sortie = []
+        for b in json.loads(demande)["blocs"]:
+            phrases = []
+            for n, p in b["phrases"].items():
+                if refuser and refuser in p:
+                    phrases.append({"n": int(n), "verdict": "refusee", "motif": "absent"})
+                else:
+                    phrases.append({"n": n, "verdict": "prouvee", "extrait": extrait})
+            sortie.append({"cle": b["cle"], "phrases": phrases})
+        return {"blocs": sortie}
+    return appel
 
-    def test_la_source_est_le_texte_enregistre(self) -> None:
-        e = verifier.elements(_contrat())
-        self.assertIn("solitude", e[0]["sources"][0]["texte"])
-        self.assertLessEqual(len(e[0]["sources"][0]["texte"]), verifier.EXTRAIT)
-        fiche = e[1]["sources"][0]["texte"]
-        self.assertIn("Lewis", fiche)       # analyse
-        self.assertIn("éditorial", fiche)   # limite
+
+class MotsTests(unittest.TestCase):
+    def test_mots_du_verset_et_lexique(self) -> None:
+        self.assertIn("H0539", [m["strong"] for m in mots.mots_de("Is 7, 9")])
+        self.assertIn("support", mots.fiche("H0539")["definition"])
+
+    def test_deuterocanonique_sans_mots(self) -> None:
+        self.assertEqual(mots.mots_de("Sg 3, 1"), [])
 
 
-class ControlerTests(unittest.TestCase):
-    def test_infidele_releve_avec_motif(self) -> None:
-        r = verifier.controler(_contrat(), lambda *_: _verdicts(racine_0=False, carnet_0=True))
-        self.assertEqual(r, {"racine-0": "hors sujet"})
+class BlocsTests(unittest.TestCase):
+    def test_tout_texte_redige_est_dans_un_bloc(self) -> None:
+        """Chaque champ rédigé reçoit un jeton : aucun ne doit échapper au contrôle."""
+        page = _page()
+        page["suite_hier"] = "x"
+        page["videos"] = [{"id": "v", "raison": "x", "groupe": "mot"}]
+        page["pauses"] = [{"question": "x", "suite": "x"}]
+        page["carnet"] = [{"question": "x", "reponse_html": "x", "sources": {"jour": [], "tradition": []}}]
+        hors_controle = {
+            "date", "date_humaine", "semaine", "ferie", "nom", "hex", "hex_sombre", "traduction_globale",
+            "references_brutes", "gravure_svg", "citations", "preuves", "reference", "classe", "etiquette", "id",
+            "groupe", "attribution", "traduction", "texte_biblique", "mots",
+            "corps_html@lectures",           # texte biblique, comparé au dépôt
+            "titre_html", "lemme",           # ramenés au titre et au mot du verset
+        }
+        jetons: dict[str, str] = {}
 
-    def test_verdict_manquant_ou_ambigu_vaut_infidele(self) -> None:
-        r = verifier.controler(_contrat(), lambda *_: {"verdicts": [{"cle": "racine-0", "fidele": "oui"}]})
-        self.assertEqual(set(r), {"racine-0", "carnet-0"})
+        def marquer(x, cle="", parent=""):
+            if isinstance(x, dict):
+                return {k: marquer(v, k, cle) for k, v in x.items()}
+            if isinstance(x, list):
+                return [marquer(v, cle, parent) for v in x]
+            if not isinstance(x, str) or cle in hors_controle or f"{cle}@{parent}" in hors_controle:
+                return x
+            jeton = f"jeton{len(jetons)}z"
+            jetons[jeton] = f"{parent}.{cle}"
+            return jeton
+        vus = " ".join(b.texte for b in blocs.blocs(marquer(page)))
+        self.assertEqual([ou for j, ou in jetons.items() if j not in vus], [])
+        self.assertGreater(len(jetons), 18)
 
-    def test_rien_a_verifier_pas_d_appel(self) -> None:
-        c = _contrat()
-        c["racines"], c["carnet"] = c["racines"][1:], []
-        self.assertEqual(verifier.controler(c, lambda *_: self.fail("appel inutile")), {})
+    def test_empreinte_ignore_le_choix_de_l_analogie(self) -> None:
+        page = _page()
+        avant = blocs.empreinte(page)
+        page["analogie"]["choisi"] = 2
+        self.assertEqual(blocs.empreinte(page), avant)
+        page["question"] = "Autre ?"
+        self.assertNotEqual(blocs.empreinte(page), avant)
+
+    def test_retirer_une_glose_garde_le_texte(self) -> None:
+        page = _page()
+        next(b for b in blocs.blocs(page) if b.cle == "glose-0-g-c").retirer()
+        self.assertEqual(page["lectures"][0]["gloses"], [])
+        self.assertNotIn("<button", page["lectures"][0]["corps_html"])
+        self.assertIn("croyez", page["lectures"][0]["corps_html"])
+
+
+class DossierTests(unittest.TestCase):
+    def test_references_citees(self) -> None:
+        self.assertEqual(dossier.references_citees("Voir Rm 10, 19 et Is 14, 13-15, puis En 2017, 3 fois."),
+                         ["Rm 10, 19", "Is 14, 13-15"])
+
+    def test_alentours(self) -> None:
+        self.assertEqual(list(dossier.monter(["Is 7, 9"], []).alentours), ["Is 7, 1-8", "Is 7, 10-17"])
+
+    def test_source_lue_dans_le_depot(self) -> None:
+        d = dossier.monter(["Mt 14, 27"], [SOURCE, "inconnue"])
+        self.assertEqual(list(d.sources), [SOURCE])
+        self.assertLessEqual(len(d.sources[SOURCE]["extrait"]), dossier.EXTRAIT)
+        self.assertIn("éditorial", dossier.texte_de_la_source("lewis-charite"))
+
+
+class PreuvesTests(unittest.TestCase):
+    def test_glose_fondee(self) -> None:
+        self.assertEqual(_glose(_page(), 'Le verbe <span class="gr">aman</span>, soutenir (Rm 10, 17).'), [])
+
+    def test_ce_qui_est_invente_est_refuse(self) -> None:
+        cas = {
+            'Le mot <span class="gr">shalom</span>.': "mot original",
+            "Les rabbins y lisaient une promesse.": "rabbins",
+            "Les Pères y ont vu le Christ.": "Pères",
+            "Calvin y voit la foi.": "Calvin",
+            "La Septante traduit autrement.": "septante",
+            "En 734, Achaz tremble.": "734",
+            "Au VIIIe siècle, Achaz tremble.": "siècle",
+            "Il dit « ayez confiance et vous serez tous sauvés demain ».": "citation introuvable",
+            "Voir Rm 45, 3.": "Rm 45, 3",
+        }
+        for html, attendu in cas.items():
+            self.assertTrue(any(attendu in f for f in _glose(_page(), html)), (html, _glose(_page(), html)))
+
+    def test_resume_de_notre_fiche_jamais_cite_comme_l_auteur(self) -> None:
+        page = _page()
+        page["lectures"][0]["reference"] = "Lc 1, 46-55"
+        fiche = dossier.texte_de_la_source("bonhoeffer-magnificat-dieu-des-petits")
+        phrase = " ".join(fiche.split()[:9])
+        for corps, refusee in ((f"Il écrit : « {phrase} ».", True), (f"Pour lui, {phrase}.", False)):
+            page["racines"][0] = {"titre": "R", "corps_html": corps, "source": "bonhoeffer-magnificat-dieu-des-petits"}
+            bloc = next(b for b in blocs.blocs(page) if b.cle == "racine-0")
+            fautes = preuves.fautes(bloc, dossier.depuis_contrat(page))
+            self.assertEqual(any("pas les mots de l'auteur" in f for f in fautes), refusee, fautes)
+
+    def test_anglais_du_lexique_refuse(self) -> None:
+        self.assertTrue(any("anglais" in f for f in _glose(_page(), "Le verbe veut dire « be faithful ».")))
+
+    def test_numero_strong_hors_de_la_page(self) -> None:
+        self.assertTrue(any("Strong" in f for f in _glose(_page(), "Le verbe H0539.")))
+
+    def test_mots_ordinaires_acceptes(self) -> None:
+        self.assertEqual(_glose(_page(), "Nos pères ont connu le temps pascal, comme toi."), [])
+
+    def test_mot_d_un_autre_verset_refuse(self) -> None:
+        page = _page()
+        page["lectures"][0]["gloses"][0]["mots"] = ["G4100"]
+        self.assertTrue(any("G4100" in f for f in _glose(page, "Croire.")))
+
+    def test_racine_sans_source_refusee(self) -> None:
+        page = _page()
+        page["racines"][0] = {"titre": "Note", "corps_html": "Un usage ancien.", "attribution": "Note historique"}
+        bloc = next(b for b in blocs.blocs(page) if b.cle == "racine-0")
+        self.assertTrue(any("sans source" in f for f in preuves.fautes(bloc, dossier.depuis_contrat(page))))
+
+
+class SecondeLectureTests(unittest.TestCase):
+    def _controler(self, appel) -> tuple:
+        page = _page()
+        return verifier.controler(blocs.blocs(page), dossier.depuis_contrat(page), appel)
+
+    def test_tout_prouve(self) -> None:
+        refus, trouvees = self._controler(_verificateur())
+        self.assertEqual(refus, {})
+        self.assertEqual(trouvees["glose-0-g-c"][0]["extrait"], "La Samarie est la tête d’Éphraïm")
+
+    def test_extrait_absent_du_dossier_refuse(self) -> None:
+        refus, _ = self._controler(_verificateur(extrait="une preuve que le modèle invente"))
+        self.assertIn("preuve introuvable", refus["glose-0-g-c"][0])
+
+    def test_mot_seul_ne_prouve_rien(self) -> None:
+        self.assertIn("glose-0-g-c", self._controler(_verificateur(extrait="Samarie"))[0])
+
+    def test_phrase_sans_verdict_refusee(self) -> None:
+        refus, _ = self._controler(lambda *_: {"blocs": [{"cle": "question", "phrases": []}]})
+        self.assertIn("question", refus)
+        self.assertIn("glose-0-g-c", refus)
+
+    def test_savoir_tout_libre_refuse(self) -> None:
+        def libre(_, demande):
+            return {"blocs": [{"cle": b["cle"], "phrases": [{"n": n, "verdict": "libre"} for n in b["phrases"]]}
+                              for b in json.loads(demande)["blocs"]]}
+        refus, _ = self._controler(libre)
+        self.assertEqual(set(refus), {"glose-0-g-c", "contexte-0", "racine-0"})
 
     def test_reponse_illisible_leve(self) -> None:
         with self.assertRaises(verifier.VerificationIndisponible):
-            verifier.controler(_contrat(), lambda *_: {"autre": 1})
+            self._controler(lambda *_: {"autre": 1})
 
 
 class BoucleTests(unittest.TestCase):
-    """generate._verifier : retire, fait réécrire, revérifie."""
+    def _appel(self, refuser: str, reecriture: dict | None):
+        verdict = _verificateur(refuser)
 
-    def _lancer(self, reponses: list, repare: dict | None = None) -> tuple[dict, list]:
-        appels, suite = [], iter(reponses)
+        def appel(systeme: str, demande: str) -> dict:
+            if systeme == verification.REECRIVAIN:
+                self.reecritures += 1
+                return {"blocs": [{"cle": b["cle"], **(reecriture or {"textes": b["textes"]})}
+                                  for b in json.loads(demande)["blocs"]]}
+            return verdict(systeme, demande)
+        self.reecritures = 0
+        return appel
 
-        def verdict(*_):
-            r = next(suite)
-            if isinstance(r, Exception):
-                raise r
-            return json.dumps(r)
+    def test_page_acceptee(self) -> None:
+        page = verification.derouler(_page(), self._appel("", None))
+        v = page["verification"]
+        self.assertEqual((v["etat"], v["retires"], v["reecrits"]), ("faite", [], []))
+        self.assertTrue(verification.a_jour(page))
+        self.assertEqual(valider._verification_absente(page), [])
 
-        def reparer(contrat, fautes, **k):
-            appels.append((copy.deepcopy(contrat), fautes, k))
-            return copy.deepcopy(repare)
+    def test_bloc_refuse_puis_reecrit(self) -> None:
+        page = _page()
+        page["contexte"][0]["corps_html"] = "Une INVENTION."
+        neuf = {"textes": {"titre": "Samarie", "corps_html": "Le verset nomme Samarie."}}
+        verification.derouler(page, self._appel("INVENTION", neuf))
+        self.assertEqual(page["contexte"][0]["corps_html"], "Le verset nomme Samarie.")
+        self.assertEqual(page["verification"]["reecrits"], ["contexte « Samarie »"])
 
-        with patch("generate._appel", side_effect=verdict), patch("generate._reparer", side_effect=reparer):
-            c = generate._verifier(_contrat(), permis={SOURCE, "lewis-charite"}, sources=[
-                {"id": SOURCE, "auteur": "a", "titre": "t", "resume": "", "regime": "domaine_public"},
-                {"id": "non-permis", "auteur": "a", "titre": "t", "resume": "", "regime": "domaine_public"}])
-        return c, appels
+    def test_bloc_toujours_refuse_retire(self) -> None:
+        page = _page()
+        page["lectures"][0]["gloses"][0]["html"] = "Une INVENTION."
+        verification.derouler(page, self._appel("INVENTION", None))
+        self.assertEqual(self.reecritures, verification.TOURS - 1)
+        self.assertEqual(page["lectures"][0]["gloses"], [])
+        self.assertEqual([r["quoi"] for r in page["verification"]["retires"]], ["glose « croyez »"])
+        self.assertNotIn("INVENTION", json.dumps([b.textes for b in blocs.blocs(page)]))
 
-    def test_tout_fidele(self) -> None:
-        c, appels = self._lancer([_verdicts(racine_0=True, carnet_0=True)])
-        self.assertEqual(appels, [])
-        self.assertEqual(c["verification"], {"etat": "faite", "controles": 2, "retires": []})
-        self.assertEqual(len(c["racines"]), 3)
+    def test_bloc_indispensable_refuse_arrete_tout(self) -> None:
+        page = _page()
+        page["question"] = "Une INVENTION ?"
+        with self.assertRaises(verification.PageRefusee):
+            verification.derouler(page, self._appel("INVENTION", None))
+        self.assertNotIn("verification", page)
 
-    def test_carnet_infidele_retire_sans_reparation(self) -> None:
-        c, appels = self._lancer([_verdicts(racine_0=True, carnet_0=False)])
-        self.assertEqual(appels, [])
-        self.assertEqual([q["question"] for q in c["carnet"]], ["Q2 ?"])
-        self.assertEqual(c["verification"]["retires"],
-                         [{"quoi": "carnet", "titre": "Q1 ?", "sources": ["lewis-charite"], "motif": "hors sujet"}])
+    def test_texte_humain_jamais_reecrit(self) -> None:
+        page = _page()
+        page["contexte"][0]["corps_html"] = "Une INVENTION."
+        avant = copy.deepcopy(page)
+        with self.assertRaisesRegex(verification.PageRefusee, "INVENTION"):
+            verification.derouler(page, self._appel("INVENTION", None), reecrire=False)
+        self.assertEqual(page, avant)
 
-    def test_racine_infidele_reecrite_puis_reverifiee(self) -> None:
-        neuf = _contrat()
-        neuf["racines"][0]["titre"] = "Neuve"
-        c, appels = self._lancer([_verdicts(racine_0=False, carnet_0=True),
-                                  _verdicts(racine_0=True, carnet_0=True)], neuf)
-        contrat, fautes, k = appels[0]
-        self.assertEqual(len(contrat["racines"]), 2)
-        self.assertTrue(any("hors sujet" in f for f in fautes))
-        self.assertEqual([s["id"] for s in k["sources"]], [SOURCE])
-        self.assertIn("solitude", k["sources"][0]["extrait"])
-        self.assertEqual(c["racines"][0]["titre"], "Neuve")
-        self.assertEqual(c["verification"]["retires"][0]["titre"], "Le trouble de Marie")
+    def test_panne_du_verificateur_leve(self) -> None:
+        with (patch("lectionnaire.redaction.verification._appel", side_effect=RuntimeError("panne")) as appel,
+              patch("lectionnaire.redaction.verification.time.sleep")):
+            with self.assertRaises(verifier.VerificationIndisponible):
+                verification.derouler(_page())
+        self.assertEqual(appel.call_count, 3)
 
-    def test_racine_toujours_infidele_echec_bruyant(self) -> None:
-        with self.assertRaises(ValueError):
-            self._lancer([_verdicts(racine_0=False, carnet_0=True)] * 5, _contrat())
+    def test_champs_deterministes(self) -> None:
+        self.assertLessEqual({"verification", "preuves", "veille"}, set(generate.CHAMPS_DETERMINISTES))
 
-    def test_verificateur_en_panne_ne_casse_pas_la_nuit(self) -> None:
-        c, _ = self._lancer([RuntimeError("panne")] * 3)
-        self.assertEqual(c["verification"]["etat"], "indisponible")
-        self.assertEqual(len(c["racines"]), 3)
 
-    def test_champ_deterministe(self) -> None:
-        self.assertIn("verification", generate.CHAMPS_DETERMINISTES)
+class CommandeTests(unittest.TestCase):
+    def _lancer(self, page: dict, **k) -> tuple[int, dict]:
+        with tempfile.TemporaryDirectory() as t, patch.object(verification, "JOURS", Path(t)), \
+                patch("lectionnaire.redaction.verification._appel", **k):
+            f = Path(t) / "2026-12-22.json"
+            f.write_text(json.dumps(page), encoding="utf-8")
+            return verification.main(["2026-12-22"]), json.loads(f.read_text(encoding="utf-8"))
+
+    def test_retouche_revue_puis_enregistree(self) -> None:
+        code, page = self._lancer(_page(), side_effect=lambda s, d: json.dumps(_verificateur()(s, d)))
+        self.assertEqual(code, 0)
+        self.assertTrue(verification.a_jour(page))
+
+    def test_retouche_refusee_ne_touche_pas_au_fichier(self) -> None:
+        page = _page()
+        code, apres = self._lancer(page, side_effect=lambda s, d: json.dumps(_verificateur("Samarie")(s, d)))
+        self.assertEqual((code, apres), (1, page))
+
+    def test_rien_de_change_pas_d_appel(self) -> None:
+        page = verification.derouler(_page(), _verificateur())
+        page["analogie"]["choisi"] = 1
+        self.assertEqual(self._lancer(page, side_effect=AssertionError("appel inutile"))[0], 0)
+
+    def test_page_ancienne_ignoree(self) -> None:
+        self.assertEqual(self._lancer({"date": "x"}, side_effect=AssertionError("appel inutile"))[0], 0)
+
+
+class ValiderStrictTests(unittest.TestCase):
+    def _fautes(self, page: dict) -> list[str]:
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "j.json"
+            f.write_text(json.dumps(page), encoding="utf-8")
+            return valider.valider(f)
+
+    def test_page_verifiee_valide(self) -> None:
+        self.assertEqual(self._fautes(verification.derouler(_page(), _verificateur())), [])
+
+    def test_page_non_verifiee_ou_modifiee_refusee(self) -> None:
+        self.assertTrue(any("non vérifiée" in f for f in self._fautes(_page())))
+        page = verification.derouler(_page(), _verificateur())
+        page["sous_titre"] = "Autre chose."
+        self.assertTrue(any("modifié depuis" in f for f in self._fautes(page)))
+
+    def test_note_historique_et_glose_sans_mot_refusees(self) -> None:
+        page = _page()
+        page["racines"][0]["attribution"] = "Note historique"
+        del page["lectures"][0]["gloses"][0]["mots"]
+        fautes = " ".join(valider.valider_contrat(page))
+        self.assertIn("ni source ni référence", fautes)
+        self.assertIn("sans mot original", fautes)
 
 
 class RapportTests(unittest.TestCase):
-    def test_rapport(self) -> None:
-        c = {**_contrat(), "lectures": [{"reference": "Lc 1, 26-38"}], "verification": {
-            "etat": "faite", "controles": 2,
-            "retires": [{"quoi": "racine", "titre": "T", "sources": [SOURCE], "motif": "hors sujet"}]}}
-        r = verifier.rapport(c)
-        self.assertIn("2 passages contrôlés", r)
-        self.assertIn("« T »", r)
-        self.assertIn("hors sujet", r)
-        self.assertIn("https://fr.wikisource.org/", r)
-        self.assertIn("Lc 1, 26-38", r)  # texte biblique non contrôlé
+    def test_rapport_d_une_page_stricte(self) -> None:
+        page = verification.derouler(_page(), _verificateur())
+        page["verification"]["retires"] = [{"quoi": "contexte « T »", "motif": "hors sujet"}]
+        page["racines"][0]["source"] = SOURCE
+        r = verifier.rapport(page)
+        for attendu in ("blocs contrôlés", "contexte « T » : hors sujet", "https://fr.wikisource.org/",
+                        "repris mot pour mot du dépôt", "preuve : « La Samarie est la tête d’Éphraïm »"):
+            self.assertIn(attendu, r)
 
-    def test_rapport_texte_du_depot(self) -> None:
-        r = verifier.rapport({**_contrat(), "lectures": [
-            {"reference": "Lc 1, 26-38", "texte_biblique": "depot"}, {"reference": "Sg 3, 1-6.9"}]})
-        self.assertIn("repris mot pour mot du dépôt", r)
-        self.assertNotIn("Lc 1, 26-38", r)
-        self.assertIn("Sg 3, 1-6.9", r)
-
-    def test_rapport_indisponible(self) -> None:
-        r = verifier.rapport({**_contrat(), "lectures": [], "verification": {"etat": "indisponible"}})
+    def test_rapport_texte_absent(self) -> None:
+        r = verifier.rapport({**_page(), "lectures": [{"reference": "Tb 3, 1"}]})
         self.assertIn("NON VÉRIFIÉ", r)
+        self.assertIn("renvoie le lecteur à sa Bible : Tb 3, 1", r)
+
+    def test_rapport_page_ancienne(self) -> None:
+        r = verifier.rapport({"verification": {"etat": "faite", "controles": 2}})
+        self.assertIn("avant le dossier de preuves", r)
 
     def test_mention_complete_seulement_si_verifie(self) -> None:
         for etat, attendu in (("faite", True), ("indisponible", False)):

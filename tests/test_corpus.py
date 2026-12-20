@@ -2,15 +2,12 @@ from __future__ import annotations
 
 import dataclasses
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-import corpus  # noqa: E402
+from lectionnaire.tradition import corpus
 
 
 class ParserReferenceTests(unittest.TestCase):
@@ -121,7 +118,7 @@ class AuBesoinTests(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_preparer_ne_garde_que_le_passage_du_jour(self) -> None:
-        with patch("corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>") as lire:
+        with patch("lectionnaire.tradition.corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>") as lire:
             extraits = corpus.preparer(["Rm 1, 8-10", "Lc 6, 12-19"], racine=self.racine, cache=self.cache)
         self.assertEqual([u["id"] for u in extraits], ["chrysostome-Rm-II"])
         self.assertTrue(extraits[0]["nouveau"])
@@ -135,32 +132,32 @@ class AuBesoinTests(unittest.TestCase):
         self.assertFalse(list(self.racine.rglob("*.index.json")))
 
     def test_un_passage_deja_enregistre_ne_relit_rien(self) -> None:
-        with patch("corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>"):
+        with patch("lectionnaire.tradition.corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>"):
             corpus.preparer(["Rm 1, 8-10"], racine=self.racine, cache=self.cache)
-        with patch("corpus._html_de_la_page") as lire:
+        with patch("lectionnaire.tradition.corpus._html_de_la_page") as lire:
             extraits = corpus.preparer(["Rm 1, 8-10"], racine=self.racine, cache=self.cache)
         lire.assert_not_called()
         self.assertEqual([(u["id"], u["nouveau"]) for u in extraits], [("chrysostome-Rm-II", False)])
 
     def test_panne_reseau_ne_bloque_pas_la_nuit(self) -> None:
-        with patch("corpus._html_de_la_page", side_effect=RuntimeError("Wikisource indisponible")):
+        with patch("lectionnaire.tradition.corpus._html_de_la_page", side_effect=RuntimeError("Wikisource indisponible")):
             self.assertEqual(corpus.preparer(["Rm 1, 8-10"], racine=self.racine, cache=self.cache), [])
         self.assertFalse(self.racine.exists() and any(self.racine.rglob("*.json")))
 
     def test_hors_ligne_rien_n_est_lu(self) -> None:
-        with patch("corpus._html_de_la_page") as lire:
+        with patch("lectionnaire.tradition.corpus._html_de_la_page") as lire:
             self.assertEqual(corpus.preparer(["Rm 1, 8-10"], racine=self.racine, cache=self.cache,
                                              reseau=False), [])
         lire.assert_not_called()
 
     def test_oublier_retire_un_passage_non_confirme(self) -> None:
-        with patch("corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>"):
+        with patch("lectionnaire.tradition.corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>"):
             corpus.preparer(["Rm 1, 8-10"], racine=self.racine, cache=self.cache)
         corpus.oublier("chrysostome-Rm-II", self.racine)
         self.assertEqual(corpus.charger_passages("chrysostome", self.racine), {})
 
     def test_passages_enregistres_relus(self) -> None:
-        with patch("corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>"):
+        with patch("lectionnaire.tradition.corpus._html_de_la_page", return_value="<p>" + TEXTE + "</p>"):
             corpus.preparer(["Rm 1, 8-10"], racine=self.racine, cache=self.cache)
         stock = corpus.charger_passages("chrysostome", self.racine)
         self.assertEqual([u["id"] for u in stock["Rm"]], ["chrysostome-Rm-II"])
@@ -365,7 +362,7 @@ class MultiAuteursTests(unittest.TestCase):
         def page(nom: str, cache: Path) -> str:
             lues.append(nom)
             return "<p>" + (PSAUMES if "psaumes" in nom.lower() else TEXTE) + "</p>"
-        with tempfile.TemporaryDirectory() as tmp, patch("corpus._html_de_la_page", side_effect=page):
+        with tempfile.TemporaryDirectory() as tmp, patch("lectionnaire.tradition.corpus._html_de_la_page", side_effect=page):
             extraits = corpus.preparer(["Rm 1, 8-10", "Ps 17 (18), 2-3"], racine=Path(tmp),
                                        cache=Path(tmp) / "c")
             self.assertEqual([(u["auteur"], u["id"]) for u in extraits],
@@ -394,7 +391,7 @@ class PrioritePreparerTests(unittest.TestCase):
                  "HOMÉLIE II. [ modifier ] B. (8 JUSQU’A 17) Analyse. 1. B. 1. Corps. "
                  "HOMÉLIE III. [ modifier ] C. (CHAP. II, VERS. 1 JUSQU’À 16) Analyse. 1. C. 1. Corps.")
         with tempfile.TemporaryDirectory() as tmp, \
-                patch("corpus._html_de_la_page", return_value="<p>" + texte + "</p>"):
+                patch("lectionnaire.tradition.corpus._html_de_la_page", return_value="<p>" + texte + "</p>"):
             extraits = corpus.preparer(["Rm 1, 1-17", "Rm 2, 1-5"], racine=Path(tmp), cache=Path(tmp) / "c")
         # Rm 1, 1-17 : l'homélie II (8-17) recouvre mieux la lecture que la I (1-7).
         self.assertEqual([u["id"] for u in extraits], ["chrysostome-Rm-III", "chrysostome-Rm-II"])
@@ -439,8 +436,8 @@ class AncreWikisourceTests(unittest.TestCase):
                  "fin": [14, 999], "source_url": "https://fr.wikisource.org/wiki/P"}
         faux = dataclasses.replace(corpus.AUTEURS["chrysostome"], decouper=lambda *a, **k: ([unite], []),
                                    choisir_pages=lambda *a: ["P"])
-        with patch("corpus._html_de_la_page", return_value=html), \
-                patch("corpus._texte_de_html", return_value=""), \
+        with patch("lectionnaire.tradition.corpus._html_de_la_page", return_value=html), \
+                patch("lectionnaire.tradition.corpus._texte_de_html", return_value=""), \
                 patch.dict(corpus.AUTEURS, {"chrysostome": faux}):
             u, = corpus._lire("chrysostome", "Mt", 14, Path(tempfile.gettempdir()))
         self.assertEqual(u["source_url"], "https://fr.wikisource.org/wiki/P#HOMÉLIE_L.")
@@ -463,7 +460,7 @@ class CalvinCorpusTests(unittest.TestCase):
         def lire(cle, *a, **k):
             appels.append(cle)
             return []
-        with tempfile.TemporaryDirectory() as tmp, patch("corpus._lire", side_effect=lire):
+        with tempfile.TemporaryDirectory() as tmp, patch("lectionnaire.tradition.corpus._lire", side_effect=lire):
             choisis = corpus.preparer(["Ga 4, 4-7"], racine=Path(tmp), reseau=True)
         self.assertNotIn("calvin", appels)
         self.assertEqual(choisis, [])  # dépôt vide : rien, et pas de réseau
@@ -472,12 +469,12 @@ class CalvinCorpusTests(unittest.TestCase):
         def lire(cle, *a, **k):
             self.assertNotEqual(cle, "calvin")
             return []
-        with patch("corpus._lire", side_effect=lire):
+        with patch("lectionnaire.tradition.corpus._lire", side_effect=lire):
             choisis = corpus.preparer(["Ga 4, 4-7"], reseau=True)
         self.assertTrue([c for c in choisis if c["auteur"] == "calvin"])
 
     def test_lien_vers_la_page_du_pdf(self) -> None:
-        import sources
+        from lectionnaire.tradition import sources
         u = corpus.passages_pour("Mt 6, 1-4", corpus.charger_passages("calvin"))[0]
         s = sources.resoudre(u["id"])
         self.assertEqual(s["auteur"], "Jean Calvin")
@@ -504,12 +501,12 @@ class PsaumeSansSigleTests(unittest.TestCase):
         self.assertEqual(corpus.etendue("146 (147A), 1-2, 3-4"), ("Ps", (146, 1), (146, 999)))
 
     def test_eclairages(self) -> None:
-        import sources
+        from lectionnaire.tradition import sources
         self.assertEqual(sources._passage("22 (23), 1-6"), sources._passage("Ps 22 (23), 1-6"))
         self.assertEqual(sources._passage("146 (147A), 1-2")[:2], ("Ps", 147))
 
     def test_reference_a_l_entree(self) -> None:
-        import refs
+        from lectionnaire.bible import refs
         j = refs._parse_aelf("2026-12-20", {"messes": [{"lectures": [
             {"type": "psaume", "ref": "88 (89), 2-3, 4-5"}, {"type": "evangile", "ref": "Lc 1, 26-38"}]}]})
         self.assertEqual([l.reference_courte for l in j.lectures], ["Ps 88 (89), 2-3, 4-5", "Lc 1, 26-38"])

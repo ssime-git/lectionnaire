@@ -1,12 +1,9 @@
 from __future__ import annotations
 
-import sys
 import unittest
 from html.parser import HTMLParser
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-import render
+from lectionnaire.rendu import render
 
 
 class PageParser(HTMLParser):

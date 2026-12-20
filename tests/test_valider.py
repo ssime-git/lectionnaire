@@ -2,14 +2,12 @@ from __future__ import annotations
 
 import copy
 import json
-import sys
 import unittest
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RACINE / "src"))
 
-import valider  # noqa: E402
+from lectionnaire.controle import valider
 
 BASE = json.loads((RACINE / "data" / "jours" / "2026-10-25.json").read_text(encoding="utf-8"))
 BASE.pop("videos", None)  # chaque test fournit ses vidéos face à son propre catalogue

@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-import render
+from lectionnaire.rendu import render
+from lectionnaire.tradition import sources
 
 
 class EclairagesTests(unittest.TestCase):
@@ -42,8 +40,8 @@ class EclairagesTests(unittest.TestCase):
 
 class LiensEclairagesTests(unittest.TestCase):
     def test_url_et_verification(self):
-        import json, re
-        for e in json.loads(render.ECLAIRAGES.read_text(encoding='utf-8')):
+        import json
+        for e in json.loads(sources.ECLAIRAGES.read_text(encoding='utf-8')):
             with self.subTest(id=e['id']):
                 self.assertTrue(e['url'].startswith('https://'), e['url'])
                 self.assertRegex(str(e.get('verifie_le', '')), r'^\d{4}-\d{2}-\d{2}$')
