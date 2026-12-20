@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import unittest
+from datetime import date, timedelta
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from lectionnaire.controle import valider
-from lectionnaire.rendu import render, scene
+from lectionnaire.rendu import art, render, scene
 from lectionnaire.tradition import sources
 
 
@@ -22,6 +24,28 @@ class SceneTests(unittest.TestCase):
             self.assertIn('var(--c-', svg)
             for m in ('m-soleil', 'm-nuage', 'm-pluie', 'm-neige'):
                 self.assertIn(m, svg)
+
+
+class OeuvreTests(unittest.TestCase):
+    JOURS = [(date(2026, 12, 1) + timedelta(n)).isoformat() for n in range(40)]
+
+    def test_meme_date_meme_image(self):
+        self.assertEqual(art.oeuvre('2026-10-30'), art.oeuvre('2026-10-30'))
+
+    def test_chaque_jour_son_image_jamais_la_meme_famille_deux_jours_de_suite(self):
+        oeuvres = [art.oeuvre(j) for j in self.JOURS]
+        self.assertEqual(len({o['svg'] for o in oeuvres}), len(oeuvres))
+        self.assertEqual(len({o['nom'] for o in oeuvres}), len(art.FAMILLES))
+        for hier, jour in zip(oeuvres, oeuvres[1:]):
+            self.assertNotEqual(hier['nom'], jour['nom'])
+
+    def test_svg_bien_forme_et_leger(self):
+        for j in self.JOURS:
+            with self.subTest(jour=j):
+                svg = art.oeuvre(j)['svg']
+                ElementTree.fromstring(svg)
+                self.assertNotIn('nan', svg)
+                self.assertLess(len(svg), 30_000)
 
 
 class EclairagesAppariementTests(unittest.TestCase):
@@ -74,24 +98,34 @@ class PageTests(unittest.TestCase):
 
     def test_scene_d_ouverture_et_scene_de_la_question(self):
         self.assertIn('class="scene-ouverture"', self.html)
-        self.assertIn('<filter id="pastel"', self.html)
+        self.assertIn('<g id="oeuvre">', self.html)
         self.assertIn('<div class="cadre">', self.html.split('id="question"')[1])
 
     def test_pause_et_resonance_contemporaine_des_gloses(self):
-        self.assertIn('class="pause reveler"', self.html)
-        self.assertIn('Je m\'arrête 30 secondes', self.html)
+        self.assertIn('id="mediter"', self.html)
+        self.assertIn('Une minute de silence', self.html)
         self.assertIn('<p class="aujourdhui">', self.html)
         self.assertIn('data-vitre="mot"', self.html)
 
     def test_sans_pause_aucun_bloc_pause(self):
         d = dict(self.d, pauses=[])
-        self.assertNotIn('class="pause reveler"', render.rendre_html(d))
+        html = render.rendre_html(d)
+        self.assertNotIn('id="mediter"', html)
+        self.assertNotIn('href="#mediter"', html)
+        self.assertIn('Une minute de silence', html)  # le silence rejoint la question du jour
 
     def test_contenu_visible_sans_javascript(self):
         # Les règles qui cachent ou animent ne s'appliquent que sous .js.
         self.assertIn("document.documentElement.classList.add('js')", self.html)
-        self.assertIn('.js .reveler:not(.vu){opacity:0', self.html)
-        self.assertNotIn('.reveler{opacity:0', self.html)
+        self.assertIn('@media screen{.js .clos{display:none!important}}', self.html)
+        self.assertNotRegex(self.html, r'class="[^"]*\bclos\b')
+
+    def test_tous_les_elements_de_la_page_sont_la(self):
+        for repere in ('id="fil"', 'id="contexte"', 'id="analogie"', 'id="racines"', 'id="questions"',
+                       'id="invitation"', 'id="question"', 'id="compagnon"', 'class="carnet-libre"',
+                       'class="gravure"', 'data-partage', 'Ce que les anciens y ont lu'):
+            with self.subTest(repere=repere):
+                self.assertIn(repere, self.html)
 
     def test_valider_pauses(self):
         base = dict(self.d)

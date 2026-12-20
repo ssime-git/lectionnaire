@@ -131,7 +131,7 @@ class TemplateCarnetTests(unittest.TestCase):
     def test_carnet_affiche_avertissement_et_sources(self) -> None:
         html = self._jour([_video("1g4u57TSY0g", "Shema / Écouter")], [_qr(), _qr("Qui est mon prochain ?")])
         self.assertIn('data-porte="demander"', html)
-        self.assertIn('class="onglets"', html)
+        self.assertIn('data-onglet="voir"', html)
         self.assertIn("Généré par intelligence artificielle. Les réponses peuvent se tromper : "
                       "relis-les et vérifie toujours dans les textes cités.", html)
         self.assertEqual(html.count("Réponse générée par IA — à vérifier."), 2)
@@ -146,12 +146,12 @@ class TemplateCarnetTests(unittest.TestCase):
         self.assertIn('class="compagnon"', html)
         self.assertIn('data-porte="demander"', html)
         self.assertNotIn('data-porte="voir"', html)
-        self.assertNotIn('class="onglets"', html)
+        self.assertNotIn('<button data-onglet', html)
         self.assertNotIn('id="ecran"', html)
 
     def test_videos_sans_carnet_avec_onglet_demander(self) -> None:
         html = self._jour([_video("1g4u57TSY0g", "Shema / Écouter")], [])
-        self.assertTrue('class="onglets"' in html, 'Les vidéos et le carnet libre ont deux onglets')
+        self.assertTrue('data-onglet="demander"' in html, 'Les vidéos et le carnet libre ont deux onglets')
         self.assertTrue('data-porte="demander"' in html, 'Demander doit rester accessible sans questions relues')
         self.assertIn('id="ecran"', html)
 
@@ -278,7 +278,7 @@ class FilDuJourTests(unittest.TestCase):
         self.assertIn('<aside class="fil" id="fil"', self.html)
         self.assertIn('id="ouvrir-fil"', self.html)
         self.assertIn('class="replier"', self.html)
-        self.assertIn("width:var(--fil,270px)", self.html)
+        self.assertIn("width:var(--fil,330px)", self.html)
 
     def test_lectures_cliquables(self) -> None:
         for i, ref in enumerate(["Ex 22, 20-26", "Mt 22, 34-40"]):
@@ -298,7 +298,6 @@ class FilDuJourTests(unittest.TestCase):
     def test_le_fil_reprend_le_pied_de_page(self) -> None:
         self.assertIn('<a href="./guide.html">Comment lire une page</a>', self.html.split('id="fil"')[1])
         self.assertIn("Objet d'étude, pas une autorité", self.html.split('id="fil"')[1])
-        self.assertIn("body.fil-ouvert footer{display:none}", self.html)
 
     def test_peres_du_corpus_avec_lien(self) -> None:
         d = _jour([])
@@ -306,6 +305,8 @@ class FilDuJourTests(unittest.TestCase):
                        "credit": "trad. Jeannin (1864-1867), Wikisource, CC BY-SA"}]
         html = render.rendre_html(d)
         self.assertIn('<a href="https://fr.wikisource.org/wiki/X" target="_blank" rel="noopener">Jean Chrysostome, Homélie LXXI sur Matthieu</a>', html)
+        # … et sous « Ce que les anciens y ont lu », pas seulement dans le fil.
+        self.assertIn('https://fr.wikisource.org/wiki/X', html.split('id="racines"')[1])
 
 
 class ListeDesJoursTests(unittest.TestCase):

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import unittest
 from html.parser import HTMLParser
 
@@ -28,8 +29,22 @@ class CompleteReadingTests(unittest.TestCase):
         p.feed(page)
         self.assertEqual(p.readings, [f'lecture-{i}' for i in range(len(d['lectures']))])
         self.assertEqual(p.notes, [g['id'] for l in d['lectures'] for g in l['gloses']])
-        self.assertIn('#r-textes,#r-racines{display:block;overflow:visible', page)
-        self.assertNotIn('.reveler{opacity:0', page)
+        # Rien n'est replié dans le HTML : c'est le script qui dévoile pas à pas.
+        self.assertNotRegex(page, r'class="[^"]*\bclos\b')
+
+    def test_le_decoupage_en_versets_ne_perd_aucun_mot(self):
+        for f in sorted(render.JOURS.glob('20*.json')):
+            for lec in json.loads(f.read_text(encoding='utf-8'))['lectures']:
+                vs = render.versets(lec['corps_html'])
+                if vs:
+                    with self.subTest(jour=f.stem, ref=lec['reference']):
+                        self.assertEqual(''.join(render._texte(' '.join(vs)).split()),
+                                         ''.join(render._texte(lec['corps_html']).split()))
+
+    def test_une_genealogie_reste_entiere(self):
+        d = render.charger_jour('2026-12-17')
+        self.assertEqual(d['lectures'][-1]['versets'], [])
+        self.assertIn('<ul class="chaine">', render.rendre_html(d))
 
     def test_meteo_absente_ne_fabrique_pas_de_ville(self):
         d = render.charger_jour('2026-10-25')

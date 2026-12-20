@@ -25,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from lectionnaire.chemins import JOURS, RACINE
 from lectionnaire.controle.valider import charger_oeuvres
-from lectionnaire.rendu.scene import FILTRES, composition, fond_ouverture
+from lectionnaire.rendu.art import oeuvre
 from lectionnaire.tradition.corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
 from lectionnaire.tradition.sources import ATTRIBUTION_LIBRE, eclairages_pour, est_sourcee, resoudre
 from lectionnaire.videos import CHAINE, charger_catalogue, telecharger_vignette
@@ -69,22 +69,48 @@ def charger_jour(jour: str) -> dict:
     donnees["eclairages"] = _eclairages(donnees)
     donnees["peres"] = _tradition(donnees)  # sources du fil du jour
     resoudre_sources(donnees)
-    _preparer_scenes(donnees, jour)
+    _preparer_lecture(donnees)
+    donnees["oeuvre_du_jour"] = oeuvre(donnees.get("date", jour))
+    donnees["pauses"] = [p for p in donnees.get("pauses") or [] if p.get("question")][:1]
     return donnees
 
 
-def _preparer_scenes(d: dict, jour: str) -> None:
-    """Scènes colorées du jour, déterministes (même date, même image).
-    Les pauses viennent du JSON (« pauses », facultatif) ; la question finale
-    a toujours sa scène."""
-    graine = d.get("date", jour)
-    d["filtres_svg"] = FILTRES
-    d["scene_fond"] = fond_ouverture(graine)
-    d["scene_question"] = composition(graine + ":question")
-    d["pauses"] = [
-        {"question": p["question"], "suite": p.get("suite", ""), "svg": composition(f"{graine}:pause:{i}")}
-        for i, p in enumerate(d.get("pauses") or []) if p.get("question")
-    ][:1]
+# Une lecture mise en forme à la main (généalogie, lettrine, refrain) reste
+# entière : la découper casserait ses balises.
+_MISE_EN_FORME = re.compile(r'<(?:ul|li|br|div|h\d)\b|class="(?:init|section|chaine)')
+_ECRITURE_ORIGINALE = re.compile(r"[\u0370-\u03ff\u0590-\u05ff\u1f00-\u1fff]")
+
+
+def versets(corps_html: str) -> list[str]:
+    """Le texte verset par verset, ou une liste vide s'il ne se découpe pas."""
+    if _MISE_EN_FORME.search(corps_html):
+        return []
+    sans_p = re.sub(r"</?p\b[^>]*>", " ", corps_html)
+    morceaux = [m.strip() for m in re.split(r'(?=<span class="s">)', sans_p) if m.strip()]
+    entiers = all(m.count(f"<{b}") == m.count(f"</{b}>") for m in morceaux for b in ("span", "button", "em"))
+    return morceaux if len(morceaux) > 1 and entiers else []
+
+
+def mot_original(glose: dict) -> str:
+    """Le mot hébreu ou grec de la glose ; à défaut, sa transcription."""
+    formes = [_texte(x) for x in re.findall(r'<span class="gr">(.*?)</span>', glose.get("html", ""))]
+    courtes = [x for x in formes if x and len(x) <= 24]
+    return (next((x for x in courtes if _ECRITURE_ORIGINALE.search(x)), "") or (courtes[0] if courtes else "")
+            or glose.get("lemme") or glose["id"])
+
+
+def _preparer_lecture(d: dict) -> None:
+    """Versets, nom court d'onglet, mots d'origine, et le mot de l'ouverture :
+    pris dans la dernière lecture (l'évangile) si elle en porte un."""
+    for lec in d["lectures"]:
+        lec["versets"] = versets(lec["corps_html"])
+        nom = lec.get("etiquette", "")
+        lec["onglet"] = nom if len(nom) <= 18 else "Évangile" if lec.get("classe") == "evangile" else lec["reference"]
+        for g in lec.get("gloses", []):
+            g["original"] = mot_original(g)
+    mots = [(g, lec) for lec in reversed(d["lectures"]) for g in reversed(lec.get("gloses", []))]
+    choisi = next((m for m in mots if _ECRITURE_ORIGINALE.search(m[0]["original"])), mots[0] if mots else None)
+    d["mot_du_jour"] = dict(choisi[0], reference=choisi[1]["reference"]) if choisi else None
 
 
 def _preparer_videos(d: dict, catalogue: dict[str, str], dossier: Path) -> None:
