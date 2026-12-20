@@ -7,27 +7,32 @@
   <section><div class="ouverture">
     <div class="dire"><h1 class="titre-page">L'année liturgique</h1>
       <p class="soustitre">L'Église ne suit pas l'année civile : son année commence fin novembre, avec l'Avent, et raconte en douze mois toute l'histoire du salut. Attente, naissance, vie publique, croix, résurrection, puis la longue croissance.</p></div>
-    <figure class="scene-ouverture anneau-annee" role="img" aria-label="Anneau de l'année liturgique : Avent, Noël, temps ordinaire, Carême, temps pascal, puis le long temps ordinaire.">
+    <figure class="scene-ouverture anneau-annee" aria-label="Anneau de l'année liturgique : Avent, Noël, temps ordinaire, Carême, temps pascal, puis le long temps ordinaire.">
     <svg viewBox="-35 0 370 300" xmlns="http://www.w3.org/2000/svg">
       <g transform="rotate(-90 150 150)">
-        <circle cx="150" cy="150" r="90" class="arc avent" data-temps="avent" stroke-dasharray="43.5 565.5" stroke-dashoffset="0"/>
-        <circle cx="150" cy="150" r="90" class="arc noel" data-temps="noel" stroke-dasharray="21.7 565.5" stroke-dashoffset="-43.5"/>
-        <circle cx="150" cy="150" r="90" class="arc to" data-temps="ordinaire" stroke-dasharray="76.1 565.5" stroke-dashoffset="-65.2"/>
-        <circle cx="150" cy="150" r="90" class="arc careme" data-temps="careme" stroke-dasharray="65.2 565.5" stroke-dashoffset="-141.3"/>
-        <circle cx="150" cy="150" r="90" class="arc paques" data-temps="paques" stroke-dasharray="76.1 565.5" stroke-dashoffset="-206.5"/>
-        <circle cx="150" cy="150" r="90" class="arc to" data-temps="ordinaire" stroke-dasharray="282.9 565.5" stroke-dashoffset="-282.6"/>
+        <circle cx="150" cy="150" r="90" class="arc avent" data-temps="avent" data-nom="Avent" stroke-dasharray="43.5 565.5" stroke-dashoffset="0"/>
+        <circle cx="150" cy="150" r="90" class="arc noel" data-temps="noel" data-nom="Temps de Noël" stroke-dasharray="21.7 565.5" stroke-dashoffset="-43.5"/>
+        <circle cx="150" cy="150" r="90" class="arc to" data-temps="ordinaire" data-nom="Temps ordinaire" stroke-dasharray="76.1 565.5" stroke-dashoffset="-65.2"/>
+        <circle cx="150" cy="150" r="90" class="arc careme" data-temps="careme" data-nom="Carême" stroke-dasharray="65.2 565.5" stroke-dashoffset="-141.3"/>
+        <circle cx="150" cy="150" r="90" class="arc paques" data-temps="paques" data-nom="Temps pascal" stroke-dasharray="76.1 565.5" stroke-dashoffset="-206.5"/>
+        <circle cx="150" cy="150" r="90" class="arc to" data-temps="ordinaire" data-nom="Temps ordinaire" stroke-dasharray="282.9 565.5" stroke-dashoffset="-282.6"/>
       </g>
-      <circle class="repere" r="8" hidden/>
-      <text x="184" y="24" text-anchor="middle">Avent</text>
-      <text x="228" y="46">Noël</text>
-      <text x="272" y="100">Ordinaire</text>
-      <text x="272" y="200">Carême</text>
-      <text x="206" y="284" text-anchor="middle">Pâques</text>
-      <text x="28" y="146" text-anchor="end">Temps</text>
-      <text x="28" y="163" text-anchor="end">ordinaire</text>
-      <text x="150" y="146" text-anchor="middle" class="centre">une année,</text>
-      <text x="150" y="167" text-anchor="middle" class="centre">toute l'histoire</text>
-    </svg></figure>
+      <line class="auj-trait" x1="150" y1="26" x2="150" y2="33" hidden/>
+      <g class="repere" tabindex="0" role="slider" aria-label="Jour de l'année liturgique" hidden><circle class="prise" cx="150" cy="60" r="22"/><circle class="point" cx="150" cy="60" r="9"/></g>
+      <text data-arc="0" x="184" y="24" text-anchor="middle">Avent</text>
+      <text data-arc="1" x="228" y="46">Noël</text>
+      <text data-arc="2" x="272" y="100">Ordinaire</text>
+      <text data-arc="3" x="272" y="200">Carême</text>
+      <text data-arc="4" x="206" y="284" text-anchor="middle">Pâques</text>
+      <text data-arc="5" x="28" y="146" text-anchor="end">Temps</text>
+      <text data-arc="5" x="28" y="163" text-anchor="end">ordinaire</text>
+      <text x="150" y="146" text-anchor="middle" class="centre" id="c-nom">une année,</text>
+      <text x="150" y="167" text-anchor="middle" class="centre" id="c-date">toute l'histoire</text>
+      <text x="150" y="184" text-anchor="middle" class="centre" id="c-ecart"></text>
+    </svg>
+    <figcaption class="jsq"><p id="a-dates"></p>
+      <div class="boutons"><a class="b plein" id="a-page" hidden>Lire ce jour</a><a class="b" id="a-temps">Comprendre ce temps</a></div>
+      <p class="aide"><span id="a-aide">Fais glisser le point, ou touche une couleur.</span><button type="button" id="a-auj" hidden>Revenir à aujourd'hui</button></p></figcaption></figure>
   </div></section>
 
   <section class="temps-liste">

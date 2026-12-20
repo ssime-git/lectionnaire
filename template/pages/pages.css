@@ -47,11 +47,23 @@ h1.titre-page{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1}
 .anneau-annee{display:grid;place-items:center;padding:2rem;background:var(--carte)}
 .anneau-annee svg{position:static;width:100%;max-width:27rem;height:auto;overflow:visible}
 .anneau-annee circle.arc{fill:none;stroke-width:38}
-.arc{cursor:pointer;transition:stroke-width .3s var(--mvt)}.arc:hover,.arc.ici{stroke-width:46}
+.arc{cursor:pointer;transition:stroke-width .3s var(--mvt)}.anneau-annee .arc:hover,.anneau-annee .arc.ici{stroke-width:46}
 .avent,.careme{stroke:var(--violet)}.noel,.paques{stroke:var(--or)}.to{stroke:var(--vert)}
 .anneau-annee text{font:500 13.5px var(--texte);fill:var(--doux)}
 .anneau-annee .centre{font-size:17px;font-weight:600;fill:var(--ink);letter-spacing:-.02em}
-.repere{fill:var(--ink);stroke:var(--carte);stroke-width:3}
+.anneau-annee svg{user-select:none;-webkit-user-select:none}
+.anneau-annee text[data-arc]{cursor:pointer}.anneau-annee text[data-arc]:hover,.anneau-annee text.ici{fill:var(--ink)}
+.anneau-annee.vivant .centre{font-size:12.5px;font-weight:500;letter-spacing:0;fill:var(--doux)}
+.anneau-annee.vivant #c-nom{font-size:17px;font-weight:600;letter-spacing:-.02em;fill:var(--ink)}
+.repere{cursor:grab;touch-action:none;outline:none;transform-origin:150px 150px;transition:transform .6s var(--mvt)}
+.repere .prise{fill:transparent}.repere .point{fill:var(--ink);stroke:var(--carte);stroke-width:3;transition:r .2s}
+.repere:hover .point,.glisse .point{r:11px}.repere:focus-visible .point{stroke:var(--marque);stroke-width:5}
+.glisse,.glisse *{cursor:grabbing!important}.glisse .repere{transition:none}
+.auj-trait{stroke:var(--ink);stroke-width:2.5;transform-origin:150px 150px}
+.anneau-annee figcaption{width:100%;max-width:27rem;margin-top:1rem;text-align:center}
+.anneau-annee #a-dates{font-weight:500}.anneau-annee .boutons{flex-wrap:nowrap;justify-content:center;margin-top:.8rem}.anneau-annee .boutons .b{padding-inline:1rem;white-space:nowrap}
+.anneau-annee .aide button{height:100%;padding:0 .5rem;border:0;background:none;color:var(--ink);font:500 1em var(--texte);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.anneau-annee .aide{height:2.2rem;line-height:2.2rem;margin-top:.5rem;font-size:.92rem;color:var(--doux)}
 .temps-liste .temps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:.6rem var(--marge);padding:2rem var(--marge);border-top:1px solid var(--filet);scroll-margin-top:var(--barre);font-size:1rem;color:inherit;transition:background .4s}
 .temps h2{display:flex;align-items:center;gap:.7rem;font-size:1.5rem}
 .temps .pastille{flex:none;width:1rem;height:1rem;border-radius:50%}

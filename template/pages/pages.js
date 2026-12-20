@@ -6,7 +6,8 @@ for(var nt,mar=document.createTreeWalker(document.body,4);nt=mar.nextNode();)if(
 var d=new Date(),auj=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 // La page du jour : celle d'aujourd'hui, sinon la dernière parue avant.
 function duJour(js){return js.filter(function(j){return j<=auj}).pop()||js[js.length-1]}
-fetch('jours.json').then(function(x){return x.ok?x.json():[]}).then(function(js){var j=duJour(js);if(j)qa('[data-du-jour]').forEach(function(a){a.href='./'+j+'.html'})}).catch(function(){});
+var parus=fetch('jours.json').then(function(x){return x.ok?x.json():[]}).catch(function(){return []});
+parus.then(function(js){var j=duJour(js);if(j)qa('[data-du-jour]').forEach(function(a){a.href='./'+j+'.html'})}).catch(function(){});
 
 /* La barre prend la couleur de ce qui passe dessous. */
 var barre=q('.barre'),sections=qa('main>section');
@@ -48,10 +49,50 @@ if(q('.anneau-annee')){
   var t=jour(d.getFullYear(),d.getMonth(),d.getDate()),an=t>=avent(t.getFullYear())?t.getFullYear()+1:t.getFullYear(),P=paques(an);
   // Les mêmes tronçons que l'anneau, avec leurs vraies dates cette année.
   var b=[avent(an-1),jour(an-1,11,25),plus(bapteme(an),1),plus(P,-46),P,plus(P,50),avent(an)];
-  var i=b.findIndex(function(x,k){return t>=x&&t<b[k+1]}),arc=qa('.arc')[i],long=+arc.getAttribute('stroke-dasharray').split(' ')[0],debut=-arc.getAttribute('stroke-dashoffset');
-  var angle=(debut+long*(t-b[i])/(b[i+1]-b[i]))/90-Math.PI/2,R=q('.repere');
-  R.setAttribute('cx',150+90*Math.cos(angle));R.setAttribute('cy',150+90*Math.sin(angle));R.removeAttribute('hidden');arc.classList.add('ici');
-  var s=q('#'+arc.dataset.temps);s.classList.add('ici');s.firstElementChild.append(Object.assign(document.createElement('p'),{className:'maintenant',textContent:'Nous y sommes'}));
-  qa('.arc').forEach(function(x){x.addEventListener('click',function(){q('#'+x.dataset.temps).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})})});
+  // L'anneau se parcourt jour par jour : n compte depuis le premier dimanche de l'Avent.
+  function ecart(x,y){return Math.round((y-x)/864e5)}
+  var arcs=qa('.arc').map(function(e,k){return {e:e,de:-e.getAttribute('stroke-dashoffset')/565.5*360,long:e.getAttribute('stroke-dasharray').split(' ')[0]/565.5*360,n:ecart(b[0],b[k]),jours:ecart(b[k],b[k+1])}});
+  var total=ecart(b[0],b[6]),ici=ecart(b[0],t),n=ici,tour=0,liste=[],fig=q('.anneau-annee'),svg=q('svg',fig),R=q('.repere'),trait=q('.auj-trait');
+  function arcDe(x){return arcs.findIndex(function(c){return x<c.n+c.jours})}
+  function angle(x){var c=arcs[arcDe(x)];return c.de+c.long*(x-c.n+.5)/c.jours}
+  function dateDe(x,o){return x.toLocaleDateString('fr-FR',o).replace(/(^|\s)1 /,'$11er ')}
+  function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+  function aller(x){
+    n=(x+total)%total;
+    var k=arcDe(n),c=arcs[k],j=plus(b[0],n),e=n-ici,v=angle(n),jm={day:'numeric',month:'long'};
+    tour+=((v-tour)%360+540)%360-180; // toujours par le chemin le plus court
+    R.style.transform='rotate('+tour+'deg)';
+    arcs.forEach(function(o,m){o.e.classList.toggle('ici',m===k)});
+    qa('text[data-arc]',svg).forEach(function(o){o.classList.toggle('ici',+o.dataset.arc===k)});
+    var date=dateDe(j,{weekday:'long',day:'numeric',month:'long'}),mot=!e?'aujourd\'hui':e===1?'demain':e===-1?'hier':(e>0?'dans ':'il y a ')+Math.abs(e)+' jours';
+    q('#c-nom').textContent=c.e.dataset.nom;q('#c-date').textContent=dateDe(j,{weekday:'short',day:'numeric',month:'long'});q('#c-ecart').textContent=mot;
+    R.setAttribute('aria-valuenow',n+1);R.setAttribute('aria-valuetext',date+', '+c.e.dataset.nom+', '+mot);
+    q('#a-dates').textContent='Du '+dateDe(b[k],jm)+' au '+dateDe(plus(b[k+1],-1),jm);
+    q('#a-temps').href='#'+c.e.dataset.temps;
+    var p=q('#a-page');p.hidden=liste.indexOf(iso(j))<0;p.href='./'+iso(j)+'.html';
+    q('#a-auj').hidden=!e;q('#a-aide').hidden=!!e;
+  }
+  function sousLeDoigt(ev){
+    var p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse()),v=(Math.atan2(p.x-150,150-p.y)*180/Math.PI+360)%360;
+    var c=arcs.filter(function(o){return o.de<=v}).pop();
+    return c.n+Math.min(c.jours-1,Math.floor((v-c.de)/c.long*c.jours));
+  }
+  fig.classList.add('vivant');R.removeAttribute('hidden');trait.removeAttribute('hidden');
+  R.setAttribute('aria-valuemin',1);R.setAttribute('aria-valuemax',total);
+  trait.style.transform='rotate('+angle(ici)+'deg)';tour=angle(ici);aller(ici);
+  parus.then(function(js){liste=js;aller(n)});
+  // Au doigt, seul le point se glisse : l'anneau laisse défiler la page et répond au toucher.
+  svg.addEventListener('pointerdown',function(ev){if(ev.button||!ev.target.closest('.repere'))return;ev.preventDefault();R.focus({preventScroll:true});svg.setPointerCapture(ev.pointerId);fig.classList.add('glisse');
+    // La prise est plus large que le point : la toucher à côté, c'est toucher l'anneau dessous.
+    if(ev.target.matches('.prise'))aller(sousLeDoigt(ev))});
+  svg.addEventListener('pointermove',function(ev){if(fig.classList.contains('glisse'))aller(sousLeDoigt(ev))});
+  ['pointerup','pointercancel'].forEach(function(x){svg.addEventListener(x,function(){fig.classList.remove('glisse')})});
+  arcs.forEach(function(c){c.e.addEventListener('click',function(ev){aller(sousLeDoigt(ev))})});
+  qa('text[data-arc]',svg).forEach(function(o){o.addEventListener('click',function(){aller(arcs[o.dataset.arc].n)})});
+  q('#a-auj').addEventListener('click',function(){aller(ici);R.focus({preventScroll:true})});
+  R.addEventListener('keydown',function(ev){
+    var k=arcDe(n),x={ArrowRight:n+1,ArrowUp:n+1,ArrowLeft:n-1,ArrowDown:n-1,PageUp:arcs[(k+1)%6].n,PageDown:arcs[(k+5)%6].n,Home:0,End:total-1}[ev.key];
+    if(x!==undefined){ev.preventDefault();aller(x)}});
+  var s=q('#'+arcs[arcDe(ici)].e.dataset.temps);s.classList.add('ici');s.firstElementChild.append(Object.assign(document.createElement('p'),{className:'maintenant',textContent:'Nous y sommes'}));
 }
 })();
