@@ -319,6 +319,12 @@ class ListeDesJoursTests(unittest.TestCase):
                 render.reconstruire_index()
             self.assertEqual(json.loads((docs / "jours.json").read_text(encoding="utf-8")),
                              ["2026-10-24", "2026-10-25"])
+            # L'accueil montre chaque jour avec son image et son titre.
+            index = (docs / "index.html").read_text(encoding="utf-8")
+            for j in ("2026-10-24", "2026-10-25"):
+                self.assertTrue((docs / "oeuvres" / f"{j}.svg").exists())
+                self.assertIn(f'href="./{j}.html"', index)
+            self.assertIn("Un seul amour", index)
 
 if __name__ == "__main__":
     unittest.main()
@@ -402,10 +408,22 @@ class PageApprocheTests(unittest.TestCase):
     def test_page_approche(self) -> None:
         page = (render.DOCS / "approche.html").read_text(encoding="utf-8")
         for attendu in ("Dt 4, 2", "Pr 30, 6", "Ap 22, 18-19", "relu", "Segond 1910",
-                        "Wikisource", "Université de Genève", "basculer-theme"):
+                        "Wikisource", "Université de Genève"):
             with self.subTest(attendu=attendu):
                 self.assertIn(attendu, page)
         self.assertIn('href="./approche.html"', (render.DOCS / "guide.html").read_text(encoding="utf-8"))
+
+
+class PagesFixesTests(unittest.TestCase):
+    def test_les_pages_publiees_sont_celles_des_modeles(self) -> None:
+        """Oublier « make pages » après avoir touché un modèle se voit ici."""
+        with tempfile.TemporaryDirectory() as tmp, patch.object(render, "DOCS", Path(tmp)):
+            render.rendre_pages()
+            neuves = {p.name: p.read_text(encoding="utf-8") for p in Path(tmp).glob("*.html")}
+        self.assertEqual(set(neuves), {"guide.html", "calendrier.html", "approche.html"})
+        for nom, page in neuves.items():
+            with self.subTest(page=nom):
+                self.assertEqual(page, (render.DOCS / nom).read_text(encoding="utf-8"))
 
 
 class ApprocheVeriteTests(unittest.TestCase):

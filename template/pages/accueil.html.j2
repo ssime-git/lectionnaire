@@ -1,0 +1,37 @@
+{% extends 'pages/base.html.j2' %}
+{% set f0 = fiches[0] if fiches else none %}
+{% block titre %}Lectionnaire — les lectures du jour{% endblock %}
+{% block description %}Une invitation quotidienne à la découverte des Écritures.{% endblock %}
+{% block fond %}{{ fiches[0].fond if fiches else '#BFE4EE' }}{% endblock %}
+{% block contenu %}
+  {% if fiches %}{% set f0 = fiches[0] %}
+  <section><div class="ouverture">
+    <div class="dire">
+      <p class="semaine quoi" style="padding:0">Dernière page parue</p>
+      <p class="date"><span>{{ f0.court | capitalize }}</span></p>
+      <h1 class="titre-page">{{ f0.titre }}</h1>
+      <p class="chapeau">{{ f0.sous_titre }}</p>
+      <p class="semaine refs" style="padding:1rem 0 0">{{ f0.references }}</p>
+      <div class="boutons"><a class="b plein vers-jour" href="./{{ f0.jour }}.html">Lire cette page</a><a class="b" href="./guide.html">Comment ça marche</a></div>
+    </div>
+    <a class="scene-ouverture accueil-image vers-jour" href="./{{ f0.jour }}.html" tabindex="-1" aria-hidden="true"><img src="./oeuvres/{{ f0.jour }}.svg" alt=""></a>
+  </div></section>
+  {% endif %}
+  <section id="archive">
+    <div class="tete"><h2>Tous les jours</h2><p>Une invitation quotidienne à la découverte des Écritures. Chaque jour a sa page, et son image.</p></div>
+    <div class="outils-archive jsq">
+      <div class="onglets" role="group" aria-label="Mois">{% for nom in mois %}<button data-mois="m-{{ loop.index }}">{{ (nom if mois | length > 11 else nom.split(" ")[0]) | capitalize }}</button>{% endfor %}</div>
+      <input id="chercher" type="search" placeholder="Un titre, un livre, une date" aria-label="Chercher un jour">
+    </div>
+    {% for nom, jours in mois.items() %}
+    <div class="mois" id="m-{{ loop.index }}"><h3>{{ nom }}</h3>
+      <ul class="jours">
+      {% for f in jours %}
+        <li><a href="./{{ f.jour }}.html" data-jour="{{ f.jour }}" data-fond="{{ f.fond }}" title="{{ f.sous_titre | e }}"><span class="vue"><img src="./oeuvres/{{ f.jour }}.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">{{ f.court }}</span><b>{{ f.titre }}</b><small>{{ f.references }}</small></a></li>
+      {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    <p class="rien" hidden>Aucun jour ne correspond. Essaie un livre (« Isaïe », « Lc 5 ») ou un mois.</p>
+  </section>
+{% endblock %}

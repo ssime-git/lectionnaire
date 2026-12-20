@@ -230,6 +230,6 @@ def oeuvre(jour_iso: str) -> dict[str, str]:
     return {
         "nom": nom,
         "fond": FONDS[j % 5],
-        "svg": (f'<svg viewBox="0 0 {L} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+        "svg": (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
                 f'<g id="oeuvre"><rect width="{L}" height="{H}" fill="{FONDS[(j % 5 + 2) % 5]}"/>{dessin}</g></svg>'),
     }

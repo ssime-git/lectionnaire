@@ -1,0 +1,42 @@
+{% extends 'pages/base.html.j2' %}
+{% macro temps(id, couleur, nom, quand) %}<article class="temps" id="{{ id }}"><div><h2><span class="pastille" style="background:var(--{{ couleur }})"></span>{{ nom }}</h2><p class="quand">{{ quand }}</p></div><div class="prose">{{ caller() }}</div></article>{% endmacro %}
+{% block titre %}L'année liturgique — Lectionnaire{% endblock %}
+{% block description %}La division de l'année liturgique expliquée simplement : Avent, Noël, temps ordinaire, Carême, Pâques, et leurs couleurs.{% endblock %}
+{% block fond %}#E6DFF8{% endblock %}
+{% block contenu %}
+  <section><div class="ouverture">
+    <div class="dire"><h1 class="titre-page">L'année liturgique</h1>
+      <p class="soustitre">L'Église ne suit pas l'année civile : son année commence fin novembre, avec l'Avent, et raconte en douze mois toute l'histoire du salut. Attente, naissance, vie publique, croix, résurrection, puis la longue croissance.</p></div>
+    <figure class="scene-ouverture anneau-annee" role="img" aria-label="Anneau de l'année liturgique : Avent, Noël, temps ordinaire, Carême, temps pascal, puis le long temps ordinaire.">
+    <svg viewBox="-35 0 370 300" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-90 150 150)">
+        <circle cx="150" cy="150" r="90" class="arc avent" data-temps="avent" stroke-dasharray="43.5 565.5" stroke-dashoffset="0"/>
+        <circle cx="150" cy="150" r="90" class="arc noel" data-temps="noel" stroke-dasharray="21.7 565.5" stroke-dashoffset="-43.5"/>
+        <circle cx="150" cy="150" r="90" class="arc to" data-temps="ordinaire" stroke-dasharray="76.1 565.5" stroke-dashoffset="-65.2"/>
+        <circle cx="150" cy="150" r="90" class="arc careme" data-temps="careme" stroke-dasharray="65.2 565.5" stroke-dashoffset="-141.3"/>
+        <circle cx="150" cy="150" r="90" class="arc paques" data-temps="paques" stroke-dasharray="76.1 565.5" stroke-dashoffset="-206.5"/>
+        <circle cx="150" cy="150" r="90" class="arc to" data-temps="ordinaire" stroke-dasharray="282.9 565.5" stroke-dashoffset="-282.6"/>
+      </g>
+      <circle class="repere" r="8" hidden/>
+      <text x="184" y="24" text-anchor="middle">Avent</text>
+      <text x="228" y="46">Noël</text>
+      <text x="272" y="100">Ordinaire</text>
+      <text x="272" y="200">Carême</text>
+      <text x="206" y="284" text-anchor="middle">Pâques</text>
+      <text x="28" y="146" text-anchor="end">Temps</text>
+      <text x="28" y="163" text-anchor="end">ordinaire</text>
+      <text x="150" y="146" text-anchor="middle" class="centre">une année,</text>
+      <text x="150" y="167" text-anchor="middle" class="centre">toute l'histoire</text>
+    </svg></figure>
+  </div></section>
+
+  <section class="temps-liste">
+    {% call temps('avent', 'violet', "L'Avent", '4 semaines avant Noël, violet') %}<p>L'année commence par une attente. Quatre semaines pour se préparer à la venue du Christ : celle de Noël, et celle qu'on attend encore. Le violet est la couleur du désir et de la conversion.</p>{% endcall %}
+    {% call temps('noel', 'or', 'Noël', 'du 25 décembre au Baptême du Seigneur, blanc') %}<p>Dieu entre dans l'histoire comme un nouveau-né. Deux semaines de fête ; le blanc (rendu ici en doré) dit la joie et la lumière.</p>{% endcall %}
+    {% call temps('ordinaire', 'vert', 'Le temps ordinaire', 'deux tronçons, environ 33 semaines, vert') %}<p>« Ordinaire » ne veut pas dire banal : c'est le temps ordonné, compté semaine après semaine, où l'on marche avec le Christ de sa vie publique. C'est le plus long : comme dans une vie, l'essentiel se joue dans la durée. Le vert est la couleur de la croissance.</p>{% endcall %}
+    {% call temps('careme', 'violet', 'Le Carême', '40 jours avant Pâques, violet') %}<p>Du mercredi des Cendres au seuil de Pâques : quarante jours de dépouillement, comme Israël au désert, comme Jésus avant sa vie publique. Retour du violet : on se prépare à quelque chose de plus grand que soi.</p>{% endcall %}
+    {% call temps('paques', 'or', 'Le temps pascal', '50 jours, de Pâques à la Pentecôte, blanc puis rouge') %}<p>Le sommet de l'année : la résurrection, fêtée pendant cinquante jours, plus longtemps que le Carême n'a duré. Il s'achève à la Pentecôte, vêtue de rouge, la couleur du feu de l'Esprit (et du sang des martyrs, les jours où on les fête).</p>{% endcall %}
+    {% call temps('autres', 'rose', 'Et les autres couleurs ?', 'rose, rouge, blanc') %}<p>Deux dimanches par an, le violet s'éclaircit en rose : une pause de joie au milieu de l'attente (3ᵉ d'Avent, 4ᵉ de Carême). Le rouge revient au Vendredi saint et aux fêtes des martyrs ; le blanc, aux grandes fêtes du Seigneur et des saints.</p>{% endcall %}
+  </section>
+{% endblock %}
+{% block note %} Sur chaque page, le point de couleur à côté de la date vient de ce calendrier.{% endblock %}

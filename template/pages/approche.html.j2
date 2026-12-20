@@ -1,0 +1,85 @@
+{% extends 'pages/base.html.j2' %}
+{% block titre %}Notre approche — Lectionnaire{% endblock %}
+{% block description %}Comment le lectionnaire se sert de l'intelligence artificielle, et comment il la retient : sources choisies, liens d'origine, relecture humaine.{% endblock %}
+{% block contenu %}
+  <section><div class="ouverture">
+    <div class="dire"><h1 class="titre-page">Notre approche</h1>
+      <p class="soustitre">Se servir de l'intelligence artificielle, et la retenir.</p></div>
+    <figure class="scene-ouverture">{{ image.svg }}</figure>
+  </div></section>
+
+  <section class="bande"><h2>Pourquoi cette page</h2><div class="prose">
+<p>Ce site est préparé avec l'aide d'une intelligence artificielle. Elle sait
+rassembler et résumer vite, et elle rend service à l'étude. Elle se trompe
+aussi : il lui arrive d'inventer une citation ou de prêter à un auteur ce
+qu'il n'a jamais écrit. Quand il s'agit de l'Écriture, l'erreur n'est pas
+anodine. « Vous n'ajouterez rien à ce que je vous prescris, et vous n'en
+retrancherez rien » (Dt 4, 2 ; voir aussi Pr 30, 6 et Ap 22, 18-19).</p>
+<p>Voici donc ce que l'IA fait ici, ce qu'elle ne fait pas, et comment tu
+peux tout vérifier.</p>
+  </div></section>
+
+  <section class="bande"><h2>Ce que fait l'IA</h2><div class="prose">
+<p>Elle rédige un premier jet des parties qui entourent le texte : les
+gloses sur les mots, le contexte historique, l'analogie, la question, les
+notes des anciens et les réponses préparées.</p>
+<p>Les lectures sont celles du lectionnaire romain (AELF), dans la traduction
+Louis Segond 1910. <strong>L'IA n'écrit pas le texte biblique</strong> : il est repris mot pour mot d'une
+<a href="https://ebible.org/fraLSG/">édition en ligne du domaine public</a>, et
+un contrôle automatique refuse toute différence. Cette règle date de la fin
+décembre 2026. Dans les pages plus anciennes, l'IA avait transcrit le texte et
+des écarts peuvent rester. Les livres absents de la Bible Segond (Siracide,
+Sagesse…) viennent de la <a href="https://fr.wikisource.org/wiki/Bible_Crampon_1923">Bible
+Crampon 1923</a>. Pour quelques passages que cette édition numérote autrement,
+la page te renvoie à ta Bible. En cas de doute, elle fait foi.</p>
+  </div></section>
+
+  <section class="bande"><h2>D'où viennent les sources</h2><div class="prose">
+<p>L'IA n'écrit pas de mémoire. Pour chaque jour, un programme rassemble un
+dossier : les lectures, leurs mots hébreux et grecs avec leur définition, les
+versets voisins, les textes des auteurs. L'IA ne peut affirmer que ce qui s'y
+trouve, et chaque auteur cité garde son lien d'origine. Cette règle vaut pour
+les pages générées depuis la fin décembre 2026 ; avant, les gloses pouvaient
+évoquer la lecture des anciens sans lien direct.</p>
+<p><strong>Les mots hébreux et grecs</strong>, et leurs définitions, viennent de
+<a href="https://github.com/STEPBible/STEPBible-Data">STEPBible</a> (Tyndale
+House, Cambridge), sous licence CC BY 4.0.</p>
+<p><strong>Les Pères de l'Église</strong> (Jean Chrysostome, Augustin), dans
+des traductions françaises du domaine public transcrites sur Wikisource.</p>
+<p><strong>Les Réformateurs</strong> : les <em>Commentaires sur le Nouveau
+Testament</em> de Jean Calvin, dans l'édition numérisée par
+l'Université de Genève. Le lien ouvre la page exacte du livre.</p>
+<p><strong>Des voix d'aujourd'hui</strong> (C. S. Lewis, Dietrich
+Bonhoeffer…). Leurs œuvres sont protégées : nous résumons leur pensée avec
+nos mots, sans longue citation, et renvoyons à une page en ligne qui
+présente le passage, celle de l'éditeur quand elle existe.</p>
+<p>Sous chaque note des anciens, le lien « Lire la source » ou « Consulter la source »
+t'amène au texte d'origine. Si une idée ne peut pas être rattachée à une
+source, elle ne paraît pas. Les pages plus anciennes la donnaient comme « note
+historique ».</p>
+  </div></section>
+
+  <section class="bande teintee" style="--bord:var(--menthe)" data-teinte="questions"><h2>Ce qui est relu</h2><div class="prose">
+<p>Une première vérification est automatique. Une seconde lecture reprend la
+page phrase par phrase. Pour chaque affirmation, elle doit recopier l'extrait
+du dossier qui la prouve, et un programme contrôle que cet extrait existe
+vraiment. Ce qui n'a pas de preuve est réécrit ou retiré. Si cette
+vérification n'aboutit pas, la page n'est pas proposée. La seconde lecture est
+faite par une IA : elle peut se tromper sur le sens d'un extrait. Elle aide la
+relecture humaine, elle ne la remplace pas.</p>
+<p>Chaque page est relue par une personne avant d'être publiée : le choix
+des sources, le sens des textes, le ton. Une page qui pose problème ne part
+pas en ligne.</p>
+<p>Une seule partie n'est pas relue : la question libre que tu peux poser
+avec « Demander ». La réponse est rédigée sur le moment, à partir du seul
+contenu de la page. Elle est signalée comme telle.</p>
+  </div></section>
+
+  <section class="bande"><h2>Les limites</h2><div class="prose">
+<p>Cette méthode réduit les erreurs, elle ne les supprime pas. Lis ces pages
+comme un objet d'étude, pas comme une autorité : reviens toujours au texte
+biblique, et suis les liens.</p>
+<p>Les pages publiées avant la mise en place de ces liens (décembre 2026)
+citent leurs auteurs sans renvoyer à la source.</p>
+  </div></section>
+{% endblock %}
