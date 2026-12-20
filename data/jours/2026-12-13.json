@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-13",
+  "date_humaine": "dimanche",
+  "semaine": "3ème Semaine de l'Avent",
+  "ferie": "",
+  "liturgie": {
+    "cle": "rose",
+    "nom": "rose",
+    "hex": "#9C5F6B",
+    "hex_sombre": "#D094A0"
+  },
+  "deuterocanonique": false,
+  "references_brutes": "Is 61, 1-2a.10-11 ; Lc 1, 46b-48, 49-50, 53-54 ; 1 Th 5, 16-24 ; Jn 1, 6-8.19-28",
+  "traduction_globale": "Louis Segond 1910",
+  "gravure_svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g class=\"trait-encre\"><path d=\"M4 128 h332\"/><path d=\"M30 128 q-3 -30 2 -55\"/><path d=\"M50 128 q4 -40 -1 -70\"/><path d=\"M70 128 q-2 -22 3 -38\"/><path d=\"M270 128 q3 -26 -2 -46\"/><path d=\"M290 128 q-4 -36 1 -62\"/><path d=\"M310 128 q2 -20 -3 -34\"/><path d=\"M175 29 q9 0 9 9 q0 9 -9 9 q-9 0 -9 -9 q0 -9 9 -9\"/><path d=\"M160 52 q-10 8 -12 30 q-2 18 1 30 h52 q3 -12 1 -30 q-2 -22 -12 -30 z\"/><path d=\"M198 56 q12 -16 24 -26 q6 -5 12 -7\"/><path d=\"M236 22 l5 -2\"/><path d=\"M186 112 v18\"/></g><g class=\"trait-liturgie\"><path d=\"M148 128 q9 -4 18 0 q2 3 -2 5 h-14 q-4 -2 -2 -5 z\"/><path d=\"M157 124 q2 3 0 6\"/><path d=\"M178 128 q9 -4 18 0 q2 3 -2 5 h-14 q-4 -2 -2 -5 z\"/><path d=\"M187 124 q2 3 0 6\"/></g></svg>",
+  "titre": "La voix, pas la lumière",
+  "titre_html": "La voix, <span class=\"it\">pas la lumière</span>",
+  "sous_titre": "3e dimanche de l'Avent — Isaïe, Marie et Jean : trois voix qui ne se chantent pas elles-mêmes",
+  "suite_hier": null,
+  "gravure_alt": "Une silhouette vue de dos dans un désert de roseaux, un bras levé pointant vers une lumière hors champ qu'elle ne porte pas elle-même ; au sol, des sandales dont la lanière reste nouée.",
+  "lectures": [
+    {
+      "etiquette": "Première lecture",
+      "reference": "Is 61, 1-2a.10-11",
+      "traduction": "Segond 1910",
+      "classe": "",
+      "corps_html": "<span class=\"s\">1</span> L'esprit du Seigneur, l'Éternel, est sur moi, car l'Éternel m'a <button class=\"mot\" data-g=\"g-mashach\">oint</button> pour porter de bonnes nouvelles aux malheureux ; il m'a envoyé pour guérir ceux qui ont le cœur brisé, pour proclamer aux captifs la liberté, et aux prisonniers la délivrance ; <span class=\"s\">2</span> pour proclamer une <button class=\"mot\" data-g=\"g-ratson\">année de grâce</button> de l'Éternel, <span class=\"s\">10</span> je me réjouirai avec une grande joie en l'Éternel, et mon âme sera ravie d'allégresse en mon Dieu ; car il m'a <button class=\"mot\" data-g=\"g-labash\">revêtu</button> des vêtements du salut, il m'a couvert du manteau de la délivrance, comme un fiancé s'orne d'un turban, comme une fiancée se pare de ses joyaux. <span class=\"s\">11</span> Car, comme la terre fait éclore son germe, et comme un jardin fait pousser ses semences, ainsi le Seigneur, l'Éternel, fera germer le salut et la louange, en présence de toutes les nations.",
+      "gloses": [
+        {
+          "id": "g-mashach",
+          "lemme": "mashach",
+          "html": "Le verbe hébreu <span class=\"gr\">mashach</span> désigne l'onction, un geste qui donne un titre et une fonction : c'est de cette racine que vient <span class=\"gr\">mashiach</span>, « l'oint », traduit en grec par <span class=\"gr\">christos</span>. Segond garde sobrement « oint », conservant l'ambiguïté du texte entre le prophète qui parle et le Messie que la tradition y a reconnu. À Nazareth, Jésus lit ce même verset, referme le livre, et dit : « Cette parole... s'est accomplie aujourd'hui » (Luc 4, 21), s'attribuant lui-même cette onction. Les rabbins, eux, ont surtout lu ici le prophète parlant en son propre nom pour le peuple revenu d'exil.",
+          "aujourdhui": "Il y a des moments où tu reçois une tâche ou une parole à porter qui ne vient pas de toi et que tu n'as pas choisie, et tu sens bien que ce n'est pas ton mérite qui t'y qualifie. C'est cette onction reçue, non fabriquée, qui est en jeu ici : être chargé de quelque chose de plus grand que soi, sans l'avoir produit."
+        },
+        {
+          "id": "g-ratson",
+          "lemme": "ratson",
+          "html": "L'hébreu <span class=\"gr\">ratson</span> désigne la faveur, le bon vouloir — une disposition du cœur de Dieu plus qu'une durée fixée. Segond traduit « année de grâce », ce qui oriente vers l'année jubilaire du Lévitique, où tous les cinquante ans dettes et esclaves étaient remis (Lv 25, 8-13) ; le choix est juste mais resserre un peu le sens, plus large dans l'hébreu. Luc, citant ce même verset dans la bouche de Jésus à Nazareth, s'arrête juste avant la mention du « jour de vengeance » et ne retient que l'année de grâce (Luc 4, 18-19) — lecture restée constante dans l'Église : le temps présent est ce temps de grâce, avant le jugement.",
+          "aujourdhui": "Tu as peut-être connu une période où, sans raison extérieure précise, quelque chose s'est allégé en toi — une dette intérieure remise, une rancune qu'on ne portait plus. Ce temps favorable n'a pas de calendrier fixe ; il s'ouvre quand il s'ouvre, et tu ne peux pas le déclencher par ta seule volonté."
+        },
+        {
+          "id": "g-labash",
+          "lemme": "labash",
+          "html": "Le verbe hébreu <span class=\"gr\">labash</span>, revêtir, est celui qui décrit Aaron vêtu des habits sacerdotaux (Ex 29, 5) ou Josué le grand-prêtre dépouillé de ses vêtements sales puis revêtu d'habits de fête (Za 3, 4). Segond traduit « il m'a revêtu », gardant le passif : le vêtement du salut n'est pas tissé par celui qui le porte, il est reçu. L'image du fiancé qui s'orne et de la fiancée qui se pare élargit encore le sens : ce n'est pas seulement une fonction qu'on endosse, mais une joie de noces.",
+          "aujourdhui": "Quand tu t'habilles pour un jour important, tu ne fabriques pas le vêtement : tu le reçois et tu l'endosses. Il y a une joie semblable, qui n'est pas produite par un effort intérieur mais simplement reçue, comme un habit qu'on te tend."
+        }
+      ]
+    },
+    {
+      "etiquette": "Cantique (Luc 1)",
+      "reference": "Lc 1, 46b-48, 49-50, 53-54",
+      "traduction": "Segond 1910",
+      "classe": "psaume",
+      "corps_html": "<span class=\"s\">46b</span> Mon âme <button class=\"mot\" data-g=\"g-megalyno\">exalte</button> le Seigneur, <span class=\"s\">47</span> et mon esprit se réjouit en Dieu, mon Sauveur, <span class=\"s\">48</span> parce qu'il a jeté les yeux sur la <button class=\"mot\" data-g=\"g-tapeinosis\">bassesse</button> de sa servante. Car voici, désormais toutes les générations me diront bienheureuse, <span class=\"s\">49</span> parce que le <button class=\"mot\" data-g=\"g-dynatos\">Puissant</button> a fait pour moi de grandes choses ; son nom est saint, <span class=\"s\">50</span> et sa miséricorde s'étend d'âge en âge sur ceux qui le craignent. <span class=\"s\">53</span> Il a rassasié de biens les affamés, et il a renvoyé les riches à vide. <span class=\"s\">54</span> Il a secouru Israël, son serviteur, et il s'est souvenu de sa miséricorde,",
+      "gloses": [
+        {
+          "id": "g-megalyno",
+          "lemme": "megalynei",
+          "html": "Le verbe grec <span class=\"gr\">megalynei</span>, construit sur <span class=\"gr\">megas</span>, « grand », signifie littéralement rendre grand, agrandir. Segond traduit « exalte », qui est juste mais abstrait ; le grec a quelque chose de plus concret, presque visuel. Marie ne décrit pas un sentiment intérieur : elle dit que son âme fait voir Dieu plus grand, comme on agrandirait une image sans la déformer.",
+          "aujourdhui": "Il arrive qu'un évènement, une rencontre, rende Dieu soudain plus réel à tes yeux, non parce qu'il aurait changé, mais parce que ta perception s'est agrandie. C'est cette dilatation intérieure, et non un sentiment fabriqué, que le mot grec désigne."
+        },
+        {
+          "id": "g-tapeinosis",
+          "lemme": "tapeinosis",
+          "html": "Le grec <span class=\"gr\">tapeinosis</span> désigne un abaissement de condition plus qu'un sentiment d'humilité — le mot que la Septante emploie pour Agar renvoyée au désert (Gn 16, 11) ou pour Anne, stérile et humiliée, dont le cantique annonce presque verset par verset celui de Marie (1 S 1, 11). Segond traduit « bassesse », mot plus rude à l'oreille aujourd'hui qu'au XIXe siècle, mais qui garde l'idée d'une condition sociale basse, non d'un défaut moral. Marie ne se dit pas humble de caractère ; elle dit sa condition de servante, regardée par Dieu sans avoir besoin d'être redorée.",
+          "aujourdhui": "Tu as peut-être connu une période où ta situation réelle ne correspondait à rien de prestigieux, et où pourtant tu as senti qu'on te regardait avec attention malgré cela. Ce regard posé sur une condition basse, sans qu'elle doive être embellie pour être digne d'intérêt, est au cœur de ce que Marie chante."
+        },
+        {
+          "id": "g-dynatos",
+          "lemme": "dynatos",
+          "html": "Segond traduit « le Puissant » là où le grec dit simplement <span class=\"gr\">ho dynatos</span>, « celui qui a la force, qui est capable ». Le mot reprend, en écho direct, le vocabulaire de l'ange à l'Annonciation : « Rien n'est impossible [<span class=\"gr\">adynatesei</span>] à Dieu » (Lc 1, 37). Ce que Marie chante au verset 49 est la confirmation de ce qu'elle a reçu comme promesse six versets plus haut.",
+          "aujourdhui": "Il y a des jours où une promesse qui te semblait impossible à tenir se réalise sans que tu aies pu l'arranger toi-même. Tu ne l'as pas forcée ; elle s'est faite par une force qui n'était pas la tienne."
+        }
+      ]
+    },
+    {
+      "etiquette": "Deuxième lecture",
+      "reference": "1 Th 5, 16-24",
+      "traduction": "Segond 1910",
+      "classe": "",
+      "corps_html": "<span class=\"s\">16</span> Soyez toujours joyeux. <span class=\"s\">17</span> Priez sans cesse. <span class=\"s\">18</span> Rendez grâces en toutes choses, car c'est à votre égard la volonté de Dieu en Jésus-Christ. <span class=\"s\">19</span> N'<button class=\"mot\" data-g=\"g-sbennymi\">éteignez</button> pas l'Esprit. <span class=\"s\">20</span> Ne méprisez pas les prophéties. <span class=\"s\">21</span> Mais <button class=\"mot\" data-g=\"g-dokimazete\">examinez</button> toutes choses ; retenez ce qui est bon ; <span class=\"s\">22</span> gardez-vous de toute espèce de mal. <span class=\"s\">23</span> Que le Dieu de paix vous sanctifie lui-même <button class=\"mot\" data-g=\"g-holoteleis\">tout entiers</button>, et que tout votre être, l'esprit, l'âme et le corps, soit conservé sans reproche, lors de l'avènement de notre Seigneur Jésus-Christ ! <span class=\"s\">24</span> Celui qui vous a appelés est fidèle, et c'est lui qui le fera.",
+      "gloses": [
+        {
+          "id": "g-sbennymi",
+          "lemme": "sbennymi",
+          "html": "Le verbe grec <span class=\"gr\">sbennymi</span>, éteindre, est celui qu'on emploie pour une flamme ou une lampe qu'on noie. Segond traduit littéralement « n'éteignez pas l'Esprit », gardant l'image du feu. Chrysostome, commentant ce verset, compare l'Esprit à une lampe allumée par Dieu dans l'âme à la sortie de la nuit, et l'impureté à l'eau ou à la terre qu'on y jette pour la noyer (Homélie XI sur la première Épître aux Thessaloniciens). L'image retient que l'Esprit ne s'éteint pas tout seul : il faut quelque chose pour l'étouffer.",
+          "aujourdhui": "Tu as sans doute connu ces périodes où quelque chose en toi, un élan, une attention, s'éteint peu à peu sans que tu puisses dire exactement ce qui l'a noyé — la fatigue, une habitude, un empiètement répété. Le verbe ne dit pas que la flamme s'éteint seule ; il dit qu'on peut, sans y penser, verser ce qui l'étouffe."
+        },
+        {
+          "id": "g-dokimazete",
+          "lemme": "dokimazete",
+          "html": "Le verbe grec <span class=\"gr\">dokimazo</span> est un terme d'orfèvre : il désigne l'épreuve du métal au feu pour vérifier s'il est pur. Segond traduit par « examinez », ce qui est juste mais perd la dureté concrète de l'image. C'est le même mot qui qualifie, ailleurs chez Paul, l'épreuve de la foi ou du caractère (Rm 5, 4 ; 2 Co 8, 22) — un vocabulaire d'authentification patiente, non de suspicion rapide.",
+          "aujourdhui": "Tu tries sans cesse, dans ce qu'on te dit ou ce que tu lis, ce qui mérite d'être retenu et ce qu'il faut laisser passer — un tri qui demande du temps et de l'attention, pas un réflexe de méfiance. C'est cette épreuve patiente, plutôt qu'un jugement rapide, que le texte demande."
+        },
+        {
+          "id": "g-holoteleis",
+          "lemme": "holoteleis",
+          "html": "Le mot grec <span class=\"gr\">holoteleis</span> n'apparaît qu'ici dans tout le Nouveau Testament : il associe <span class=\"gr\">holos</span>, entier, et <span class=\"gr\">telos</span>, fin ou achèvement — une totalité menée à son terme, non une simple addition de parties. Segond traduit « tout entiers », qui rend bien l'intégralité mais perd la nuance d'achèvement du grec. Paul précise aussitôt ce qu'il entend par cette totalité : l'esprit, l'âme et le corps — non pour enseigner une anthropologie en trois étages, mais pour dire qu'aucune part de l'être humain n'échappe à cette sanctification.",
+          "aujourdhui": "Tu sépares parfois sans y penser les domaines de ta vie — ce qui est spirituel d'un côté, le corps et le quotidien de l'autre, comme s'ils n'avaient pas à être concernés ensemble. Le mot grec résiste justement à ce partage : rien de ce qui te compose n'est laissé en dehors."
+        }
+      ]
+    },
+    {
+      "etiquette": "Évangile",
+      "reference": "Jn 1, 6-8.19-28",
+      "traduction": "Segond 1910",
+      "classe": "evangile",
+      "corps_html": "<span class=\"s\">6</span> Il y eut un homme envoyé de Dieu : son nom était Jean. <span class=\"s\">7</span> Il vint pour servir de <button class=\"mot\" data-g=\"g-martyria\">témoin</button>, pour rendre témoignage à la lumière, afin que tous crussent par lui. <span class=\"s\">8</span> Il n'était pas la lumière, mais il parut pour rendre témoignage à la lumière. <span class=\"s\">19</span> Voici quel fut le témoignage de Jean, lorsque les Juifs envoyèrent de Jérusalem des sacrificateurs et des Lévites pour lui demander : Qui es-tu ? <span class=\"s\">20</span> Il déclara, et ne le nia point, il déclara qu'il n'était pas le Christ. <span class=\"s\">21</span> Et ils lui demandèrent : Quoi donc ? es-tu Élie ? Et il dit : Non. Es-tu le prophète ? Et il répondit : Non. <span class=\"s\">22</span> Ils lui dirent alors : Qui es-tu ? afin que nous donnions une réponse à ceux qui nous ont envoyés. Que dis-tu de toi-même ? <span class=\"s\">23</span> Moi, dit-il, je suis la <button class=\"mot\" data-g=\"g-phone\">voix</button> de celui qui crie dans le désert : Aplanissez le chemin du Seigneur, comme a dit Ésaïe, le prophète. <span class=\"s\">24</span> Or, les envoyés étaient des pharisiens. <span class=\"s\">25</span> Ils lui firent encore cette question : Pourquoi donc baptises-tu, si tu n'es pas le Christ, ni Élie, ni le prophète ? <span class=\"s\">26</span> Jean leur répondit : Moi, je baptise d'eau, mais au milieu de vous est quelqu'un que vous ne connaissez pas, <span class=\"s\">27</span> qui vient après moi, qui est avant moi, et je ne suis pas <button class=\"mot\" data-g=\"g-axios\">digne</button> de délier la courroie de ses souliers. <span class=\"s\">28</span> Ces choses se passèrent à Béthanie, au delà du Jourdain, où Jean baptisait.",
+      "gloses": [
+        {
+          "id": "g-martyria",
+          "lemme": "martyria",
+          "html": "Le grec <span class=\"gr\">martyria</span>, témoignage, revient trois fois dans les deux premiers versets — c'est la clé du prologue johannique. Segond traduit fidèlement par « témoignage » et « témoin », gardant la racine commune que le français perd ensuite avec le mot « martyr » (<span class=\"gr\">martys</span>), qui désignera plus tard celui dont le témoignage va jusqu'à la mort. Chrysostome insiste sur le fait que Jean ne vient pas apporter une parole nouvelle mais rendre témoignage à une lumière qui lui préexiste et le dépasse — toute la fonction du témoin johannique tient dans ce retrait (Homélie XVI sur Jean).",
+          "aujourdhui": "Tu as peut-être déjà dit une parole vraie sur quelqu'un d'autre, sans rien ajouter de toi-même, simplement pour que cette personne soit vue pour ce qu'elle est. Ce service discret, qui ne cherche pas à briller, est exactement la fonction que le mot grec désigne."
+        },
+        {
+          "id": "g-phone",
+          "lemme": "phone",
+          "html": "Jean se définit non par un nom propre mais par une fonction grammaticale : <span class=\"gr\">phone boontos</span>, « voix de celui qui crie », citation presque mot pour mot d'Ésaïe 40, 3 selon la Septante. Segond traduit « voix », ce qui est exact mais efface la radicalité du choix de Jean : interrogé sur son identité, il refuse tout titre et ne garde que cette fonction sonore, presque anonyme. Augustin, dans ses Traités sur l'Évangile de Jean, développe longuement cette distinction : Jean est la voix (<span class=\"gr\">vox</span>), le Christ est la Parole (<span class=\"gr\">verbum</span>) — la voix se fait entendre puis se retire pour laisser place à la Parole qu'elle annonçait.",
+          "aujourdhui": "Il y a des moments où tu es seulement un relais — tu répètes un mot que tu as reçu, sans l'avoir inventé, et ta valeur, dans cet instant, tient entièrement à la fidélité avec laquelle tu le transmets plutôt qu'à ce que tu es par ailleurs."
+        },
+        {
+          "id": "g-axios",
+          "lemme": "axios",
+          "html": "Le grec <span class=\"gr\">axios</span>, digne, qui a donné notre mot « axiome », est ici nié par Jean à propos du geste le plus servile qui soit : délier la lanière des sandales, tâche réservée aux esclaves. Segond traduit littéralement « je ne suis pas digne », sans affaiblir la phrase. C'est le même refus qu'on retrouve chez le centurion de Capharnaüm (Mt 8, 8) et chez le fils prodigue (Lc 15, 19) — un vocabulaire de l'indignité reconnue qui, dans les évangiles, précède toujours un don reçu et non mérité.",
+          "aujourdhui": "Tu as pu ressentir, devant un service rendu ou un pardon reçu, que tu n'étais pas à la hauteur de ce qu'on te donnait — et que cette indignité reconnue, loin de t'écraser, ouvrait la place pour recevoir quand même."
+        }
+      ]
+    }
+  ],
+  "contexte": [
+    {
+      "titre": "Un même texte, deux fois lu",
+      "corps_html": "Isaïe 61 appartient à la partie la plus tardive du livre (chapitres 56 à 66), écrite après le retour d'exil à Babylone, pour un peuple revenu mais encore sans rien de ce qu'on lui avait promis. Ce texte précis, Jésus le reprend dans la synagogue de Nazareth : il lit « L'esprit du Seigneur est sur moi », s'arrête avant « le jour de vengeance », referme le livre et dit : « Cette parole... s'est accomplie aujourd'hui » (Luc 4, 16-21). La liturgie de ce dimanche reprend cette même coupure du texte."
+    },
+    {
+      "titre": "Une Béthanie qui n'est pas celle de Marthe et Marie",
+      "corps_html": "Le verset 28 précise que la scène se passe « à Béthanie, au delà du Jourdain » — à distinguer de la Béthanie proche de Jérusalem, où vivaient Marthe, Marie et Lazare (Jean 11). Dès les premiers siècles ce doublet a embarrassé les lecteurs : Origène, ne trouvant aucune Béthanie connue près du Jourdain, préférait la leçon variante « Béthabara ». Le désordre géographique n'affaiblit pas le texte ; il montre qu'on a pris très tôt au sérieux la question du lieu réel où Jean baptisait."
+    }
+  ],
+  "analogie": {
+    "titre": "Être revêtu plutôt que produire",
+    "variantes": [
+      "Il y a des jours où tu pries sans aucune ferveur, par habitude plus que par élan, convaincu à l'avance que rien ne viendra. Et pourtant, au milieu de la phrase la plus sèche, une paix se pose sur toi sans que tu l'aies appelée ni préparée — comme un vêtement qu'on t'aurait passé sur les épaules pendant que tu regardais ailleurs. Tu n'as rien ressenti tant que tu attendais de produire ce sentiment par toi-même ; il est venu quand tu avais cessé d'essayer, et c'est cela, exactement, que le prophète appelle être revêtu.",
+      "Tu as peut-être transmis un jour une parole reçue de quelqu'un d'autre — un mot de réconfort, une vérité qu'on t'avait dite — sans y ajouter rien de toi, simplement pour qu'elle arrive intacte à son destinataire. Tu n'étais alors ni l'auteur ni le centre de la scène, seulement le passage par où la chose devait aller ; et ce retrait, loin de te diminuer, était précisément ce qui rendait le don possible. C'est cette place de voix, et non de lumière, que le texte te propose aujourd'hui — pas comme une humiliation, mais comme un poste véritable.",
+      "Il y a des moments où l'on te demande de te définir — qui es-tu vraiment, qu'as-tu fait de ta vie — et où chaque réponse que tu improvises sonne faux ou insuffisante, comme si aucun titre ne te convenait tout à fait. La liberté commence peut-être au moment où tu cesses de chercher ce titre et acceptes de répondre seulement par une relation : je suis celui ou celle qui attend quelqu'un, qui pointe vers quelqu'un d'autre que moi. Devant Dieu, cette réponse incomplète suffit ; elle suffisait déjà à Jean dans le désert."
+    ],
+    "choisi": 0
+  },
+  "invitation": {
+    "intro": "Avant de reprendre le jour, laisse cette question du témoin s'approcher de toi.",
+    "geste": "Dis une fois, à voix basse, la phrase de Jean : « Je ne suis pas digne » — sans l'expliquer ni la justifier, juste pour l'entendre sortir de ta bouche.",
+    "note": "Ce troisième dimanche de l'Avent porte depuis longtemps le nom de « Gaudete », du premier mot latin de son introït : « Réjouissez-vous ». Il marque une pause de joie au milieu de l'attente, sans que l'attente elle-même s'achève."
+  },
+  "question": "Qu'est-ce qui, aujourd'hui, te demande d'être seulement une voix — et non la lumière ?",
+  "racines": [
+    {
+      "titre": "Le jubilé derrière l'année de grâce",
+      "corps_html": "Le Lévitique prescrit que tous les sept cycles de sept ans, la cinquantième année, les dettes soient remises, les terres rendues à leurs familles et les esclaves libérés (Lévitique 25, 8-13) — une remise générale appelée « liberté », le même mot que reprend Isaïe 61, 1 pour les captifs. Le prophète transpose cette institution concrète, limitée à Israël, en promesse qui dépasse le calendrier.",
+      "attribution": "Lévitique 25, 8-13"
+    },
+    {
+      "titre": "Le cantique d'Anne derrière le Magnificat",
+      "corps_html": "Avant Marie, une autre femme sans pouvoir avait chanté un même renversement : Anne, stérile puis mère de Samuel, dont le cantique annonce déjà les riches rendus pauvres et les affamés rassasiés, le faible relevé par l'Éternel (1 Samuel 2, 1-10). Luc construit le Magnificat sur ce modèle si précisément que plusieurs expressions se répondent presque mot pour mot.",
+      "attribution": "1 Samuel 2, 1-10"
+    },
+    {
+      "titre": "L'orgueil des envoyés contre l'humilité du témoin",
+      "corps_html": "Chrysostome remarque que ceux qui interrogent Jean le font par jalousie bien plus que par recherche sincère, et il met en garde contre cette passion qui « renverse toute la vertu de l'âme » chez celui qui la porte, non chez celui qu'elle vise. Ce détour par l'orgueil des envoyés éclaire, par contraste, la réponse de Jean, qui ne revendique aucun titre pour lui-même.",
+      "attribution": "Jean Chrysostome, Homélie XVI sur Jean"
+    }
+  ],
+  "pauses": [
+    {
+      "question": "Devant qui te tiens-tu en ce moment, et de qui acceptes-tu d'être seulement le témoin ?",
+      "suite": "Laisse le silence répondre avant toi."
+    }
+  ],
+  "videos": [
+    {
+      "id": "W2-G9yjdgtg",
+      "raison": "Jean se définit lui-même comme « témoin » (Jn 1, 7-8.19) : cette vidéo explore ce mot-clé du quatrième évangile.",
+      "groupe": "mot"
+    },
+    {
+      "id": "wvqT2nT7YQs",
+      "raison": "Étude consacrée directement à Ésaïe 61, le texte même de la première lecture de ce dimanche.",
+      "groupe": "mot"
+    },
+    {
+      "id": "KcenGEY1w-U",
+      "raison": "La joie (chara) traverse les trois premières lectures du jour, d'Isaïe 61, 10 au Magnificat et à 1 Th 5, 16.",
+      "groupe": "mot"
+    },
+    {
+      "id": "66mFOG3ukGY",
+      "raison": "Paul invoque « le Dieu de paix » (1 Th 5, 23) au moment même où il parle de sanctification totale.",
+      "groupe": "mot"
+    },
+    {
+      "id": "QReuhS_R8Kk",
+      "raison": "Panorama des douze premiers chapitres de Jean, qui situe la scène du témoignage de Jean-Baptiste lue aujourd'hui.",
+      "groupe": "livre"
+    },
+    {
+      "id": "ztaPgwQ5j8k",
+      "raison": "Panorama d'Ésaïe 40-66, qui replace le chapitre 61 lu aujourd'hui dans l'ensemble du « Second Isaïe ».",
+      "groupe": "livre"
+    }
+  ],
+  "carnet": [
+    {
+      "question": "Pourquoi Jean-Baptiste répond-il uniquement par ce qu'il n'est pas ?",
+      "reponse_html": "Interrogé trois fois, Jean répond trois fois par la négative — pas le Christ, pas Élie, pas le prophète — avant de se définir enfin par une fonction, « la voix de celui qui crie dans le désert » (Jn 1, 20-23). Ce refus des titres n'est pas de la fausse modestie : les envoyés attendent une figure identifiable, et Jean leur donne une fonction plutôt qu'une identité. Chrysostome y voit le contraste voulu entre l'humilité du témoin et la jalousie de ceux qui l'interrogent, incapables d'entendre une réponse qui ne flatte ni leur curiosité ni leur soupçon.",
+      "sources": {
+        "jour": [
+          "Jn 1,19-23"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "chrysostome-homelies",
+            "reference": "Homélie XVI sur Jean"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Qu'est-ce que cette « année de grâce » qu'annonce Isaïe ?",
+      "reponse_html": "L'expression renvoie à l'année jubilaire du Lévitique, où tous les cinquante ans les dettes étaient effacées et les terres rendues. Isaïe l'emploie pour annoncer, au-delà de l'institution, un temps où Dieu lui-même remet toute dette. Luc cite ce même verset dans la bouche de Jésus à Nazareth, mais s'arrête avant la mention du jour de vengeance (Luc 4, 18-19) — ce que reprend d'ailleurs le découpage même de la lecture de ce dimanche, qui s'arrête à « 61, 2a ».",
+      "sources": {
+        "jour": [
+          "Is 61,1-2a"
+        ],
+        "tradition": []
+      }
+    },
+    {
+      "question": "Comment se réjouir « toujours » sans que cela devienne un ordre pesant ?",
+      "reponse_html": "Paul ne demande pas un sentiment permanent mais relie la joie à la prière sans cesse et à l'action de grâces en toutes choses — trois attitudes tenues ensemble, non un état d'âme à produire soi-même (1 Th 5, 16-18). Chrysostome, commentant le verset suivant, compare l'Esprit à une lampe allumée par Dieu dans l'âme : ce n'est pas au croyant de fabriquer la lumière, mais de ne pas verser ce qui l'éteint. La joie demandée est donc une disposition à recevoir, pas une performance.",
+      "sources": {
+        "jour": [
+          "1 Th 5,16-19"
+        ],
+        "tradition": [
+          {
+            "oeuvre": "chrysostome-homelies",
+            "reference": "Homélie XI sur la première Épître aux Thessaloniciens"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Le Magnificat est-il un chant doux ou un chant de renversement ?",
+      "reponse_html": "Le cantique commence par l'action de grâce d'une femme sans pouvoir, mais il se poursuit par des verbes de renversement social précis : les riches renvoyés à vide, les affamés rassasiés (Lc 1, 53). Ce n'est pas une douceur sentimentale ; c'est l'annonce que la miséricorde de Dieu change réellement l'ordre des choses, comme déjà chez Isaïe où les malheureux reçoivent la bonne nouvelle et les captifs la liberté. Les deux textes du jour se répondent sur ce point.",
+      "sources": {
+        "jour": [
+          "Lc 1,53",
+          "Is 61,1"
+        ],
+        "tradition": []
+      }
+    }
+  ],
+  "passages_tradition": [
+    "chrysostome-Jn-XVI",
+    "chrysostome-1Th-XI"
+  ]
+}
