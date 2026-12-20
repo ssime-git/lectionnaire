@@ -1,0 +1,57 @@
+{% extends 'pages/base.html.j2' %}
+{% block titre %}Comment lire une page — Lectionnaire{% endblock %}
+{% block description %}Le mode d'emploi du lectionnaire : ce que contient chaque page, et comment s'en servir jour après jour.{% endblock %}
+{% block contenu %}
+  <section><div class="ouverture">
+    <div class="dire"><h1 class="titre-page">Comment lire une page</h1>
+      <p class="soustitre">Cinq minutes pour comprendre ce que tu as sous les yeux, et comment t'en servir.</p>
+      <div class="boutons"><a class="b plein" href="./" data-du-jour>Essayer avec la page du jour</a></div></div>
+    <figure class="scene-ouverture">{{ image.svg }}</figure>
+  </div></section>
+
+  <section class="bande"><h2>Chaque jour, une page</h2><div class="prose">
+    <p>Elle est construite sur les lectures du lectionnaire romain : un texte de l'Ancien Testament (ou d'une épître), un psaume, un évangile. Le texte biblique est celui de la traduction Louis Segond (1910), du domaine public. Tout le reste (contexte, analogie, question) est là pour t'aider à le rencontrer, jamais pour le remplacer.</p>
+    <p>La page s'ouvre étape par étape : quand tu as fini de lire, un bouton t'amène à la suite. Si tu préfères aller droit à une partie, passe par la barre du haut, ou par « Le fil ».</p>
+  </div></section>
+
+  <section class="bande"><h2>Lire</h2><div class="prose">
+    <p>Les lectures du jour, quelques versets à la fois. « Tout le texte » les affiche d'un seul tenant. Certains mots sont surlignés : touche celui-ci.</p>
+    <div class="demo"><p class="v">{{ exemple.verset }}</p>
+      <div class="fiche" aria-live="polite"><p class="invite">Ici s'ouvre l'étude du mot.</p><div class="contenu" hidden><p class="orig">{{ exemple.original }}</p><p class="lemme">{{ exemple.lemme }}, {{ exemple.reference }}</p><p class="sens">Le mot d'origine, ce que Segond a choisi d'en traduire, et ce que les anciens lecteurs y ont vu.</p></div></div></div>
+    <p>Un mot surligné ouvre une glose : le mot hébreu ou grec, le choix du traducteur, et ce que ce mot peut te dire aujourd'hui. C'est la profondeur cachée de la page.</p>
+  </div></section>
+
+  <section class="bande teintee sombre" data-teinte="mediter"><h2>Méditer</h2><div class="prose">
+    <p>Une question, et une minute de silence si tu veux. Le cercle te donne le rythme : inspire quand il grandit, expire quand il redescend. Les jours qui n'ont pas cette pause, la minute de silence t'attend à la fin, près de la question du jour.</p>
+  </div></section>
+
+  <section class="bande"><h2>Comprendre</h2><div class="prose">
+    <p><strong>Contexte.</strong> De courtes notes d'histoire : qui écrit, à qui, dans quelle situation. Un texte biblique parle d'abord depuis son sol ; le connaître évite de lui faire dire n'importe quoi.</p>
+    <p><strong>Pour toi.</strong> Une analogie qui part d'une expérience que tu reconnais et te conduit vers ce que le texte promet. Ce n'est pas une explication : c'est un pont.</p>
+    <p><strong>Les anciens.</strong> Un à trois échos : un Père de l'Église (Chrysostome, Augustin…), Calvin, une voix d'aujourd'hui ou un autre passage biblique. Chaque auteur cité renvoie à sa source d'origine. Le site est anonyme, son autorité vient de ses sources. Voir <a href="./approche.html">notre approche</a>.</p>
+    <p><strong>Voix d'aujourd'hui et vidéos.</strong> Certains jours, un auteur contemporain en écho, et des vidéos pour situer un livre ou un mot.</p>
+  </div></section>
+
+  <section class="bande teintee" style="--bord:var(--menthe)" data-teinte="questions"><h2>Questions</h2><div class="prose">
+    <p>Certains jours, des questions ont déjà leur réponse, relue et sourcée. Avec « Demander », tu peux aussi poser la tienne. Cette réponse-là est écrite sur le moment par une IA, à partir du seul contenu de la page, et personne ne l'a relue : vérifie-la dans les textes.</p>
+  </div></section>
+
+  <section class="bande teintee" style="--bord:var(--argile)" data-teinte="invitation"><h2>Emporter</h2><div class="prose">
+    <p><strong>Le geste.</strong> Une invitation concrète pour aujourd'hui. Petite exprès : un geste qu'on peut vraiment poser avant ce soir.</p>
+    <p><strong>La question.</strong> Une seule, ouverte, sans réponse fournie. Elle n'attend pas d'être résolue mais de travailler en toi.</p>
+  </div></section>
+
+  <section class="bande"><h2>Comment s'en servir</h2>
+    <ul class="conseils prose">
+      <li><b>Un jour à la fois</b>La page est courte à dessein : mieux vaut un texte fréquenté lentement que dix survolés.</li>
+      <li><b>Lis d'abord le texte, pas les commentaires</b>Va vers le contexte seulement après avoir laissé le texte parler.</li>
+      <li><b>Touche les mots surlignés</b>Les gloses sont là où la traduction cache un choix ; c'est souvent là que le texte s'ouvre.</li>
+      <li><b>Laisse la question travailler</b>Ne cherche pas à y répondre tout de suite. Emporte-la dans la journée, avec le geste proposé.</li>
+      <li><b>Reviens demain</b>Le lectionnaire lit les livres en continu : les jours se suivent et se répondent. « Le fil » te mène à la veille et au lendemain.</li>
+    </ul>
+  </section>
+
+  <section class="bande teintee" style="--bord:var(--lavande)" data-teinte="lavande"><h2>L'image et la couleur</h2><div class="prose">
+    <p>Chaque date a son image, et elle seule. Le petit point à côté de la date prend la couleur du calendrier liturgique : vert au temps ordinaire, violet en Avent et en Carême. Voir <a href="./calendrier.html">l'année liturgique</a>.</p>
+  </div></section>
+{% endblock %}

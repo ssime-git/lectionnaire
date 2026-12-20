@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block titre %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Cardo&display=swap" rel="stylesheet">
+<style>
+{% include 'trame.css' %}
+{% include 'pages/pages.css' %}
+</style>
+</head>
+<body class="trame page-{{ page }}" style="--ciel:{% block fond %}{{ image.fond }}{% endblock %}">
+{% set liens = [('accueil', './', 'Accueil', 'Accueil'), ('guide', './guide.html', 'Comment lire une page', 'Guide'), ('calendrier', './calendrier.html', "L'année liturgique", 'Année'), ('approche', './approche.html', 'Notre approche', 'Approche')] %}
+<header class="barre" data-sous=""><div>
+  <a class="marque" href="./">Lectionnaire</a>
+  <nav aria-label="Pages">{% for id, url, nom, court in liens if id != 'accueil' %}<a href="{{ url }}"{% if page == id %} aria-current="page"{% endif %}>{{ nom }}</a>{% endfor %}</nav>
+  <a class="b plein demander" href="./" data-du-jour>Lire la page du jour</a>
+</div></header>
+<main class="page-cadre">
+{% block contenu %}{% endblock %}
+  <footer>
+    <p>{% for id, url, nom, court in liens %}<a href="{{ url }}">{{ nom }}</a>{% endfor %}</p>
+    <p>Objet d'étude, pas une autorité — chaque affirmation reste traçable.{% block note %}{% endblock %}</p>
+  </footer>
+</main>
+<nav class="barre-portes" aria-label="Pages">{% for id, url, nom, court in liens %}<a href="{{ url }}"{% if page == id %} class="on" aria-current="page"{% endif %}>{{ court }}</a>{% endfor %}</nav>
+<script>
+{% include 'pages/pages.js' %}
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from lectionnaire.chemins import JOURS, RACINE
 from lectionnaire.controle.valider import charger_oeuvres
-from lectionnaire.rendu.scene import FILTRES, composition, fond_ouverture
+from lectionnaire.rendu.art import oeuvre
 from lectionnaire.tradition.corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
 from lectionnaire.tradition.sources import ATTRIBUTION_LIBRE, eclairages_pour, est_sourcee, resoudre
 from lectionnaire.videos import CHAINE, charger_catalogue, telecharger_vignette
@@ -69,22 +69,48 @@ def charger_jour(jour: str) -> dict:
     donnees["eclairages"] = _eclairages(donnees)
     donnees["peres"] = _tradition(donnees)  # sources du fil du jour
     resoudre_sources(donnees)
-    _preparer_scenes(donnees, jour)
+    _preparer_lecture(donnees)
+    donnees["oeuvre_du_jour"] = oeuvre(donnees.get("date", jour))
+    donnees["pauses"] = [p for p in donnees.get("pauses") or [] if p.get("question")][:1]
     return donnees
 
 
-def _preparer_scenes(d: dict, jour: str) -> None:
-    """Scènes colorées du jour, déterministes (même date, même image).
-    Les pauses viennent du JSON (« pauses », facultatif) ; la question finale
-    a toujours sa scène."""
-    graine = d.get("date", jour)
-    d["filtres_svg"] = FILTRES
-    d["scene_fond"] = fond_ouverture(graine)
-    d["scene_question"] = composition(graine + ":question")
-    d["pauses"] = [
-        {"question": p["question"], "suite": p.get("suite", ""), "svg": composition(f"{graine}:pause:{i}")}
-        for i, p in enumerate(d.get("pauses") or []) if p.get("question")
-    ][:1]
+# Une lecture mise en forme à la main (généalogie, lettrine, refrain) reste
+# entière : la découper casserait ses balises.
+_MISE_EN_FORME = re.compile(r'<(?:ul|li|br|div|h\d)\b|class="(?:init|section|chaine)')
+_ECRITURE_ORIGINALE = re.compile(r"[\u0370-\u03ff\u0590-\u05ff\u1f00-\u1fff]")
+
+
+def versets(corps_html: str) -> list[str]:
+    """Le texte verset par verset, ou une liste vide s'il ne se découpe pas."""
+    if _MISE_EN_FORME.search(corps_html):
+        return []
+    sans_p = re.sub(r"</?p\b[^>]*>", " ", corps_html)
+    morceaux = [m.strip() for m in re.split(r'(?=<span class="s">)', sans_p) if m.strip()]
+    entiers = all(m.count(f"<{b}") == m.count(f"</{b}>") for m in morceaux for b in ("span", "button", "em"))
+    return morceaux if len(morceaux) > 1 and entiers else []
+
+
+def mot_original(glose: dict) -> str:
+    """Le mot hébreu ou grec de la glose ; à défaut, sa transcription."""
+    formes = [_texte(x) for x in re.findall(r'<span class="gr">(.*?)</span>', glose.get("html", ""))]
+    courtes = [x for x in formes if x and len(x) <= 24]
+    return (next((x for x in courtes if _ECRITURE_ORIGINALE.search(x)), "") or (courtes[0] if courtes else "")
+            or glose.get("lemme") or glose["id"])
+
+
+def _preparer_lecture(d: dict) -> None:
+    """Versets, nom court d'onglet, mots d'origine, et le mot de l'ouverture :
+    pris dans la dernière lecture (l'évangile) si elle en porte un."""
+    for lec in d["lectures"]:
+        lec["versets"] = versets(lec["corps_html"])
+        nom = lec.get("etiquette", "")
+        lec["onglet"] = nom if len(nom) <= 18 else "Évangile" if lec.get("classe") == "evangile" else lec["reference"]
+        for g in lec.get("gloses", []):
+            g["original"] = mot_original(g)
+    mots = [(g, lec) for lec in reversed(d["lectures"]) for g in reversed(lec.get("gloses", []))]
+    choisi = next((m for m in mots if _ECRITURE_ORIGINALE.search(m[0]["original"])), mots[0] if mots else None)
+    d["mot_du_jour"] = dict(choisi[0], reference=choisi[1]["reference"]) if choisi else None
 
 
 def _preparer_videos(d: dict, catalogue: dict[str, str], dossier: Path) -> None:
@@ -249,9 +275,8 @@ def _eclairages(d: dict) -> list[dict]:
     return eclairages_pour(d.get("lectures", []))
 
 
-def rendre_html(donnees: dict) -> str:
-    """Rend la page d'un jour déjà chargé, sans rien écrire."""
-    env = Environment(
+def _environnement() -> Environment:
+    return Environment(
         loader=FileSystemLoader(str(TEMPLATE_DIR)),
         # autoescape désactivé : le contenu porte du HTML volontaire (| safe).
         # C'est acceptable car la source est TON JSON, pas une entrée externe.
@@ -266,7 +291,11 @@ def rendre_html(donnees: dict) -> str:
         comment_start_string="{##",
         comment_end_string="##}",
     )
-    return env.get_template("jour.html.j2").render(**donnees)
+
+
+def rendre_html(donnees: dict) -> str:
+    """Rend la page d'un jour déjà chargé, sans rien écrire."""
+    return _environnement().get_template("jour.html.j2").render(**donnees)
 
 
 def rendre(jour: str) -> Path:
@@ -286,93 +315,68 @@ def rendre(jour: str) -> Path:
     return sortie
 
 
-def reconstruire_index() -> None:
-    """Reconstruit docs/index.html : l'archive navigable, gratuite car chaque
-    jour est un fichier figé. Google indexe une page par jour."""
-    jours = sorted(
-        (p.stem for p in DOCS.glob("20*.html") if p.stem != "index"),
-        reverse=True,
-    )
-    liens = []
-    for j in jours:
-        titre = ""
-        jp = JOURS / f"{j}.json"
-        if jp.exists():
-            d = json.loads(jp.read_text(encoding="utf-8"))
-            titre = d.get("titre", "")
-        try:
-            libelle = datetime.strptime(j, "%Y-%m-%d").strftime("%d/%m/%Y")
-        except ValueError:
-            libelle = j
-        liens.append(
-            f'<li><a href="./{j}.html"><span class="d">{libelle}</span>'
-            f'<span class="t">{titre}</span></a></li>'
-        )
+def _fiche(jour: str) -> dict:
+    """Ce que l'accueil montre d'un jour : titre, références, œuvre."""
+    d = json.loads((JOURS / f"{jour}.json").read_text(encoding="utf-8")) if (JOURS / f"{jour}.json").exists() else {}
+    complete = _date_complete(jour)
+    return {
+        "jour": jour,
+        "date": complete,
+        "court": complete.rsplit(" ", 1)[0],
+        "mois": " ".join(complete.split(" ")[2:]),
+        "titre": d.get("titre", ""),
+        "sous_titre": d.get("sous_titre", ""),
+        "semaine": d.get("semaine", ""),
+        "references": " · ".join(lec.get("reference", "") for lec in d.get("lectures", [])),
+        "fond": oeuvre(jour)["fond"],
+    }
 
-    index = _INDEX_AVANT + "\n".join(liens) + _INDEX_APRES
-    (DOCS / "index.html").write_text(index, encoding="utf-8")
+
+def reconstruire_index() -> None:
+    """Reconstruit docs/index.html (le jour, puis l'archive par mois), la liste
+    des jours et l'image de chaque jour. Gratuit : tout est un fichier figé."""
+    jours = sorted((p.stem for p in DOCS.glob("20*.html")), reverse=True)
+    (DOCS / "oeuvres").mkdir(exist_ok=True)
+    for j in jours:
+        image, svg = DOCS / "oeuvres" / f"{j}.svg", oeuvre(j)["svg"]
+        if not image.exists() or image.read_text(encoding="utf-8") != svg:
+            image.write_text(svg, encoding="utf-8")
+    fiches = [_fiche(j) for j in jours]
+    mois: dict[str, list[dict]] = {}
+    for f in fiches:
+        mois.setdefault(f["mois"], []).append(f)
+    (DOCS / "index.html").write_text(
+        _environnement().get_template("pages/accueil.html.j2").render(page="accueil", fiches=fiches, mois=mois),
+        encoding="utf-8")
     # Liste des jours publiés : le fil du jour y trouve la veille et le
     # lendemain sans re-rendre les pages voisines à chaque publication.
     (DOCS / "jours.json").write_text(json.dumps(sorted(jours)), encoding="utf-8")
     print(f"✓ docs/index.html  ({len(jours)} jour·s)")
 
 
-# Chaînes brutes (pas d'f-string) : le CSS et le JS regorgent d'accolades.
-_INDEX_AVANT = """<!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lectionnaire — archive</title>
-<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)})()</script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Archivo:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
-  --papier:#F7EEDF;--ink:#3C3028;--muet:#796451;--filet:#D9C5AC;--accent:#886026;--rubrique:#9B5039}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --papier:#261E1A;--ink:#F2E5D1;--muet:#C7B09A;--filet:#594738;--accent:#E5BE83;--rubrique:#E3AC8F}}
-:root[data-theme="dark"]{
-  --papier:#261E1A;--ink:#F2E5D1;--muet:#C7B09A;--filet:#594738;--accent:#E5BE83;--rubrique:#E3AC8F}
-:root[data-theme="dark"]{color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-body{font-family:'EB Garamond',serif;background:var(--papier);color:var(--ink);max-width:640px;margin:0 auto;padding:3rem 1.5rem}
-h1{font-weight:500;font-size:2.2rem;margin-bottom:.3rem}
-p.sous{color:var(--muet);margin-bottom:1.2rem}
-nav.pages{margin-bottom:2.5rem;font-variant:small-caps;letter-spacing:.08em;font-size:.95rem}
-nav.pages a{color:var(--accent);text-decoration:none;margin-right:1.4rem}
-nav.pages a:hover{text-decoration:underline}
-ul{list-style:none;padding:0}
-li a{display:flex;gap:1rem;align-items:baseline;padding:.9rem 0;border-bottom:1px solid var(--filet);text-decoration:none;color:inherit}
-li a:hover .t{color:var(--accent)}
-.d{font-family:'Archivo',sans-serif;font-size:.8rem;color:var(--muet);min-width:5.5rem}
-.t{font-size:1.25rem;transition:color .2s}
-.auj{font-family:'Archivo',sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rubrique);border:1px solid var(--rubrique);border-radius:1px;padding:.05rem .45rem;margin-left:auto}
-#basculer-theme{position:fixed;top:1rem;right:1rem;width:36px;height:36px;border:1px solid var(--filet);border-radius:50%;background:var(--papier);color:var(--ink);font-size:1rem;cursor:pointer}
-#basculer-theme:hover{border-color:var(--accent)}
-</style></head><body>
-<button id="basculer-theme" aria-label="Basculer entre thème clair et sombre"></button>
-<h1>Lectionnaire</h1>
-<p class="sous">Une invitation quotidienne à la découverte des Écritures.</p>
-<nav class="pages"><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></nav>
-<ul>
-"""
+# Le guide montre un vrai mot, pris dans une page relue.
+EXEMPLE_DU_GUIDE = ("2026-12-07", "g-midbar")
+# Les pages fixes ont chacune leur image : une date de la rotation.
+PAGES_FIXES = {"guide": "2026-12-12", "calendrier": "2026-12-09", "approche": "2026-12-10"}
 
-_INDEX_APRES = """
-</ul>
-<script>
-(function(){
-  var b=document.getElementById('basculer-theme');
-  function courant(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-  function icone(){b.textContent=courant()==='dark'?'\\u2600':'\\u263E'}
-  b.addEventListener('click',function(){var t=courant()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);localStorage.setItem('theme',t);icone()});
-  icone();
-  var d=new Date();
-  var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  var a=document.querySelector('a[href="./'+iso+'.html"]');
-  if(a)a.insertAdjacentHTML('beforeend','<span class="auj">aujourd\\u2019hui</span>');
-})();
-</script>
-</body></html>"""
+
+def rendre_pages() -> None:
+    """Guide, année liturgique, approche : template/pages/*.html.j2 → docs/."""
+    jour, mot = EXEMPLE_DU_GUIDE
+    lectures = json.loads((JOURS / f"{jour}.json").read_text(encoding="utf-8"))["lectures"]
+    lec, glose = next((lec, g) for lec in lectures for g in lec["gloses"] if g["id"] == mot)
+    exemple = dict(glose, original=mot_original(glose), reference=lec["reference"],
+                   verset=next(v for v in versets(lec["corps_html"]) if f'data-g="{mot}"' in v))
+    for nom, date_image in PAGES_FIXES.items():
+        (DOCS / f"{nom}.html").write_text(
+            _environnement().get_template(f"pages/{nom}.html.j2").render(
+                page=nom, image=oeuvre(date_image), exemple=exemple),
+            encoding="utf-8")
+        print(f"✓ docs/{nom}.html")
 
 
 if __name__ == "__main__":
-    jour = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
-    rendre(jour)
+    if sys.argv[1:] == ["pages"]:
+        rendre_pages()
+    else:
+        rendre(sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat())

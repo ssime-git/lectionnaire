@@ -1,211 +1,805 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8">
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lectionnaire — archive</title>
-<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)})()</script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Archivo:wght@500;600&display=swap" rel="stylesheet">
+<title>Lectionnaire — les lectures du jour</title>
+<meta name="description" content="Une invitation quotidienne à la découverte des Écritures.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Cardo&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --papier:#F7EEDF;--ink:#3C3028;--muet:#796451;--filet:#D9C5AC;--accent:#886026;--rubrique:#9B5039}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --papier:#261E1A;--ink:#F2E5D1;--muet:#C7B09A;--filet:#594738;--accent:#E5BE83;--rubrique:#E3AC8F}}
-:root[data-theme="dark"]{
-  --papier:#261E1A;--ink:#F2E5D1;--muet:#C7B09A;--filet:#594738;--accent:#E5BE83;--rubrique:#E3AC8F}
-:root[data-theme="dark"]{color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-body{font-family:'EB Garamond',serif;background:var(--papier);color:var(--ink);max-width:640px;margin:0 auto;padding:3rem 1.5rem}
-h1{font-weight:500;font-size:2.2rem;margin-bottom:.3rem}
-p.sous{color:var(--muet);margin-bottom:1.2rem}
-nav.pages{margin-bottom:2.5rem;font-variant:small-caps;letter-spacing:.08em;font-size:.95rem}
-nav.pages a{color:var(--accent);text-decoration:none;margin-right:1.4rem}
-nav.pages a:hover{text-decoration:underline}
-ul{list-style:none;padding:0}
-li a{display:flex;gap:1rem;align-items:baseline;padding:.9rem 0;border-bottom:1px solid var(--filet);text-decoration:none;color:inherit}
-li a:hover .t{color:var(--accent)}
-.d{font-family:'Archivo',sans-serif;font-size:.8rem;color:var(--muet);min-width:5.5rem}
-.t{font-size:1.25rem;transition:color .2s}
-.auj{font-family:'Archivo',sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rubrique);border:1px solid var(--rubrique);border-radius:1px;padding:.05rem .45rem;margin-left:auto}
-#basculer-theme{position:fixed;top:1rem;right:1rem;width:36px;height:36px;border:1px solid var(--filet);border-radius:50%;background:var(--papier);color:var(--ink);font-size:1rem;cursor:pointer}
-#basculer-theme:hover{border-color:var(--accent)}
-</style></head><body>
-<button id="basculer-theme" aria-label="Basculer entre thème clair et sombre"></button>
-<h1>Lectionnaire</h1>
-<p class="sous">Une invitation quotidienne à la découverte des Écritures.</p>
-<nav class="pages"><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></nav>
-<ul>
-<li><a href="./2026-12-19.html"><span class="d">19/12/2026</span><span class="t">Avant de naître</span></a></li>
-<li><a href="./2026-12-18.html"><span class="d">18/12/2026</span><span class="t">Le Germe juste</span></a></li>
-<li><a href="./2026-12-17.html"><span class="d">17/12/2026</span><span class="t">La chaîne brisée</span></a></li>
-<li><a href="./2026-12-16.html"><span class="d">16/12/2026</span><span class="t">Celui qui vient</span></a></li>
-<li><a href="./2026-12-15.html"><span class="d">15/12/2026</span><span class="t">Les devanciers</span></a></li>
-<li><a href="./2026-12-14.html"><span class="d">14/12/2026</span><span class="t">L'œil ouvert</span></a></li>
-<li><a href="./2026-12-13.html"><span class="d">13/12/2026</span><span class="t">La voix, pas la lumière</span></a></li>
-<li><a href="./2026-12-12.html"><span class="d">12/12/2026</span><span class="t">L'homme de feu</span></a></li>
-<li><a href="./2026-12-11.html"><span class="d">11/12/2026</span><span class="t">La leçon refusée</span></a></li>
-<li><a href="./2026-12-10.html"><span class="d">10/12/2026</span><span class="t">Vermisseau et traîneau</span></a></li>
-<li><a href="./2026-12-09.html"><span class="d">09/12/2026</span><span class="t">Renouveler sa force</span></a></li>
-<li><a href="./2026-12-08.html"><span class="d">08/12/2026</span><span class="t">Me voici</span></a></li>
-<li><a href="./2026-12-07.html"><span class="d">07/12/2026</span><span class="t">Lève-toi, marche</span></a></li>
-<li><a href="./2026-12-06.html"><span class="d">06/12/2026</span><span class="t">Consolez mon peuple</span></a></li>
-<li><a href="./2026-12-05.html"><span class="d">05/12/2026</span><span class="t">Reçu, donné</span></a></li>
-<li><a href="./2026-12-04.html"><span class="d">04/12/2026</span><span class="t">Rendre la vue</span></a></li>
-<li><a href="./2026-12-02.html"><span class="d">02/12/2026</span><span class="t">Le festin promis</span></a></li>
-<li><a href="./2026-12-01.html"><span class="d">01/12/2026</span><span class="t">Racine cachée</span></a></li>
-<li><a href="./2026-11-30.html"><span class="d">30/11/2026</span><span class="t">L'appel entendu</span></a></li>
-<li><a href="./2026-11-29.html"><span class="d">29/11/2026</span><span class="t">Le maître qui vient</span></a></li>
-<li><a href="./2026-11-28.html"><span class="d">28/11/2026</span><span class="t">Tenir debout</span></a></li>
-<li><a href="./2026-11-27.html"><span class="d">27/11/2026</span><span class="t">Le figuier et l'été</span></a></li>
-<li><a href="./2026-11-26.html"><span class="d">26/11/2026</span><span class="t">Relève la tête</span></a></li>
-<li><a href="./2026-11-25.html"><span class="d">25/11/2026</span><span class="t">Pas un cheveu</span></a></li>
-<li><a href="./2026-11-24.html"><span class="d">24/11/2026</span><span class="t">La moisson mûre</span></a></li>
-<li><a href="./2026-11-23.html"><span class="d">23/11/2026</span><span class="t">Tout donner</span></a></li>
-<li><a href="./2026-11-22.html"><span class="d">22/11/2026</span><span class="t">Le Roi berger</span></a></li>
-<li><a href="./2026-11-21.html"><span class="d">21/11/2026</span><span class="t">Dieu des vivants</span></a></li>
-<li><a href="./2026-11-20.html"><span class="d">20/11/2026</span><span class="t">Doux et amer</span></a></li>
-<li><a href="./2026-11-19.html"><span class="d">19/11/2026</span><span class="t">L'Agneau et les larmes</span></a></li>
-<li><a href="./2026-11-18.html"><span class="d">18/11/2026</span><span class="t">Le Roi qui revient</span></a></li>
-<li><a href="./2026-11-17.html"><span class="d">17/11/2026</span><span class="t">Avant que tu n'ouvres</span></a></li>
-<li><a href="./2026-11-16.html"><span class="d">16/11/2026</span><span class="t">Premier amour</span></a></li>
-<li><a href="./2026-11-15.html"><span class="d">15/11/2026</span><span class="t">Ce qui est confié</span></a></li>
-<li><a href="./2026-11-14.html"><span class="d">14/11/2026</span><span class="t">Prier sans se lasser</span></a></li>
-<li><a href="./2026-11-13.html"><span class="d">13/11/2026</span><span class="t">Ce qui demeure</span></a></li>
-<li><a href="./2026-11-12.html"><span class="d">12/11/2026</span><span class="t">Au milieu</span></a></li>
-<li><a href="./2026-11-11.html"><span class="d">11/11/2026</span><span class="t">Le retour</span></a></li>
-<li><a href="./2026-11-10.html"><span class="d">10/11/2026</span><span class="t">Serviteurs inutiles</span></a></li>
-<li><a href="./2026-11-09.html"><span class="d">09/11/2026</span><span class="t">Temple vivant</span></a></li>
-<li><a href="./2026-11-08.html"><span class="d">08/11/2026</span><span class="t">Ce qui ne se prête pas</span></a></li>
-<li><a href="./2026-11-07.html"><span class="d">07/11/2026</span><span class="t">Cœur affermi</span></a></li>
-<li><a href="./2026-11-06.html"><span class="d">06/11/2026</span><span class="t">Les degrés</span></a></li>
-<li><a href="./2026-11-05.html"><span class="d">05/11/2026</span><span class="t">La joie retrouvée</span></a></li>
-<li><a href="./2026-11-04.html"><span class="d">04/11/2026</span><span class="t">Le vrai prix</span></a></li>
-<li><a href="./2026-11-03.html"><span class="d">03/11/2026</span><span class="t">Table ouverte</span></a></li>
-<li><a href="./2026-11-02.html"><span class="d">02/11/2026</span><span class="t">Dans la main</span></a></li>
-<li><a href="./2026-11-01.html"><span class="d">01/11/2026</span><span class="t">Les bienheureux</span></a></li>
-<li><a href="./2026-10-31.html"><span class="d">31/10/2026</span><span class="t">Le gain de céder</span></a></li>
-<li><a href="./2026-10-30.html"><span class="d">30/10/2026</span><span class="t">L'œuvre sans repos</span></a></li>
-<li><a href="./2026-10-29.html"><span class="d">29/10/2026</span><span class="t">Sous l'aile</span></a></li>
-<li><a href="./2026-10-28.html"><span class="d">28/10/2026</span><span class="t">Pierre angulaire</span></a></li>
-<li><a href="./2026-10-27.html"><span class="d">27/10/2026</span><span class="t">Croissance cachée</span></a></li>
-<li><a href="./2026-10-26.html"><span class="d">26/10/2026</span><span class="t">Se redresser</span></a></li>
-<li><a href="./2026-10-25.html"><span class="d">25/10/2026</span><span class="t">Un seul amour</span></a></li>
-<li><a href="./2026-10-24.html"><span class="d">24/10/2026</span><span class="t">Mesure et sursis</span></a></li>
-<li><a href="./2026-10-23.html"><span class="d">23/10/2026</span><span class="t">Ce temps-ci</span></a></li>
-<li><a href="./2026-10-22.html"><span class="d">22/10/2026</span><span class="t">Le Feu</span></a></li>
-<li><a href="./2026-10-21.html"><span class="d">21/10/2026</span><span class="t">Le bon économe</span></a></li>
-<li><a href="./2026-10-20.html"><span class="d">20/10/2026</span><span class="t">Maison vivante</span></a></li>
-<li><a href="./2026-10-19.html"><span class="d">19/10/2026</span><span class="t">Grâce et greniers</span></a></li>
-<li><a href="./2026-10-18.html"><span class="d">18/10/2026</span><span class="t">Rendre à César</span></a></li>
-<li><a href="./2026-10-17.html"><span class="d">17/10/2026</span><span class="t">Les yeux du cœur</span></a></li>
-<li><a href="./2026-10-16.html"><span class="d">16/10/2026</span><span class="t">Le gage promis</span></a></li>
-<li><a href="./2026-10-15.html"><span class="d">15/10/2026</span><span class="t">La clef</span></a></li>
-<li><a href="./2026-10-14.html"><span class="d">14/10/2026</span><span class="t">Le fruit sans la loi</span></a></li>
-<li><a href="./2026-10-13.html"><span class="d">13/10/2026</span><span class="t">Dedans et dehors</span></a></li>
-<li><a href="./2026-10-12.html"><span class="d">12/10/2026</span><span class="t">Nés libres</span></a></li>
-<li><a href="./2026-10-11.html"><span class="d">11/10/2026</span><span class="t">Le Festin des Noces</span></a></li>
-<li><a href="./2026-10-10.html"><span class="d">10/10/2026</span><span class="t">Autre lignée</span></a></li>
-<li><a href="./2026-10-09.html"><span class="d">09/10/2026</span><span class="t">Le doigt de Dieu</span></a></li>
-<li><a href="./2026-10-08.html"><span class="d">08/10/2026</span><span class="t">Frapper et recevoir</span></a></li>
-<li><a href="./2026-10-07.html"><span class="d">07/10/2026</span><span class="t">Le Nom</span></a></li>
-<li><a href="./2026-10-06.html"><span class="d">06/10/2026</span><span class="t">Mis à part</span></a></li>
-<li><a href="./2026-10-05.html"><span class="d">05/10/2026</span><span class="t">Ce qui ne s'invente pas</span></a></li>
-<li><a href="./2026-10-04.html"><span class="d">04/10/2026</span><span class="t">Le fruit dû</span></a></li>
-<li><a href="./2026-10-03.html"><span class="d">03/10/2026</span><span class="t">Entendre et voir</span></a></li>
-<li><a href="./2026-10-02.html"><span class="d">02/10/2026</span><span class="t">La main sur la bouche</span></a></li>
-<li><a href="./2026-10-01.html"><span class="d">01/10/2026</span><span class="t">Voir sa face</span></a></li>
-<li><a href="./2026-09-30.html"><span class="d">30/09/2026</span><span class="t">Il passe</span></a></li>
-<li><a href="./2026-09-29.html"><span class="d">29/09/2026</span><span class="t">Le ciel ouvert</span></a></li>
-<li><a href="./2026-09-28.html"><span class="d">28/09/2026</span><span class="t">La main qui donne</span></a></li>
-<li><a href="./2026-09-27.html"><span class="d">27/09/2026</span><span class="t">Dire et faire</span></a></li>
-<li><a href="./2026-09-26.html"><span class="d">26/09/2026</span><span class="t">Compter nos jours</span></a></li>
-<li><a href="./2026-09-25.html"><span class="d">25/09/2026</span><span class="t">L'heure</span></a></li>
-<li><a href="./2026-09-24.html"><span class="d">24/09/2026</span><span class="t">Buée et brèche</span></a></li>
-<li><a href="./2026-09-23.html"><span class="d">23/09/2026</span><span class="t">Le pain du jour</span></a></li>
-<li><a href="./2026-09-22.html"><span class="d">22/09/2026</span><span class="t">Le cœur qui écoute</span></a></li>
-<li><a href="./2026-09-21.html"><span class="d">21/09/2026</span><span class="t">L'appel</span></a></li>
-<li><a href="./2026-09-20.html"><span class="d">20/09/2026</span><span class="t">Le denier</span></a></li>
-<li><a href="./2026-09-19.html"><span class="d">19/09/2026</span><span class="t">Le grain</span></a></li>
-<li><a href="./2026-09-18.html"><span class="d">18/09/2026</span><span class="t">Le réveil</span></a></li>
-<li><a href="./2026-09-17.html"><span class="d">17/09/2026</span><span class="t">Beaucoup aimer</span></a></li>
-<li><a href="./2026-09-16.html"><span class="d">16/09/2026</span><span class="t">Ce qui demeure</span></a></li>
-<li><a href="./2026-09-15.html"><span class="d">15/09/2026</span><span class="t">Un seul corps</span></a></li>
-<li><a href="./2026-09-14.html"><span class="d">14/09/2026</span><span class="t">Élevé</span></a></li>
-<li><a href="./2026-09-13.html"><span class="d">13/09/2026</span><span class="t">La dette remise</span></a></li>
-<li><a href="./2026-09-12.html"><span class="d">12/09/2026</span><span class="t">Une seule coupe</span></a></li>
-<li><a href="./2026-09-11.html"><span class="d">11/09/2026</span><span class="t">Voir et courir</span></a></li>
-<li><a href="./2026-09-10.html"><span class="d">10/09/2026</span><span class="t">Sans mesure</span></a></li>
-<li><a href="./2026-09-09.html"><span class="d">09/09/2026</span><span class="t">Le temps qui reste</span></a></li>
-<li><a href="./2026-09-08.html"><span class="d">08/09/2026</span><span class="t">Depuis toujours</span></a></li>
-<li><a href="./2026-09-07.html"><span class="d">07/09/2026</span><span class="t">Main</span></a></li>
-<li><a href="./2026-09-06.html"><span class="d">06/09/2026</span><span class="t">Gagner ton frère</span></a></li>
-<li><a href="./2026-09-04.html"><span class="d">04/09/2026</span><span class="t">Avant le jour</span></a></li>
-<li><a href="./2026-09-03.html"><span class="d">03/09/2026</span><span class="t">Sur ta parole</span></a></li>
-<li><a href="./2026-09-02.html"><span class="d">02/09/2026</span><span class="t">La croissance donnée</span></a></li>
-<li><a href="./2026-09-01.html"><span class="d">01/09/2026</span><span class="t">Savoir et connaître</span></a></li>
-<li><a href="./2026-08-31.html"><span class="d">31/08/2026</span><span class="t">Sans éclat</span></a></li>
-<li><a href="./2026-08-30.html"><span class="d">30/08/2026</span><span class="t">Le feu</span></a></li>
-<li><a href="./2026-08-29.html"><span class="d">29/08/2026</span><span class="t">Ce qui n'est point</span></a></li>
-<li><a href="./2026-08-28.html"><span class="d">28/08/2026</span><span class="t">Huile</span></a></li>
-<li><a href="./2026-08-27.html"><span class="d">27/08/2026</span><span class="t">Veiller sans savoir</span></a></li>
-<li><a href="./2026-08-26.html"><span class="d">26/08/2026</span><span class="t">Sépulcres blanchis</span></a></li>
-<li><a href="./2026-08-25.html"><span class="d">25/08/2026</span><span class="t">Nettoyer le dedans</span></a></li>
-<li><a href="./2026-08-24.html"><span class="d">24/08/2026</span><span class="t">Le figuier</span></a></li>
-<li><a href="./2026-08-23.html"><span class="d">23/08/2026</span><span class="t">La clef</span></a></li>
-<li><a href="./2026-08-22.html"><span class="d">22/08/2026</span><span class="t">Ce qui remplit</span></a></li>
-<li><a href="./2026-08-21.html"><span class="d">21/08/2026</span><span class="t">Ossements vivants</span></a></li>
-<li><a href="./2026-08-20.html"><span class="d">20/08/2026</span><span class="t">Cœur nouveau</span></a></li>
-<li><a href="./2026-08-19.html"><span class="d">19/08/2026</span><span class="t">Sortir chercher</span></a></li>
-<li><a href="./2026-08-18.html"><span class="d">18/08/2026</span><span class="t">Le chas</span></a></li>
-<li><a href="./2026-08-17.html"><span class="d">17/08/2026</span><span class="t">Les délices des yeux</span></a></li>
-<li><a href="./2026-08-16.html"><span class="d">16/08/2026</span><span class="t">Miettes de la table</span></a></li>
-<li><a href="./2026-08-15.html"><span class="d">15/08/2026</span><span class="t">Le lieu du repos</span></a></li>
-<li><a href="./2026-08-14.html"><span class="d">14/08/2026</span><span class="t">Une seule chair</span></a></li>
-<li><a href="./2026-08-13.html"><span class="d">13/08/2026</span><span class="t">Voir sans voir</span></a></li>
-<li><a href="./2026-08-12.html"><span class="d">12/08/2026</span><span class="t">La marque</span></a></li>
-<li><a href="./2026-08-11.html"><span class="d">11/08/2026</span><span class="t">Manger la parole</span></a></li>
-<li><a href="./2026-08-10.html"><span class="d">10/08/2026</span><span class="t">Le grain semé</span></a></li>
-<li><a href="./2026-08-09.html"><span class="d">09/08/2026</span><span class="t">Le murmure</span></a></li>
-<li><a href="./2026-08-08.html"><span class="d">08/08/2026</span><span class="t">Le juste vivra</span></a></li>
-<li><a href="./2026-08-07.html"><span class="d">07/08/2026</span><span class="t">L'épée et la croix</span></a></li>
-<li><a href="./2026-08-06.html"><span class="d">06/08/2026</span><span class="t">Visage transfiguré</span></a></li>
-<li><a href="./2026-08-05.html"><span class="d">05/08/2026</span><span class="t">Amour éternel</span></a></li>
-<li><a href="./2026-08-04.html"><span class="d">04/08/2026</span><span class="t">Rebâtir</span></a></li>
-<li><a href="./2026-08-03.html"><span class="d">03/08/2026</span><span class="t">Tenir parole</span></a></li>
-<li><a href="./2026-08-02.html"><span class="d">02/08/2026</span><span class="t">Sans argent</span></a></li>
-<li><a href="./2026-08-01.html"><span class="d">01/08/2026</span><span class="t">Le prix de la vérité</span></a></li>
-<li><a href="./2026-07-31.html"><span class="d">31/07/2026</span><span class="t">Sans honneur</span></a></li>
-<li><a href="./2026-07-30.html"><span class="d">30/07/2026</span><span class="t">Le potier et le filet</span></a></li>
-<li><a href="./2026-07-29.html"><span class="d">29/07/2026</span><span class="t">L'unique nécessaire</span></a></li>
-<li><a href="./2026-07-28.html"><span class="d">28/07/2026</span><span class="t">L'ivraie et le blé</span></a></li>
-<li><a href="./2026-07-27.html"><span class="d">27/07/2026</span><span class="t">Le mystère</span></a></li>
-<li><a href="./2026-07-26.html"><span class="d">26/07/2026</span><span class="t">Le trésor caché</span></a></li>
-<li><a href="./2026-07-25.html"><span class="d">25/07/2026</span><span class="t">Le vase d'argile</span></a></li>
-<li><a href="./2026-07-24.html"><span class="d">24/07/2026</span><span class="t">Le sol et le cœur</span></a></li>
-<li><a href="./2026-07-23.html"><span class="d">23/07/2026</span><span class="t">Le secret</span></a></li>
-<li><a href="./2026-07-22.html"><span class="d">22/07/2026</span><span class="t">Reconnaître</span></a></li>
-<li><a href="./2026-07-21.html"><span class="d">21/07/2026</span><span class="t">La vraie parenté</span></a></li>
-<li><a href="./2026-07-20.html"><span class="d">20/07/2026</span><span class="t">Plus que le sacrifice</span></a></li>
-<li><a href="./2026-07-19.html"><span class="d">19/07/2026</span><span class="t">L'ivraie et le blé</span></a></li>
-<li><a href="./2026-07-18.html"><span class="d">18/07/2026</span><span class="t">Serviteur fragile</span></a></li>
-<li><a href="./2026-07-17.html"><span class="d">17/07/2026</span><span class="t">Le sabbat de l'homme</span></a></li>
-<li><a href="./2026-07-16.html"><span class="d">16/07/2026</span><span class="t">Le joug doux</span></a></li>
-<li><a href="./2026-07-15.html"><span class="d">15/07/2026</span><span class="t">Le caché révélé</span></a></li>
-<li><a href="./2026-07-14.html"><span class="d">14/07/2026</span><span class="t">Cité trahie</span></a></li>
-<li><a href="./2026-07-13.html"><span class="d">13/07/2026</span><span class="t">L'épée de la paix</span></a></li>
-<li><a href="./2026-07-12.html"><span class="d">12/07/2026</span><span class="t">Le Semeur</span></a></li>
-<li><a href="./2026-07-08.html"><span class="d">08/07/2026</span><span class="t">Champ nouveau</span></a></li>
-<li><a href="./2026-02-21.html"><span class="d">21/02/2026</span><span class="t">Le feu et l'eau</span></a></li>
-</ul>
+/* Trame — sobre et précis : filets, une famille de caractères, un fil.
+   Une teinte claire par étape ; angles droits ; clair seulement. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;color-scheme:light}
+.trame{
+  --texte:Geist,system-ui,-apple-system,'Segoe UI',sans-serif;--origine:Cardo,'Times New Roman',serif;
+  --sable:#FFF8E7;--lavande:#E6DFF8;--menthe:#D3EFDD;--argile:#FFC9B4;--foret:#0F5450;
+  --fond:var(--sable);--carte:#FFFEFA;--creux:#FBF1DA;--teinte:#F3EAD2;
+  --ink:#123B3A;--doux:#43605E;--filet:rgb(18 59 58/.13);--fort:rgb(18 59 58/.3);
+  --signal:#E06A48;--marque:#FFE08F;--marge:clamp(1.25rem,4vw,3rem);--barre:3.5rem;
+  --mvt:cubic-bezier(.2,.7,.2,1);
+  min-height:100svh;overflow-x:clip;background:var(--fond);color:var(--ink);font:400 1rem/1.6 var(--texte)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--fort);text-underline-offset:.25em}
+a:hover{text-decoration-color:var(--signal)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.1}
+h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.02em}
+p{text-wrap:pretty}
+em,i,.it{font-style:normal}
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:var(--barre)}.volet{scroll-margin-top:10rem}
+::selection{background:var(--signal);color:#161B26}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+html:not(.js) .jsq{display:none!important}
+/* Ce que le script replie : visible sans lui, et à l'impression. */
+@media screen{.js .clos{display:none!important}}
+.ouvre{animation:eclot .7s var(--mvt)}
+@keyframes eclot{from{opacity:0;transform:translateY(24px)}}
+.gr{font-family:var(--origine);font-size:1.1em}
+
+/* Boutons, onglets, liens */
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:0 1.35rem;font-weight:500;font-size:.97rem;line-height:1.2;border:1px solid var(--filet);background:var(--carte);color:var(--ink);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.b:hover{border-color:var(--fort);background:var(--creux)}.b:active{transform:scale(.98)}
+.b.plein{background:var(--ink);border-color:var(--ink);color:var(--fond)}
+.b.plein:hover{background:color-mix(in srgb,var(--ink) 86%,var(--fond))}
+.b.rond{width:2.9rem;padding:0}.b:disabled{opacity:.4;pointer-events:none}
+.boutons{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.lien{font-weight:500;font-size:.95rem;margin-top:.7rem;padding:.2rem 0;text-decoration:underline;text-decoration-color:var(--fort);text-underline-offset:.3em}
+.lien:hover{text-decoration-color:var(--signal)}
+.onglets{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;background:var(--teinte)}
+.onglets button{flex:none;min-height:2.25rem;padding:0 .95rem;font-size:.9rem;font-weight:500;color:var(--doux);transition:color .2s}
+.onglets button:hover{color:var(--ink)}
+.onglets button[aria-pressed=true]{background:var(--carte);color:var(--ink);box-shadow:0 1px 2px rgb(22 27 38/.12)}
+kbd{font:500 .75rem var(--texte);padding:.1rem .4rem;background:var(--teinte);color:var(--doux)}
+
+/* Barre : elle prend la couleur de l'étape qui passe dessous */
+.barre{--carte:rgb(255 255 255/.5);--teinte:rgb(255 255 255/.45);position:sticky;top:0;z-index:20;height:var(--barre);border-bottom:1px solid var(--filet);background:var(--sous,var(--ciel));color:var(--ink);transition:background .4s,color .4s,border-color .4s}
+.barre[data-sous=""]{border-color:transparent}
+.barre[data-sous=textes],.barre[data-sous=comprendre]{--sous:var(--sable);--teinte:rgb(18 59 58/.08)}
+.barre[data-sous=mediter]{--sous:var(--foret);--fond:var(--foret);--ink:#FFF8E7;--doux:#D3E2DA;--carte:rgb(255 248 231/.1);--creux:rgb(255 248 231/.2);--teinte:rgb(255 248 231/.16);--filet:rgb(255 248 231/.16)}
+.barre[data-sous=questions]{--sous:var(--menthe)}.barre[data-sous=invitation]{--sous:var(--argile)}
+.barre>div{max-width:75rem;height:100%;margin:auto;padding:0 1.5rem;display:flex;align-items:center;gap:1rem}
+.barre .marque{font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.menu{display:flex;align-items:center;gap:.55rem;height:2.2rem;padding:0 .8rem 0 .6rem;margin-left:-.6rem;font-size:.9rem;font-weight:500}
+.menu:hover{background:var(--teinte)}
+.menu i{width:1rem;height:.6rem;border:solid currentColor;border-width:1.5px 0}
+.barre nav{display:flex;gap:.1rem;margin-right:auto}
+.barre nav a{color:var(--doux);text-decoration:none;font-size:.9rem;padding:.35rem .7rem;transition:color .2s,background .2s}
+.barre nav a:hover{color:var(--ink)}
+.barre nav a[aria-current]{color:var(--ink);background:var(--teinte)}
+.cherche{display:flex;align-items:center;gap:1.2rem;height:2.2rem;padding:0 .4rem 0 .8rem;border:1px solid var(--filet);color:var(--doux);font-size:.88rem;background:var(--carte);white-space:nowrap}
+.cherche:hover{border-color:var(--fort);color:var(--ink)}
+.barre .demander{min-height:2.2rem;padding:0 .95rem;font-size:.88rem}
+
+/* Le cadre : deux filets verticaux tiennent toute la page */
+.page-cadre{max-width:75rem;margin:auto;border-inline:1px solid var(--filet)}
+.page-cadre>section{border-bottom:1px solid var(--filet)}
+.tete{padding:clamp(3rem,7vw,5.5rem) var(--marge) 2rem}
+.tete>p:not([class]){color:var(--doux);font-size:1.1rem;margin-top:.7rem;max-width:36rem}
+/* Sur grand écran, la couleur de l'étape va jusqu'aux bords, comme la barre */
+.ouverture,#mediter,#questions,#invitation{background:var(--bord);box-shadow:0 0 0 100vmax var(--bord);clip-path:inset(0 -100vmax)}
+.ouverture{--bord:var(--ciel)}#mediter{--bord:var(--foret)}#questions{--bord:var(--menthe)}#invitation{--bord:var(--argile)}
+.vers-suite{display:flex;justify-content:center;padding:2.2rem 1.25rem 3rem}
+
+/* Ouverture */
+.ouverture{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(42rem,calc(100svh - var(--barre)))}
+.dire{align-self:center;padding:clamp(2.5rem,5vw,4rem) var(--marge)}
+.date{display:flex;align-items:center;gap:.55rem;font-weight:500;font-size:.98rem}
+.date i,.temps i{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--lit)}
+.semaine{color:var(--doux);font-size:.95rem;padding-left:1.15rem}
+h1{font-size:clamp(3.2rem,8vw,6rem);line-height:.96;letter-spacing:-.055em;margin:1.4rem 0}
+h1.moyen{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1}
+.chapeau{font-size:1.2rem;line-height:1.5;color:var(--doux);max-width:27rem}
+.badge{width:fit-content;margin-top:1.2rem;padding:.3rem .7rem;font-size:.88rem;font-weight:500;background:rgb(255 255 255/.5)}
+.dire .hier{margin-top:1.2rem;padding-left:1rem;border-left:2px solid var(--fort);font-size:.95rem;line-height:1.55;color:var(--doux);max-width:30rem}
+.ambiance{margin-top:1.4rem;font-size:.88rem;color:var(--doux)}
+.scene-ouverture{position:relative;overflow:hidden;min-height:24rem;margin-right:min(0px,calc((75rem - 100vw)/2))}
+.scene-ouverture svg{position:absolute;inset:0;width:100%;height:100%}
+.scene-ouverture g g{animation:compose .8s var(--mvt) both}
+@keyframes compose{from{opacity:0;transform:translateY(22px)}}
+.cartel{position:absolute;left:0;bottom:0;max-width:100%;padding:1rem 1.5rem 1.15rem;text-align:left;background:var(--carte)}
+.cartel span{display:block;font:400 clamp(2.3rem,4.4vw,3.4rem)/1.3 var(--origine);letter-spacing:-.02em}
+.cartel small{font-size:.92rem;color:var(--doux)}
+.cartel:hover small{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+
+/* Le lecteur : texte, gouttière, panneau */
+.lecteur{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--filet);transition:grid-template-columns .45s var(--mvt)}
+.js .lecteur{grid-template-columns:minmax(0,1fr) 23.5rem}
+.js .lecteur.replie{grid-template-columns:minmax(0,1fr) 0rem}
+.replie .fil-svg{display:none}
+.replie .lateral{visibility:hidden;border-color:transparent}
+.replie .colonne{padding-inline:max(var(--marge),calc(50% - 21.5rem))}
+.replie .mot[aria-pressed=true]{border-color:transparent}
+.colonne{padding:1.5rem var(--marge) 3.5rem;transition:padding .45s var(--mvt)}
+.outils{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:2rem}
+.droite{display:flex;gap:.5rem}
+.lectures{scroll-margin-top:calc(var(--barre) + 1.5rem)}
+html:not(.js) .lecture+.lecture{margin-top:3.5rem}
+.ref{font-size:.95rem;color:var(--doux);margin-bottom:1.1rem}
+.ref b{display:block;color:var(--ink);font-weight:600;font-size:1.5rem;line-height:1.3;letter-spacing:-.03em}
+.ecriture{font-size:1.22rem;line-height:1.8;letter-spacing:-.008em;max-width:37rem}
+.ecriture p+p{margin-top:.35rem}
+.v{position:relative;padding-left:2.4rem}
+.s{font-size:.6em;vertical-align:.5em;margin:0 .35em 0 .1em;font-weight:500;color:var(--doux)}
+.v .s{position:absolute;left:0;top:.42rem;margin:0;font-size:.82rem;line-height:1.8;vertical-align:0;font-variant-numeric:tabular-nums}
+.ecriture.passages{min-height:19rem}
+.tourne{animation:eclot .45s var(--mvt)}
+.mot{display:inline;font:inherit;font-weight:500;letter-spacing:inherit;text-align:inherit;padding:0 .12em;margin:0 -.12em;border-bottom:1.5px solid transparent;background:linear-gradient(var(--marque),var(--marque)) 0 100%/100% .42em no-repeat;transition:background-size .25s,border-color .2s}
+.mot:hover{background-size:100% 100%}
+.mot[aria-pressed=true]{border-color:var(--signal)}
+.js .lecture .glose{display:none}
+.glose{margin-top:.8rem;max-width:37rem;border:1px solid var(--filet);background:var(--carte)}
+.glose .g-prose,.glose .aujourdhui{padding:0 1.35rem 1.1rem}
+/* Mises en forme faites à la main dans certaines lectures */
+.chaine{list-style:none;margin:.4rem 0 0;font-size:1.1rem;line-height:1.5}
+.chaine li{position:relative;padding:.18rem 0 .18rem 1.4rem}
+.chaine li::before{content:"";position:absolute;left:.35rem;top:0;bottom:0;width:1px;background:var(--fort)}
+.chaine li::after{content:"";position:absolute;left:.1rem;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--doux)}
+.chaine .femme{font-weight:600}.chaine .femme::after{background:var(--signal)}
+.chaine .rupture{font-weight:600;font-size:1.18rem;padding-block:.6rem .2rem}
+.chaine .section{padding-left:0;margin:1.2rem 0 .4rem;color:var(--doux);font-size:.92rem;font-weight:500}
+.chaine .section::before,.chaine .section::after{display:none}
+.compte{font-size:.9rem;color:var(--doux);margin-top:1rem}
+
+.pied{display:flex;align-items:center;gap:.9rem;margin-top:1.6rem;max-width:37rem}
+.pied button{white-space:nowrap;flex:none}
+.pied .lien{margin:0 0 0 auto}
+.pied.tout .rond,.pied.tout .points{display:none}
+.points{display:flex;gap:5px}
+.points i{width:7px;height:7px;background:var(--ink);opacity:.25;transition:width .3s}
+.points i.on{width:20px;opacity:.85}
+
+/* Étude du mot : panneau à droite, feuille sur téléphone */
+.lateral{border-left:1px solid var(--filet);background:var(--lavande);--teinte:rgb(255 255 255/.35);overflow:clip;transition:visibility .45s}
+.panneau{width:23.5rem;max-height:calc(100svh - var(--barre));overflow-y:auto;position:sticky;top:var(--barre);padding:1.7rem}
+.haut{display:flex;justify-content:space-between;align-items:center;margin:-.5rem 0 1rem;font-size:.9rem;color:var(--doux)}
+.haut button{padding:.35rem .8rem;margin-right:-.8rem;font-weight:500;color:var(--ink)}
+.haut button:hover{background:var(--teinte)}
+.orig{font:400 3.2rem/1.2 var(--origine);overflow-wrap:anywhere}
+.lemme{color:var(--doux);font-size:.95rem;margin:.3rem 0 1.2rem}
+.sens{font-size:.98rem;line-height:1.62}
+[data-vitre=mot]>div{animation:glisse .4s var(--mvt)}
+@keyframes glisse{from{opacity:0;transform:translateX(10px)}}
+.toi,.tous{margin-top:1.3rem;background:var(--carte);font-size:.98rem}
+.toi summary,.tous summary{padding:.95rem 1.1rem;font-size:1rem}
+.toi p{padding:0 1.1rem 1.1rem;color:var(--doux)}
+.pas{display:flex;align-items:center;gap:.5rem;padding-top:1.3rem;color:var(--doux);font-size:.9rem}
+.pas span{margin-right:auto;font-variant-numeric:tabular-nums}
+.pas .b{width:2.5rem;min-height:2.5rem;padding:0}
+.tous{background:none;border-top:1px solid var(--filet)}
+.tous summary{padding:1rem 0;font-size:.95rem}.tous summary:hover{background:none}
+.tous div{display:flex;flex-wrap:wrap;gap:.4rem;padding-bottom:.5rem}
+.tous .b{min-height:2.3rem;padding:0 .8rem;font-size:.9rem}
+.fil-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.fil-svg path{fill:none;stroke:var(--signal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fil-svg circle{fill:var(--signal)}
+.fil-svg.trace path{stroke-dasharray:1;animation:tisse .7s var(--mvt) both}
+.fil-svg.trace circle{animation:noeud .25s .55s both}
+@keyframes tisse{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes noeud{from{opacity:0}}
+
+/* Méditer : l'œuvre du jour dans une fenêtre ronde, qui respire */
+.silence{position:relative;overflow:hidden;min-height:min(46rem,calc(100svh - var(--barre)));padding:clamp(3.5rem,8vw,5.5rem) var(--marge) 15rem;text-align:center;color:var(--ink);--ink:#FFF8E7;--fond:#0F5450;--carte:#1C625D;--creux:#256C67;--filet:rgb(255 248 231/.2);--fort:rgb(255 248 231/.4);--halo:rgb(255 223 138/.16)}
+.silence>*{position:relative}
+.silence h2{max-width:21em;margin:0 auto;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.22;font-weight:500}
+.silence .dit{margin:1.1rem auto 1.6rem;min-height:1.6em}
+.silence .boutons{justify-content:center;margin-top:0}
+.cadre{overflow:hidden;border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 clamp(1.5rem,4vw,3.2rem) var(--halo),0 0 9rem 3rem var(--halo);transition:transform 1.6s var(--mvt)}
+.cadre svg{width:100%;height:100%}
+.silence .cadre{position:absolute;width:19rem;left:calc(50% - 9.5rem);top:calc(100% - 8rem)}
+.va .cadre{animation:respire 10s ease-in-out infinite}
+@keyframes respire{40%{transform:scale(1.28)}}
+
+/* Comprendre */
+.volets{padding:0 var(--marge) 1rem}
+.volet{padding-top:1.4rem}
+.js .volet{animation:eclot .5s var(--mvt)}
+.volet>h3{margin:1.2rem 0 .9rem}.volet>h3:first-child{margin-top:.3rem}
+.volet>.titre{font-size:1.5rem;letter-spacing:-.03em}
+.peres{list-style:none;border-top:1px solid var(--filet)}
+.peres a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.1rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--filet);text-decoration:none}
+.peres b{font-weight:500}.peres a:hover b{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:.25em}
+.peres span{color:var(--doux);font-size:.95rem}.peres small{grid-column:1/-1;color:var(--doux);font-size:.86rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:start;gap:1rem}
+#videos .grille{grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.grille.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.carte{background:var(--carte);border:1px solid var(--filet);padding:1.6rem}
+.carte h3{margin-bottom:.5rem}
+.carte p,.long{color:var(--doux);line-height:1.6}
+.long p+p{margin-top:.8rem}
+.carte p+p,.echo{margin-top:.9rem}
+.carte .attrib{font-size:.88rem;margin-top:1rem;color:var(--ink)}
+.carte .auteur{font-size:.92rem;margin-bottom:.6rem}.carte .auteur b{color:var(--ink)}
+.carte strong{color:var(--ink);font-weight:600}
+.echo{padding:1rem 1.2rem;background:var(--creux)}.echo b{font-weight:600}
+.carte .limite{font-size:.9rem;padding-left:1rem;border-left:2px solid var(--fort)}
+.pont{padding:clamp(1.6rem,4vw,3rem);background:var(--argile);border-color:transparent}
+.pont h3{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.12;letter-spacing:-.035em}
+.pont .long{font-size:1.12rem;color:var(--ink);max-width:44rem}
+.mention-ia{margin-top:1.2rem;font-size:.86rem;color:var(--doux)}
+.raison{font-size:.92rem;line-height:1.5;color:var(--doux)}
+.vignette{display:block;text-decoration:none}
+.vignette b{display:block;margin:.8rem 0 .2rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.image,.video{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--teinte)}
+.image img,.video img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vignette:hover img,.video:hover img{transform:scale(1.04)}
+.facade-titre{display:grid;place-items:center;height:100%;padding:1rem;text-align:center;font-weight:600}
+.lire{position:absolute;left:0;bottom:0;padding:.5rem .9rem;background:var(--carte);font-size:.88rem;font-weight:500}
+
+/* Questions */
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.deux:not(:has(.reponses,.gravure)){grid-template-columns:minmax(0,1fr)}
+.reponses{border-left:1px solid var(--filet)}
+#questions .mention-ia{margin-top:1.6rem}
+#questions summary:hover{background:rgb(255 255 255/.28)}
+details+details{border-top:1px solid var(--filet)}
+summary{display:flex;justify-content:space-between;gap:1.5rem;padding:1.35rem clamp(1.25rem,3vw,2.2rem);cursor:pointer;list-style:none;font-weight:500;font-size:1.08rem;line-height:1.4;letter-spacing:-.012em;transition:background .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--creux)}
+summary::after{content:"";flex:none;width:.5rem;height:.5rem;margin:.35rem .2rem 0;border:solid var(--doux);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--mvt)}
+details[open]>summary::after{transform:translateY(.25rem) rotate(225deg)}
+.qr{scroll-margin-top:calc(var(--barre) + 1rem)}
+.rep{padding:0 clamp(1.25rem,3vw,2.2rem) 1.6rem;max-width:44rem}
+.rep>p+p,.bulle>p+p,.libre-texte p+p{margin-top:.8rem}
+.sources{margin-top:1.1rem;font-size:.84rem}
+.sources p{color:var(--doux);margin:.7rem 0 .35rem}
+.sources div{display:flex;flex-wrap:wrap;gap:.4rem}
+.sources span{display:inline-block;padding:.2rem .6rem;border:1px solid var(--filet);background:rgb(255 255 255/.4);color:var(--ink)}
+.sources a:hover span{border-color:var(--fort)}
+.ia{margin-top:1rem;font-size:.84rem;color:var(--doux)}
+
+/* Emporter */
+.emporter>.deux{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:var(--marge);padding:clamp(3.5rem,8vw,6rem) var(--marge)}
+.emporter h2,.question h3{font-size:1.1rem;letter-spacing:-.015em;font-weight:500}
+.grand{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.3;letter-spacing:-.03em;font-weight:500;max-width:25em;margin-top:1.2rem;text-wrap:balance}
+.intro{margin-top:1.2rem;max-width:40rem}.note{margin-top:1.3rem;color:var(--doux);max-width:36rem}
+.gravure svg{width:100%;height:auto;--c:var(--ink)}
+.gravure .trait-encre,.gravure svg.trait-encre,.gravure .trait-liturgie,.gravure .trait-rubrique{stroke:var(--ink)}
+.gravure .trait-rubrique,.gravure .trait-liturgie{stroke-width:2}
+.question{--halo:rgb(255 255 255/.25);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(3rem,7vw,6rem);padding:clamp(4rem,8vw,6rem) calc(var(--marge) + 3.2rem);border-top:1px solid var(--filet)}
+.question .cadre{width:clamp(11rem,20vw,15rem)}
+.question .dit:empty{display:none}.question .dit{margin-top:1rem}
+.etat{align-self:center;color:var(--doux);font-size:.92rem}
+footer{padding:2.5rem var(--marge) 3.5rem;color:var(--doux);font-size:.88rem}
+main>footer p+p{margin-top:.8rem;max-width:52rem}
+main>footer p:first-child,.fil-liens{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+main>footer p:first-child{font-size:.95rem;color:var(--ink);margin-bottom:1.3rem}
+
+/* Volets : le fil à gauche, le compagnon à droite */
+.fil,.compagnon{position:fixed;z-index:40;top:0;bottom:0;display:flex;flex-direction:column;background:var(--carte);visibility:hidden;transition:transform .4s var(--mvt),visibility .4s}
+html:not(.js) .fil,html:not(.js) .compagnon{display:none}
+.fil{left:0;width:var(--fil,330px);max-width:92vw;border-right:1px solid var(--fort);transform:translateX(-102%)}
+.compagnon{right:0;width:var(--panneau,460px);max-width:92vw;border-left:1px solid var(--fort);transform:translateX(102%)}
+.fil.ouvert,.compagnon.ouvert{transform:none;visibility:visible;box-shadow:0 0 80px -20px rgb(18 59 58/.45)}
+.entete{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--barre);padding:.5rem 1.4rem;border-bottom:1px solid var(--filet);font-weight:600;letter-spacing:-.01em}
+.replier{min-height:2.4rem;padding:0 .8rem;margin-right:-.8rem;font-size:.9rem;font-weight:500}
+.replier:hover{background:var(--teinte)}
+.corps{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1.4rem 1.4rem 2rem}
+.poignee{position:absolute;top:0;bottom:0;width:14px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;z-index:1}
+.fil .poignee{right:-7px}.compagnon .poignee{left:-7px}
+.poignee span{width:4px;height:44px;background:var(--fort);transition:background .2s}
+.poignee:hover span,.poignee.tire span{background:var(--signal)}
+.redim{user-select:none}.redim .fil,.redim .compagnon{transition:none}
+.fil-date{font-weight:600;font-size:1.15rem;letter-spacing:-.02em}.fil-date::first-letter{text-transform:uppercase}
+.temps{display:flex;align-items:center;gap:.55rem;color:var(--doux);font-size:.93rem}
+.fil .hier{margin-top:.8rem;font-size:.92rem;color:var(--doux)}
+.fil-voisins{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.fil-voisins a{padding:.45rem .7rem;border:1px solid var(--filet);font-size:.88rem;font-weight:500;text-decoration:none}
+.fil-voisins a:hover{border-color:var(--fort);background:var(--creux)}
+.fil h3{margin:1.8rem 0 .5rem;font-size:1rem}
+.fil ol{list-style:none;margin:0 -.7rem}
+.fil ol a,.fil ol button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:.5rem .7rem;text-align:left;text-decoration:none;font-size:.95rem}
+.fil ol a:hover,.fil ol button:hover{background:var(--creux)}
+.fil ol .on{background:var(--teinte);font-weight:500}
+.fil ol small{color:var(--doux);font-size:.84rem;text-align:right}
+.fil-sources{font-size:.9rem;line-height:1.5;color:var(--doux)}
+.fil-sources p+p{margin-top:.35rem}.fil-sources .nom{color:var(--ink);font-weight:500;margin-top:.9rem}
+.fil-note{margin-top:1.2rem;font-size:.86rem;color:var(--doux)}.fil-liens{margin-top:1.2rem;font-size:.92rem}
+
+/* Vidéos */
+.vitre .video{cursor:pointer}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.compteur{margin-top:.9rem;color:var(--doux);font-size:.88rem}
+.vtitre{margin:.8rem 0 .3rem;font-weight:600;font-size:1.2rem;line-height:1.3;letter-spacing:-.02em}.compteur+.vtitre{margin-top:.1rem}
+.credit{margin-top:.8rem;font-size:.88rem;color:var(--doux)}
+.pellicule{margin-top:1.4rem;border-top:1px solid var(--filet)}
+.pellicule .groupe{display:block;padding:1.1rem 0 .5rem;font-weight:500;font-size:.92rem}
+.pellicule button{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;gap:.9rem;width:100%;padding:.4rem;text-align:left;font-size:.94rem;line-height:1.35}
+.pellicule button:hover{background:var(--creux)}.pellicule .on{background:var(--teinte)}
+.pellicule img,.sans-image{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--teinte)}
+
+/* La conversation */
+.carnet{display:flex;flex-direction:column;min-height:100%}
+.avert{font-size:.86rem;line-height:1.5;color:var(--doux)}
+.bulle{margin-top:1rem;padding:1.1rem 1.2rem;font-size:.98rem;line-height:1.6;animation:eclot .4s var(--mvt)}
+.bulle.moi{width:fit-content;max-width:88%;margin-left:auto;background:var(--foret);color:#FFF8E7;font-weight:500}
+.bulle.lui{margin-right:6%;background:var(--menthe)}
+.bulle{scroll-margin-top:1rem}
+.amorces{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin-top:1.5rem}
+.amorces p{font-size:.92rem;font-weight:500}
+.amorces button{padding:.65rem .9rem;border:1px solid var(--filet);background:var(--sable);text-align:left;font-size:.94rem;line-height:1.4}
+.amorces button:hover{border-color:var(--fort);background:var(--creux)}
+.carnet-libre{position:sticky;bottom:-2rem;margin:auto -1.4rem -2rem;padding:1.4rem;background:var(--carte)}
+.carnet-libre::before{content:"";position:absolute;inset:0 1.4rem auto;border-top:1px solid var(--filet)}
+.libre-titre{display:block;margin-bottom:.5rem;font-weight:500;font-size:.95rem}
+.libre-saisie{display:flex;gap:.5rem}
+.libre-saisie input{flex:1;min-width:0;height:2.9rem;padding:0 .9rem;border:1px solid var(--fort);border-radius:0;background:#fff;color:var(--ink);font:400 1rem var(--texte)}
+.libre-saisie input::placeholder{color:var(--doux)}
+.libre-turnstile{margin-top:.7rem}.libre-etat{margin-top:.5rem;font-size:.88rem;color:var(--doux)}.libre-etat:empty{display:none}
+.libre-ferme{margin-top:1.5rem;padding:1rem 1.2rem;background:var(--creux);font-size:.94rem}
+
+/* Dialogues */
+dialog{margin:auto;border:1px solid var(--filet);color:var(--ink);background:var(--carte)}
+dialog::backdrop{background:rgb(40 28 20/.45);backdrop-filter:blur(4px)}
+#feuille{width:min(94vw,42rem);max-height:86svh;overflow:auto;padding:1.8rem 1.4rem 1.4rem}
+#feuille .pas{display:none}
+#feuille form{margin-top:1.4rem}#feuille form .b{width:100%}
+#feuille .toi{background:var(--lavande)}
+.palette{margin:min(16vh,9rem) auto auto;width:min(94vw,38rem);overflow:hidden;box-shadow:0 30px 80px -30px rgb(15 19 27/.5)}
+.palette input{width:100%;border:0;outline:0;background:none;color:inherit;font:400 1.08rem var(--texte);padding:1.1rem 1.2rem;border-bottom:1px solid var(--filet)}
+.palette input::placeholder{color:var(--doux)}
+.palette ul{list-style:none;max-height:min(52vh,23rem);overflow:auto;padding:.4rem}
+.palette li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem .8rem;cursor:pointer;font-size:.97rem;line-height:1.4}
+.palette li small{flex:none;max-width:45%;color:var(--doux);font-size:.85rem}
+.palette li[aria-selected=true]{background:var(--teinte)}
+.palette .vide{color:var(--doux);cursor:default}
+.foyer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--fond)}
+.foyer[open]{display:grid;grid-template-rows:auto 1fr auto}
+.foyer header,.foyer footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--marge)}
+.foyer header{color:var(--doux);font-size:.95rem}
+.foyer .un{align-self:center;justify-self:center;max-width:24em;padding:1rem var(--marge);font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.42;letter-spacing:-.025em;font-weight:500;animation:eclot .5s var(--mvt)}
+.foyer .un .s{display:none}
+.foyer .avance{height:2px;background:var(--filet);flex:1;max-width:20rem}
+.foyer .avance i{display:block;height:100%;background:var(--signal);transform-origin:left;transition:transform .4s var(--mvt)}
+.foyer footer div:last-child{display:flex;gap:.5rem}
+dialog[open]{animation:fondu .22s ease-out}
+@keyframes fondu{from{opacity:0}}
+
+/* Barre du bas : téléphone seulement */
+.barre-portes{display:none}
+
+@media(max-width:1080px){.cherche kbd,.menu span{display:none}.cherche{padding:0 .8rem}.menu{padding:0 .6rem}}
+@media(max-width:960px){
+  .js .lecteur,.js .lecteur.replie{grid-template-columns:minmax(0,1fr)}
+  [data-etude],.lateral,.fil-svg{display:none}
+  #questions .deux,.emporter>.deux{grid-template-columns:minmax(0,1fr)}
+  .reponses{border-left:0;border-top:1px solid var(--filet)}
+  .gravure{max-width:26rem}
+}
+@media(max-width:760px){
+  body.trame{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
+  .barre nav,.barre .demander{display:none}.barre .marque{margin-right:auto}
+  .ouverture{grid-template-columns:minmax(0,1fr);min-height:0}.scene-ouverture{min-height:22rem}
+  .ecriture{font-size:1.14rem}.v{padding-left:1.9rem}
+  .onglets button{padding:0 .7rem}
+  .outils .b{min-height:2.5rem}
+  .pied{flex-wrap:wrap}.pied .plein{margin-left:auto}.pied .lien{margin:0;flex-basis:100%;text-align:center}
+  .question{grid-template-columns:minmax(0,1fr);padding-inline:var(--marge)}.question .cadre{margin:0 auto}
+  #feuille{margin:auto auto 0;width:100%;max-width:none;border-width:1px 0 0}
+  .barre-portes{position:fixed;z-index:30;inset:auto 0 0;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--carte);border-top:1px solid var(--fort)}
+  .barre-portes a,.barre-portes button{flex:1 1 auto;min-height:3.5rem;display:grid;place-items:center;padding:0 .3rem;font-size:.9rem;font-weight:500;text-decoration:none;color:var(--doux)}
+  .barre-portes .on{color:var(--ink);background:var(--teinte)}
+  .barre-portes .avance{position:absolute;inset:-1px 0 auto;height:2px;pointer-events:none}
+  .barre-portes .avance i{display:block;height:100%;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left}
+  .compagnon{top:auto;left:0;width:auto;max-width:none;height:var(--volet,78vh);border-left:0;border-top:1px solid var(--fort);transform:translateY(102%)}
+  .compagnon .poignee{left:0;right:0;top:0;bottom:auto;width:auto;height:22px;cursor:ns-resize}
+  .compagnon .poignee span{width:44px;height:4px}
+  .compagnon .entete{padding-top:1.2rem}
+  .fil .poignee{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .jsq,.fil,.compagnon,.barre,.barre-portes,dialog,.scene-ouverture,.cadre{display:none!important}
+  .ouverture,.deux,.question,.js .lecteur{display:block}
+  .js .lecture .glose{display:block}
+  .lecture{margin-bottom:2rem}
+}
+/* ---------- Accueil, guide, année liturgique, approche ---------- */
+.barre .demander{text-decoration:none}
+.ouverture .soustitre{font-size:1.2rem;line-height:1.5;color:var(--doux);max-width:30rem}
+h1.titre-page{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1}
+:not(.page-accueil)>main .ouverture{min-height:min(30rem,70svh)}
+.prose{max-width:42rem;font-size:1.08rem;line-height:1.7}
+.prose p+p{margin-top:1rem}.prose strong{font-weight:600}
+.bande{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:1.5rem var(--marge);padding:clamp(2.8rem,6vw,4.5rem) var(--marge);scroll-margin-top:var(--barre)}
+.bande h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.teintee{background:var(--bord);box-shadow:0 0 0 100vmax var(--bord);clip-path:inset(0 -100vmax)}
+.sombre{--bord:var(--foret);--ink:#FFF8E7;--doux:#D3E2DA;--fort:rgb(255 248 231/.4);--filet:rgb(255 248 231/.2);color:var(--ink)}
+
+.barre[data-sous=lavande]{--sous:var(--lavande)}
+
+/* Accueil */
+.accueil-image{display:block}.accueil-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.outils-archive{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:0 var(--marge) 1.6rem}
+.outils-archive .onglets{min-width:0}
+.outils-archive input{flex:none;height:2.8rem;width:17rem;padding:0 .9rem;border:1px solid var(--fort);border-radius:0;background:var(--carte);color:var(--ink);font:400 1rem var(--texte)}
+.outils-archive input::placeholder{color:var(--doux)}
+.mois{padding:0 var(--marge) 2.5rem}.mois h3{margin-bottom:1rem;font-size:1.4rem}.mois h3::first-letter{text-transform:uppercase}
+.jours{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1.6rem 1rem}
+.jours a{display:block;text-decoration:none}
+.jours .vue{position:relative;display:block;aspect-ratio:4/3;overflow:hidden}
+.jours img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--mvt)}
+.jours a:hover img{transform:scale(1.05)}
+.jours .quand{display:block;margin-top:.7rem;font-size:.88rem;color:var(--doux)}.jours .quand::first-letter{text-transform:uppercase}
+.jours b{display:block;font-weight:600;font-size:1.15rem;line-height:1.3;letter-spacing:-.02em}
+.jours a:hover b{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.jours small{display:block;margin-top:.15rem;font-size:.86rem;line-height:1.45;color:var(--doux)}
+.jours .auj .vue::after{content:"Aujourd'hui";position:absolute;left:0;bottom:0;padding:.4rem .8rem;background:var(--carte);font-size:.86rem;font-weight:500}
+.rien{padding:0 var(--marge) 3rem;color:var(--doux)}
+
+/* Guide */
+.demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin:1.8rem 0;border:1px solid var(--filet);background:var(--carte)}
+.demo .v{padding:1.6rem 1.5rem 1.6rem 3.4rem;font-size:1.15rem;line-height:1.75}.demo .v .s{left:1.5rem;top:1.75rem}
+.demo .fiche{padding:1.5rem;background:var(--lavande)}
+.demo .orig{font-size:2.6rem}.demo .lemme{margin-bottom:.7rem}
+.demo .fiche .invite{color:var(--doux)}
+.conseils{list-style:none;counter-reset:c}
+.conseils li{padding:1.1rem 0;border-top:1px solid var(--filet)}.conseils li:first-child{border-top:0;padding-top:0}
+.conseils b{display:block;font-weight:600;font-size:1.15rem;letter-spacing:-.015em}
+
+/* Année liturgique */
+.page-calendrier{--violet:#7768B8;--or:#E9B62F;--vert:#3D8C69;--rouge:#D4553A;--rose:#E8A0AE}
+.anneau-annee{display:grid;place-items:center;padding:2rem;background:var(--carte)}
+.anneau-annee svg{position:static;width:100%;max-width:27rem;height:auto;overflow:visible}
+.anneau-annee circle.arc{fill:none;stroke-width:38}
+.arc{cursor:pointer;transition:stroke-width .3s var(--mvt)}.anneau-annee .arc:hover,.anneau-annee .arc.ici{stroke-width:46}
+.avent,.careme{stroke:var(--violet)}.noel,.paques{stroke:var(--or)}.to{stroke:var(--vert)}
+.anneau-annee text{font:500 13.5px var(--texte);fill:var(--doux)}
+.anneau-annee .centre{font-size:17px;font-weight:600;fill:var(--ink);letter-spacing:-.02em}
+.anneau-annee svg{user-select:none;-webkit-user-select:none}
+.anneau-annee text[data-arc]{cursor:pointer}.anneau-annee text[data-arc]:hover,.anneau-annee text.ici{fill:var(--ink)}
+.anneau-annee.vivant .centre{font-size:12.5px;font-weight:500;letter-spacing:0;fill:var(--doux)}
+.anneau-annee.vivant #c-nom{font-size:17px;font-weight:600;letter-spacing:-.02em;fill:var(--ink)}
+.repere{cursor:grab;touch-action:none;outline:none;transform-origin:150px 150px;transition:transform .6s var(--mvt)}
+.repere .prise{fill:transparent}.repere .point{fill:var(--ink);stroke:var(--carte);stroke-width:3;transition:r .2s}
+.repere:hover .point,.glisse .point{r:11px}.repere:focus-visible .point{stroke:var(--marque);stroke-width:5}
+.glisse,.glisse *{cursor:grabbing!important}.glisse .repere{transition:none}
+.auj-trait{stroke:var(--ink);stroke-width:2.5;transform-origin:150px 150px}
+.anneau-annee figcaption{width:100%;max-width:27rem;margin-top:1rem;text-align:center}
+.anneau-annee #a-dates{font-weight:500}.anneau-annee .boutons{flex-wrap:nowrap;justify-content:center;margin-top:.8rem}.anneau-annee .boutons .b{padding-inline:1rem;white-space:nowrap}
+.anneau-annee .aide button{height:100%;padding:0 .5rem;border:0;background:none;color:var(--ink);font:500 1em var(--texte);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.anneau-annee .aide{height:2.2rem;line-height:2.2rem;margin-top:.5rem;font-size:.92rem;color:var(--doux)}
+.temps-liste .temps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:.6rem var(--marge);padding:2rem var(--marge);border-top:1px solid var(--filet);scroll-margin-top:var(--barre);font-size:1rem;color:inherit;transition:background .4s}
+.temps h2{display:flex;align-items:center;gap:.7rem;font-size:1.5rem}
+.temps .pastille{flex:none;width:1rem;height:1rem;border-radius:50%}
+.temps .quand{margin-top:.35rem;padding-left:1.7rem;font-size:.92rem;color:var(--doux)}
+.temps .prose{font-size:1.04rem}
+.temps.ici{background:var(--marque)}
+.maintenant{display:inline-block;margin:.7rem 0 0 1.7rem;padding:.25rem .6rem;background:var(--ink);color:var(--fond);font-size:.86rem;font-weight:500}
+
+@media(max-width:960px){.demo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .bande,.temps-liste .temps{grid-template-columns:minmax(0,1fr)}
+  .barre .demander{display:inline-flex}
+  .jours{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem .8rem}.jours b{font-size:1.02rem}
+  .outils-archive{flex-direction:column;align-items:stretch}.outils-archive input{width:100%}
+}
+@media(max-width:350px){.jours{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body class="trame page-accueil" style="--ciel:#E6DFF8">
+<header class="barre" data-sous=""><div>
+  <a class="marque" href="./">Lectionnaire</a>
+  <nav aria-label="Pages"><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></nav>
+  <a class="b plein demander" href="./" data-du-jour>Lire la page du jour</a>
+</div></header>
+<main class="page-cadre">
+  <section><div class="ouverture">
+    <div class="dire">
+      <p class="semaine quoi" style="padding:0">Dernière page parue</p>
+      <p class="date"><span>Samedi 19 décembre</span></p>
+      <h1 class="titre-page">Avant de naître</h1>
+      <p class="chapeau">Ce que Dieu a déjà décidé avant que nous puissions y répondre.</p>
+      <p class="semaine refs" style="padding:1rem 0 0">Jg 13, 2-7.24-25a · Ps 70 (71), 1-2, 3, 5a.6, 16.17 · Lc 1, 5-25</p>
+      <div class="boutons"><a class="b plein vers-jour" href="./2026-12-19.html">Lire cette page</a><a class="b" href="./guide.html">Comment ça marche</a></div>
+    </div>
+    <a class="scene-ouverture accueil-image vers-jour" href="./2026-12-19.html" tabindex="-1" aria-hidden="true"><img src="./oeuvres/2026-12-19.svg" alt=""></a>
+  </div></section>
+  <section id="archive">
+    <div class="tete"><h2>Tous les jours</h2><p>Une invitation quotidienne à la découverte des Écritures. Chaque jour a sa page, et son image.</p></div>
+    <div class="outils-archive jsq">
+      <div class="onglets" role="group" aria-label="Mois"><button data-mois="m-1">Décembre</button><button data-mois="m-2">Novembre</button><button data-mois="m-3">Octobre</button><button data-mois="m-4">Septembre</button><button data-mois="m-5">Août</button><button data-mois="m-6">Juillet</button><button data-mois="m-7">Février</button></div>
+      <input id="chercher" type="search" placeholder="Un titre, un livre, une date" aria-label="Chercher un jour">
+    </div>
+    <div class="mois" id="m-1"><h3>décembre 2026</h3>
+      <ul class="jours">
+        <li><a href="./2026-12-19.html" data-jour="2026-12-19" data-fond="#E6DFF8" title="Ce que Dieu a déjà décidé avant que nous puissions y répondre."><span class="vue"><img src="./oeuvres/2026-12-19.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 19 décembre</span><b>Avant de naître</b><small>Jg 13, 2-7.24-25a · Ps 70 (71), 1-2, 3, 5a.6, 16.17 · Lc 1, 5-25</small></a></li>
+        <li><a href="./2026-12-18.html" data-jour="2026-12-18" data-fond="#D3EFDD" title="Un nom reçu, un nom donné"><span class="vue"><img src="./oeuvres/2026-12-18.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 18 décembre</span><b>Le Germe juste</b><small>Jr 23, 5-8 · Ps 71 (72), 1-2, 12-13, 18-19 · Mt 1, 18-24</small></a></li>
+        <li><a href="./2026-12-17.html" data-jour="2026-12-17" data-fond="#BFE4EE" title="Quarante fois « engendra », comme des maillons. Puis, au dernier verset, la chaîne casse — et c&#39;est là que Dieu entre."><span class="vue"><img src="./oeuvres/2026-12-17.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 17 décembre</span><b>La chaîne brisée</b><small>Genèse 49, 2.8-10 · 71 (72), 1-2.3-4.7-8.17 · Matthieu 1, 1-17</small></a></li>
+        <li><a href="./2026-12-16.html" data-jour="2026-12-16" data-fond="#FFD3C2" title="Ésaïe 45, 6b-8.18.21b-25 ; Psaume 84(85), 9ab.10.11-12.13-14 ; Luc 7, 18b-23 — mercredi de la troisième semaine de l&#39;Avent"><span class="vue"><img src="./oeuvres/2026-12-16.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 16 décembre</span><b>Celui qui vient</b><small>Is 45, 6b-8.18.21b-25 · Ps 84 (85), 9ab.10, 11-12, 13-14 · Lc 7, 18b-23</small></a></li>
+        <li><a href="./2026-12-15.html" data-jour="2026-12-15" data-fond="#FFE3A6" title="Ce n&#39;est pas le premier mot qui compte, mais le premier pas."><span class="vue"><img src="./oeuvres/2026-12-15.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 15 décembre</span><b>Les devanciers</b><small>Sophonie 3, 1-2.9-13 · Psaume 33 (34), 2-3, 6-7, 16-18, 19.23 · Matthieu 21, 28-32</small></a></li>
+        <li><a href="./2026-12-14.html" data-jour="2026-12-14" data-fond="#E6DFF8" title="Balaam voit sans comprendre ; les anciens refusent de voir."><span class="vue"><img src="./oeuvres/2026-12-14.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 14 décembre</span><b>L'œil ouvert</b><small>Nb 24, 2-7.15-17a · Ps 24 (25), 4-5ab, 6-7bc, 8-9 · Mt 21, 23-27</small></a></li>
+        <li><a href="./2026-12-13.html" data-jour="2026-12-13" data-fond="#D3EFDD" title="3e dimanche de l&#39;Avent — Isaïe, Marie et Jean : trois voix qui ne se chantent pas elles-mêmes"><span class="vue"><img src="./oeuvres/2026-12-13.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 13 décembre</span><b>La voix, pas la lumière</b><small>Is 61, 1-2a.10-11 · Lc 1, 46b-48, 49-50, 53-54 · 1 Th 5, 16-24 · Jn 1, 6-8.19-28</small></a></li>
+        <li><a href="./2026-12-12.html" data-jour="2026-12-12" data-fond="#BFE4EE" title="Sur Élie enlevé dans la tempête, et Jean-Baptiste venu sans être reconnu"><span class="vue"><img src="./oeuvres/2026-12-12.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 12 décembre</span><b>L'homme de feu</b><small>Si 48, 1-4.9-11 · 79 (80), 2ac.3bc, 15-16a, 18-19 · Mt 17, 10-13</small></a></li>
+        <li><a href="./2026-12-11.html" data-jour="2026-12-11" data-fond="#FFD3C2" title="Isaïe, le Psaume et Matthieu autour d&#39;une même pédagogie de Dieu, reçue ou non."><span class="vue"><img src="./oeuvres/2026-12-11.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 11 décembre</span><b>La leçon refusée</b><small>Is 48, 17-19 · Ps 1, 1-2.3.4.6 · Mt 11, 16-19</small></a></li>
+        <li><a href="./2026-12-10.html" data-jour="2026-12-10" data-fond="#FFE3A6" title="Ésaïe 41 et Matthieu 11 : quand la main de l&#39;Éternel arme le plus faible, et que le royaume des cieux se reçoit avec force."><span class="vue"><img src="./oeuvres/2026-12-10.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 10 décembre</span><b>Vermisseau et traîneau</b><small>Ésaïe 41, 13-20 · Psaume 144 (145), 1.9, 10-11, 12-13ab · Matthieu 11, 11-15</small></a></li>
+        <li><a href="./2026-12-09.html" data-jour="2026-12-09" data-fond="#E6DFF8" title="Isaïe 40 et Matthieu 11 : la fatigue reconnue, la force redonnée"><span class="vue"><img src="./oeuvres/2026-12-09.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 9 décembre</span><b>Renouveler sa force</b><small>Isaïe 40, 25-31 · Psaume 102 (103), 1-2.3-4.8.10 · Matthieu 11, 28-30</small></a></li>
+        <li><a href="./2026-12-08.html" data-jour="2026-12-08" data-fond="#D3EFDD" title="De la question posée à Adam à la réponse offerte par Marie"><span class="vue"><img src="./oeuvres/2026-12-08.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 8 décembre</span><b>Me voici</b><small>Gn 3, 9-15.20 · Ps 97 (98), 1, 2-3ab, 3cd-4 · Ep 1, 3-6.11-12 · Lc 1, 26-38</small></a></li>
+        <li><a href="./2026-12-07.html" data-jour="2026-12-07" data-fond="#BFE4EE" title="Ésaïe annonce la guérison du monde ; Luc en montre le premier signe."><span class="vue"><img src="./oeuvres/2026-12-07.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 7 décembre</span><b>Lève-toi, marche</b><small>Is 35, 1-10 · Ps 84 (85), 9ab.10, 11-12, 13-14 · Lc 5, 17-26</small></a></li>
+        <li><a href="./2026-12-06.html" data-jour="2026-12-06" data-fond="#FFD3C2" title="2e dimanche de l&#39;Avent — Ésaïe 40 et Marc 1, 1-8"><span class="vue"><img src="./oeuvres/2026-12-06.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 6 décembre</span><b>Consolez mon peuple</b><small>Is 40, 1-5.9-11 · 84 (85), 9ab.10, 11-12, 13-14 · 2 P 3, 8-14 · Mc 1, 1-8</small></a></li>
+        <li><a href="./2026-12-05.html" data-jour="2026-12-05" data-fond="#FFE3A6" title="La compassion qui précède tout envoi"><span class="vue"><img src="./oeuvres/2026-12-05.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 5 décembre</span><b>Reçu, donné</b><small>Is 30, 19-21.23-26 · 146 (147A), 1-2, 3-4, 5-6 · Mt 9, 35 – 10, 1.5a.6-8</small></a></li>
+        <li><a href="./2026-12-04.html" data-jour="2026-12-04" data-fond="#E6DFF8" title="Les sourds entendent, les aveugles voient, les cœurs s&#39;affermissent"><span class="vue"><img src="./oeuvres/2026-12-04.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 4 décembre</span><b>Rendre la vue</b><small>Is 29, 17-24 · 26 (27), 1, 4abcd, 13-14 · Mt 9, 27-31</small></a></li>
+        <li><a href="./2026-12-02.html" data-jour="2026-12-02" data-fond="#BFE4EE" title="Ésaïe annonce un repas pour tous les peuples sur la montagne de Sion ; Matthieu le sert, sept pains en main, sur une colline de Galilée."><span class="vue"><img src="./oeuvres/2026-12-02.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 2 décembre</span><b>Le festin promis</b><small>Is 25, 6-10a · Ps 22 (23), 1-2ab, 2cd-3, 4, 5, 6 · Mt 15, 29-37</small></a></li>
+        <li><a href="./2026-12-01.html" data-jour="2026-12-01" data-fond="#FFD3C2" title="Ce qui pousse d&#39;une souche qu&#39;on croyait morte, et se révèle à qui ne savait pas le demander."><span class="vue"><img src="./oeuvres/2026-12-01.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 1 décembre</span><b>Racine cachée</b><small>Is 11, 1-10 · 71 (72), 1-2, 7-8, 12-13, 17 · Lc 10, 21-24</small></a></li>
+      </ul>
+    </div>
+    <div class="mois" id="m-2"><h3>novembre 2026</h3>
+      <ul class="jours">
+        <li><a href="./2026-11-30.html" data-jour="2026-11-30" data-fond="#FFE3A6" title="Avant de comprendre, deux pêcheurs ont déjà quitté leurs filets."><span class="vue"><img src="./oeuvres/2026-11-30.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 30 novembre</span><b>L'appel entendu</b><small>Rm 10, 9-18 · Ps 18 (19), 2-3, 4-5ab · Mt 4, 18-22</small></a></li>
+        <li><a href="./2026-11-29.html" data-jour="2026-11-29" data-fond="#E6DFF8" title="Premier dimanche de l&#39;Avent — ouverture de l&#39;année liturgique"><span class="vue"><img src="./oeuvres/2026-11-29.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 29 novembre</span><b>Le maître qui vient</b><small>Is 63, 16b-17.19b ; 64, 2b-7 · 79 (80), 2ac.3bc, 15-16a, 18-19 · 1 Co 1, 3-9 · Mc 13, 33-37</small></a></li>
+        <li><a href="./2026-11-28.html" data-jour="2026-11-28" data-fond="#D3EFDD" title="Le fleuve qui guérit, la voix qu&#39;il faut entendre aujourd&#39;hui, et la force de rester debout devant lui."><span class="vue"><img src="./oeuvres/2026-11-28.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 28 novembre</span><b>Tenir debout</b><small>Ap 22, 1-7 · Ps 94 (95), 1-2, 3-5, 6-7 · Lc 21, 34-36</small></a></li>
+        <li><a href="./2026-11-27.html" data-jour="2026-11-27" data-fond="#BFE4EE" title="Le signe discret de ce qui pousse déjà"><span class="vue"><img src="./oeuvres/2026-11-27.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 27 novembre</span><b>Le figuier et l'été</b><small>Ap 20, 1-4.11 – 21, 2 · Ps 83 (84), 3, 4, 5-6a.8a · Lc 21, 29-33</small></a></li>
+        <li><a href="./2026-11-26.html" data-jour="2026-11-26" data-fond="#FFD3C2" title="Babylone s&#39;effondre ; la délivrance, elle, s&#39;approche."><span class="vue"><img src="./oeuvres/2026-11-26.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 26 novembre</span><b>Relève la tête</b><small>Apocalypse 18, 1-2.21-23 ; 19, 1-3.9a · Psaume 99 (100), 1-2, 3, 4, 5 · Luc 21, 20-28</small></a></li>
+        <li><a href="./2026-11-25.html" data-jour="2026-11-25" data-fond="#FFE3A6" title="Ce que le feu ne prend pas"><span class="vue"><img src="./oeuvres/2026-11-25.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 25 novembre</span><b>Pas un cheveu</b><small>Ap 15, 1-4 · Ps 97 (98), 1, 2-3ab, 7-8, 9 · Lc 21, 12-19</small></a></li>
+        <li><a href="./2026-11-24.html" data-jour="2026-11-24" data-fond="#E6DFF8" title="Apocalypse, Psaume 96 et Luc 21 : moissonner, vendanger, ne pas trembler avant l&#39;heure"><span class="vue"><img src="./oeuvres/2026-11-24.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 24 novembre</span><b>La moisson mûre</b><small>Ap 14, 14-19 · Ps 95 (96), 10, 11-12a, 12b-13ab, 13bcd · Lc 21, 5-11</small></a></li>
+        <li><a href="./2026-11-23.html" data-jour="2026-11-23" data-fond="#D3EFDD" title="De l&#39;Agneau suivi sans réserve à la veuve qui donne tout ce qu&#39;elle a"><span class="vue"><img src="./oeuvres/2026-11-23.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 23 novembre</span><b>Tout donner</b><small>Ap 14, 1-3.4b-5 · Ps 23 (24), 1-2, 3-4ab, 5-6 · Lc 21, 1-4</small></a></li>
+        <li><a href="./2026-11-22.html" data-jour="2026-11-22" data-fond="#BFE4EE" title="Christ, Roi de l&#39;univers — Ézéchiel 34 ; Psaume 22(23) ; 1 Corinthiens 15 ; Matthieu 25"><span class="vue"><img src="./oeuvres/2026-11-22.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 22 novembre</span><b>Le Roi berger</b><small>Ez 34, 11-12.15-17 · Ps 22 (23), 1-2ab, 2c-3, 4, 5, 6 · 1 Co 15, 20-26.28 · Mt 25, 31-46</small></a></li>
+        <li><a href="./2026-11-21.html" data-jour="2026-11-21" data-fond="#FFD3C2" title="Deux témoins debout, une question tranchée sur la mort"><span class="vue"><img src="./oeuvres/2026-11-21.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 21 novembre</span><b>Dieu des vivants</b><small>Apocalypse 11, 4-12 · Psaume 143 (144), 1-2.9-10 · Luc 20, 27-40</small></a></li>
+        <li><a href="./2026-11-20.html" data-jour="2026-11-20" data-fond="#FFE3A6" title="Un livre à manger, une maison à rendre à la prière"><span class="vue"><img src="./oeuvres/2026-11-20.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 20 novembre</span><b>Doux et amer</b><small>Ap 10, 8-11 · Ps 118 (119), 14.24, 72.103, 111.131 · Lc 19, 45-48</small></a></li>
+        <li><a href="./2026-11-19.html" data-jour="2026-11-19" data-fond="#E6DFF8" title="Ce que nul ne pouvait ouvrir, lui seul le pleure et le dévoile."><span class="vue"><img src="./oeuvres/2026-11-19.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 19 novembre</span><b>L'Agneau et les larmes</b><small>Ap 5, 1-10 · Ps 149, 1-2, 3-4, 5-6a.9b · Lc 19, 41-44</small></a></li>
+        <li><a href="./2026-11-18.html" data-jour="2026-11-18" data-fond="#D3EFDD" title="Entre le trône entrevu, la louange sans fin et la mine confiée : apprendre à attendre en servant."><span class="vue"><img src="./oeuvres/2026-11-18.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 18 novembre</span><b>Le Roi qui revient</b><small>Ap 4, 1-11 · Ps 150, 1-2, 3-4, 5-6 · Lc 19, 11-28</small></a></li>
+        <li><a href="./2026-11-17.html" data-jour="2026-11-17" data-fond="#BFE4EE" title="Sardes, Laodicée et le sycomore de Jéricho"><span class="vue"><img src="./oeuvres/2026-11-17.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 17 novembre</span><b>Avant que tu n'ouvres</b><small>Ap 3, 1-6.14-22 · Ps 14 (15), 1a.2, 3bc-4ab, 4d.5 · Lc 19, 1-10</small></a></li>
+        <li><a href="./2026-11-16.html" data-jour="2026-11-16" data-fond="#FFD3C2" title="De la mémoire qui sauve un amour, à la foi qui rouvre les yeux"><span class="vue"><img src="./oeuvres/2026-11-16.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 16 novembre</span><b>Premier amour</b><small>Ap 1, 1-4 ; 2, 1-5a · Ps 1, 1-2, 3, 4.6 · Lc 18, 35-43</small></a></li>
+        <li><a href="./2026-11-15.html" data-jour="2026-11-15" data-fond="#FFE3A6" title="De la femme vaillante au serviteur qui ose répondre"><span class="vue"><img src="./oeuvres/2026-11-15.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 15 novembre</span><b>Ce qui est confié</b><small>Pr 31, 10-13.19-20.30-31 · Ps 127 (128), 1-2, 3, 4-5 · 1 Th 5, 1-6 · Mt 25, 14-30 · Mt 25, 14-15.19-21</small></a></li>
+        <li><a href="./2026-11-14.html" data-jour="2026-11-14" data-fond="#E6DFF8" title="Une veuve qui ne renonce pas, un hôte qui ne calcule pas, une lumière qui ne vacille pas."><span class="vue"><img src="./oeuvres/2026-11-14.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 14 novembre</span><b>Prier sans se lasser</b><small>3 Jn 5-8 · Ps 111 (112), 1-2, 3-4, 5-6 · Lc 18, 1-8</small></a></li>
+        <li><a href="./2026-11-13.html" data-jour="2026-11-13" data-fond="#D3EFDD" title="Le festin continue, le jour approche"><span class="vue"><img src="./oeuvres/2026-11-13.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 13 novembre</span><b>Ce qui demeure</b><small>2 Jean 1a, 4-9 · Psaume 119 (118), 1-2.10-11.17-18 · Luc 17, 26-37</small></a></li>
+        <li><a href="./2026-11-12.html" data-jour="2026-11-12" data-fond="#BFE4EE" title="Ni ici, ni là : il est déjà au milieu de vous"><span class="vue"><img src="./oeuvres/2026-11-12.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 12 novembre</span><b>Au milieu</b><small>Phm 7-20 · Ps 145 (146), 6c-7, 8-9a, 9bc-10 · Lc 17, 20-25</small></a></li>
+        <li><a href="./2026-11-11.html" data-jour="2026-11-11" data-fond="#FFD3C2" title="Dix furent guéris ; un seul revint rendre grâce"><span class="vue"><img src="./oeuvres/2026-11-11.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 11 novembre</span><b>Le retour</b><small>Tt 3, 1-7 · 22 (23), 1-2a, 2b-3, 4, 5, 6 · Lc 17, 11-19</small></a></li>
+        <li><a href="./2026-11-10.html" data-jour="2026-11-10" data-fond="#FFE3A6" title="Dans la lettre à Tite, la grâce éduque toute une maison ; dans l&#39;Évangile, elle dépouille le service de tout mérite."><span class="vue"><img src="./oeuvres/2026-11-10.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 10 novembre</span><b>Serviteurs inutiles</b><small>Tt 2, 1-8.11-14 · Ps 36 (37), 3-4, 18.23, 27.29 · Lc 17, 7-10</small></a></li>
+        <li><a href="./2026-11-09.html" data-jour="2026-11-09" data-fond="#E6DFF8" title="Dédicace de la basilique du Latran — Ézéchiel, Paul et Jean devant la même demeure"><span class="vue"><img src="./oeuvres/2026-11-09.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 9 novembre</span><b>Temple vivant</b><small>Ézéchiel 47, 1-2.8-9.12 · 1 Corinthiens 3, 9c-11.16-17 · Psaume 45 (46), 2-3.5-6.8-9a.10a · Jean 2, 13-22</small></a></li>
+        <li><a href="./2026-11-08.html" data-jour="2026-11-08" data-fond="#D3EFDD" title="Une sagesse qui vient à la rencontre, une huile qu&#39;on ne peut pas emprunter, une espérance plus forte que le sommeil."><span class="vue"><img src="./oeuvres/2026-11-08.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 8 novembre</span><b>Ce qui ne se prête pas</b><small>Sg 6, 12-16 · Ps 62 (63), 2, 3-4, 5-6, 7-8 · 1 Th 4, 13-18 · 1 Th 4, 13-14 · Mt 25, 1-13</small></a></li>
+        <li><a href="./2026-11-07.html" data-jour="2026-11-07" data-fond="#BFE4EE" title="Ce que ni l&#39;abondance ni le manque ne donnent — et qu&#39;un seul maître garde."><span class="vue"><img src="./oeuvres/2026-11-07.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 7 novembre</span><b>Cœur affermi</b><small>Ph 4, 10-19 · Ps 111 (112), 1-2, 5-6, 8a.9 · Lc 16, 9-15</small></a></li>
+        <li><a href="./2026-11-06.html" data-jour="2026-11-06" data-fond="#FFD3C2" title="Un pèlerinage vers la maison qui ne passera pas."><span class="vue"><img src="./oeuvres/2026-11-06.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 6 novembre</span><b>Les degrés</b><small>Ph 3, 17 – 4, 1 · Ps 121 (122), 1-2, 3-4ab, 4cd-5 · Lc 16, 1-8</small></a></li>
+        <li><a href="./2026-11-05.html" data-jour="2026-11-05" data-fond="#FFE3A6" title="Ce que Paul dépose, ce que le Père recherche."><span class="vue"><img src="./oeuvres/2026-11-05.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 5 novembre</span><b>La joie retrouvée</b><small>Ph 3, 3-8a · Ps 104 (105), 2-3, 4-5, 6-7 · Lc 15, 1-10</small></a></li>
+        <li><a href="./2026-11-04.html" data-jour="2026-11-04" data-fond="#E6DFF8" title="Compter, renoncer, espérer."><span class="vue"><img src="./oeuvres/2026-11-04.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 4 novembre</span><b>Le vrai prix</b><small>Ph 2, 12-18 · Ps 26 (27), 1, 4, 13-14 · Lc 14, 25-33</small></a></li>
+        <li><a href="./2026-11-03.html" data-jour="2026-11-03" data-fond="#D3EFDD" title="Du cantique de l&#39;abaissement au festin où l&#39;on fait entrer les exclus"><span class="vue"><img src="./oeuvres/2026-11-03.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 3 novembre</span><b>Table ouverte</b><small>Ph 2, 5-11 · Ps 21 (22), 26b-27, 28-29, 31-32 · Lc 14, 15-24</small></a></li>
+        <li><a href="./2026-11-02.html" data-jour="2026-11-02" data-fond="#BFE4EE" title="Ce que la mort ne peut pas prendre"><span class="vue"><img src="./oeuvres/2026-11-02.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 2 novembre</span><b>Dans la main</b><small>Sagesse 3, 1-6.9 · Psaume 26 (27), 1, 4, 7-9a, 13-14 · 1 Corinthiens 15, 51-57 · Jean 6, 37-40</small></a></li>
+        <li><a href="./2026-11-01.html" data-jour="2026-11-01" data-fond="#FFD3C2" title="Toussaint — la montagne où monte une foule que nul ne peut compter"><span class="vue"><img src="./oeuvres/2026-11-01.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 1 novembre</span><b>Les bienheureux</b><small>Ap 7, 2-4.9-14 · Ps 23 (24), 1-2, 3-4ab, 5-6 · 1 Jn 3, 1-3 · Mt 5, 1-12a</small></a></li>
+      </ul>
+    </div>
+    <div class="mois" id="m-3"><h3>octobre 2026</h3>
+      <ul class="jours">
+        <li><a href="./2026-10-31.html" data-jour="2026-10-31" data-fond="#FFE3A6" title="Entre vivre et mourir, entre la première et la dernière place, un seul Christ mesure tout."><span class="vue"><img src="./oeuvres/2026-10-31.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 31 octobre</span><b>Le gain de céder</b><small>Ph 1, 18b-26 · Ps 41 (42), 2, 3, 5abcd, 5efgh · Lc 14, 1.7-11</small></a></li>
+        <li><a href="./2026-10-30.html" data-jour="2026-10-30" data-fond="#E6DFF8" title="Philippiens 1 ; Psaume 111 ; Luc 14 — ce que Dieu commence, il ne le laisse pas en suspens, pas même un jour de sabbat."><span class="vue"><img src="./oeuvres/2026-10-30.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 30 octobre</span><b>L'œuvre sans repos</b><small>Ph 1, 1-11 · Ps 110 (111), 1-2, 3-4, 5-6 · Lc 14, 1-6</small></a></li>
+        <li><a href="./2026-10-29.html" data-jour="2026-10-29" data-fond="#D3EFDD" title="L&#39;armure qu&#39;on reçoit, le corps qu&#39;on expose"><span class="vue"><img src="./oeuvres/2026-10-29.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 29 octobre</span><b>Sous l'aile</b><small>Ép 6, 10-20 · Ps 143 (144), 1, 2, 9-10 · Lc 13, 31-35</small></a></li>
+        <li><a href="./2026-10-28.html" data-jour="2026-10-28" data-fond="#BFE4EE" title="Simon et Jude, apôtres — bâtis sur un même fondement"><span class="vue"><img src="./oeuvres/2026-10-28.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 28 octobre</span><b>Pierre angulaire</b><small>Éphésiens 2, 19-22 · Psaume 19 (18), 2-3, 4-5ab · Luc 6, 12-19</small></a></li>
+        <li><a href="./2026-10-27.html" data-jour="2026-10-27" data-fond="#FFD3C2" title="Un mystère qui travaille sans bruit, dans la maison comme dans la farine."><span class="vue"><img src="./oeuvres/2026-10-27.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 27 octobre</span><b>Croissance cachée</b><small>Ep 5, 21-33 · Ps 127 (128), 1-2, 3, 4-5 · Lc 13, 18-21</small></a></li>
+        <li><a href="./2026-10-26.html" data-jour="2026-10-26" data-fond="#FFE3A6" title="Une femme courbée depuis dix-huit ans, un arbre planté près de l&#39;eau, un pardon déjà reçu — trois manières de se tenir debout sans l&#39;avoir mérité."><span class="vue"><img src="./oeuvres/2026-10-26.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 26 octobre</span><b>Se redresser</b><small>Ep 4, 32 – 5, 8 · Ps 1, 1-2, 3, 4.6 · Lc 13, 10-17</small></a></li>
+        <li><a href="./2026-10-25.html" data-jour="2026-10-25" data-fond="#E6DFF8" title="Un docteur de la loi interroge Jésus sur le plus grand commandement"><span class="vue"><img src="./oeuvres/2026-10-25.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 25 octobre</span><b>Un seul amour</b><small>Ex 22, 20-26 · Ps 17 (18), 2-3, 4.20, 47.51ab · 1 Th 1, 5c-10 · Mt 22, 34-40</small></a></li>
+        <li><a href="./2026-10-24.html" data-jour="2026-10-24" data-fond="#D3EFDD" title="Ce que la grâce donne par mesure, la patience de Dieu le donne par délai."><span class="vue"><img src="./oeuvres/2026-10-24.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 24 octobre</span><b>Mesure et sursis</b><small>Ep 4, 7-16 · Ps 121 (122), 1-2, 3-4ab, 4cd-5 · Lc 13, 1-9</small></a></li>
+        <li><a href="./2026-10-23.html" data-jour="2026-10-23" data-fond="#BFE4EE" title="Discerner l&#39;heure de la paix"><span class="vue"><img src="./oeuvres/2026-10-23.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 23 octobre</span><b>Ce temps-ci</b><small>Ep 4, 1-6 · Ps 23 (24), 1-2, 3-4ab, 5-6 · Lc 12, 54-59</small></a></li>
+        <li><a href="./2026-10-22.html" data-jour="2026-10-22" data-fond="#FFD3C2" title="La prière qui enracine, la parole qui embrase."><span class="vue"><img src="./oeuvres/2026-10-22.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 22 octobre</span><b>Le Feu</b><small>Ep 3, 14-21 · Ps 32 (33), 1-2, 4-5, 11-12, 18-19 · Lc 12, 49-53</small></a></li>
+        <li><a href="./2026-10-21.html" data-jour="2026-10-21" data-fond="#FFE3A6" title="Veiller sur ce qui ne nous appartient pas"><span class="vue"><img src="./oeuvres/2026-10-21.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 21 octobre</span><b>Le bon économe</b><small>Ep 3, 2-12 · Is 12, 2, 4bcde-5a, 5bc-6 · Lc 12, 39-48</small></a></li>
+        <li><a href="./2026-10-20.html" data-jour="2026-10-20" data-fond="#E6DFF8" title="D&#39;Éphèse à la nuit des veilleurs : ce que signifie être rapproché"><span class="vue"><img src="./oeuvres/2026-10-20.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 20 octobre</span><b>Maison vivante</b><small>Ep 2, 12-22 · Ps 84 (85), 9ab.10, 11-12, 13-14 · Lc 12, 35-38</small></a></li>
+        <li><a href="./2026-10-19.html" data-jour="2026-10-19" data-fond="#D3EFDD" title="Ce qu&#39;on reçoit sans l&#39;avoir fabriqué, ce qu&#39;on amasse sans jamais le posséder."><span class="vue"><img src="./oeuvres/2026-10-19.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 19 octobre</span><b>Grâce et greniers</b><small>Ep 2, 1-10 · Ps 99 (100), 1-2, 3, 4, 5 · Lc 12, 13-21</small></a></li>
+        <li><a href="./2026-10-18.html" data-jour="2026-10-18" data-fond="#BFE4EE" title="29e dimanche du temps ordinaire — année A"><span class="vue"><img src="./oeuvres/2026-10-18.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 18 octobre</span><b>Rendre à César</b><small>Is 45, 1.4-6 · Ps 95 (96), 1.3, 4-5, 7-8, 9-10ac · 1 Th 1, 1-5b · Mt 22, 15-21</small></a></li>
+        <li><a href="./2026-10-17.html" data-jour="2026-10-17" data-fond="#FFD3C2" title="La prière de Paul pour des yeux enfin ouverts"><span class="vue"><img src="./oeuvres/2026-10-17.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 17 octobre</span><b>Les yeux du cœur</b><small>Ep 1, 15-23 · Ps 8, 2-3a, 4-5, 6-7 · Lc 12, 8-12</small></a></li>
+        <li><a href="./2026-10-16.html" data-jour="2026-10-16" data-fond="#FFE3A6" title="Ce que Dieu scelle, il ne l&#39;oublie pas."><span class="vue"><img src="./oeuvres/2026-10-16.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 16 octobre</span><b>Le gage promis</b><small>Ep 1, 11-14 · Ps 32 (33), 1-2, 4-5, 12-13 · Lc 12, 1-7</small></a></li>
+        <li><a href="./2026-10-15.html" data-jour="2026-10-15" data-fond="#E6DFF8" title="Ce que Dieu révèle de toute éternité, les docteurs de la loi peuvent le verrouiller."><span class="vue"><img src="./oeuvres/2026-10-15.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 15 octobre</span><b>La clef</b><small>Ep 1, 1-10 · Ps 97 (98), 1, 2-3ab, 3cd-4, 5-6 · Lc 11, 47-54</small></a></li>
+        <li><a href="./2026-10-14.html" data-jour="2026-10-14" data-fond="#D3EFDD" title="Ce que l&#39;Esprit fait pousser, la loi ne l&#39;exige pas"><span class="vue"><img src="./oeuvres/2026-10-14.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 14 octobre</span><b>Le fruit sans la loi</b><small>Ga 5, 18-25 · Ps 1, 1-2, 3, 4.6 · Lc 11, 42-46</small></a></li>
+        <li><a href="./2026-10-13.html" data-jour="2026-10-13" data-fond="#BFE4EE" title="Ce qui rend pur ne se frotte pas, il se donne."><span class="vue"><img src="./oeuvres/2026-10-13.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 13 octobre</span><b>Dedans et dehors</b><small>Ga 5, 1-6 · Ps 118 (119), 41.43, 44-45, 47-48 · Lc 11, 37-41</small></a></li>
+        <li><a href="./2026-10-12.html" data-jour="2026-10-12" data-fond="#FFD3C2" title="Agar et Sara, Ninive et la reine du Midi : la promesse déjà tenue face au signe sans cesse réclamé."><span class="vue"><img src="./oeuvres/2026-10-12.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 12 octobre</span><b>Nés libres</b><small>Ga 4, 22-24.26-27.31 – 5, 1 · Ps 112 (113), 1-2, 3-4, 5a.6-7 · Lc 11, 29-32</small></a></li>
+        <li><a href="./2026-10-11.html" data-jour="2026-10-11" data-fond="#FFE3A6" title="Dimanche — Ésaïe, les Philippiens et la parabole du roi qui fit des noces pour son fils"><span class="vue"><img src="./oeuvres/2026-10-11.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 11 octobre</span><b>Le Festin des Noces</b><small>Is 25, 6-10a · Ps 22 (23), 1-2ab, 2c-3, 4, 5, 6 · Ph 4, 12-14.19-20 · Mt 22, 1-14 · Mt 22, 1-10</small></a></li>
+        <li><a href="./2026-10-10.html" data-jour="2026-10-10" data-fond="#E6DFF8" title="La promesse ne se transmet pas par le sang, mais par la foi qui écoute"><span class="vue"><img src="./oeuvres/2026-10-10.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 10 octobre</span><b>Autre lignée</b><small>Ga 3, 22-29 · Ps 104 (105), 2-3, 4-5, 6-7 · Lc 11, 27-28</small></a></li>
+        <li><a href="./2026-10-09.html" data-jour="2026-10-09" data-fond="#D3EFDD" title="Vendredi du temps ordinaire — Galates 3, Psaume 111, Luc 11"><span class="vue"><img src="./oeuvres/2026-10-09.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 9 octobre</span><b>Le doigt de Dieu</b><small>Ga 3, 6-14 · Ps 110 (111), 1-2, 3-4, 5-6 · Lc 11, 15-26</small></a></li>
+        <li><a href="./2026-10-08.html" data-jour="2026-10-08" data-fond="#BFE4EE" title="Ce que l&#39;on ne mérite pas, et qui se donne quand même"><span class="vue"><img src="./oeuvres/2026-10-08.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 8 octobre</span><b>Frapper et recevoir</b><small>Galates 3, 1-5 · Luc 1, 69-75 · Luc 11, 5-13</small></a></li>
+        <li><a href="./2026-10-07.html" data-jour="2026-10-07" data-fond="#FFD3C2" title="Quand la prière devient apprentissage du Christ, et non technique à maîtriser"><span class="vue"><img src="./oeuvres/2026-10-07.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 7 octobre</span><b>Le Nom</b><small>Ga 2, 1-2.7-14 · Ps 116 (117), 1, 2 · Lc 11, 1-4</small></a></li>
+        <li><a href="./2026-10-06.html" data-jour="2026-10-06" data-fond="#FFE3A6" title="Galates 1 ; Psaume 139 ; Luc 10 — mis à part avant d&#39;agir, et la part qu&#39;on ne t&#39;ôtera pas."><span class="vue"><img src="./oeuvres/2026-10-06.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 6 octobre</span><b>Mis à part</b><small>Ga 1, 13-24 · Ps 138 (139), 1-3, 13-14ab, 14cd-15 · Lc 10, 38-42</small></a></li>
+        <li><a href="./2026-10-05.html" data-jour="2026-10-05" data-fond="#E6DFF8" title="Galates 1 et Luc 10 : l&#39;Évangile qu&#39;on reçoit, le prochain qu&#39;on devient"><span class="vue"><img src="./oeuvres/2026-10-05.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 5 octobre</span><b>Ce qui ne s'invente pas</b><small>Ga 1, 6-12 · Ps 110 (111), 1-2, 7-8, 9.10c · Lc 10, 25-37</small></a></li>
+        <li><a href="./2026-10-04.html" data-jour="2026-10-04" data-fond="#D3EFDD" title="Ce que Dieu plante, il vient le chercher — et il ne cesse pas d&#39;attendre."><span class="vue"><img src="./oeuvres/2026-10-04.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 4 octobre</span><b>Le fruit dû</b><small>Is 5, 1-7 · Ps 79 (80), 9-12, 13-14, 15-16a, 19-20 · Ph 4, 6-9 · Mt 21, 33-43</small></a></li>
+        <li><a href="./2026-10-03.html" data-jour="2026-10-03" data-fond="#BFE4EE" title="Job 42 et Luc 10 : de l&#39;oreille qui croyait à l&#39;œil qui voit"><span class="vue"><img src="./oeuvres/2026-10-03.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 3 octobre</span><b>Entendre et voir</b><small>Jb 42, 1-3.5-6.12-17 · Ps 118 (119), 66.71, 75.91, 125.130 · Lc 10, 17-24</small></a></li>
+        <li><a href="./2026-10-02.html" data-jour="2026-10-02" data-fond="#FFD3C2" title="Job réduit au silence devant la tempête, le psalmiste sondé jusqu&#39;au sein maternel, l&#39;enfant reçu au milieu des disciples"><span class="vue"><img src="./oeuvres/2026-10-02.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 2 octobre</span><b>La main sur la bouche</b><small>Jb 38, 1.12-21 ; 40, 3-5 · Ps 138 (139), 1-3, 7-8, 9-10, 13-14ab · Mt 18, 1-5.10</small></a></li>
+        <li><a href="./2026-10-01.html" data-jour="2026-10-01" data-fond="#FFE3A6" title="Job espère un témoin qui se lève ; le psalmiste cherche un visage ; les soixante-dix annoncent un règne déjà proche."><span class="vue"><img src="./oeuvres/2026-10-01.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 1 octobre</span><b>Voir sa face</b><small>Jb 19, 21-27 · Ps 26 (27), 7-8a, 8b.9abc, 13-14 · Lc 10, 1-12</small></a></li>
+      </ul>
+    </div>
+    <div class="mois" id="m-4"><h3>septembre 2026</h3>
+      <ul class="jours">
+        <li><a href="./2026-09-30.html" data-jour="2026-09-30" data-fond="#E6DFF8" title="Job devant le juge qu&#39;il ne peut voir, le psaume qui crie sans réponse, et l&#39;appel qui ne souffre pas qu&#39;on se retourne."><span class="vue"><img src="./oeuvres/2026-09-30.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 30 septembre</span><b>Il passe</b><small>Jb 9, 1-12.14-16 · Ps 87 (88), 10bc-11, 12-13, 14-15 · Lc 9, 57-62</small></a></li>
+        <li><a href="./2026-09-29.html" data-jour="2026-09-29" data-fond="#D3EFDD" title="Fête des saints archanges Michel, Gabriel et Raphaël"><span class="vue"><img src="./oeuvres/2026-09-29.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 29 septembre</span><b>Le ciel ouvert</b><small>Dn 7, 9-10.13-14 · Ap 12, 7-12a · Ps 137 (138), 1-2a, 2bc-3, 4-5 · Jn 1, 47-51</small></a></li>
+        <li><a href="./2026-09-28.html" data-jour="2026-09-28" data-fond="#BFE4EE" title="Job dépouillé de tout ; les disciples disputant de la grandeur"><span class="vue"><img src="./oeuvres/2026-09-28.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 28 septembre</span><b>La main qui donne</b><small>Jb 1, 6-22 · Ps 16 (17), 1, 3, 4b-5, 7 · Lc 9, 46-50</small></a></li>
+        <li><a href="./2026-09-27.html" data-jour="2026-09-27" data-fond="#FFD3C2" title="Le premier fils avait dit non ; c&#39;est lui pourtant qui entre dans la vigne."><span class="vue"><img src="./oeuvres/2026-09-27.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 27 septembre</span><b>Dire et faire</b><small>Ez 18, 25-28 · Ps 24 (25), 4-5ab, 6-7, 8-9 · Ph 2, 1-11 · Ph 2, 1-5 · Mt 21, 28-32</small></a></li>
+        <li><a href="./2026-09-26.html" data-jour="2026-09-26" data-fond="#FFE3A6" title="Vieillir, mourir, ne pas comprendre — et pourtant garder la parole reçue"><span class="vue"><img src="./oeuvres/2026-09-26.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 26 septembre</span><b>Compter nos jours</b><small>Qo 11, 9 – 12, 8 · Ps 89 (90), 3-4, 5-6, 12-13, 14.17abc · Lc 9, 43b-45</small></a></li>
+        <li><a href="./2026-09-25.html" data-jour="2026-09-25" data-fond="#E6DFF8" title="Qohélet et la confession de Pierre, aux deux versants du même temps"><span class="vue"><img src="./oeuvres/2026-09-25.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 25 septembre</span><b>L'heure</b><small>Qo 3, 1-11 · Ps 143 (144), 1a.2abc, 3-4 · Lc 9, 18-22</small></a></li>
+        <li><a href="./2026-09-24.html" data-jour="2026-09-24" data-fond="#D3EFDD" title="Ecclésiaste, un psaume de Moïse, et la question d&#39;un roi inquiet"><span class="vue"><img src="./oeuvres/2026-09-24.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 24 septembre</span><b>Buée et brèche</b><small>Qo 1, 2-11 · Ps 89 (90), 3-4, 5-6, 12-13, 14.17abc · Lc 9, 7-9</small></a></li>
+        <li><a href="./2026-09-23.html" data-jour="2026-09-23" data-fond="#BFE4EE" title="La prière d&#39;un sage et l&#39;envoi des Douze : ce que Dieu donne ne se thésaurise pas."><span class="vue"><img src="./oeuvres/2026-09-23.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 23 septembre</span><b>Le pain du jour</b><small>Pr 30, 5-9 · Ps 118 (119), 29.72, 89.101, 104.163 · Lc 9, 1-6</small></a></li>
+        <li><a href="./2026-09-22.html" data-jour="2026-09-22" data-fond="#FFD3C2" title="Trois cœurs, une seule main : celle qui dirige, celle qui obéit, celle qui fait entrer dans la famille de Dieu."><span class="vue"><img src="./oeuvres/2026-09-22.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 22 septembre</span><b>Le cœur qui écoute</b><small>Pr 21, 1-6.10-13 · Ps 118 (119), 1.27, 30.34, 35.44 · Lc 8, 19-21</small></a></li>
+        <li><a href="./2026-09-21.html" data-jour="2026-09-21" data-fond="#FFE3A6" title="Saint Matthieu, apôtre et évangéliste — Éphésiens 4, 1-7.11-13 ; Psaume 18 (19) ; Matthieu 9, 9-13"><span class="vue"><img src="./oeuvres/2026-09-21.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 21 septembre</span><b>L'appel</b><small>Ep 4, 1-7.11-13 · Ps 18 (19), 2-3, 4-5ab · Mt 9, 9-13</small></a></li>
+        <li><a href="./2026-09-20.html" data-jour="2026-09-20" data-fond="#E6DFF8" title="Quand la justice de Dieu déborde le calcul des hommes"><span class="vue"><img src="./oeuvres/2026-09-20.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 20 septembre</span><b>Le denier</b><small>Is 55, 6-9 · Ps 144 (145), 2-3, 8-9, 17-18 · Ph 1, 20c-24.27a · Mt 20, 1-16</small></a></li>
+        <li><a href="./2026-09-19.html" data-jour="2026-09-19" data-fond="#D3EFDD" title="Ce qui doit mourir avant de porter du fruit"><span class="vue"><img src="./oeuvres/2026-09-19.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 19 septembre</span><b>Le grain</b><small>1 Co 15, 35-37.42-49 · Ps 55 (56), 4.5b.10, 11a.12, 13-14ab · Lc 8, 4-15</small></a></li>
+        <li><a href="./2026-09-18.html" data-jour="2026-09-18" data-fond="#BFE4EE" title="1 Corinthiens 15 — la foi qui ne tourne pas à vide"><span class="vue"><img src="./oeuvres/2026-09-18.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 18 septembre</span><b>Le réveil</b><small>1 Co 15, 12-20 · Ps 16 (17), 1, 6-7, 8.15 · Lc 8, 1-3</small></a></li>
+        <li><a href="./2026-09-17.html" data-jour="2026-09-17" data-fond="#FFD3C2" title="Ce que la grâce, reçue sans mérite, produit dans une vie"><span class="vue"><img src="./oeuvres/2026-09-17.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 17 septembre</span><b>Beaucoup aimer</b><small>1 Co 15, 1-11 · Ps 117 (118), 1-2, 16-17, 28.21 · Lc 7, 36-50</small></a></li>
+        <li><a href="./2026-09-16.html" data-jour="2026-09-16" data-fond="#FFE3A6" title="L&#39;hymne à la charité, et la sagesse justifiée par ses enfants"><span class="vue"><img src="./oeuvres/2026-09-16.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 16 septembre</span><b>Ce qui demeure</b><small>1 Co 12, 31 – 13, 13 · Ps 32 (33), 2-3, 4-5, 12.22 · Lc 7, 31-35</small></a></li>
+        <li><a href="./2026-09-15.html" data-jour="2026-09-15" data-fond="#E6DFF8" title="Membres d&#39;un même corps, au pied de la croix"><span class="vue"><img src="./oeuvres/2026-09-15.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 15 septembre</span><b>Un seul corps</b><small>1 Co 12, 12-14.27-31a · Ps 99 (100), 1-2, 3, 4, 5 · Stabat Mater. Jn 19, 25-27</small></a></li>
+        <li><a href="./2026-09-14.html" data-jour="2026-09-14" data-fond="#D3EFDD" title="Le serpent dressé au désert, figure de la croix glorieuse"><span class="vue"><img src="./oeuvres/2026-09-14.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 14 septembre</span><b>Élevé</b><small>Nb 21, 4b-9 · Ph 2, 6-11 · Ps 77 (78), 3-4a.c, 34-35, 36-37, 38ab.39 · Jn 3, 13-17</small></a></li>
+        <li><a href="./2026-09-13.html" data-jour="2026-09-13" data-fond="#BFE4EE" title="Le pardon sans mesure"><span class="vue"><img src="./oeuvres/2026-09-13.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 13 septembre</span><b>La dette remise</b><small>Si 27, 30 – 28, 7 · Ps 102 (103), 1-2, 3-4, 9-10, 11-12 · Rm 14, 7-9 · Mt 18, 21-35</small></a></li>
+        <li><a href="./2026-09-12.html" data-jour="2026-09-12" data-fond="#FFD3C2" title="1 Corinthiens 10, 14-22 — la coupe qui engage tout entier"><span class="vue"><img src="./oeuvres/2026-09-12.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 12 septembre</span><b>Une seule coupe</b><small>1 Co 10, 14-22 · Ps 115 (116b), 12-13, 17-18 · Lc 6, 43-49</small></a></li>
+        <li><a href="./2026-09-11.html" data-jour="2026-09-11" data-fond="#FFE3A6" title="Paul s&#39;impose une discipline d&#39;athlète pour ne pas être disqualifié ; Jésus demande qu&#39;on ôte d&#39;abord la poutre de son œil avant de vouloir guider qui que ce soit."><span class="vue"><img src="./oeuvres/2026-09-11.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 11 septembre</span><b>Voir et courir</b><small>1 Co 9, 16-19.22-27 · Ps 83 (84), 3, 4, 5-6, 12 · Lc 6, 39-42</small></a></li>
+        <li><a href="./2026-09-10.html" data-jour="2026-09-10" data-fond="#E6DFF8" title="Ce que le cœur mesure, Dieu le connaît déjà"><span class="vue"><img src="./oeuvres/2026-09-10.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 10 septembre</span><b>Sans mesure</b><small>1 Co 8, 1b-7.10-13 · Ps 138 (139), 1-3, 13-14ab, 23-24 · Lc 6, 27-38</small></a></li>
+        <li><a href="./2026-09-09.html" data-jour="2026-09-09" data-fond="#D3EFDD" title="User du monde sans s&#39;y perdre, pleurer sans désespérer"><span class="vue"><img src="./oeuvres/2026-09-09.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 9 septembre</span><b>Le temps qui reste</b><small>1 Co 7, 25-31 · Ps 44 (45), 11a.12, 14-15a, 15b-16, 17a.18 · Lc 6, 20-26</small></a></li>
+        <li><a href="./2026-09-08.html" data-jour="2026-09-08" data-fond="#BFE4EE" title="Ce que Dieu avait résolu avant les origines s&#39;accomplit dans une liste de noms imparfaits et une naissance à Bethléem."><span class="vue"><img src="./oeuvres/2026-09-08.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 8 septembre</span><b>Depuis toujours</b><small>Michée 5, 1-4a · Romains 8, 28-30 · Psaume 13 (12), 6 · Matthieu 1, 1-16.18-23 · Matthieu 1, 18-23</small></a></li>
+        <li><a href="./2026-09-07.html" data-jour="2026-09-07" data-fond="#FFD3C2" title="Un levain caché, une main figée : ce que Dieu vient déloger."><span class="vue"><img src="./oeuvres/2026-09-07.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 7 septembre</span><b>Main</b><small>1 Co 5, 1-8 · Ps 5, 2-3, 5-6ab, 6c-7, 12 · Lc 6, 6-11</small></a></li>
+        <li><a href="./2026-09-06.html" data-jour="2026-09-06" data-fond="#FFE3A6" title="La dette d&#39;amour, et la parole qu&#39;on ose dire à temps"><span class="vue"><img src="./oeuvres/2026-09-06.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 6 septembre</span><b>Gagner ton frère</b><small>Ézéchiel 33, 7-9 · Psaume 95 (94), 1-2, 6-7ab, 7d-8a, 9 · Romains 13, 8-10 · Matthieu 18, 15-20</small></a></li>
+        <li><a href="./2026-09-04.html" data-jour="2026-09-04" data-fond="#D3EFDD" title="Vendredi — sur le jugement remis, la confiance qui attend, et le vin qui n&#39;a pas fini de travailler"><span class="vue"><img src="./oeuvres/2026-09-04.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 4 septembre</span><b>Avant le jour</b><small>1 Co 4, 1-5 · Ps 36 (37), 3-4, 5-6, 27-28ab, 39-40ac · Lc 5, 33-39</small></a></li>
+        <li><a href="./2026-09-03.html" data-jour="2026-09-03" data-fond="#BFE4EE" title="Quand la sagesse du monde s&#39;incline devant une obéissance sans preuve"><span class="vue"><img src="./oeuvres/2026-09-03.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 3 septembre</span><b>Sur ta parole</b><small>1 Co 3, 18-23 · Ps 23 (24), 1-2, 3-4ab, 5-6 · Lc 5, 1-11</small></a></li>
+        <li><a href="./2026-09-02.html" data-jour="2026-09-02" data-fond="#FFD3C2" title="1 Corinthiens 3, 1-9 — Psaume 32 (33) — Luc 4, 38-44"><span class="vue"><img src="./oeuvres/2026-09-02.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 2 septembre</span><b>La croissance donnée</b><small>1 Co 3, 1-9 · Ps 32 (33), 12-13, 14-15, 20-21 · Lc 4, 38-44</small></a></li>
+        <li><a href="./2026-09-01.html" data-jour="2026-09-01" data-fond="#FFE3A6" title="Ce que le démon sait, ce que l&#39;Esprit donne de connaître"><span class="vue"><img src="./oeuvres/2026-09-01.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 1 septembre</span><b>Savoir et connaître</b><small>1 Co 2, 10b-16 · Ps 144 (145), 8-9, 10-11, 12-13ab, 13cd-14 · Lc 4, 31-37</small></a></li>
+      </ul>
+    </div>
+    <div class="mois" id="m-5"><h3>août 2026</h3>
+      <ul class="jours">
+        <li><a href="./2026-08-31.html" data-jour="2026-08-31" data-fond="#E6DFF8" title="Paul renonce à l&#39;art du discours ; Jésus, reconnu de tous à Nazareth, n&#39;y est pas reçu ; le psalmiste tient sa sagesse non de ses maîtres mais de la loi méditée jour et nuit."><span class="vue"><img src="./oeuvres/2026-08-31.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 31 août</span><b>Sans éclat</b><small>1 Co 2, 1-5 · Ps 118 (119), 97-98, 99-100, 101-102 · Lc 4, 16-30</small></a></li>
+        <li><a href="./2026-08-30.html" data-jour="2026-08-30" data-fond="#D3EFDD" title="22e dimanche du temps ordinaire — Jérémie, le Psalmiste, Paul et Pierre devant ce qu&#39;on ne choisit pas de porter"><span class="vue"><img src="./oeuvres/2026-08-30.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 30 août</span><b>Le feu</b><small>Jr 20, 7-9 · Ps 62 (63), 2, 3-4, 5-6, 8-9 · Rm 12, 1-2 · Mt 16, 21-27</small></a></li>
+        <li><a href="./2026-08-29.html" data-jour="2026-08-29" data-fond="#BFE4EE" title="Un prophète décapité, un plat sur une table de fête, et l&#39;Apôtre qui refuse toute gloire hors de Dieu"><span class="vue"><img src="./oeuvres/2026-08-29.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 29 août</span><b>Ce qui n'est point</b><small>1 Co 1, 26-31 · Ps 32 (33), 12-13, 18-19, 20-21 · Mc 6, 17-29</small></a></li>
+        <li><a href="./2026-08-28.html" data-jour="2026-08-28" data-fond="#FFD3C2" title="Ce que le monde appelle folie, ce que la nuit exige en réserve."><span class="vue"><img src="./oeuvres/2026-08-28.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 28 août</span><b>Huile</b><small>1 Co 1, 17-25 · Ps 32 (33), 1-2, 4-5, 10-11 · Mt 25, 1-13</small></a></li>
+        <li><a href="./2026-08-27.html" data-jour="2026-08-27" data-fond="#FFE3A6" title="Ce que le veilleur ne calcule pas, Dieu le garantit."><span class="vue"><img src="./oeuvres/2026-08-27.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 27 août</span><b>Veiller sans savoir</b><small>1 Co 1, 1-9 · Ps 144 (145), 2-3, 4-5, 6-7 · Mt 24, 42-51</small></a></li>
+        <li><a href="./2026-08-26.html" data-jour="2026-08-26" data-fond="#E6DFF8" title="Ce que le regard voit, ce que Dieu pèse"><span class="vue"><img src="./oeuvres/2026-08-26.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 26 août</span><b>Sépulcres blanchis</b><small>2 Th 3, 6-10.16-18 · Ps 127 (128), 1-2, 4-5 · Mt 23, 27-32</small></a></li>
+        <li><a href="./2026-08-25.html" data-jour="2026-08-25" data-fond="#D3EFDD" title="Ce que la fermeté intérieure doit précéder, et ce que la pureté extérieure ne peut remplacer."><span class="vue"><img src="./oeuvres/2026-08-25.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 25 août</span><b>Nettoyer le dedans</b><small>2 Th 2, 1-3a.14-17 · Ps 95 (96), 10, 11-12a, 12b-13ab, 13bcd · Mt 23, 23-26</small></a></li>
+        <li><a href="./2026-08-24.html" data-jour="2026-08-24" data-fond="#BFE4EE" title="Saint Barthélemy, apôtre — la vocation de Nathanaël"><span class="vue"><img src="./oeuvres/2026-08-24.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 24 août</span><b>Le figuier</b><small>Ap 21, 9b-14 · Ps 144 (145), 10-11, 12-13ab, 17-18 · Jn 1, 45-51</small></a></li>
+        <li><a href="./2026-08-23.html" data-jour="2026-08-23" data-fond="#FFD3C2" title="Ésaïe, le psaume, Paul et Matthieu : une autorité reçue, jamais possédée."><span class="vue"><img src="./oeuvres/2026-08-23.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 23 août</span><b>La clef</b><small>Is 22, 19-23 · Ps 137 (138), 1-2a, 2bc-3, 6.8bc · Rm 11, 33-36 · Mt 16, 13-20</small></a></li>
+        <li><a href="./2026-08-22.html" data-jour="2026-08-22" data-fond="#FFE3A6" title="La gloire qui revient par la porte de l&#39;orient, et le Christ qui démasque ce qui gonfle sans remplir."><span class="vue"><img src="./oeuvres/2026-08-22.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 22 août</span><b>Ce qui remplit</b><small>Ez 43, 1-7a · Ps 84 (85), 9ab-10, 11-12, 13-14 · Mt 23, 1-12</small></a></li>
+        <li><a href="./2026-08-21.html" data-jour="2026-08-21" data-fond="#E6DFF8" title="Le souffle qui relève les morts, le commandement qui résume la loi."><span class="vue"><img src="./oeuvres/2026-08-21.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 21 août</span><b>Ossements vivants</b><small>Ézéchiel 37, 1-14 · Psaume 106 (107), 2-3, 4-5, 6-7, 8-9 · Matthieu 22, 34-40</small></a></li>
+        <li><a href="./2026-08-20.html" data-jour="2026-08-20" data-fond="#D3EFDD" title="Le don qui précède ce qu&#39;il demande"><span class="vue"><img src="./oeuvres/2026-08-20.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 20 août</span><b>Cœur nouveau</b><small>Ez 36, 23-28 · Ps 50 (51), 12-13, 14-15, 18-19 · Mt 22, 1-14</small></a></li>
+        <li><a href="./2026-08-19.html" data-jour="2026-08-19" data-fond="#BFE4EE" title="Le pasteur qui sort chercher, jusqu&#39;à la dernière heure"><span class="vue"><img src="./oeuvres/2026-08-19.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 19 août</span><b>Sortir chercher</b><small>Ez 34, 1-11 · Ps 22 (23), 1-2ab, 2c-3, 4, 5, 6 · Mt 20, 1-16</small></a></li>
+        <li><a href="./2026-08-18.html" data-jour="2026-08-18" data-fond="#FFD3C2" title="Ce que la main ne peut pas forcer"><span class="vue"><img src="./oeuvres/2026-08-18.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 18 août</span><b>Le chas</b><small>Ez 28, 1-10 · Dt 32, 26-27ab, 27cd.28, 30, 35cd-36ab · Mt 19, 23-30</small></a></li>
+        <li><a href="./2026-08-17.html" data-jour="2026-08-17" data-fond="#FFE3A6" title="Ce qu&#39;on ne peut pas pleurer, ce qu&#39;on ne peut pas lâcher"><span class="vue"><img src="./oeuvres/2026-08-17.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 17 août</span><b>Les délices des yeux</b><small>Ézéchiel 24, 15-24 · Deutéronome 32, 18-21 · Matthieu 19, 16-22</small></a></li>
+        <li><a href="./2026-08-16.html" data-jour="2026-08-16" data-fond="#E6DFF8" title="Ce qui reste ouvert quand tout semblait fermé"><span class="vue"><img src="./oeuvres/2026-08-16.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 16 août</span><b>Miettes de la table</b><small>Is 56, 1.6-7 · Ps 66 (67), 2-3, 5, 7-8 · Rm 11, 13-15.29-32 · Mt 15, 21-28</small></a></li>
+        <li><a href="./2026-08-15.html" data-jour="2026-08-15" data-fond="#D3EFDD" title="Vigile de l&#39;Assomption de la Vierge Marie"><span class="vue"><img src="./oeuvres/2026-08-15.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 15 août</span><b>Le lieu du repos</b><small>1 Ch 15, 3-4.15-16 ; 16, 1-2 · Ps 131, 7-8, 9-10, 13-14 · 1 Co 15, 54b-57 · Lc 11, 27-28</small></a></li>
+        <li><a href="./2026-08-14.html" data-jour="2026-08-14" data-fond="#BFE4EE" title="Ce que Dieu a noué, la dureté du cœur ne le délie pas"><span class="vue"><img src="./oeuvres/2026-08-14.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 14 août</span><b>Une seule chair</b><small>Ez 16, 1-15.60.63 · Ez 16, 59-63 · Is 12, 2, 4bcde-5a, 5bc-6 · Mt 19, 3-12</small></a></li>
+        <li><a href="./2026-08-13.html" data-jour="2026-08-13" data-fond="#FFD3C2" title="Un signe que l&#39;on refuse de voir, une dette que l&#39;on refuse de remettre."><span class="vue"><img src="./oeuvres/2026-08-13.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 13 août</span><b>Voir sans voir</b><small>Ez 12, 1-12 · Ps 77 (78), 56-57, 58-59, 61-62 · Mt 18, 21 – 19, 1</small></a></li>
+        <li><a href="./2026-08-12.html" data-jour="2026-08-12" data-fond="#FFE3A6" title="Le jour où la gloire quitte le Temple pierre par pierre, et où le Christ promet d&#39;habiter, lui, au milieu de deux ou trois."><span class="vue"><img src="./oeuvres/2026-08-12.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 12 août</span><b>La marque</b><small>Ez 9, 1-7 ; 10, 18-22 · Ps 112 (113), 1-2, 3-4, 5-6 · Mt 18, 15-20</small></a></li>
+        <li><a href="./2026-08-11.html" data-jour="2026-08-11" data-fond="#E6DFF8" title="Le prophète mange le rouleau, le psalmiste savoure la loi, l&#39;enfant est placé au milieu"><span class="vue"><img src="./oeuvres/2026-08-11.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 11 août</span><b>Manger la parole</b><small>Ez 2, 8 – 3, 4 · Ps 118 (119), 14.24, 72.103, 111.131 · Mt 18, 1-5.10.12-14</small></a></li>
+        <li><a href="./2026-08-10.html" data-jour="2026-08-10" data-fond="#D3EFDD" title="Ce que le semeur perd, il le retrouve au centuple"><span class="vue"><img src="./oeuvres/2026-08-10.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 10 août</span><b>Le grain semé</b><small>2 Co 9, 6-10 · Ps 111 (112), 1-2, 5-6, 7-8, 4b.9 · Jn 12, 24-26</small></a></li>
+        <li><a href="./2026-08-09.html" data-jour="2026-08-09" data-fond="#BFE4EE" title="Ce que le vent, le feu et la tempête ne disaient pas"><span class="vue"><img src="./oeuvres/2026-08-09.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 9 août</span><b>Le murmure</b><small>1 Rois 19, 9a.11-13a · Psaume 84 (85), 9ab-10.11-12.13-14 · Romains 9, 1-5 · Matthieu 14, 22-33</small></a></li>
+        <li><a href="./2026-08-08.html" data-jour="2026-08-08" data-fond="#FFD3C2" title="Habacuc à son poste, un père à genoux, un grain de foi qui suffit."><span class="vue"><img src="./oeuvres/2026-08-08.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 8 août</span><b>Le juste vivra</b><small>Ha 1, 12 – 2, 4 · Ps 9A, 8-9, 10-11, 12-13 · Mt 17, 14-20</small></a></li>
+        <li><a href="./2026-08-07.html" data-jour="2026-08-07" data-fond="#FFE3A6" title="Quand la vengeance et le don de soi se disputent le même mot : rendre."><span class="vue"><img src="./oeuvres/2026-08-07.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 7 août</span><b>L'épée et la croix</b><small>Na 2, 1.3 ; 3, 1-3.6-7 · Dt 32, 35cd-36ab, 39abcd, 41 · Mt 16, 24-28</small></a></li>
+        <li><a href="./2026-08-06.html" data-jour="2026-08-06" data-fond="#E6DFF8" title="Fête de la Transfiguration du Seigneur"><span class="vue"><img src="./oeuvres/2026-08-06.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 6 août</span><b>Visage transfiguré</b><small>Daniel 7, 9-10.13-14 · 2 Pierre 1, 16-19 · Ps 96 (97), 1-2, 4-5, 6.9 · Matthieu 17, 1-9</small></a></li>
+        <li><a href="./2026-08-05.html" data-jour="2026-08-05" data-fond="#D3EFDD" title="Jérémie 31 et Matthieu 15 : la promesse qui déborde les frontières d&#39;Israël"><span class="vue"><img src="./oeuvres/2026-08-05.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 5 août</span><b>Amour éternel</b><small>Jr 31, 1-7 · Jr 31, 10, 11-12ab, 13 · Mt 15, 21-28</small></a></li>
+        <li><a href="./2026-08-04.html" data-jour="2026-08-04" data-fond="#BFE4EE" title="Une blessure que nul remède humain ne referme, un cœur que nul rite n&#39;atteint, une main qui saisit avant même la fin du cri : quatre textes pour dire qu&#39;avec Dieu tout recommence depuis l&#39;intérieur."><span class="vue"><img src="./oeuvres/2026-08-04.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 4 août</span><b>Rebâtir</b><small>Jr 30, 1-2.12-15.18-22 · Ps 101 (102), 16-18, 19-21, 29.22-23 · Mt 15, 1-2.10-14 · Mt 14, 22-36</small></a></li>
+        <li><a href="./2026-08-03.html" data-jour="2026-08-03" data-fond="#FFD3C2" title="Entre la promesse qui rassure et la parole qui porte, comment reconnaître celle qui tient ?"><span class="vue"><img src="./oeuvres/2026-08-03.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 3 août</span><b>Tenir parole</b><small>Jr 28, 1-17 · Ps 118 (119), 29.43, 79-80, 95.102 · Mt 14, 22-36 · Mt 14, 13-21</small></a></li>
+        <li><a href="./2026-08-02.html" data-jour="2026-08-02" data-fond="#FFE3A6" title="Isaïe 55, le psaume 144 (145), Romains 8 et Matthieu 14 : ce que Dieu donne ne s&#39;achète pas."><span class="vue"><img src="./oeuvres/2026-08-02.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 2 août</span><b>Sans argent</b><small>Is 55, 1-3 · Ps 144 (145), 8-9, 15-16, 17-18 · Rm 8, 35.37-39 · Mt 14, 13-21</small></a></li>
+        <li><a href="./2026-08-01.html" data-jour="2026-08-01" data-fond="#E6DFF8" title="Jérémie échappe à la mort pour avoir parlé ; Jean-Baptiste, pour la même fidélité, ne lui échappe pas."><span class="vue"><img src="./oeuvres/2026-08-01.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 1 août</span><b>Le prix de la vérité</b><small>Jr 26, 11-16.24 · Ps 68 (69), 15, 16, 30-31, 33-34 · Mt 14, 1-12</small></a></li>
+      </ul>
+    </div>
+    <div class="mois" id="m-6"><h3>juillet 2026</h3>
+      <ul class="jours">
+        <li><a href="./2026-07-31.html" data-jour="2026-07-31" data-fond="#D3EFDD" title="Le prophète chez lui : Jérémie au Temple, Jésus à Nazareth"><span class="vue"><img src="./oeuvres/2026-07-31.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 31 juillet</span><b>Sans honneur</b><small>Jr 26, 1-9 · Ps 68 (69), 2.5ab, 5cd.8, 9-10, 14 · Mt 13, 54-58</small></a></li>
+        <li><a href="./2026-07-30.html" data-jour="2026-07-30" data-fond="#BFE4EE" title="Quand Dieu reprend l&#39;argile de nos vies pour en refaire une forme nouvelle, et quand le Royaume vient à nous avant que nous sachions le discerner"><span class="vue"><img src="./oeuvres/2026-07-30.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 30 juillet</span><b>Le potier et le filet</b><small>Jr 18, 1-6 · Ps 145 (146), 1-2, 3-4, 5-6ab · Mt 13, 47-53</small></a></li>
+        <li><a href="./2026-07-29.html" data-jour="2026-07-29" data-fond="#FFD3C2" title="Quand le Seigneur lui-même définit ce qui compte vraiment, contre toute logique de service et de mérite"><span class="vue"><img src="./oeuvres/2026-07-29.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 29 juillet</span><b>L'unique nécessaire</b><small>Jr 15, 10.16-21 · Ps 58 (59), 2-3, 4-5ab, 10-11, 17, 18 · Lc 10, 38-42</small></a></li>
+        <li><a href="./2026-07-28.html" data-jour="2026-07-28" data-fond="#FFE3A6" title="Quand Dieu laisse croître ensemble ce que l&#39;homme voudrait arracher"><span class="vue"><img src="./oeuvres/2026-07-28.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 28 juillet</span><b>L'ivraie et le blé</b><small>Jr 14, 17-22 · Ps 78 (79), 5a.8, 9, 11.13ab · Mt 13, 36-43</small></a></li>
+        <li><a href="./2026-07-27.html" data-jour="2026-07-27" data-fond="#E6DFF8" title="Quand Dieu enfouit son dessein dans l&#39;obscurité du quotidien"><span class="vue"><img src="./oeuvres/2026-07-27.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 27 juillet</span><b>Le mystère</b><small>Jr 13, 1-11 · Dt 32, 18-19, 20, 21 · Mt 13, 31-35</small></a></li>
+        <li><a href="./2026-07-26.html" data-jour="2026-07-26" data-fond="#D3EFDD" title="Quand le Royaume vient trouver celui qui ne le cherchait pas"><span class="vue"><img src="./oeuvres/2026-07-26.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 26 juillet</span><b>Le trésor caché</b><small>1 R 3, 5.7-12 · Ps 118 (119), 57.72.76-77.127-128.129-130 · Rm 8, 28-30 · Mt 13, 44-52</small></a></li>
+        <li><a href="./2026-07-25.html" data-jour="2026-07-25" data-fond="#BFE4EE" title="Quand la fragilité devient le lieu de la puissance de Dieu"><span class="vue"><img src="./oeuvres/2026-07-25.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 25 juillet</span><b>Le vase d'argile</b><small>2 Co 4, 7-15 · Ps 125 (126), 1-2ab, 2cd-3, 4-5, 6 · Mt 20, 20-28</small></a></li>
+        <li><a href="./2026-07-24.html" data-jour="2026-07-24" data-fond="#FFD3C2" title="Jérémie promet un retour à la source ; Jésus montre que la parole porte selon le terrain qu&#39;elle rencontre, non selon sa propre force."><span class="vue"><img src="./oeuvres/2026-07-24.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 24 juillet</span><b>Le sol et le cœur</b><small>Jr 3, 14-17 · Jr 31, 10, 11-12ab, 13 · Mt 13, 18-23</small></a></li>
+        <li><a href="./2026-07-23.html" data-jour="2026-07-23" data-fond="#FFE3A6" title="Pourquoi Jésus parle-t-il en paraboles, et pourquoi certaines choses demeurent cachées ?"><span class="vue"><img src="./oeuvres/2026-07-23.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 23 juillet</span><b>Le secret</b><small>Jr 2, 1-3.7-8.12-13 · Ps 35, 6-7ab, 8-9, 10-11 · Mt 13, 10-17</small></a></li>
+        <li><a href="./2026-07-22.html" data-jour="2026-07-22" data-fond="#E6DFF8" title="Marie de Magdala cherche le corps ; elle trouve le Vivant, qu&#39;elle prend d&#39;abord pour le jardinier."><span class="vue"><img src="./oeuvres/2026-07-22.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 22 juillet</span><b>Reconnaître</b><small>Ct 3, 1-4a · 2 Co 5, 14-17 · Ps 62 (63), 2, 3-4, 5-6, 8-9 · Jn 20, 1.11-18</small></a></li>
+        <li><a href="./2026-07-21.html" data-jour="2026-07-21" data-fond="#D3EFDD" title="Quand Jésus redéfinit qui est sa mère et qui sont ses frères"><span class="vue"><img src="./oeuvres/2026-07-21.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 21 juillet</span><b>La vraie parenté</b><small>Mi 7, 14-15.18-20 · Ps 84 (85), 2-3, 5-6, 7-8 · Mt 12, 46-50</small></a></li>
+        <li><a href="./2026-07-20.html" data-jour="2026-07-20" data-fond="#BFE4EE" title="Quand Dieu refuse nos offrandes pour mieux nous donner lui-même"><span class="vue"><img src="./oeuvres/2026-07-20.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 20 juillet</span><b>Plus que le sacrifice</b><small>Mi 6, 1-4.6-8 · Ps 49 (50), 5-6, 8-9, 16bc-17, 21, 23 · Mt 12, 38-42</small></a></li>
+        <li><a href="./2026-07-19.html" data-jour="2026-07-19" data-fond="#FFD3C2" title="Sur la patience de Dieu qui laisse croître ensemble ce que nous voulions arracher d&#39;emblée"><span class="vue"><img src="./oeuvres/2026-07-19.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 19 juillet</span><b>L'ivraie et le blé</b><small>Ps 85 (86), 5-6, 9ab.10, 15-16ab · Rm 8, 26-27 · Mt 13, 24-43 · Mt 13, 24-30</small></a></li>
+        <li><a href="./2026-07-18.html" data-jour="2026-07-18" data-fond="#FFE3A6" title="Le Fils de l&#39;homme ne brise pas le roseau qui fléchit, et n&#39;éteint pas la mèche qui fume encore"><span class="vue"><img src="./oeuvres/2026-07-18.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 18 juillet</span><b>Serviteur fragile</b><small>Mi 2, 1-5 · Ps 9 B (10), 1-2, 3-4, 7-8ab, 14 · Mt 12, 14-21</small></a></li>
+        <li><a href="./2026-07-17.html" data-jour="2026-07-17" data-fond="#E6DFF8" title="Quand Jésus ouvre les épis et les Écritures pour ceux qui ont faim de Dieu"><span class="vue"><img src="./oeuvres/2026-07-17.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">vendredi 17 juillet</span><b>Le sabbat de l'homme</b><small>Is 38, 1-6.21-22.7-8 · Is 38, 10, 11, 12abcd, 16-17a · Mt 12, 1-8</small></a></li>
+        <li><a href="./2026-07-16.html" data-jour="2026-07-16" data-fond="#D3EFDD" title="Quand le Seigneur promet le repos, il ne le promet pas à l&#39;oisif, mais à celui qui porte déjà un autre fardeau."><span class="vue"><img src="./oeuvres/2026-07-16.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">jeudi 16 juillet</span><b>Le joug doux</b><small>Is 26, 7-9.12.16-19 · Ps 101 (102), 13-15.16-18.19-21 · Mt 11, 28-30</small></a></li>
+        <li><a href="./2026-07-15.html" data-jour="2026-07-15" data-fond="#BFE4EE" title="Quand Dieu se donne aux petits plutôt qu&#39;aux sages"><span class="vue"><img src="./oeuvres/2026-07-15.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 15 juillet</span><b>Le caché révélé</b><small>Is 10, 5-7.13-16 · Ps 93 (94), 5-6, 7-8, 9-10, 14-15 · Mt 11, 25-27</small></a></li>
+        <li><a href="./2026-07-14.html" data-jour="2026-07-14" data-fond="#FFD3C2" title="Quand le cœur tremble plus que les murailles"><span class="vue"><img src="./oeuvres/2026-07-14.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mardi 14 juillet</span><b>Cité trahie</b><small>Is 7, 1-9 · Ps 47 (48), 2-3ab, 3cd-4, 5-6, 7-8 · Mt 11, 20-24</small></a></li>
+        <li><a href="./2026-07-13.html" data-jour="2026-07-13" data-fond="#FFE3A6" title="Quand le Christ déchire nos calculs pour nous rejoindre au vif"><span class="vue"><img src="./oeuvres/2026-07-13.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">lundi 13 juillet</span><b>L'épée de la paix</b><small>Is 1, 10-17 · Ps 49 (50), 8-9, 16bc-17, 21, 23 · Mt 10, 34 – 11, 1</small></a></li>
+        <li><a href="./2026-07-12.html" data-jour="2026-07-12" data-fond="#E6DFF8" title="Ésaïe 55, Psaume 65, Romains 8 et Matthieu 13 — la parole qui ne revient pas à vide"><span class="vue"><img src="./oeuvres/2026-07-12.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">dimanche 12 juillet</span><b>Le Semeur</b><small>Is 55, 10-11 · Ps 64 (65), 10abcd, 10e-11, 12-13, 14 · Rm 8, 18-23 · Mt 13, 1-23 · Mt 13, 1-9</small></a></li>
+        <li><a href="./2026-07-08.html" data-jour="2026-07-08" data-fond="#FFE3A6" title="Osée annonce la jachère à rompre, le psaume 105 s&#39;en souvient depuis Abraham, Matthieu envoie les Douze dans un champ qui n&#39;a pas encore été retourné."><span class="vue"><img src="./oeuvres/2026-07-08.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">mercredi 8 juillet</span><b>Champ nouveau</b><small>Os 10, 1-3.7-8.12 · Ps 104 (105), 2-3, 4-5, 6-7 · Mt 10, 1-7</small></a></li>
+      </ul>
+    </div>
+    <div class="mois" id="m-7"><h3>février 2026</h3>
+      <ul class="jours">
+        <li><a href="./2026-02-21.html" data-jour="2026-02-21" data-fond="#D3EFDD" title="« Il a mis devant toi le feu et l&#39;eau : étends la main vers ce que tu veux. » Un verset sur la liberté, tiré d&#39;un livre que ta Bible ne contient peut-être pas."><span class="vue"><img src="./oeuvres/2026-02-21.svg" alt="" loading="lazy" width="600" height="720"></span><span class="quand">samedi 21 février</span><b>Le feu et l'eau</b><small>Siracide 15, 11-20 · 102 (103), 1-2.11-13.18 · Marc 10, 13-16</small></a></li>
+      </ul>
+    </div>
+    <p class="rien" hidden>Aucun jour ne correspond. Essaie un livre (« Isaïe », « Lc 5 ») ou un mois.</p>
+  </section>
+  <footer>
+    <p><a href="./">Accueil</a><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></p>
+    <p>Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
+  </footer>
+</main>
+<nav class="barre-portes" aria-label="Pages"><a href="./" class="on" aria-current="page">Accueil</a><a href="./guide.html">Guide</a><a href="./calendrier.html">Année</a><a href="./approche.html">Approche</a></nav>
 <script>
 (function(){
-  var b=document.getElementById('basculer-theme');
-  function courant(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-  function icone(){b.textContent=courant()==='dark'?'\u2600':'\u263E'}
-  b.addEventListener('click',function(){var t=courant()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);localStorage.setItem('theme',t);icone()});
-  icone();
-  var d=new Date();
-  var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  var a=document.querySelector('a[href="./'+iso+'.html"]');
-  if(a)a.insertAdjacentHTML('beforeend','<span class="auj">aujourd\u2019hui</span>');
-})();
-</script>
-</body></html>
+function q(s,x){return (x||document).querySelector(s)}
+function qa(s,x){return [].slice.call((x||document).querySelectorAll(s))}
+// Ponctuation française : jamais de « ? » seul en début de ligne.
+for(var nt,mar=document.createTreeWalker(document.body,4);nt=mar.nextNode();)if(/ [?!:;»]|« /.test(nt.data)&&!/SCRIPT|STYLE/.test(nt.parentNode.tagName))nt.data=nt.data.replace(/ (?=[?!:;»])/g,'\u00a0').replace(/« /g,'«\u00a0');
+var d=new Date(),auj=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// La page du jour : celle d'aujourd'hui, sinon la dernière parue avant.
+function duJour(js){return js.filter(function(j){return j<=auj}).pop()||js[js.length-1]}
+var parus=fetch('jours.json').then(function(x){return x.ok?x.json():[]}).catch(function(){return []});
+parus.then(function(js){var j=duJour(js);if(j)qa('[data-du-jour]').forEach(function(a){a.href='./'+j+'.html'})}).catch(function(){});
+
+/* La barre prend la couleur de ce qui passe dessous. */
+var barre=q('.barre'),sections=qa('main>section');
+function teinter(){var s=sections.filter(function(x){return x.getBoundingClientRect().top<=barre.offsetHeight+2}).pop(),c=!s||s===sections[0]?'':s.dataset.teinte||'comprendre';if(barre.dataset.sous!==c)barre.dataset.sous=c}
+addEventListener('scroll',teinter,{passive:true});addEventListener('resize',teinter);teinter();
+
+/* Accueil */
+var cartes=qa('.jours a');
+if(cartes.length){
+  var a=cartes.find(function(c){return c.dataset.jour<=auj})||cartes[0],o=q('.ouverture'),pareil=a.dataset.jour===auj;
+  document.body.style.setProperty('--ciel',a.dataset.fond);
+  q('.quoi',o).textContent=pareil?'Aujourd\'hui':'Dernière page parue';q('.date span',o).textContent=q('.quand',a).textContent.replace(/^./,function(c){return c.toUpperCase()});
+  q('h1',o).textContent=q('b',a).textContent;q('.chapeau',o).textContent=a.title;q('.refs',o).textContent=q('small',a).textContent;
+  q('.accueil-image img',o).src=q('img',a).getAttribute('src');qa('a.vers-jour',o).forEach(function(x){x.href=a.href});
+  if(pareil)a.classList.add('auj');
+  var mois=qa('.mois'),onglets=qa('[data-mois]'),champ=q('#chercher'),rien=q('.rien');
+  function plat(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  var fonds=cartes.map(function(c){return plat(c.textContent+' '+c.title)}),choisi=a.closest('.mois').id;
+  function montrer(){var m=plat(champ.value.trim()),n=0;
+    cartes.forEach(function(c,i){var oui=!m||fonds[i].indexOf(m)>-1;c.parentNode.classList.toggle('clos',!oui);if(oui)n++});
+    mois.forEach(function(s){s.classList.toggle('clos',m?!q('li:not(.clos)',s):s.id!==choisi)});
+    onglets.forEach(function(b){b.setAttribute('aria-pressed',!m&&b.dataset.mois===choisi)});rien.hidden=!!n}
+  onglets.forEach(function(b){b.addEventListener('click',function(){choisi=b.dataset.mois;champ.value='';montrer()})});
+  champ.addEventListener('input',montrer);montrer();
+}
+
+/* Guide : le mot d'exemple s'ouvre comme sur une vraie page. */
+var fiche=q('.demo .fiche'),mot=q('.demo .mot');
+if(mot)mot.addEventListener('click',function(){var o=mot.getAttribute('aria-pressed')!=='true';mot.setAttribute('aria-pressed',o);q('.invite',fiche).hidden=o;q('.contenu',fiche).hidden=!o});
+
+/* Année liturgique : où en sommes-nous ? */
+if(q('.anneau-annee')){
+  function jour(a,m,j){return new Date(a,m,j,12)}
+  function plus(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n,12)}
+  function paques(a){var A=a%19,b=Math.floor(a/100),c=a%100,h=(19*A+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((A+11*h+22*l)/451),n=h+l-7*m+114;return jour(a,Math.floor(n/31)-1,n%31+1)}
+  function avent(a){var x=jour(a,10,27);return plus(x,(7-x.getDay())%7)}
+  // Épiphanie le dimanche entre le 2 et le 8 janvier (France) ; le Baptême suit.
+  function bapteme(a){var x=jour(a,0,2),e=plus(x,(7-x.getDay())%7);return plus(e,e.getDate()>6?1:7)}
+  var t=jour(d.getFullYear(),d.getMonth(),d.getDate()),an=t>=avent(t.getFullYear())?t.getFullYear()+1:t.getFullYear(),P=paques(an);
+  // Les mêmes tronçons que l'anneau, avec leurs vraies dates cette année.
+  var b=[avent(an-1),jour(an-1,11,25),plus(bapteme(an),1),plus(P,-46),P,plus(P,50),avent(an)];
+  // L'anneau se parcourt jour par jour : n compte depuis le premier dimanche de l'Avent.
+  function ecart(x,y){return Math.round((y-x)/864e5)}
+  var arcs=qa('.arc').map(function(e,k){return {e:e,de:-e.getAttribute('stroke-dashoffset')/565.5*360,long:e.getAttribute('stroke-dasharray').split(' ')[0]/565.5*360,n:ecart(b[0],b[k]),jours:ecart(b[k],b[k+1])}});
+  var total=ecart(b[0],b[6]),ici=ecart(b[0],t),n=ici,tour=0,liste=[],fig=q('.anneau-annee'),svg=q('svg',fig),R=q('.repere'),trait=q('.auj-trait');
+  function arcDe(x){return arcs.findIndex(function(c){return x<c.n+c.jours})}
+  function angle(x){var c=arcs[arcDe(x)];return c.de+c.long*(x-c.n+.5)/c.jours}
+  function dateDe(x,o){return x.toLocaleDateString('fr-FR',o).replace(/(^|\s)1 /,'$11er ')}
+  function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+  function aller(x){
+    n=(x+total)%total;
+    var k=arcDe(n),c=arcs[k],j=plus(b[0],n),e=n-ici,v=angle(n),jm={day:'numeric',month:'long'};
+    tour+=((v-tour)%360+540)%360-180; // toujours par le chemin le plus court
+    R.style.transform='rotate('+tour+'deg)';
+    arcs.forEach(function(o,m){o.e.classList.toggle('ici',m===k)});
+    qa('text[data-arc]',svg).forEach(function(o){o.classList.toggle('ici',+o.dataset.arc===k)});
+    var date=dateDe(j,{weekday:'long',day:'numeric',month:'long'}),mot=!e?'aujourd\'hui':e===1?'demain':e===-1?'hier':(e>0?'dans ':'il y a ')+Math.abs(e)+' jours';
+    q('#c-nom').textContent=c.e.dataset.nom;q('#c-date').textContent=dateDe(j,{weekday:'short',day:'numeric',month:'long'});q('#c-ecart').textContent=mot;
+    R.setAttribute('aria-valuenow',n+1);R.setAttribute('aria-valuetext',date+', '+c.e.dataset.nom+', '+mot);
+    q('#a-dates').textContent='Du '+dateDe(b[k],jm)+' au '+dateDe(plus(b[k+1],-1),jm);
+    q('#a-temps').href='#'+c.e.dataset.temps;
+    var p=q('#a-page');p.hidden=liste.indexOf(iso(j))<0;p.href='./'+iso(j)+'.html';
+    q('#a-auj').hidden=!e;q('#a-aide').hidden=!!e;
+  }
+  function sousLeDoigt(ev){
+    var p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse()),v=(Math.atan2(p.x-150,150-p.y)*180/Math.PI+360)%360;
+    var c=arcs.filter(function(o){return o.de<=v}).pop();
+    return c.n+Math.min(c.jours-1,Math.floor((v-c.de)/c.long*c.jours));
+  }
+  fig.classList.add('vivant');R.removeAttribute('hidden');trait.removeAttribute('hidden');
+  R.setAttribute('aria-valuemin',1);R.setAttribute('aria-valuemax',total);
+  trait.style.transform='rotate('+angle(ici)+'deg)';tour=angle(ici);aller(ici);
+  parus.then(function(js){liste=js;aller(n)});
+  // Au doigt, seul le point se glisse : l'anneau laisse défiler la page et répond au toucher.
+  svg.addEventListener('pointerdown',function(ev){if(ev.button||!ev.target.closest('.repere'))return;ev.preventDefault();R.focus({preventScroll:true});svg.setPointerCapture(ev.pointerId);fig.classList.add('glisse');
+    // La prise est plus large que le point : la toucher à côté, c'est toucher l'anneau dessous.
+    if(ev.target.matches('.prise'))aller(sousLeDoigt(ev))});
+  svg.addEventListener('pointermove',function(ev){if(fig.classList.contains('glisse'))aller(sousLeDoigt(ev))});
+  ['pointerup','pointercancel'].forEach(function(x){svg.addEventListener(x,function(){fig.classList.remove('glisse')})});
+  arcs.forEach(function(c){c.e.addEventListener('click',function(ev){aller(sousLeDoigt(ev))})});
+  qa('text[data-arc]',svg).forEach(function(o){o.addEventListener('click',function(){aller(arcs[o.dataset.arc].n)})});
+  q('#a-auj').addEventListener('click',function(){aller(ici);R.focus({preventScroll:true})});
+  R.addEventListener('keydown',function(ev){
+    var k=arcDe(n),x={ArrowRight:n+1,ArrowUp:n+1,ArrowLeft:n-1,ArrowDown:n-1,PageUp:arcs[(k+1)%6].n,PageDown:arcs[(k+5)%6].n,Home:0,End:total-1}[ev.key];
+    if(x!==undefined){ev.preventDefault();aller(x)}});
+  var s=q('#'+arcs[arcDe(ici)].e.dataset.temps);s.classList.add('ici');s.firstElementChild.append(Object.assign(document.createElement('p'),{className:'maintenant',textContent:'Nous y sommes'}));
+}
+})();</script>
+</body>
+</html>

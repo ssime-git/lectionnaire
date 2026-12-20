@@ -1,128 +1,649 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8">
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Comment lire une page — Lectionnaire</title>
 <meta name="description" content="Le mode d'emploi du lectionnaire : ce que contient chaque page, et comment s'en servir jour après jour.">
-<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)})()</script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Cardo&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --papier:#EFEAE0;--ink:#26302A;--muet:#8E8B7C;--filet:#DAD1BE;--accent:#7A5230;--rubrique:#A33324;--creux:#E7E1D3}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --papier:#17161B;--ink:#E9E5DB;--muet:#918B7C;--filet:#332F38;--accent:#C99A6B;--rubrique:#D4705B;--creux:#1E1C23}}
-:root[data-theme="dark"]{
-  --papier:#17161B;--ink:#E9E5DB;--muet:#918B7C;--filet:#332F38;--accent:#C99A6B;--rubrique:#D4705B;--creux:#1E1C23}
-:root[data-theme="dark"]{color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'EB Garamond',serif;background:var(--papier);color:var(--ink);font-size:1.15rem;line-height:1.6;max-width:640px;margin:0 auto;padding:3rem 1.5rem 4rem}
-h1{font-family:'Fraunces',serif;font-weight:500;font-size:2.2rem;line-height:1.1;margin-bottom:.4rem}
-p.sous{color:var(--muet);font-style:italic;margin-bottom:2.2rem}
-h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.4rem;margin:2.4rem 0 .7rem;padding-top:1.4rem;border-top:1px solid var(--filet)}
-h3{font-variant:small-caps;letter-spacing:.1em;text-transform:uppercase;font-size:.9rem;color:var(--rubrique);margin:1.4rem 0 .3rem;font-weight:500}
-p{margin-bottom:.9rem}
-p em{font-style:italic}
-.exemple{border-left:2px solid var(--accent);padding:.4rem 0 .4rem 1rem;background:var(--creux);margin:.6rem 0 1rem;font-size:1.05rem}
-.exemple .mot-demo{cursor:pointer;border:0;background:none;font:inherit;color:inherit;padding:0;box-shadow:inset 0 -1px 0 var(--accent)}
-nav.retour{font-variant:small-caps;letter-spacing:.08em;font-size:.95rem;margin-bottom:2rem}
-nav.retour a{color:var(--accent);text-decoration:none;margin-right:1.4rem}
-nav.retour a:hover{text-decoration:underline}
-footer{border-top:1px solid var(--filet);margin-top:3rem;padding-top:1.4rem;font-variant:small-caps;letter-spacing:.05em;color:var(--muet);font-size:.85rem}
-footer a{color:var(--rubrique)}
-#basculer-theme{position:fixed;top:1rem;right:1rem;width:36px;height:36px;border:1px solid var(--filet);border-radius:50%;background:var(--papier);color:var(--ink);font-size:1rem;cursor:pointer}
-#basculer-theme:hover{border-color:var(--accent)}
-</style></head><body>
-<button id="basculer-theme" aria-label="Basculer entre thème clair et sombre"></button>
+/* Trame — sobre et précis : filets, une famille de caractères, un fil.
+   Une teinte claire par étape ; angles droits ; clair seulement. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;color-scheme:light}
+.trame{
+  --texte:Geist,system-ui,-apple-system,'Segoe UI',sans-serif;--origine:Cardo,'Times New Roman',serif;
+  --sable:#FFF8E7;--lavande:#E6DFF8;--menthe:#D3EFDD;--argile:#FFC9B4;--foret:#0F5450;
+  --fond:var(--sable);--carte:#FFFEFA;--creux:#FBF1DA;--teinte:#F3EAD2;
+  --ink:#123B3A;--doux:#43605E;--filet:rgb(18 59 58/.13);--fort:rgb(18 59 58/.3);
+  --signal:#E06A48;--marque:#FFE08F;--marge:clamp(1.25rem,4vw,3rem);--barre:3.5rem;
+  --mvt:cubic-bezier(.2,.7,.2,1);
+  min-height:100svh;overflow-x:clip;background:var(--fond);color:var(--ink);font:400 1rem/1.6 var(--texte)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--fort);text-underline-offset:.25em}
+a:hover{text-decoration-color:var(--signal)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.1}
+h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.02em}
+p{text-wrap:pretty}
+em,i,.it{font-style:normal}
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:var(--barre)}.volet{scroll-margin-top:10rem}
+::selection{background:var(--signal);color:#161B26}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+html:not(.js) .jsq{display:none!important}
+/* Ce que le script replie : visible sans lui, et à l'impression. */
+@media screen{.js .clos{display:none!important}}
+.ouvre{animation:eclot .7s var(--mvt)}
+@keyframes eclot{from{opacity:0;transform:translateY(24px)}}
+.gr{font-family:var(--origine);font-size:1.1em}
 
-<nav class="retour"><a href="./">← Archive</a><a href="./calendrier.html">L'année liturgique</a></nav>
+/* Boutons, onglets, liens */
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:0 1.35rem;font-weight:500;font-size:.97rem;line-height:1.2;border:1px solid var(--filet);background:var(--carte);color:var(--ink);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.b:hover{border-color:var(--fort);background:var(--creux)}.b:active{transform:scale(.98)}
+.b.plein{background:var(--ink);border-color:var(--ink);color:var(--fond)}
+.b.plein:hover{background:color-mix(in srgb,var(--ink) 86%,var(--fond))}
+.b.rond{width:2.9rem;padding:0}.b:disabled{opacity:.4;pointer-events:none}
+.boutons{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.lien{font-weight:500;font-size:.95rem;margin-top:.7rem;padding:.2rem 0;text-decoration:underline;text-decoration-color:var(--fort);text-underline-offset:.3em}
+.lien:hover{text-decoration-color:var(--signal)}
+.onglets{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;background:var(--teinte)}
+.onglets button{flex:none;min-height:2.25rem;padding:0 .95rem;font-size:.9rem;font-weight:500;color:var(--doux);transition:color .2s}
+.onglets button:hover{color:var(--ink)}
+.onglets button[aria-pressed=true]{background:var(--carte);color:var(--ink);box-shadow:0 1px 2px rgb(22 27 38/.12)}
+kbd{font:500 .75rem var(--texte);padding:.1rem .4rem;background:var(--teinte);color:var(--doux)}
 
-<h1>Comment lire une page</h1>
-<p class="sous">Cinq minutes pour comprendre ce que tu as sous les yeux — et comment t'en servir.</p>
+/* Barre : elle prend la couleur de l'étape qui passe dessous */
+.barre{--carte:rgb(255 255 255/.5);--teinte:rgb(255 255 255/.45);position:sticky;top:0;z-index:20;height:var(--barre);border-bottom:1px solid var(--filet);background:var(--sous,var(--ciel));color:var(--ink);transition:background .4s,color .4s,border-color .4s}
+.barre[data-sous=""]{border-color:transparent}
+.barre[data-sous=textes],.barre[data-sous=comprendre]{--sous:var(--sable);--teinte:rgb(18 59 58/.08)}
+.barre[data-sous=mediter]{--sous:var(--foret);--fond:var(--foret);--ink:#FFF8E7;--doux:#D3E2DA;--carte:rgb(255 248 231/.1);--creux:rgb(255 248 231/.2);--teinte:rgb(255 248 231/.16);--filet:rgb(255 248 231/.16)}
+.barre[data-sous=questions]{--sous:var(--menthe)}.barre[data-sous=invitation]{--sous:var(--argile)}
+.barre>div{max-width:75rem;height:100%;margin:auto;padding:0 1.5rem;display:flex;align-items:center;gap:1rem}
+.barre .marque{font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.menu{display:flex;align-items:center;gap:.55rem;height:2.2rem;padding:0 .8rem 0 .6rem;margin-left:-.6rem;font-size:.9rem;font-weight:500}
+.menu:hover{background:var(--teinte)}
+.menu i{width:1rem;height:.6rem;border:solid currentColor;border-width:1.5px 0}
+.barre nav{display:flex;gap:.1rem;margin-right:auto}
+.barre nav a{color:var(--doux);text-decoration:none;font-size:.9rem;padding:.35rem .7rem;transition:color .2s,background .2s}
+.barre nav a:hover{color:var(--ink)}
+.barre nav a[aria-current]{color:var(--ink);background:var(--teinte)}
+.cherche{display:flex;align-items:center;gap:1.2rem;height:2.2rem;padding:0 .4rem 0 .8rem;border:1px solid var(--filet);color:var(--doux);font-size:.88rem;background:var(--carte);white-space:nowrap}
+.cherche:hover{border-color:var(--fort);color:var(--ink)}
+.barre .demander{min-height:2.2rem;padding:0 .95rem;font-size:.88rem}
 
-<p>Chaque jour, ce site publie une page construite sur les lectures du
-lectionnaire romain : un texte de l'Ancien Testament (ou d'une épître), un
-psaume, un évangile. Le texte biblique est celui de la traduction Louis
-Segond (1910), du domaine public. Tout le reste — contexte, analogie,
-question — est là pour t'aider à le rencontrer, jamais pour le remplacer.</p>
+/* Le cadre : deux filets verticaux tiennent toute la page */
+.page-cadre{max-width:75rem;margin:auto;border-inline:1px solid var(--filet)}
+.page-cadre>section{border-bottom:1px solid var(--filet)}
+.tete{padding:clamp(3rem,7vw,5.5rem) var(--marge) 2rem}
+.tete>p:not([class]){color:var(--doux);font-size:1.1rem;margin-top:.7rem;max-width:36rem}
+/* Sur grand écran, la couleur de l'étape va jusqu'aux bords, comme la barre */
+.ouverture,#mediter,#questions,#invitation{background:var(--bord);box-shadow:0 0 0 100vmax var(--bord);clip-path:inset(0 -100vmax)}
+.ouverture{--bord:var(--ciel)}#mediter{--bord:var(--foret)}#questions{--bord:var(--menthe)}#invitation{--bord:var(--argile)}
+.vers-suite{display:flex;justify-content:center;padding:2.2rem 1.25rem 3rem}
 
-<h2>Ce que contient une page</h2>
+/* Ouverture */
+.ouverture{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(42rem,calc(100svh - var(--barre)))}
+.dire{align-self:center;padding:clamp(2.5rem,5vw,4rem) var(--marge)}
+.date{display:flex;align-items:center;gap:.55rem;font-weight:500;font-size:.98rem}
+.date i,.temps i{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--lit)}
+.semaine{color:var(--doux);font-size:.95rem;padding-left:1.15rem}
+h1{font-size:clamp(3.2rem,8vw,6rem);line-height:.96;letter-spacing:-.055em;margin:1.4rem 0}
+h1.moyen{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1}
+.chapeau{font-size:1.2rem;line-height:1.5;color:var(--doux);max-width:27rem}
+.badge{width:fit-content;margin-top:1.2rem;padding:.3rem .7rem;font-size:.88rem;font-weight:500;background:rgb(255 255 255/.5)}
+.dire .hier{margin-top:1.2rem;padding-left:1rem;border-left:2px solid var(--fort);font-size:.95rem;line-height:1.55;color:var(--doux);max-width:30rem}
+.ambiance{margin-top:1.4rem;font-size:.88rem;color:var(--doux)}
+.scene-ouverture{position:relative;overflow:hidden;min-height:24rem;margin-right:min(0px,calc((75rem - 100vw)/2))}
+.scene-ouverture svg{position:absolute;inset:0;width:100%;height:100%}
+.scene-ouverture g g{animation:compose .8s var(--mvt) both}
+@keyframes compose{from{opacity:0;transform:translateY(22px)}}
+.cartel{position:absolute;left:0;bottom:0;max-width:100%;padding:1rem 1.5rem 1.15rem;text-align:left;background:var(--carte)}
+.cartel span{display:block;font:400 clamp(2.3rem,4.4vw,3.4rem)/1.3 var(--origine);letter-spacing:-.02em}
+.cartel small{font-size:.92rem;color:var(--doux)}
+.cartel:hover small{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
 
-<h3>L'en-tête</h3>
-<p>La date, la semaine liturgique et la <em>couleur du jour</em> : le filet
-vertical qui court le long de la page prend la couleur du calendrier
-liturgique (vert au temps ordinaire, violet en Avent et en Carême…).
-Voir <a href="./calendrier.html" style="color:var(--accent)">l'année liturgique</a>
-pour comprendre ces temps. Le titre et la gravure donnent l'image centrale
-du jour.</p>
+/* Le lecteur : texte, gouttière, panneau */
+.lecteur{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--filet);transition:grid-template-columns .45s var(--mvt)}
+.js .lecteur{grid-template-columns:minmax(0,1fr) 23.5rem}
+.js .lecteur.replie{grid-template-columns:minmax(0,1fr) 0rem}
+.replie .fil-svg{display:none}
+.replie .lateral{visibility:hidden;border-color:transparent}
+.replie .colonne{padding-inline:max(var(--marge),calc(50% - 21.5rem))}
+.replie .mot[aria-pressed=true]{border-color:transparent}
+.colonne{padding:1.5rem var(--marge) 3.5rem;transition:padding .45s var(--mvt)}
+.outils{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:2rem}
+.droite{display:flex;gap:.5rem}
+.lectures{scroll-margin-top:calc(var(--barre) + 1.5rem)}
+html:not(.js) .lecture+.lecture{margin-top:3.5rem}
+.ref{font-size:.95rem;color:var(--doux);margin-bottom:1.1rem}
+.ref b{display:block;color:var(--ink);font-weight:600;font-size:1.5rem;line-height:1.3;letter-spacing:-.03em}
+.ecriture{font-size:1.22rem;line-height:1.8;letter-spacing:-.008em;max-width:37rem}
+.ecriture p+p{margin-top:.35rem}
+.v{position:relative;padding-left:2.4rem}
+.s{font-size:.6em;vertical-align:.5em;margin:0 .35em 0 .1em;font-weight:500;color:var(--doux)}
+.v .s{position:absolute;left:0;top:.42rem;margin:0;font-size:.82rem;line-height:1.8;vertical-align:0;font-variant-numeric:tabular-nums}
+.ecriture.passages{min-height:19rem}
+.tourne{animation:eclot .45s var(--mvt)}
+.mot{display:inline;font:inherit;font-weight:500;letter-spacing:inherit;text-align:inherit;padding:0 .12em;margin:0 -.12em;border-bottom:1.5px solid transparent;background:linear-gradient(var(--marque),var(--marque)) 0 100%/100% .42em no-repeat;transition:background-size .25s,border-color .2s}
+.mot:hover{background-size:100% 100%}
+.mot[aria-pressed=true]{border-color:var(--signal)}
+.js .lecture .glose{display:none}
+.glose{margin-top:.8rem;max-width:37rem;border:1px solid var(--filet);background:var(--carte)}
+.glose .g-prose,.glose .aujourdhui{padding:0 1.35rem 1.1rem}
+/* Mises en forme faites à la main dans certaines lectures */
+.chaine{list-style:none;margin:.4rem 0 0;font-size:1.1rem;line-height:1.5}
+.chaine li{position:relative;padding:.18rem 0 .18rem 1.4rem}
+.chaine li::before{content:"";position:absolute;left:.35rem;top:0;bottom:0;width:1px;background:var(--fort)}
+.chaine li::after{content:"";position:absolute;left:.1rem;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--doux)}
+.chaine .femme{font-weight:600}.chaine .femme::after{background:var(--signal)}
+.chaine .rupture{font-weight:600;font-size:1.18rem;padding-block:.6rem .2rem}
+.chaine .section{padding-left:0;margin:1.2rem 0 .4rem;color:var(--doux);font-size:.92rem;font-weight:500}
+.chaine .section::before,.chaine .section::after{display:none}
+.compte{font-size:.9rem;color:var(--doux);margin-top:1rem}
 
-<h3>La rencontre — « Ce que dit le texte »</h3>
-<p>Les lectures du jour, à faire défiler horizontalement (flèches ← →).
-Certains mots sont finement soulignés :</p>
-<div class="exemple">« Si vous ne croyez pas, vous ne
-<button class="mot-demo" type="button">subsisterez</button> pas. »
-— un mot souligné se clique.</div>
-<p>Cliquer un mot ouvre une <em>glose</em> : le mot hébreu ou grec
-d'origine, ce que Segond a choisi d'en traduire, et ce que les anciens
-lecteurs y ont vu. C'est la profondeur cachée de la page — prends le temps
-de cliquer.</p>
+.pied{display:flex;align-items:center;gap:.9rem;margin-top:1.6rem;max-width:37rem}
+.pied button{white-space:nowrap;flex:none}
+.pied .lien{margin:0 0 0 auto}
+.pied.tout .rond,.pied.tout .points{display:none}
+.points{display:flex;gap:5px}
+.points i{width:7px;height:7px;background:var(--ink);opacity:.25;transition:width .3s}
+.points i.on{width:20px;opacity:.85}
 
-<h3>Le sol — « D'où parlent ces textes »</h3>
-<p>Deux courtes notes d'histoire : qui écrit, à qui, dans quelle situation.
-Un texte biblique parle d'abord depuis son sol ; le connaître évite de lui
-faire dire n'importe quoi.</p>
+/* Étude du mot : panneau à droite, feuille sur téléphone */
+.lateral{border-left:1px solid var(--filet);background:var(--lavande);--teinte:rgb(255 255 255/.35);overflow:clip;transition:visibility .45s}
+.panneau{width:23.5rem;max-height:calc(100svh - var(--barre));overflow-y:auto;position:sticky;top:var(--barre);padding:1.7rem}
+.haut{display:flex;justify-content:space-between;align-items:center;margin:-.5rem 0 1rem;font-size:.9rem;color:var(--doux)}
+.haut button{padding:.35rem .8rem;margin-right:-.8rem;font-weight:500;color:var(--ink)}
+.haut button:hover{background:var(--teinte)}
+.orig{font:400 3.2rem/1.2 var(--origine);overflow-wrap:anywhere}
+.lemme{color:var(--doux);font-size:.95rem;margin:.3rem 0 1.2rem}
+.sens{font-size:.98rem;line-height:1.62}
+[data-vitre=mot]>div{animation:glisse .4s var(--mvt)}
+@keyframes glisse{from{opacity:0;transform:translateX(10px)}}
+.toi,.tous{margin-top:1.3rem;background:var(--carte);font-size:.98rem}
+.toi summary,.tous summary{padding:.95rem 1.1rem;font-size:1rem}
+.toi p{padding:0 1.1rem 1.1rem;color:var(--doux)}
+.pas{display:flex;align-items:center;gap:.5rem;padding-top:1.3rem;color:var(--doux);font-size:.9rem}
+.pas span{margin-right:auto;font-variant-numeric:tabular-nums}
+.pas .b{width:2.5rem;min-height:2.5rem;padding:0}
+.tous{background:none;border-top:1px solid var(--filet)}
+.tous summary{padding:1rem 0;font-size:.95rem}.tous summary:hover{background:none}
+.tous div{display:flex;flex-wrap:wrap;gap:.4rem;padding-bottom:.5rem}
+.tous .b{min-height:2.3rem;padding:0 .8rem;font-size:.9rem}
+.fil-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.fil-svg path{fill:none;stroke:var(--signal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fil-svg circle{fill:var(--signal)}
+.fil-svg.trace path{stroke-dasharray:1;animation:tisse .7s var(--mvt) both}
+.fil-svg.trace circle{animation:noeud .25s .55s both}
+@keyframes tisse{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes noeud{from{opacity:0}}
 
-<h3>Le pont</h3>
-<p>Une analogie qui part d'une expérience que tu reconnais — prier sans
-rien ressentir, une parole qui remonte des années après — et te conduit
-vers ce que le texte promet. Ce n'est pas une explication : c'est un pont.</p>
+/* Méditer : l'œuvre du jour dans une fenêtre ronde, qui respire */
+.silence{position:relative;overflow:hidden;min-height:min(46rem,calc(100svh - var(--barre)));padding:clamp(3.5rem,8vw,5.5rem) var(--marge) 15rem;text-align:center;color:var(--ink);--ink:#FFF8E7;--fond:#0F5450;--carte:#1C625D;--creux:#256C67;--filet:rgb(255 248 231/.2);--fort:rgb(255 248 231/.4);--halo:rgb(255 223 138/.16)}
+.silence>*{position:relative}
+.silence h2{max-width:21em;margin:0 auto;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.22;font-weight:500}
+.silence .dit{margin:1.1rem auto 1.6rem;min-height:1.6em}
+.silence .boutons{justify-content:center;margin-top:0}
+.cadre{overflow:hidden;border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 clamp(1.5rem,4vw,3.2rem) var(--halo),0 0 9rem 3rem var(--halo);transition:transform 1.6s var(--mvt)}
+.cadre svg{width:100%;height:100%}
+.silence .cadre{position:absolute;width:19rem;left:calc(50% - 9.5rem);top:calc(100% - 8rem)}
+.va .cadre{animation:respire 10s ease-in-out infinite}
+@keyframes respire{40%{transform:scale(1.28)}}
 
-<h3>Le geste — « Se laisser rejoindre »</h3>
-<p>Une invitation concrète pour aujourd'hui, dans l'encadré rouge. Petite
-exprès : un geste qu'on peut vraiment poser avant ce soir.</p>
+/* Comprendre */
+.volets{padding:0 var(--marge) 1rem}
+.volet{padding-top:1.4rem}
+.js .volet{animation:eclot .5s var(--mvt)}
+.volet>h3{margin:1.2rem 0 .9rem}.volet>h3:first-child{margin-top:.3rem}
+.volet>.titre{font-size:1.5rem;letter-spacing:-.03em}
+.peres{list-style:none;border-top:1px solid var(--filet)}
+.peres a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.1rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--filet);text-decoration:none}
+.peres b{font-weight:500}.peres a:hover b{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:.25em}
+.peres span{color:var(--doux);font-size:.95rem}.peres small{grid-column:1/-1;color:var(--doux);font-size:.86rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:start;gap:1rem}
+#videos .grille{grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.grille.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.carte{background:var(--carte);border:1px solid var(--filet);padding:1.6rem}
+.carte h3{margin-bottom:.5rem}
+.carte p,.long{color:var(--doux);line-height:1.6}
+.long p+p{margin-top:.8rem}
+.carte p+p,.echo{margin-top:.9rem}
+.carte .attrib{font-size:.88rem;margin-top:1rem;color:var(--ink)}
+.carte .auteur{font-size:.92rem;margin-bottom:.6rem}.carte .auteur b{color:var(--ink)}
+.carte strong{color:var(--ink);font-weight:600}
+.echo{padding:1rem 1.2rem;background:var(--creux)}.echo b{font-weight:600}
+.carte .limite{font-size:.9rem;padding-left:1rem;border-left:2px solid var(--fort)}
+.pont{padding:clamp(1.6rem,4vw,3rem);background:var(--argile);border-color:transparent}
+.pont h3{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.12;letter-spacing:-.035em}
+.pont .long{font-size:1.12rem;color:var(--ink);max-width:44rem}
+.mention-ia{margin-top:1.2rem;font-size:.86rem;color:var(--doux)}
+.raison{font-size:.92rem;line-height:1.5;color:var(--doux)}
+.vignette{display:block;text-decoration:none}
+.vignette b{display:block;margin:.8rem 0 .2rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.image,.video{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--teinte)}
+.image img,.video img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vignette:hover img,.video:hover img{transform:scale(1.04)}
+.facade-titre{display:grid;place-items:center;height:100%;padding:1rem;text-align:center;font-weight:600}
+.lire{position:absolute;left:0;bottom:0;padding:.5rem .9rem;background:var(--carte);font-size:.88rem;font-weight:500}
 
-<h3>La question</h3>
-<p>Une seule, ouverte, sans réponse fournie. Elle n'attend pas d'être
-résolue mais de travailler en toi. C'est le cœur silencieux de la page.</p>
+/* Questions */
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.deux:not(:has(.reponses,.gravure)){grid-template-columns:minmax(0,1fr)}
+.reponses{border-left:1px solid var(--filet)}
+#questions .mention-ia{margin-top:1.6rem}
+#questions summary:hover{background:rgb(255 255 255/.28)}
+details+details{border-top:1px solid var(--filet)}
+summary{display:flex;justify-content:space-between;gap:1.5rem;padding:1.35rem clamp(1.25rem,3vw,2.2rem);cursor:pointer;list-style:none;font-weight:500;font-size:1.08rem;line-height:1.4;letter-spacing:-.012em;transition:background .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--creux)}
+summary::after{content:"";flex:none;width:.5rem;height:.5rem;margin:.35rem .2rem 0;border:solid var(--doux);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--mvt)}
+details[open]>summary::after{transform:translateY(.25rem) rotate(225deg)}
+.qr{scroll-margin-top:calc(var(--barre) + 1rem)}
+.rep{padding:0 clamp(1.25rem,3vw,2.2rem) 1.6rem;max-width:44rem}
+.rep>p+p,.bulle>p+p,.libre-texte p+p{margin-top:.8rem}
+.sources{margin-top:1.1rem;font-size:.84rem}
+.sources p{color:var(--doux);margin:.7rem 0 .35rem}
+.sources div{display:flex;flex-wrap:wrap;gap:.4rem}
+.sources span{display:inline-block;padding:.2rem .6rem;border:1px solid var(--filet);background:rgb(255 255 255/.4);color:var(--ink)}
+.sources a:hover span{border-color:var(--fort)}
+.ia{margin-top:1rem;font-size:.84rem;color:var(--doux)}
 
-<h3>Les racines — « Ce que les anciens y ont lu »</h3>
-<p>Un à trois échos : un Père de l'Église (Chrysostome, Augustin…), Calvin,
-une voix d'aujourd'hui ou un autre passage biblique. Chaque auteur cité
-renvoie à sa source d'origine — le site est anonyme, son autorité vient
-de ses sources. Voir <a href="./approche.html" style="color:var(--accent)">notre approche</a>.</p>
+/* Emporter */
+.emporter>.deux{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:var(--marge);padding:clamp(3.5rem,8vw,6rem) var(--marge)}
+.emporter h2,.question h3{font-size:1.1rem;letter-spacing:-.015em;font-weight:500}
+.grand{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.3;letter-spacing:-.03em;font-weight:500;max-width:25em;margin-top:1.2rem;text-wrap:balance}
+.intro{margin-top:1.2rem;max-width:40rem}.note{margin-top:1.3rem;color:var(--doux);max-width:36rem}
+.gravure svg{width:100%;height:auto;--c:var(--ink)}
+.gravure .trait-encre,.gravure svg.trait-encre,.gravure .trait-liturgie,.gravure .trait-rubrique{stroke:var(--ink)}
+.gravure .trait-rubrique,.gravure .trait-liturgie{stroke-width:2}
+.question{--halo:rgb(255 255 255/.25);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(3rem,7vw,6rem);padding:clamp(4rem,8vw,6rem) calc(var(--marge) + 3.2rem);border-top:1px solid var(--filet)}
+.question .cadre{width:clamp(11rem,20vw,15rem)}
+.question .dit:empty{display:none}.question .dit{margin-top:1rem}
+.etat{align-self:center;color:var(--doux);font-size:.92rem}
+footer{padding:2.5rem var(--marge) 3.5rem;color:var(--doux);font-size:.88rem}
+main>footer p+p{margin-top:.8rem;max-width:52rem}
+main>footer p:first-child,.fil-liens{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+main>footer p:first-child{font-size:.95rem;color:var(--ink);margin-bottom:1.3rem}
 
-<h3>La mini-carte</h3>
-<p>Les points sur le bord droit dessinent ta position dans la page : l'axe
-vertical descend en profondeur (texte → sol → pont → geste → question),
-les traits horizontaux marquent les moments d'exploration (les lectures,
-les racines).</p>
+/* Volets : le fil à gauche, le compagnon à droite */
+.fil,.compagnon{position:fixed;z-index:40;top:0;bottom:0;display:flex;flex-direction:column;background:var(--carte);visibility:hidden;transition:transform .4s var(--mvt),visibility .4s}
+html:not(.js) .fil,html:not(.js) .compagnon{display:none}
+.fil{left:0;width:var(--fil,330px);max-width:92vw;border-right:1px solid var(--fort);transform:translateX(-102%)}
+.compagnon{right:0;width:var(--panneau,460px);max-width:92vw;border-left:1px solid var(--fort);transform:translateX(102%)}
+.fil.ouvert,.compagnon.ouvert{transform:none;visibility:visible;box-shadow:0 0 80px -20px rgb(18 59 58/.45)}
+.entete{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--barre);padding:.5rem 1.4rem;border-bottom:1px solid var(--filet);font-weight:600;letter-spacing:-.01em}
+.replier{min-height:2.4rem;padding:0 .8rem;margin-right:-.8rem;font-size:.9rem;font-weight:500}
+.replier:hover{background:var(--teinte)}
+.corps{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1.4rem 1.4rem 2rem}
+.poignee{position:absolute;top:0;bottom:0;width:14px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;z-index:1}
+.fil .poignee{right:-7px}.compagnon .poignee{left:-7px}
+.poignee span{width:4px;height:44px;background:var(--fort);transition:background .2s}
+.poignee:hover span,.poignee.tire span{background:var(--signal)}
+.redim{user-select:none}.redim .fil,.redim .compagnon{transition:none}
+.fil-date{font-weight:600;font-size:1.15rem;letter-spacing:-.02em}.fil-date::first-letter{text-transform:uppercase}
+.temps{display:flex;align-items:center;gap:.55rem;color:var(--doux);font-size:.93rem}
+.fil .hier{margin-top:.8rem;font-size:.92rem;color:var(--doux)}
+.fil-voisins{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.fil-voisins a{padding:.45rem .7rem;border:1px solid var(--filet);font-size:.88rem;font-weight:500;text-decoration:none}
+.fil-voisins a:hover{border-color:var(--fort);background:var(--creux)}
+.fil h3{margin:1.8rem 0 .5rem;font-size:1rem}
+.fil ol{list-style:none;margin:0 -.7rem}
+.fil ol a,.fil ol button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:.5rem .7rem;text-align:left;text-decoration:none;font-size:.95rem}
+.fil ol a:hover,.fil ol button:hover{background:var(--creux)}
+.fil ol .on{background:var(--teinte);font-weight:500}
+.fil ol small{color:var(--doux);font-size:.84rem;text-align:right}
+.fil-sources{font-size:.9rem;line-height:1.5;color:var(--doux)}
+.fil-sources p+p{margin-top:.35rem}.fil-sources .nom{color:var(--ink);font-weight:500;margin-top:.9rem}
+.fil-note{margin-top:1.2rem;font-size:.86rem;color:var(--doux)}.fil-liens{margin-top:1.2rem;font-size:.92rem}
 
-<h2>Comment s'en servir</h2>
-<p><strong>Un jour à la fois.</strong> La page est courte à dessein :
-mieux vaut un texte fréquenté lentement que dix survolés.</p>
-<p><strong>Lis d'abord le texte, pas les commentaires.</strong> Descends
-vers le contexte et le pont seulement après avoir laissé le texte parler.</p>
-<p><strong>Clique les mots soulignés.</strong> Les gloses sont là où la
-traduction cache un choix ; c'est souvent là que le texte s'ouvre.</p>
-<p><strong>Laisse la question travailler.</strong> Ne cherche pas à y
-répondre tout de suite. Emporte-la dans la journée, avec le geste proposé.</p>
-<p><strong>Reviens demain.</strong> Le lectionnaire lit les livres en
-continu : les jours se suivent et se répondent — la ligne « hier » en tête
-de page t'en donne le fil.</p>
+/* Vidéos */
+.vitre .video{cursor:pointer}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.compteur{margin-top:.9rem;color:var(--doux);font-size:.88rem}
+.vtitre{margin:.8rem 0 .3rem;font-weight:600;font-size:1.2rem;line-height:1.3;letter-spacing:-.02em}.compteur+.vtitre{margin-top:.1rem}
+.credit{margin-top:.8rem;font-size:.88rem;color:var(--doux)}
+.pellicule{margin-top:1.4rem;border-top:1px solid var(--filet)}
+.pellicule .groupe{display:block;padding:1.1rem 0 .5rem;font-weight:500;font-size:.92rem}
+.pellicule button{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;gap:.9rem;width:100%;padding:.4rem;text-align:left;font-size:.94rem;line-height:1.35}
+.pellicule button:hover{background:var(--creux)}.pellicule .on{background:var(--teinte)}
+.pellicule img,.sans-image{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--teinte)}
 
-<footer>
-Objet d'étude, pas une autorité — chaque affirmation reste traçable.<br>
-<a href="./">Archive</a> · <a href="./calendrier.html">L'année liturgique</a> · <a href="./approche.html">Notre approche</a>
-</footer>
+/* La conversation */
+.carnet{display:flex;flex-direction:column;min-height:100%}
+.avert{font-size:.86rem;line-height:1.5;color:var(--doux)}
+.bulle{margin-top:1rem;padding:1.1rem 1.2rem;font-size:.98rem;line-height:1.6;animation:eclot .4s var(--mvt)}
+.bulle.moi{width:fit-content;max-width:88%;margin-left:auto;background:var(--foret);color:#FFF8E7;font-weight:500}
+.bulle.lui{margin-right:6%;background:var(--menthe)}
+.bulle{scroll-margin-top:1rem}
+.amorces{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin-top:1.5rem}
+.amorces p{font-size:.92rem;font-weight:500}
+.amorces button{padding:.65rem .9rem;border:1px solid var(--filet);background:var(--sable);text-align:left;font-size:.94rem;line-height:1.4}
+.amorces button:hover{border-color:var(--fort);background:var(--creux)}
+.carnet-libre{position:sticky;bottom:-2rem;margin:auto -1.4rem -2rem;padding:1.4rem;background:var(--carte)}
+.carnet-libre::before{content:"";position:absolute;inset:0 1.4rem auto;border-top:1px solid var(--filet)}
+.libre-titre{display:block;margin-bottom:.5rem;font-weight:500;font-size:.95rem}
+.libre-saisie{display:flex;gap:.5rem}
+.libre-saisie input{flex:1;min-width:0;height:2.9rem;padding:0 .9rem;border:1px solid var(--fort);border-radius:0;background:#fff;color:var(--ink);font:400 1rem var(--texte)}
+.libre-saisie input::placeholder{color:var(--doux)}
+.libre-turnstile{margin-top:.7rem}.libre-etat{margin-top:.5rem;font-size:.88rem;color:var(--doux)}.libre-etat:empty{display:none}
+.libre-ferme{margin-top:1.5rem;padding:1rem 1.2rem;background:var(--creux);font-size:.94rem}
 
+/* Dialogues */
+dialog{margin:auto;border:1px solid var(--filet);color:var(--ink);background:var(--carte)}
+dialog::backdrop{background:rgb(40 28 20/.45);backdrop-filter:blur(4px)}
+#feuille{width:min(94vw,42rem);max-height:86svh;overflow:auto;padding:1.8rem 1.4rem 1.4rem}
+#feuille .pas{display:none}
+#feuille form{margin-top:1.4rem}#feuille form .b{width:100%}
+#feuille .toi{background:var(--lavande)}
+.palette{margin:min(16vh,9rem) auto auto;width:min(94vw,38rem);overflow:hidden;box-shadow:0 30px 80px -30px rgb(15 19 27/.5)}
+.palette input{width:100%;border:0;outline:0;background:none;color:inherit;font:400 1.08rem var(--texte);padding:1.1rem 1.2rem;border-bottom:1px solid var(--filet)}
+.palette input::placeholder{color:var(--doux)}
+.palette ul{list-style:none;max-height:min(52vh,23rem);overflow:auto;padding:.4rem}
+.palette li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem .8rem;cursor:pointer;font-size:.97rem;line-height:1.4}
+.palette li small{flex:none;max-width:45%;color:var(--doux);font-size:.85rem}
+.palette li[aria-selected=true]{background:var(--teinte)}
+.palette .vide{color:var(--doux);cursor:default}
+.foyer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--fond)}
+.foyer[open]{display:grid;grid-template-rows:auto 1fr auto}
+.foyer header,.foyer footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--marge)}
+.foyer header{color:var(--doux);font-size:.95rem}
+.foyer .un{align-self:center;justify-self:center;max-width:24em;padding:1rem var(--marge);font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.42;letter-spacing:-.025em;font-weight:500;animation:eclot .5s var(--mvt)}
+.foyer .un .s{display:none}
+.foyer .avance{height:2px;background:var(--filet);flex:1;max-width:20rem}
+.foyer .avance i{display:block;height:100%;background:var(--signal);transform-origin:left;transition:transform .4s var(--mvt)}
+.foyer footer div:last-child{display:flex;gap:.5rem}
+dialog[open]{animation:fondu .22s ease-out}
+@keyframes fondu{from{opacity:0}}
+
+/* Barre du bas : téléphone seulement */
+.barre-portes{display:none}
+
+@media(max-width:1080px){.cherche kbd,.menu span{display:none}.cherche{padding:0 .8rem}.menu{padding:0 .6rem}}
+@media(max-width:960px){
+  .js .lecteur,.js .lecteur.replie{grid-template-columns:minmax(0,1fr)}
+  [data-etude],.lateral,.fil-svg{display:none}
+  #questions .deux,.emporter>.deux{grid-template-columns:minmax(0,1fr)}
+  .reponses{border-left:0;border-top:1px solid var(--filet)}
+  .gravure{max-width:26rem}
+}
+@media(max-width:760px){
+  body.trame{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
+  .barre nav,.barre .demander{display:none}.barre .marque{margin-right:auto}
+  .ouverture{grid-template-columns:minmax(0,1fr);min-height:0}.scene-ouverture{min-height:22rem}
+  .ecriture{font-size:1.14rem}.v{padding-left:1.9rem}
+  .onglets button{padding:0 .7rem}
+  .outils .b{min-height:2.5rem}
+  .pied{flex-wrap:wrap}.pied .plein{margin-left:auto}.pied .lien{margin:0;flex-basis:100%;text-align:center}
+  .question{grid-template-columns:minmax(0,1fr);padding-inline:var(--marge)}.question .cadre{margin:0 auto}
+  #feuille{margin:auto auto 0;width:100%;max-width:none;border-width:1px 0 0}
+  .barre-portes{position:fixed;z-index:30;inset:auto 0 0;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--carte);border-top:1px solid var(--fort)}
+  .barre-portes a,.barre-portes button{flex:1 1 auto;min-height:3.5rem;display:grid;place-items:center;padding:0 .3rem;font-size:.9rem;font-weight:500;text-decoration:none;color:var(--doux)}
+  .barre-portes .on{color:var(--ink);background:var(--teinte)}
+  .barre-portes .avance{position:absolute;inset:-1px 0 auto;height:2px;pointer-events:none}
+  .barre-portes .avance i{display:block;height:100%;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left}
+  .compagnon{top:auto;left:0;width:auto;max-width:none;height:var(--volet,78vh);border-left:0;border-top:1px solid var(--fort);transform:translateY(102%)}
+  .compagnon .poignee{left:0;right:0;top:0;bottom:auto;width:auto;height:22px;cursor:ns-resize}
+  .compagnon .poignee span{width:44px;height:4px}
+  .compagnon .entete{padding-top:1.2rem}
+  .fil .poignee{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .jsq,.fil,.compagnon,.barre,.barre-portes,dialog,.scene-ouverture,.cadre{display:none!important}
+  .ouverture,.deux,.question,.js .lecteur{display:block}
+  .js .lecture .glose{display:block}
+  .lecture{margin-bottom:2rem}
+}
+/* ---------- Accueil, guide, année liturgique, approche ---------- */
+.barre .demander{text-decoration:none}
+.ouverture .soustitre{font-size:1.2rem;line-height:1.5;color:var(--doux);max-width:30rem}
+h1.titre-page{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1}
+:not(.page-accueil)>main .ouverture{min-height:min(30rem,70svh)}
+.prose{max-width:42rem;font-size:1.08rem;line-height:1.7}
+.prose p+p{margin-top:1rem}.prose strong{font-weight:600}
+.bande{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:1.5rem var(--marge);padding:clamp(2.8rem,6vw,4.5rem) var(--marge);scroll-margin-top:var(--barre)}
+.bande h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.teintee{background:var(--bord);box-shadow:0 0 0 100vmax var(--bord);clip-path:inset(0 -100vmax)}
+.sombre{--bord:var(--foret);--ink:#FFF8E7;--doux:#D3E2DA;--fort:rgb(255 248 231/.4);--filet:rgb(255 248 231/.2);color:var(--ink)}
+
+.barre[data-sous=lavande]{--sous:var(--lavande)}
+
+/* Accueil */
+.accueil-image{display:block}.accueil-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.outils-archive{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:0 var(--marge) 1.6rem}
+.outils-archive .onglets{min-width:0}
+.outils-archive input{flex:none;height:2.8rem;width:17rem;padding:0 .9rem;border:1px solid var(--fort);border-radius:0;background:var(--carte);color:var(--ink);font:400 1rem var(--texte)}
+.outils-archive input::placeholder{color:var(--doux)}
+.mois{padding:0 var(--marge) 2.5rem}.mois h3{margin-bottom:1rem;font-size:1.4rem}.mois h3::first-letter{text-transform:uppercase}
+.jours{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1.6rem 1rem}
+.jours a{display:block;text-decoration:none}
+.jours .vue{position:relative;display:block;aspect-ratio:4/3;overflow:hidden}
+.jours img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--mvt)}
+.jours a:hover img{transform:scale(1.05)}
+.jours .quand{display:block;margin-top:.7rem;font-size:.88rem;color:var(--doux)}.jours .quand::first-letter{text-transform:uppercase}
+.jours b{display:block;font-weight:600;font-size:1.15rem;line-height:1.3;letter-spacing:-.02em}
+.jours a:hover b{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.jours small{display:block;margin-top:.15rem;font-size:.86rem;line-height:1.45;color:var(--doux)}
+.jours .auj .vue::after{content:"Aujourd'hui";position:absolute;left:0;bottom:0;padding:.4rem .8rem;background:var(--carte);font-size:.86rem;font-weight:500}
+.rien{padding:0 var(--marge) 3rem;color:var(--doux)}
+
+/* Guide */
+.demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin:1.8rem 0;border:1px solid var(--filet);background:var(--carte)}
+.demo .v{padding:1.6rem 1.5rem 1.6rem 3.4rem;font-size:1.15rem;line-height:1.75}.demo .v .s{left:1.5rem;top:1.75rem}
+.demo .fiche{padding:1.5rem;background:var(--lavande)}
+.demo .orig{font-size:2.6rem}.demo .lemme{margin-bottom:.7rem}
+.demo .fiche .invite{color:var(--doux)}
+.conseils{list-style:none;counter-reset:c}
+.conseils li{padding:1.1rem 0;border-top:1px solid var(--filet)}.conseils li:first-child{border-top:0;padding-top:0}
+.conseils b{display:block;font-weight:600;font-size:1.15rem;letter-spacing:-.015em}
+
+/* Année liturgique */
+.page-calendrier{--violet:#7768B8;--or:#E9B62F;--vert:#3D8C69;--rouge:#D4553A;--rose:#E8A0AE}
+.anneau-annee{display:grid;place-items:center;padding:2rem;background:var(--carte)}
+.anneau-annee svg{position:static;width:100%;max-width:27rem;height:auto;overflow:visible}
+.anneau-annee circle.arc{fill:none;stroke-width:38}
+.arc{cursor:pointer;transition:stroke-width .3s var(--mvt)}.anneau-annee .arc:hover,.anneau-annee .arc.ici{stroke-width:46}
+.avent,.careme{stroke:var(--violet)}.noel,.paques{stroke:var(--or)}.to{stroke:var(--vert)}
+.anneau-annee text{font:500 13.5px var(--texte);fill:var(--doux)}
+.anneau-annee .centre{font-size:17px;font-weight:600;fill:var(--ink);letter-spacing:-.02em}
+.anneau-annee svg{user-select:none;-webkit-user-select:none}
+.anneau-annee text[data-arc]{cursor:pointer}.anneau-annee text[data-arc]:hover,.anneau-annee text.ici{fill:var(--ink)}
+.anneau-annee.vivant .centre{font-size:12.5px;font-weight:500;letter-spacing:0;fill:var(--doux)}
+.anneau-annee.vivant #c-nom{font-size:17px;font-weight:600;letter-spacing:-.02em;fill:var(--ink)}
+.repere{cursor:grab;touch-action:none;outline:none;transform-origin:150px 150px;transition:transform .6s var(--mvt)}
+.repere .prise{fill:transparent}.repere .point{fill:var(--ink);stroke:var(--carte);stroke-width:3;transition:r .2s}
+.repere:hover .point,.glisse .point{r:11px}.repere:focus-visible .point{stroke:var(--marque);stroke-width:5}
+.glisse,.glisse *{cursor:grabbing!important}.glisse .repere{transition:none}
+.auj-trait{stroke:var(--ink);stroke-width:2.5;transform-origin:150px 150px}
+.anneau-annee figcaption{width:100%;max-width:27rem;margin-top:1rem;text-align:center}
+.anneau-annee #a-dates{font-weight:500}.anneau-annee .boutons{flex-wrap:nowrap;justify-content:center;margin-top:.8rem}.anneau-annee .boutons .b{padding-inline:1rem;white-space:nowrap}
+.anneau-annee .aide button{height:100%;padding:0 .5rem;border:0;background:none;color:var(--ink);font:500 1em var(--texte);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.anneau-annee .aide{height:2.2rem;line-height:2.2rem;margin-top:.5rem;font-size:.92rem;color:var(--doux)}
+.temps-liste .temps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:.6rem var(--marge);padding:2rem var(--marge);border-top:1px solid var(--filet);scroll-margin-top:var(--barre);font-size:1rem;color:inherit;transition:background .4s}
+.temps h2{display:flex;align-items:center;gap:.7rem;font-size:1.5rem}
+.temps .pastille{flex:none;width:1rem;height:1rem;border-radius:50%}
+.temps .quand{margin-top:.35rem;padding-left:1.7rem;font-size:.92rem;color:var(--doux)}
+.temps .prose{font-size:1.04rem}
+.temps.ici{background:var(--marque)}
+.maintenant{display:inline-block;margin:.7rem 0 0 1.7rem;padding:.25rem .6rem;background:var(--ink);color:var(--fond);font-size:.86rem;font-weight:500}
+
+@media(max-width:960px){.demo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .bande,.temps-liste .temps{grid-template-columns:minmax(0,1fr)}
+  .barre .demander{display:inline-flex}
+  .jours{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem .8rem}.jours b{font-size:1.02rem}
+  .outils-archive{flex-direction:column;align-items:stretch}.outils-archive input{width:100%}
+}
+@media(max-width:350px){.jours{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body class="trame page-guide" style="--ciel:#BFE4EE">
+<header class="barre" data-sous=""><div>
+  <a class="marque" href="./">Lectionnaire</a>
+  <nav aria-label="Pages"><a href="./guide.html" aria-current="page">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></nav>
+  <a class="b plein demander" href="./" data-du-jour>Lire la page du jour</a>
+</div></header>
+<main class="page-cadre">
+  <section><div class="ouverture">
+    <div class="dire"><h1 class="titre-page">Comment lire une page</h1>
+      <p class="soustitre">Cinq minutes pour comprendre ce que tu as sous les yeux, et comment t'en servir.</p>
+      <div class="boutons"><a class="b plein" href="./" data-du-jour>Essayer avec la page du jour</a></div></div>
+    <figure class="scene-ouverture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="oeuvre"><rect width="600" height="720" fill="#E6DFF8"/><g style="animation-delay:0ms"><rect x="0" y="0" width="600" height="720" fill="#FFF8E7"/><circle cx="320.1" cy="259.2" r="197" fill="#FFC93C"/></g><g style="animation-delay:225ms"><path d="M123.7 730Q139.1 429.8 123.7 139.7" fill="none" stroke="#0F5450" stroke-width="6" stroke-linecap="round"/><path transform="translate(126.5 662) rotate(216.4)" d="M0 0Q48.5 -38.8 107.7 0Q48.5 38.8 0 0Z" fill="#0F5450"/><path transform="translate(126.5 662) rotate(-31.1)" d="M0 0Q48.5 -38.8 107.7 0Q48.5 38.8 0 0Z" fill="#0F5450"/><path transform="translate(128.4 610.9) rotate(215.6)" d="M0 0Q40.8 -32.6 90.6 0Q40.8 32.6 0 0Z" fill="#FFC9B4"/><path transform="translate(128.4 610.9) rotate(-40)" d="M0 0Q40.8 -32.6 90.6 0Q40.8 32.6 0 0Z" fill="#0F5450"/><path transform="translate(129.9 559.8) rotate(215.5)" d="M0 0Q38.3 -30.6 85 0Q38.3 30.6 0 0Z" fill="#0F5450"/><path transform="translate(129.9 559.8) rotate(-37.7)" d="M0 0Q38.3 -30.6 85 0Q38.3 30.6 0 0Z" fill="#FFC9B4"/><path transform="translate(130.8 508.8) rotate(220.7)" d="M0 0Q33.5 -26.8 74.4 0Q33.5 26.8 0 0Z" fill="#0F5450"/><path transform="translate(130.8 508.8) rotate(-33.9)" d="M0 0Q33.5 -26.8 74.4 0Q33.5 26.8 0 0Z" fill="#0F5450"/><path transform="translate(131.3 457.7) rotate(217.9)" d="M0 0Q33 -26.4 73.3 0Q33 26.4 0 0Z" fill="#FFC9B4"/><path transform="translate(131.3 457.7) rotate(-44)" d="M0 0Q33 -26.4 73.3 0Q33 26.4 0 0Z" fill="#0F5450"/><path transform="translate(131.4 406.6) rotate(223.2)" d="M0 0Q33.4 -26.7 74.3 0Q33.4 26.7 0 0Z" fill="#0F5450"/><path transform="translate(131.4 406.6) rotate(-43.1)" d="M0 0Q33.4 -26.7 74.3 0Q33.4 26.7 0 0Z" fill="#FFC9B4"/><path transform="translate(130.9 355.6) rotate(223.8)" d="M0 0Q29.5 -23.6 65.6 0Q29.5 23.6 0 0Z" fill="#0F5450"/><path transform="translate(130.9 355.6) rotate(-36.3)" d="M0 0Q29.5 -23.6 65.6 0Q29.5 23.6 0 0Z" fill="#0F5450"/><path transform="translate(130 304.5) rotate(219.7)" d="M0 0Q27.2 -21.8 60.4 0Q27.2 21.8 0 0Z" fill="#FFC9B4"/><path transform="translate(130 304.5) rotate(-42.1)" d="M0 0Q27.2 -21.8 60.4 0Q27.2 21.8 0 0Z" fill="#0F5450"/><path transform="translate(128.6 253.4) rotate(221.6)" d="M0 0Q27.8 -22.2 61.7 0Q27.8 22.2 0 0Z" fill="#0F5450"/><path transform="translate(128.6 253.4) rotate(-38.6)" d="M0 0Q27.8 -22.2 61.7 0Q27.8 22.2 0 0Z" fill="#FFC9B4"/><path transform="translate(126.7 202.4) rotate(213.6)" d="M0 0Q24.2 -19.4 53.8 0Q24.2 19.4 0 0Z" fill="#0F5450"/><path transform="translate(126.7 202.4) rotate(-32.4)" d="M0 0Q24.2 -19.4 53.8 0Q24.2 19.4 0 0Z" fill="#0F5450"/></g><g style="animation-delay:450ms"><path d="M297.7 730Q313.1 432.8 297.7 145.5" fill="none" stroke="#E06A48" stroke-width="6" stroke-linecap="round"/><path transform="translate(300.4 662.6) rotate(224.2)" d="M0 0Q44.8 -35.9 99.7 0Q44.8 35.9 0 0Z" fill="#E06A48"/><path transform="translate(300.4 662.6) rotate(-37.1)" d="M0 0Q44.8 -35.9 99.7 0Q44.8 35.9 0 0Z" fill="#E06A48"/><path transform="translate(302.8 599.4) rotate(217.8)" d="M0 0Q40 -32 89 0Q40 32 0 0Z" fill="#FFC9B4"/><path transform="translate(302.8 599.4) rotate(-37.5)" d="M0 0Q40 -32 89 0Q40 32 0 0Z" fill="#E06A48"/><path transform="translate(304.4 536.2) rotate(217.7)" d="M0 0Q37.1 -29.7 82.5 0Q37.1 29.7 0 0Z" fill="#E06A48"/><path transform="translate(304.4 536.2) rotate(-36.7)" d="M0 0Q37.1 -29.7 82.5 0Q37.1 29.7 0 0Z" fill="#FFC9B4"/><path transform="translate(305.2 473) rotate(221)" d="M0 0Q34.3 -27.5 76.3 0Q34.3 27.5 0 0Z" fill="#E06A48"/><path transform="translate(305.2 473) rotate(-39.7)" d="M0 0Q34.3 -27.5 76.3 0Q34.3 27.5 0 0Z" fill="#E06A48"/><path transform="translate(305.3 409.8) rotate(214.1)" d="M0 0Q33.1 -26.5 73.6 0Q33.1 26.5 0 0Z" fill="#FFC9B4"/><path transform="translate(305.3 409.8) rotate(-34.2)" d="M0 0Q33.1 -26.5 73.6 0Q33.1 26.5 0 0Z" fill="#E06A48"/><path transform="translate(304.7 346.6) rotate(219.1)" d="M0 0Q27.8 -22.3 61.8 0Q27.8 22.3 0 0Z" fill="#E06A48"/><path transform="translate(304.7 346.6) rotate(-35.7)" d="M0 0Q27.8 -22.3 61.8 0Q27.8 22.3 0 0Z" fill="#FFC9B4"/><path transform="translate(303.3 283.4) rotate(222.3)" d="M0 0Q26.3 -21.1 58.5 0Q26.3 21.1 0 0Z" fill="#E06A48"/><path transform="translate(303.3 283.4) rotate(-34.4)" d="M0 0Q26.3 -21.1 58.5 0Q26.3 21.1 0 0Z" fill="#E06A48"/><path transform="translate(301.1 220.2) rotate(214.6)" d="M0 0Q26.3 -21 58.4 0Q26.3 21 0 0Z" fill="#FFC9B4"/><path transform="translate(301.1 220.2) rotate(-42.8)" d="M0 0Q26.3 -21 58.4 0Q26.3 21 0 0Z" fill="#E06A48"/></g><g style="animation-delay:675ms"><path d="M487.8 730Q490.2 463.3 487.8 206.5" fill="none" stroke="#0F5450" stroke-width="6" stroke-linecap="round"/><path transform="translate(488.3 668.7) rotate(223.2)" d="M0 0Q41.7 -33.4 92.6 0Q41.7 33.4 0 0Z" fill="#0F5450"/><path transform="translate(488.3 668.7) rotate(-39)" d="M0 0Q41.7 -33.4 92.6 0Q41.7 33.4 0 0Z" fill="#0F5450"/><path transform="translate(488.6 612.2) rotate(215.9)" d="M0 0Q46.2 -36.9 102.6 0Q46.2 36.9 0 0Z" fill="#E06A48"/><path transform="translate(488.6 612.2) rotate(-44.1)" d="M0 0Q46.2 -36.9 102.6 0Q46.2 36.9 0 0Z" fill="#0F5450"/><path transform="translate(488.9 555.7) rotate(224.6)" d="M0 0Q38.8 -31 86.2 0Q38.8 31 0 0Z" fill="#0F5450"/><path transform="translate(488.9 555.7) rotate(-44.6)" d="M0 0Q38.8 -31 86.2 0Q38.8 31 0 0Z" fill="#E06A48"/><path transform="translate(489 499.2) rotate(211.7)" d="M0 0Q32.3 -25.9 71.8 0Q32.3 25.9 0 0Z" fill="#0F5450"/><path transform="translate(489 499.2) rotate(-34.2)" d="M0 0Q32.3 -25.9 71.8 0Q32.3 25.9 0 0Z" fill="#0F5450"/><path transform="translate(489 442.7) rotate(219.4)" d="M0 0Q33 -26.4 73.4 0Q33 26.4 0 0Z" fill="#E06A48"/><path transform="translate(489 442.7) rotate(-34.1)" d="M0 0Q33 -26.4 73.4 0Q33 26.4 0 0Z" fill="#0F5450"/><path transform="translate(488.9 386.3) rotate(212.9)" d="M0 0Q33.9 -27.2 75.4 0Q33.9 27.2 0 0Z" fill="#0F5450"/><path transform="translate(488.9 386.3) rotate(-35.7)" d="M0 0Q33.9 -27.2 75.4 0Q33.9 27.2 0 0Z" fill="#E06A48"/><path transform="translate(488.7 329.8) rotate(224.4)" d="M0 0Q26.2 -21 58.3 0Q26.2 21 0 0Z" fill="#0F5450"/><path transform="translate(488.7 329.8) rotate(-35.4)" d="M0 0Q26.2 -21 58.3 0Q26.2 21 0 0Z" fill="#0F5450"/><path transform="translate(488.4 273.3) rotate(215.4)" d="M0 0Q27 -21.6 60 0Q27 21.6 0 0Z" fill="#E06A48"/><path transform="translate(488.4 273.3) rotate(-41.4)" d="M0 0Q27 -21.6 60 0Q27 21.6 0 0Z" fill="#0F5450"/></g></g></svg></figure>
+  </div></section>
+
+  <section class="bande"><h2>Chaque jour, une page</h2><div class="prose">
+    <p>Elle est construite sur les lectures du lectionnaire romain : un texte de l'Ancien Testament (ou d'une épître), un psaume, un évangile. Le texte biblique est celui de la traduction Louis Segond (1910), du domaine public. Tout le reste (contexte, analogie, question) est là pour t'aider à le rencontrer, jamais pour le remplacer.</p>
+    <p>La page s'ouvre étape par étape : quand tu as fini de lire, un bouton t'amène à la suite. Si tu préfères aller droit à une partie, passe par la barre du haut, ou par « Le fil ».</p>
+  </div></section>
+
+  <section class="bande"><h2>Lire</h2><div class="prose">
+    <p>Les lectures du jour, quelques versets à la fois. « Tout le texte » les affiche d'un seul tenant. Certains mots sont surlignés : touche celui-ci.</p>
+    <div class="demo"><p class="v"><span class="s">1</span> Le <button class="mot" data-g="g-midbar">désert</button> et le pays aride se réjouiront; La solitude s’égaiera, et fleurira comme un narcisse;</p>
+      <div class="fiche" aria-live="polite"><p class="invite">Ici s'ouvre l'étude du mot.</p><div class="contenu" hidden><p class="orig">מִדְבָּר</p><p class="lemme">midbar, Is 35, 1-10</p><p class="sens">Le mot d'origine, ce que Segond a choisi d'en traduire, et ce que les anciens lecteurs y ont vu.</p></div></div></div>
+    <p>Un mot surligné ouvre une glose : le mot hébreu ou grec, le choix du traducteur, et ce que ce mot peut te dire aujourd'hui. C'est la profondeur cachée de la page.</p>
+  </div></section>
+
+  <section class="bande teintee sombre" data-teinte="mediter"><h2>Méditer</h2><div class="prose">
+    <p>Une question, et une minute de silence si tu veux. Le cercle te donne le rythme : inspire quand il grandit, expire quand il redescend. Les jours qui n'ont pas cette pause, la minute de silence t'attend à la fin, près de la question du jour.</p>
+  </div></section>
+
+  <section class="bande"><h2>Comprendre</h2><div class="prose">
+    <p><strong>Contexte.</strong> De courtes notes d'histoire : qui écrit, à qui, dans quelle situation. Un texte biblique parle d'abord depuis son sol ; le connaître évite de lui faire dire n'importe quoi.</p>
+    <p><strong>Pour toi.</strong> Une analogie qui part d'une expérience que tu reconnais et te conduit vers ce que le texte promet. Ce n'est pas une explication : c'est un pont.</p>
+    <p><strong>Les anciens.</strong> Un à trois échos : un Père de l'Église (Chrysostome, Augustin…), Calvin, une voix d'aujourd'hui ou un autre passage biblique. Chaque auteur cité renvoie à sa source d'origine. Le site est anonyme, son autorité vient de ses sources. Voir <a href="./approche.html">notre approche</a>.</p>
+    <p><strong>Voix d'aujourd'hui et vidéos.</strong> Certains jours, un auteur contemporain en écho, et des vidéos pour situer un livre ou un mot.</p>
+  </div></section>
+
+  <section class="bande teintee" style="--bord:var(--menthe)" data-teinte="questions"><h2>Questions</h2><div class="prose">
+    <p>Certains jours, des questions ont déjà leur réponse, relue et sourcée. Avec « Demander », tu peux aussi poser la tienne. Cette réponse-là est écrite sur le moment par une IA, à partir du seul contenu de la page, et personne ne l'a relue : vérifie-la dans les textes.</p>
+  </div></section>
+
+  <section class="bande teintee" style="--bord:var(--argile)" data-teinte="invitation"><h2>Emporter</h2><div class="prose">
+    <p><strong>Le geste.</strong> Une invitation concrète pour aujourd'hui. Petite exprès : un geste qu'on peut vraiment poser avant ce soir.</p>
+    <p><strong>La question.</strong> Une seule, ouverte, sans réponse fournie. Elle n'attend pas d'être résolue mais de travailler en toi.</p>
+  </div></section>
+
+  <section class="bande"><h2>Comment s'en servir</h2>
+    <ul class="conseils prose">
+      <li><b>Un jour à la fois</b>La page est courte à dessein : mieux vaut un texte fréquenté lentement que dix survolés.</li>
+      <li><b>Lis d'abord le texte, pas les commentaires</b>Va vers le contexte seulement après avoir laissé le texte parler.</li>
+      <li><b>Touche les mots surlignés</b>Les gloses sont là où la traduction cache un choix ; c'est souvent là que le texte s'ouvre.</li>
+      <li><b>Laisse la question travailler</b>Ne cherche pas à y répondre tout de suite. Emporte-la dans la journée, avec le geste proposé.</li>
+      <li><b>Reviens demain</b>Le lectionnaire lit les livres en continu : les jours se suivent et se répondent. « Le fil » te mène à la veille et au lendemain.</li>
+    </ul>
+  </section>
+
+  <section class="bande teintee" style="--bord:var(--lavande)" data-teinte="lavande"><h2>L'image et la couleur</h2><div class="prose">
+    <p>Chaque date a son image, et elle seule. Le petit point à côté de la date prend la couleur du calendrier liturgique : vert au temps ordinaire, violet en Avent et en Carême. Voir <a href="./calendrier.html">l'année liturgique</a>.</p>
+  </div></section>
+  <footer>
+    <p><a href="./">Accueil</a><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></p>
+    <p>Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
+  </footer>
+</main>
+<nav class="barre-portes" aria-label="Pages"><a href="./">Accueil</a><a href="./guide.html" class="on" aria-current="page">Guide</a><a href="./calendrier.html">Année</a><a href="./approche.html">Approche</a></nav>
 <script>
 (function(){
-  var b=document.getElementById('basculer-theme');
-  function courant(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-  function icone(){b.textContent=courant()==='dark'?'☀':'☾'}
-  b.addEventListener('click',function(){var t=courant()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);localStorage.setItem('theme',t);icone()});
-  icone();
-  var demo=document.querySelector('.mot-demo');
-  if(demo)demo.addEventListener('click',function(){alert("Sur une vraie page, ce clic ouvre la glose : le mot hébreu ou grec, le choix de Segond, la lecture des anciens.")});
-})();
-</script>
-</body></html>
+function q(s,x){return (x||document).querySelector(s)}
+function qa(s,x){return [].slice.call((x||document).querySelectorAll(s))}
+// Ponctuation française : jamais de « ? » seul en début de ligne.
+for(var nt,mar=document.createTreeWalker(document.body,4);nt=mar.nextNode();)if(/ [?!:;»]|« /.test(nt.data)&&!/SCRIPT|STYLE/.test(nt.parentNode.tagName))nt.data=nt.data.replace(/ (?=[?!:;»])/g,'\u00a0').replace(/« /g,'«\u00a0');
+var d=new Date(),auj=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// La page du jour : celle d'aujourd'hui, sinon la dernière parue avant.
+function duJour(js){return js.filter(function(j){return j<=auj}).pop()||js[js.length-1]}
+var parus=fetch('jours.json').then(function(x){return x.ok?x.json():[]}).catch(function(){return []});
+parus.then(function(js){var j=duJour(js);if(j)qa('[data-du-jour]').forEach(function(a){a.href='./'+j+'.html'})}).catch(function(){});
+
+/* La barre prend la couleur de ce qui passe dessous. */
+var barre=q('.barre'),sections=qa('main>section');
+function teinter(){var s=sections.filter(function(x){return x.getBoundingClientRect().top<=barre.offsetHeight+2}).pop(),c=!s||s===sections[0]?'':s.dataset.teinte||'comprendre';if(barre.dataset.sous!==c)barre.dataset.sous=c}
+addEventListener('scroll',teinter,{passive:true});addEventListener('resize',teinter);teinter();
+
+/* Accueil */
+var cartes=qa('.jours a');
+if(cartes.length){
+  var a=cartes.find(function(c){return c.dataset.jour<=auj})||cartes[0],o=q('.ouverture'),pareil=a.dataset.jour===auj;
+  document.body.style.setProperty('--ciel',a.dataset.fond);
+  q('.quoi',o).textContent=pareil?'Aujourd\'hui':'Dernière page parue';q('.date span',o).textContent=q('.quand',a).textContent.replace(/^./,function(c){return c.toUpperCase()});
+  q('h1',o).textContent=q('b',a).textContent;q('.chapeau',o).textContent=a.title;q('.refs',o).textContent=q('small',a).textContent;
+  q('.accueil-image img',o).src=q('img',a).getAttribute('src');qa('a.vers-jour',o).forEach(function(x){x.href=a.href});
+  if(pareil)a.classList.add('auj');
+  var mois=qa('.mois'),onglets=qa('[data-mois]'),champ=q('#chercher'),rien=q('.rien');
+  function plat(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  var fonds=cartes.map(function(c){return plat(c.textContent+' '+c.title)}),choisi=a.closest('.mois').id;
+  function montrer(){var m=plat(champ.value.trim()),n=0;
+    cartes.forEach(function(c,i){var oui=!m||fonds[i].indexOf(m)>-1;c.parentNode.classList.toggle('clos',!oui);if(oui)n++});
+    mois.forEach(function(s){s.classList.toggle('clos',m?!q('li:not(.clos)',s):s.id!==choisi)});
+    onglets.forEach(function(b){b.setAttribute('aria-pressed',!m&&b.dataset.mois===choisi)});rien.hidden=!!n}
+  onglets.forEach(function(b){b.addEventListener('click',function(){choisi=b.dataset.mois;champ.value='';montrer()})});
+  champ.addEventListener('input',montrer);montrer();
+}
+
+/* Guide : le mot d'exemple s'ouvre comme sur une vraie page. */
+var fiche=q('.demo .fiche'),mot=q('.demo .mot');
+if(mot)mot.addEventListener('click',function(){var o=mot.getAttribute('aria-pressed')!=='true';mot.setAttribute('aria-pressed',o);q('.invite',fiche).hidden=o;q('.contenu',fiche).hidden=!o});
+
+/* Année liturgique : où en sommes-nous ? */
+if(q('.anneau-annee')){
+  function jour(a,m,j){return new Date(a,m,j,12)}
+  function plus(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n,12)}
+  function paques(a){var A=a%19,b=Math.floor(a/100),c=a%100,h=(19*A+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((A+11*h+22*l)/451),n=h+l-7*m+114;return jour(a,Math.floor(n/31)-1,n%31+1)}
+  function avent(a){var x=jour(a,10,27);return plus(x,(7-x.getDay())%7)}
+  // Épiphanie le dimanche entre le 2 et le 8 janvier (France) ; le Baptême suit.
+  function bapteme(a){var x=jour(a,0,2),e=plus(x,(7-x.getDay())%7);return plus(e,e.getDate()>6?1:7)}
+  var t=jour(d.getFullYear(),d.getMonth(),d.getDate()),an=t>=avent(t.getFullYear())?t.getFullYear()+1:t.getFullYear(),P=paques(an);
+  // Les mêmes tronçons que l'anneau, avec leurs vraies dates cette année.
+  var b=[avent(an-1),jour(an-1,11,25),plus(bapteme(an),1),plus(P,-46),P,plus(P,50),avent(an)];
+  // L'anneau se parcourt jour par jour : n compte depuis le premier dimanche de l'Avent.
+  function ecart(x,y){return Math.round((y-x)/864e5)}
+  var arcs=qa('.arc').map(function(e,k){return {e:e,de:-e.getAttribute('stroke-dashoffset')/565.5*360,long:e.getAttribute('stroke-dasharray').split(' ')[0]/565.5*360,n:ecart(b[0],b[k]),jours:ecart(b[k],b[k+1])}});
+  var total=ecart(b[0],b[6]),ici=ecart(b[0],t),n=ici,tour=0,liste=[],fig=q('.anneau-annee'),svg=q('svg',fig),R=q('.repere'),trait=q('.auj-trait');
+  function arcDe(x){return arcs.findIndex(function(c){return x<c.n+c.jours})}
+  function angle(x){var c=arcs[arcDe(x)];return c.de+c.long*(x-c.n+.5)/c.jours}
+  function dateDe(x,o){return x.toLocaleDateString('fr-FR',o).replace(/(^|\s)1 /,'$11er ')}
+  function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+  function aller(x){
+    n=(x+total)%total;
+    var k=arcDe(n),c=arcs[k],j=plus(b[0],n),e=n-ici,v=angle(n),jm={day:'numeric',month:'long'};
+    tour+=((v-tour)%360+540)%360-180; // toujours par le chemin le plus court
+    R.style.transform='rotate('+tour+'deg)';
+    arcs.forEach(function(o,m){o.e.classList.toggle('ici',m===k)});
+    qa('text[data-arc]',svg).forEach(function(o){o.classList.toggle('ici',+o.dataset.arc===k)});
+    var date=dateDe(j,{weekday:'long',day:'numeric',month:'long'}),mot=!e?'aujourd\'hui':e===1?'demain':e===-1?'hier':(e>0?'dans ':'il y a ')+Math.abs(e)+' jours';
+    q('#c-nom').textContent=c.e.dataset.nom;q('#c-date').textContent=dateDe(j,{weekday:'short',day:'numeric',month:'long'});q('#c-ecart').textContent=mot;
+    R.setAttribute('aria-valuenow',n+1);R.setAttribute('aria-valuetext',date+', '+c.e.dataset.nom+', '+mot);
+    q('#a-dates').textContent='Du '+dateDe(b[k],jm)+' au '+dateDe(plus(b[k+1],-1),jm);
+    q('#a-temps').href='#'+c.e.dataset.temps;
+    var p=q('#a-page');p.hidden=liste.indexOf(iso(j))<0;p.href='./'+iso(j)+'.html';
+    q('#a-auj').hidden=!e;q('#a-aide').hidden=!!e;
+  }
+  function sousLeDoigt(ev){
+    var p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse()),v=(Math.atan2(p.x-150,150-p.y)*180/Math.PI+360)%360;
+    var c=arcs.filter(function(o){return o.de<=v}).pop();
+    return c.n+Math.min(c.jours-1,Math.floor((v-c.de)/c.long*c.jours));
+  }
+  fig.classList.add('vivant');R.removeAttribute('hidden');trait.removeAttribute('hidden');
+  R.setAttribute('aria-valuemin',1);R.setAttribute('aria-valuemax',total);
+  trait.style.transform='rotate('+angle(ici)+'deg)';tour=angle(ici);aller(ici);
+  parus.then(function(js){liste=js;aller(n)});
+  // Au doigt, seul le point se glisse : l'anneau laisse défiler la page et répond au toucher.
+  svg.addEventListener('pointerdown',function(ev){if(ev.button||!ev.target.closest('.repere'))return;ev.preventDefault();R.focus({preventScroll:true});svg.setPointerCapture(ev.pointerId);fig.classList.add('glisse');
+    // La prise est plus large que le point : la toucher à côté, c'est toucher l'anneau dessous.
+    if(ev.target.matches('.prise'))aller(sousLeDoigt(ev))});
+  svg.addEventListener('pointermove',function(ev){if(fig.classList.contains('glisse'))aller(sousLeDoigt(ev))});
+  ['pointerup','pointercancel'].forEach(function(x){svg.addEventListener(x,function(){fig.classList.remove('glisse')})});
+  arcs.forEach(function(c){c.e.addEventListener('click',function(ev){aller(sousLeDoigt(ev))})});
+  qa('text[data-arc]',svg).forEach(function(o){o.addEventListener('click',function(){aller(arcs[o.dataset.arc].n)})});
+  q('#a-auj').addEventListener('click',function(){aller(ici);R.focus({preventScroll:true})});
+  R.addEventListener('keydown',function(ev){
+    var k=arcDe(n),x={ArrowRight:n+1,ArrowUp:n+1,ArrowLeft:n-1,ArrowDown:n-1,PageUp:arcs[(k+1)%6].n,PageDown:arcs[(k+5)%6].n,Home:0,End:total-1}[ev.key];
+    if(x!==undefined){ev.preventDefault();aller(x)}});
+  var s=q('#'+arcs[arcDe(ici)].e.dataset.temps);s.classList.add('ici');s.firstElementChild.append(Object.assign(document.createElement('p'),{className:'maintenant',textContent:'Nous y sommes'}));
+}
+})();</script>
+</body>
+</html>
