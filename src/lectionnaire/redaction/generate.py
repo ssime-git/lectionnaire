@@ -27,7 +27,7 @@ from lectionnaire.bible.refs import recuperer
 from lectionnaire.chemins import JOURS, RACINE
 from lectionnaire.controle.blocs import nu
 from lectionnaire.controle.dossier import monter
-from lectionnaire.controle.valider import CLASSES_CONNUES, valider_contrat
+from lectionnaire.controle.valider import CLASSES_CONNUES, valider, valider_contrat
 from lectionnaire.liturgie import depuis_aelf
 from lectionnaire.redaction.composition import (
     _ajouter_carnet,
@@ -43,10 +43,24 @@ from lectionnaire.redaction.composition import (
     _permis,
 )
 from lectionnaire.redaction.moteurs import _appel, _json_propre
-from lectionnaire.redaction.verification import derouler
+from lectionnaire.redaction.verification import PageRefusee, derouler
 from lectionnaire.tradition.corpus import preparer as preparer_passages
 from lectionnaire.tradition.sources import CITATIONS_SOURCEES, PREUVES_STRICTES, citables, eclairages_pour
 from lectionnaire.videos import charger_catalogue
+
+
+class BrouillonRejete(ValueError):
+    """Le modèle a rendu un brouillon inutilisable : un nouveau brouillon a ses chances."""
+
+
+# Ce que la machine a dû laisser de côté ou dégrader pendant la génération :
+# chaque alerte devient un point à trancher dans le compte rendu de la PR.
+ALERTES: list[str] = []
+
+
+def _alerte(message: str) -> None:
+    print(f"⚠  {message}")
+    ALERTES.append(message)
 
 # --------- La gravure : un second appel, plus court, dédié au dessin -------
 GRAVEUR = """Tu graves des bois pour un lectionnaire : des illustrations SVG \
@@ -171,7 +185,7 @@ def _fixer_references(contrat: dict, references: list[str]) -> None:
     a fusionné ou ajouté, on garde les siennes et on le signale."""
     lectures = contrat.get("lectures") or []
     if len(lectures) != len(references):
-        print(f"⚠  {len(lectures)} lecture(s) rendues par le modèle, {len(references)} attendues.")
+        _alerte(f"{len(lectures)} lecture(s) rendues par le modèle, {len(references)} attendues.")
         return
     for lec, reference in zip(lectures, references):
         lec["reference"] = reference
@@ -218,7 +232,7 @@ def _veille(date_iso: str) -> list[str]:
     try:
         jour = recuperer((date.fromisoformat(date_iso) - timedelta(days=1)).isoformat())
     except Exception as exc:  # l'API ou le réseau : la page se passe de cette phrase
-        print(f"⚠  Lectures de la veille indisponibles ({exc}) : pas de lien avec hier.")
+        _alerte(f"Lectures de la veille indisponibles ({exc}) : pas de lien avec hier.")
         return []
     return [lec.reference_courte for lec in jour.lectures]
 
@@ -236,7 +250,7 @@ def _poser_textes(contrat: dict, abandonner: bool = False) -> None:
             gardees = [g for g in lec.get("gloses", []) if f'data-g="{g.get("id")}"' in corps]
             for g in lec.get("gloses", []):
                 if g not in gardees:
-                    print(f"⚠  Glose retirée, mot absent du verset : {g.get('lemme')}")
+                    _alerte(f"Glose « {g.get('lemme')} » retirée : son mot n'est pas dans le verset.")
             lec["gloses"] = gardees
 
 
@@ -254,15 +268,24 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
         if sources is not None:
             charge["sources_citables"] = sources  # pour remplacer une racine retirée
         demande = json.dumps(charge, ensure_ascii=False)
+        # Une panne de Claude (RuntimeError) remonte : elle n'a rien à voir avec
+        # le brouillon et ne doit pas le faire régénérer.
         try:
             repare = _json_propre(_appel(REPARATEUR, demande))
-        except (RuntimeError, json.JSONDecodeError) as exc:
-            print(f"⚠  Réparation {essai + 1} échouée ({exc}).")
+        except json.JSONDecodeError as exc:
+            print(f"⚠  Réparation {essai + 1} illisible ({exc}).")
+            continue
+        references = [lec.get("reference", "") for lec in contrat.get("lectures", [])]
+        if len(repare.get("lectures") or []) != len(references):
+            # Les références viennent de l'AELF : une réparation qui en ajoute ou
+            # en fusionne ne peut pas les garder.
+            print(f"⚠  Réparation {essai + 1} refusée : {len(repare.get('lectures') or [])} lecture(s), "
+                  f"{len(references)} attendues.")
             continue
         for cle in CHAMPS_DETERMINISTES:
             if cle in contrat:
                 repare[cle] = contrat[cle]
-        _fixer_references(repare, [l.get("reference", "") for l in contrat.get("lectures", [])])
+        _fixer_references(repare, references)
         _normaliser_classes(repare)
         _poser_textes(repare, abandonner=essai == essais - 1)
         if catalogue is not None:
@@ -275,7 +298,7 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
         if not fautes:
             print("✓ Contrat réparé.")
             return contrat
-    raise ValueError(
+    raise BrouillonRejete(
         "Contrat toujours invalide après réparation : " + " ; ".join(fautes)
     )
 
@@ -325,6 +348,7 @@ Tu réponds STRICTEMENT en JSON valide, sans texte autour."""
 
 
 def construire_json(date_iso: str) -> dict:
+    ALERTES.clear()
     jour = recuperer(date_iso)
 
     references = [lec.reference_courte for lec in jour.lectures]
@@ -432,7 +456,10 @@ def construire_json(date_iso: str) -> dict:
     pieces = dossier.pour_redaction()
     demande |= {k: pieces[k] for k in ("mots_originaux", "lexique", "alentours", "veille")}
     brut = _appel(VOIX, json.dumps(demande, ensure_ascii=False))
-    contenu = _json_propre(brut)
+    try:
+        contenu = _json_propre(brut)
+    except json.JSONDecodeError as exc:
+        raise BrouillonRejete(f"réponse du rédacteur illisible : {exc}") from exc
     # Si le modèle rédacteur a produit un SVG malgré la consigne, on l'écarte :
     # la gravure vient du second appel dédié, jamais de celui-ci.
     contenu.pop("gravure_svg", None)
@@ -461,14 +488,14 @@ def construire_json(date_iso: str) -> dict:
 
     manquantes = _cles_manquantes(contrat)
     if manquantes:
-        raise ValueError(
+        raise BrouillonRejete(
             f"Contrat incomplet, le rendu échouerait : {', '.join(manquantes)}. "
             f"Le modèle n'a pas respecté la consigne — relancer ou corriger à la main."
         )
     # 4) Le validateur passe AVANT l'écriture : ce qu'il refuse part en
     #    réparation, au lieu de faire échouer le workflow deux étapes plus loin.
     if len(contrat.get("lectures") or []) != len(references):
-        raise ValueError(f"{len(contrat.get('lectures') or [])} lecture(s) rendues, {len(references)} attendues.")
+        raise BrouillonRejete(f"{len(contrat.get('lectures') or [])} lecture(s) rendues, {len(references)} attendues.")
     _fixer_references(contrat, references)
     _fixer_libelles(contrat, [lec.type for lec in jour.lectures])
     _normaliser_classes(contrat)
@@ -489,10 +516,11 @@ def construire_json(date_iso: str) -> dict:
     #    ne peut pas être vérifiée : rien n'est alors écrit.
     contrat = derouler(contrat)
     if fautes := valider_contrat(contrat):
-        raise ValueError("Page refusée après vérification : " + " ; ".join(fautes))
+        raise BrouillonRejete("Page refusée après vérification : " + " ; ".join(fautes))
     if contrat["gravure_svg"] is _GRAVURE_ABSENTE:
-        print("⚠  Pas de bois gravé pour ce jour : la page paraîtra sans image. "
-              "Ajoute 'gravure_svg' à la main dans le JSON.")
+        _alerte("Pas de bois gravé pour ce jour : la page paraîtra sans image. "
+                "Ajoute 'gravure_svg' à la main dans le JSON.")
+    contrat["verification"]["alertes"] = list(ALERTES)
     return contrat
 
 
@@ -502,12 +530,75 @@ def construire_json(date_iso: str) -> dict:
 _GRAVURE_ABSENTE = '<svg viewBox="0 0 340 8" aria-hidden="true"></svg>'
 
 
+# --------- La boucle de la nuit : générer, tester, recommencer -----------
+# Seul un brouillon rejeté (contrat invalide, page refusée, réponse illisible) est
+# refait de zéro : un nouveau tirage du modèle peut réussir. Une panne (Claude,
+# API AELF) est déjà relancée là où elle se produit ; un échec du test est un
+# bug de code. Dans ces deux cas, régénérer brûlerait l'abonnement pour rien.
+ESSAIS = 2
+REJETS = (BrouillonRejete, PageRefusee)
+
+
+def tester(date_iso: str) -> list[str]:
+    """Ce que la CI refera derrière : le contrat écrit est valide, sa
+    vérification à jour, et la page se rend. Rien n'est écrit dans docs/."""
+    from lectionnaire.rendu.render import charger_jour, rendre_html
+
+    fautes = valider(JOURS / f"{date_iso}.json")
+    if fautes:
+        return fautes
+    try:
+        rendre_html(charger_jour(date_iso))
+    except Exception as exc:  # le gabarit sur un contrat inattendu
+        return [f"rendu impossible : {type(exc).__name__} : {exc}"]
+    return []
+
+
+def _ecrire(sortie, contrat: dict) -> None:
+    """Écrit d'un coup : un arrêt brutal ne laisse jamais un JSON tronqué."""
+    provisoire = sortie.with_suffix(".json.tmp")
+    provisoire.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
+    provisoire.replace(sortie)
+
+
+def generer(date_iso: str, essais: int = ESSAIS) -> dict:
+    """Génère et teste la page. Un brouillon rejeté est refait, `essais` fois
+    au plus ; toute autre erreur arrête tout. Sans page, aucun fichier ne reste."""
+    sortie = JOURS / f"{date_iso}.json"
+    echecs: list[str] = []
+    for essai in range(1, essais + 1):
+        print(f"── Essai {essai}/{essais} pour le {date_iso}")
+        try:
+            contrat = construire_json(date_iso)
+        except REJETS as exc:
+            echecs.append(f"essai {essai} : brouillon rejeté : {str(exc)[:600]}")
+            print(f"✗ {echecs[-1]}")
+            continue
+        except Exception as exc:
+            raise RuntimeError(f"Génération du {date_iso} arrêtée, ce n'est pas le brouillon "
+                               f"qui est en cause : {type(exc).__name__} : {exc}") from exc
+        contrat["verification"]["essais"] = {"nombre": essai, "echecs": echecs}
+        try:
+            _ecrire(sortie, contrat)
+            fautes = tester(date_iso)
+        except BaseException:
+            sortie.unlink(missing_ok=True)
+            raise
+        if fautes:
+            sortie.unlink(missing_ok=True)
+            raise RuntimeError(f"La page du {date_iso} a passé la vérification mais échoue au test, "
+                               "c'est un bug de code : " + " ; ".join(fautes))
+        return contrat
+    raise RuntimeError(f"Aucune page pour le {date_iso} après {essais} brouillons rejetés :\n" + "\n".join(echecs))
+
+
 if __name__ == "__main__":
     import sys
     d = sys.argv[1] if len(sys.argv) > 1 else "2026-07-08"
-    contrat = construire_json(d)
-    sortie = JOURS / f"{d}.json"
-    sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2),
-                      encoding="utf-8")
-    print(f"✓ {sortie.relative_to(RACINE)} généré. "
-          f"Relis-le, choisis l'analogie, puis : python -m lectionnaire.rendu.render {d}")
+    try:
+        generer(d)
+    except RuntimeError as exc:
+        print(f"✗ {exc}")
+        raise SystemExit(1) from None
+    print(f"✓ {(JOURS / f'{d}.json').relative_to(RACINE)} généré et testé. "
+          f"Relis-le, choisis l'analogie, puis : make render DATE={d}")

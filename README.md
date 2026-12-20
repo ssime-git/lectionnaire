@@ -33,6 +33,11 @@ flowchart TD
   est bien dans le dossier.
 - **Trois tours au plus.** Un bloc toujours refusé est retiré. S'il est
   indispensable (la question finale, par exemple), tout s'arrête.
+- **Deux brouillons au plus.** Un brouillon rejeté (contrat invalide, page
+  refusée, JSON illisible) est refait de zéro, une fois. Une panne de Claude ou
+  de l'API AELF est relancée sur place, sans régénérer ; un échec du rendu est
+  un bug de code et arrête tout. Sans page, rien n'est écrit et une issue
+  « Génération du … échouée » s'ouvre avec le lien du journal.
 
 La seconde lecture reste une IA : elle aide la relecture humaine, elle ne la
 remplace pas. Les pages générées avant la fin décembre 2026 n'ont pas suivi ce
@@ -41,7 +46,9 @@ workflow.
 ## Relire et publier
 
 1. Ouvre la PR `draft/AAAA-MM-JJ` et son lien « Relire la page du jour ».
-2. Lis le compte rendu : blocs réécrits ou retirés, et preuve de chaque phrase.
+2. Lis le compte rendu. « Vérifié par la machine » n'est pas à refaire ;
+   « À trancher par toi » liste ce qui reste incertain : blocs retirés, phrases
+   de savoir sans preuve, alertes de la génération, vidéos, gravure.
 3. Choisis l'analogie : `analogie.choisi` (0, 1 ou 2) dans
    `data/jours/AAAA-MM-JJ.json`.
 4. Pour corriger, au choix :
@@ -53,6 +60,8 @@ workflow.
 
 Pour une autre date : **Actions → Générer un brouillon du lectionnaire → Run
 workflow**. Un jour déjà publié n'est pas régénéré.
+Coche « Test à blanc » pour essayer le code d'une branche : la page est
+générée et testée, laissée en artefact du run, sans PR ni issue.
 
 ## En local
 

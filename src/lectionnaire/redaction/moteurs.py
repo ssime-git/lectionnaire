@@ -34,9 +34,29 @@ def _appel(systeme: str, user: str, max_tokens: int = 12000) -> str:
     return _appel_workers_ai(systeme, user, max_tokens)
 
 
+# Une sortie en erreur sans message, ou vide, est passagère (nuit du 19 décembre
+# 2026 : code 1 en 9 secondes, page perdue). On relance après une attente.
+# Le délai de 15 minutes, lui, n'est pas relancé : ce serait une heure perdue.
+ATTENTES_CLAUDE = (30, 120)
+
+
 def _appel_claude(systeme: str, user: str) -> str:
     """Appelle Claude Code en mode headless (`claude -p`), sans outils :
     le prompt entre par stdin, le JSON ressort par stdout."""
+    for attente in ATTENTES_CLAUDE:
+        try:
+            return _un_appel_claude(systeme, user)
+        except _EchecPassager as exc:
+            print(f"⚠  {exc} Nouvel essai dans {attente} s.")
+            time.sleep(attente)
+    return _un_appel_claude(systeme, user)
+
+
+class _EchecPassager(RuntimeError):
+    """Claude Code a répondu en erreur ou à vide : un nouvel essai a ses chances."""
+
+
+def _un_appel_claude(systeme: str, user: str) -> str:
     cmd = [
         "claude", "-p",
         "--model", MODELE_CLAUDE,
@@ -53,11 +73,11 @@ def _appel_claude(systeme: str, user: str) -> str:
     except subprocess.TimeoutExpired as exc:
         raise RuntimeError("Claude Code n'a pas répondu en 15 minutes.") from exc
     if r.returncode != 0:
-        raise RuntimeError(
+        raise _EchecPassager(
             f"Échec de Claude Code (code {r.returncode}) : {(r.stderr.strip() or r.stdout.strip())[:400]}"
         )
     if not r.stdout.strip():
-        raise RuntimeError("Claude Code n'a renvoyé aucun texte.")
+        raise _EchecPassager("Claude Code n'a renvoyé aucun texte.")
     return r.stdout
 
 

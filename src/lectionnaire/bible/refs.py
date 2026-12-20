@@ -16,6 +16,7 @@ Endpoint documenté : https://api.aelf.org  (voir la page « API » du site AELF
 from __future__ import annotations
 
 import re
+import time
 import unicodedata
 from dataclasses import dataclass, field
 from typing import Optional
@@ -66,12 +67,30 @@ class JourLiturgique:
                " ; ".join(l.reference_courte for l in self.lectures)
 
 
+# Une panne de l'API ne se règle pas en régénérant la page : on attend, puis
+# on rappelle l'API seule. Une erreur 4xx (date inconnue…) n'est pas relancée.
+ATTENTES_AELF = (30, 120)
+
+
 def recuperer(date_iso: str, zone: str = "romain") -> JourLiturgique:
     """Appelle l'API AELF pour une date (AAAA-MM-JJ) et une zone."""
     url = AELF_URL.format(date=date_iso, zone=zone)
+    for attente in ATTENTES_AELF:
+        try:
+            return _parse_aelf(date_iso, _lire(url))
+        except requests.RequestException as exc:
+            statut = getattr(exc.response, "status_code", None)
+            if statut is not None and statut < 500:
+                raise
+            print(f"⚠  API AELF indisponible ({exc}). Nouvel essai dans {attente} s.")
+            time.sleep(attente)
+    return _parse_aelf(date_iso, _lire(url))
+
+
+def _lire(url: str) -> dict:
     r = requests.get(url, timeout=15, headers={"Accept": "application/json"})
     r.raise_for_status()
-    return _parse_aelf(date_iso, r.json())
+    return r.json()
 
 
 def _parse_aelf(date_iso: str, data: dict) -> JourLiturgique:

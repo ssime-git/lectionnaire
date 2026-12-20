@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from lectionnaire.bible.ecriture import DEPOT, mots
-from lectionnaire.controle.blocs import SAVOIR, Bloc
+from lectionnaire.controle.blocs import SAVOIR, Bloc, blocs, nu, phrases
 from lectionnaire.controle.dossier import Dossier
 from lectionnaire.controle.preuves import contient, corpus_du_bloc, fautes
 from lectionnaire.tradition.sources import est_stricte, resoudre
@@ -70,7 +70,8 @@ def _recevable(extrait: str, corpus: str) -> bool:
 
 def _juger(bloc: Bloc, verdict: dict, dossier: Dossier) -> tuple[list[str], list[dict]]:
     """(motifs de refus, preuves). Une phrase sans verdict clair est refusée :
-    le doute ne profite pas à la page."""
+    le doute ne profite pas à la page. Dans un bloc de savoir, une phrase
+    jugée « libre » est gardée sans extrait : c'est elle que l'humain tranche."""
     corpus = corpus_du_bloc(bloc, dossier)
     recus = verdict.get("phrases")
     par_numero = {str(v.get("n")): v for v in recus if isinstance(v, dict)} if isinstance(recus, list) else {}
@@ -85,7 +86,9 @@ def _juger(bloc: Bloc, verdict: dict, dossier: Dossier) -> tuple[list[str], list
                 motifs.append(f"« {phrase} » : preuve introuvable dans le dossier ({extrait or 'aucun extrait'})")
         elif v.get("verdict") != "libre":
             motifs.append(f"« {phrase} » : {v.get('motif') or 'aucun verdict clair'}")
-    if bloc.nature == SAVOIR and not preuves and not motifs:
+        elif bloc.nature == SAVOIR:
+            preuves.append({"phrase": phrase, "libre": True})
+    if bloc.nature == SAVOIR and not any("extrait" in p for p in preuves) and not motifs:
         motifs.append("aucune phrase de ce bloc ne s'appuie sur une preuve")
     return motifs, preuves
 
@@ -123,44 +126,80 @@ def _lien(ident: str) -> str:
 
 
 def rapport(contrat: dict) -> str:
-    """Le compte rendu joint à la pull request de relecture."""
+    """Le compte rendu joint à la pull request : ce que la machine a vérifié,
+    puis la liste courte de ce qu'elle laisse à l'humain."""
     v = contrat.get("verification") or {}
-    lignes = ["## Vérification de la page", ""]
+    stricte = est_stricte(contrat)
+    lectures = contrat.get("lectures") or []
+    sans_texte = [lec.get("reference", "") for lec in lectures if lec.get("texte_biblique") != DEPOT]
+    noms = {b.cle: b.quoi for b in blocs(contrat)}
+    # Un titre ou une question n'affirme rien : inutile de le faire trancher.
+    annonces = {p for b in blocs(contrat) for c in ("titre", "question")
+                if c in b.textes for p in phrases(nu(b.textes[c]))}
+    preuves = {cle: [p for p in liste if "extrait" in p] for cle, liste in (v.get("preuves") or {}).items()}
+    libres = {cle: [p["phrase"] for p in liste if p.get("libre") and p["phrase"] not in annonces]
+              for cle, liste in (v.get("preuves") or {}).items()}
+
+    lignes = ["## Compte rendu de la vérification", ""]
     if v.get("etat") != "faite":
-        lignes.append("⚠️ **NON VÉRIFIÉ** : la seconde lecture n'a pas abouti. Ne pas fusionner.")
-    elif est_stricte(contrat):
-        prouvees = sum(len(p) for p in (v.get("preuves") or {}).values())
-        lignes.append(f"✅ {v.get('controles', 0)} blocs contrôlés, tous acceptés. {prouvees} phrases rattachées à "
-                      "un extrait retrouvé mot pour mot dans le dossier de preuves.")
-    else:
-        lignes.append(f"⚠️ Page produite avant le dossier de preuves : seules ses {v.get('controles', 0)} "
+        lignes += ["⚠️ **NON VÉRIFIÉ** : la seconde lecture n'a pas abouti. Ne pas fusionner.", ""]
+    essais = v.get("essais") or {}
+    if essais.get("echecs"):
+        lignes += [f"Page obtenue au {essais['nombre']}ᵉ essai.", "",
+                   "<details><summary>Essais échoués</summary>", ""]
+        lignes += [f"- {e}" for e in essais["echecs"]] + ["", "</details>", ""]
+
+    lignes += ["### ✅ Vérifié par la machine", ""]
+    if v.get("etat") == "faite" and stricte:
+        lignes.append(f"- {v.get('controles', 0)} blocs relus par un second modèle, tous acceptés : "
+                      f"{sum(map(len, preuves.values()))} phrases rattachées à un extrait retrouvé mot pour mot "
+                      "dans le dossier de preuves (détail en bas).")
+        lignes.append("- Références, étiquettes et couleur liturgique posées par le programme (AELF, calendrier), "
+                      "pas par le modèle.")
+    elif v.get("etat") == "faite":
+        lignes.append(f"- Page produite avant le dossier de preuves : seules ses {v.get('controles', 0)} "
                       "citations d'auteurs ont été contrôlées.")
+    if len(sans_texte) < len(lectures):
+        lignes.append(f"- Texte biblique repris mot pour mot du dépôt (Segond 1910, Crampon 1923) : "
+                      f"{len(lectures) - len(sans_texte)} lecture(s) sur {len(lectures)}.")
     if v.get("reecrits"):
-        lignes += ["", f"Réécrit après un refus, puis accepté : {', '.join(v['reecrits'])}."]
-    if v.get("retires"):
-        lignes += ["", "Retiré de la page, faute de preuve :"]
-        lignes += [f"- {r['quoi']} : {r['motif']}" for r in v["retires"]]
+        lignes.append(f"- Réécrit après un refus, puis accepté : {', '.join(v['reecrits'])}.")
     citees = [(r.get("titre", ""), r["source"]) for r in contrat.get("racines") or [] if r.get("source")]
     citees += [(c.get("titre", ""), s) for c in contrat.get("contexte") or [] for s in c.get("sources") or []]
     citees += [(q.get("question", ""), t["source"]) for q in contrat.get("carnet") or []
                for t in (q.get("sources") or {}).get("tradition") or [] if t.get("source")]
     if citees:
-        lignes += ["", "Sources citées sur la page :"]
-        lignes += [f"- {titre} → {_lien(ident)}" for titre, ident in citees]
-    sans_texte = [l.get("reference", "") for l in contrat.get("lectures") or []
-                  if l.get("texte_biblique") != DEPOT]
-    if len(sans_texte) < len(contrat.get("lectures") or []):
-        lignes += ["", "✅ Texte biblique repris mot pour mot du dépôt (Segond 1910, Crampon 1923)"
-                   + (", sauf exception ci-dessous." if sans_texte else ".")]
+        lignes.append("- Sources citées, toutes prises dans le registre :")
+        lignes += [f"  - {titre} → {_lien(ident)}" for titre, ident in citees]
+
+    points = [f"Retiré faute de preuve, {r['quoi']} : {r['motif'].rstrip('. ')}. La page tient-elle sans ?"
+              for r in v.get("retires") or []]
     if sans_texte:
-        suite = ("la page renvoie le lecteur à sa Bible" if est_stricte(contrat)
-                 else "écrit par le modèle, à comparer à une Bible")
-        lignes += ["", f"⚠️ Texte absent du dépôt, {suite} : " + " ; ".join(sans_texte) + "."]
-    if v.get("preuves"):
-        noms = {b: p for b, p in v["preuves"].items() if p}
+        suite = "la page renvoie le lecteur à sa Bible" if stricte else "écrit par le modèle, à comparer à une Bible"
+        points.append(f"Texte absent du dépôt, {suite} : {' ; '.join(sans_texte)}.")
+    points += list(v.get("alertes") or [])
+    for cle, phrases_libres in libres.items():
+        if phrases_libres:
+            points.append(f"Sans preuve, jugé interprétation par le vérificateur, {noms.get(cle, cle)} : "
+                          "est-ce bien une lecture du texte et non un fait ?"
+                          + "".join(f"\n  - « {p} »" for p in phrases_libres))
+    for video in contrat.get("videos") or []:
+        points.append(f"Vidéo `{video.get('id')}` : le lien avec le jour est-il réel ? ({video.get('raison', '')})")
+    if passages := contrat.get("passages_tradition") or []:
+        points.append(f"Pères et Réformateurs : les {len(passages)} passage(s) retenu(s) commentent-ils "
+                      "bien les lectures du jour ?")
+    points.append("Analogie : choisir la variante (`analogie.choisi` : 0, 1 ou 2).")
+    points.append("Gravure : regarder le bois gravé dans l'aperçu.")
+    points.append("Ton : sobre, sans formules creuses.")
+    lignes += ["", f"### 🔎 À trancher par toi ({len(points)} points)", ""]
+    lignes += [f"- [ ] {p}" for p in points]
+
+    if any(preuves.values()):
         lignes += ["", "<details><summary>Les preuves, phrase par phrase</summary>", ""]
-        for cle, liste in noms.items():
-            lignes += [f"**{cle}**", ""] + [f"- {p['phrase']}\n  - preuve : « {p['extrait']} »" for p in liste] + [""]
+        for cle, liste in preuves.items():
+            if liste:
+                lignes += [f"**{noms.get(cle, cle)}**", ""]
+                lignes += [f"- {p['phrase']}\n  - preuve : « {p['extrait']} »" for p in liste] + [""]
         lignes.append("</details>")
     return "\n".join(lignes)
 

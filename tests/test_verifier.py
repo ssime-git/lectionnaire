@@ -209,6 +209,20 @@ class SecondeLectureTests(unittest.TestCase):
         self.assertIn("question", refus)
         self.assertIn("glose-0-g-c", refus)
 
+    def test_phrase_libre_d_un_savoir_gardee_pour_l_humain(self) -> None:
+        def mixte(_, demande):
+            sortie = []
+            for b in json.loads(demande)["blocs"]:
+                phrases = [{"n": n, "verdict": "libre"} for n in b["phrases"]]
+                phrases[0] = {"n": 1, "verdict": "prouvee", "extrait": "La Samarie est la tête d’Éphraïm"}
+                sortie.append({"cle": b["cle"], "phrases": phrases})
+            return {"blocs": sortie}
+        page = _page()
+        page["contexte"][0]["corps_html"] = "Le verset nomme Samarie. On peut y voir une ville fière."
+        refus, trouvees = verifier.controler(blocs.blocs(page), dossier.depuis_contrat(page), mixte)
+        self.assertNotIn("contexte-0", refus)
+        self.assertEqual(trouvees["contexte-0"][-1], {"phrase": "On peut y voir une ville fière.", "libre": True})
+
     def test_savoir_tout_libre_refuse(self) -> None:
         def libre(_, demande):
             return {"blocs": [{"cle": b["cle"], "phrases": [{"n": n, "verdict": "libre"} for n in b["phrases"]]}
@@ -240,6 +254,13 @@ class BoucleTests(unittest.TestCase):
         self.assertEqual((v["etat"], v["retires"], v["reecrits"]), ("faite", [], []))
         self.assertTrue(verification.a_jour(page))
         self.assertEqual(valider._verification_absente(page), [])
+
+    def test_reverification_garde_alertes_et_essais(self) -> None:
+        page = _page()
+        page["verification"] = {"alertes": ["Pas de bois gravé."], "essais": {"nombre": 2, "echecs": ["x"]},
+                                "retires": [{"quoi": "ancien", "motif": "ancien"}]}
+        v = verification.derouler(page, self._appel("", None))["verification"]
+        self.assertEqual((v["alertes"], v["essais"]["nombre"], v["retires"]), (["Pas de bois gravé."], 2, []))
 
     def test_bloc_refuse_puis_reecrit(self) -> None:
         page = _page()
@@ -273,12 +294,18 @@ class BoucleTests(unittest.TestCase):
             verification.derouler(page, self._appel("INVENTION", None), reecrire=False)
         self.assertEqual(page, avant)
 
-    def test_panne_du_verificateur_leve(self) -> None:
-        with (patch("lectionnaire.redaction.verification._appel", side_effect=RuntimeError("panne")) as appel,
-              patch("lectionnaire.redaction.verification.time.sleep")):
+    def test_panne_du_verificateur_leve_sans_seconde_relance(self) -> None:
+        # Les relances d'une panne de Claude vivent dans moteurs.py : pas ici.
+        with patch("lectionnaire.redaction.verification._appel", side_effect=RuntimeError("panne")) as appel:
             with self.assertRaises(verifier.VerificationIndisponible):
                 verification.derouler(_page())
-        self.assertEqual(appel.call_count, 3)
+        self.assertEqual(appel.call_count, 1)
+
+    def test_reponse_illisible_redemandee(self) -> None:
+        with patch("lectionnaire.redaction.verification._appel", return_value="pas du JSON") as appel:
+            with self.assertRaises(verifier.VerificationIndisponible):
+                verification.derouler(_page())
+        self.assertEqual(appel.call_count, verification.RELECTURES_JSON + 1)
 
     def test_champs_deterministes(self) -> None:
         self.assertLessEqual({"verification", "preuves", "veille"}, set(generate.CHAMPS_DETERMINISTES))
@@ -342,9 +369,33 @@ class RapportTests(unittest.TestCase):
         page["verification"]["retires"] = [{"quoi": "contexte « T »", "motif": "hors sujet"}]
         page["racines"][0]["source"] = SOURCE
         r = verifier.rapport(page)
-        for attendu in ("blocs contrôlés", "contexte « T » : hors sujet", "https://fr.wikisource.org/",
+        for attendu in ("blocs relus", "contexte « T » : hors sujet", "https://fr.wikisource.org/",
                         "repris mot pour mot du dépôt", "preuve : « La Samarie est la tête d’Éphraïm »"):
             self.assertIn(attendu, r)
+
+    def test_rapport_separe_le_verifie_de_l_incertain(self) -> None:
+        page = verification.derouler(_page(), _verificateur())
+        page["verification"]["alertes"] = ["Pas de bois gravé pour ce jour."]
+        page["verification"]["preuves"]["contexte-0"].append({"phrase": "Samarie est une capitale.", "libre": True})
+        page["verification"]["essais"] = {"nombre": 2, "echecs": ["essai 1 : RuntimeError : panne"]}
+        page["videos"] = [{"id": "abc", "raison": "le même psaume"}]
+        r = verifier.rapport(page)
+        verifie, incertain = r.split("### 🔎 À trancher par toi")
+        self.assertIn("### ✅ Vérifié par la machine", verifie)
+        self.assertIn("2ᵉ essai", verifie)
+        self.assertIn("essai 1 : RuntimeError : panne", verifie)
+        for attendu in ("- [ ] Pas de bois gravé", "contexte « Samarie »", "« Samarie est une capitale. »",
+                        "Vidéo `abc`", "Analogie : choisir"):
+            self.assertIn(attendu, incertain)
+        self.assertNotIn("Samarie est une capitale", r.split("Les preuves, phrase par phrase")[1])
+
+    def test_titres_et_questions_hors_de_la_liste_a_trancher(self) -> None:
+        page = verification.derouler(_page(), _verificateur())
+        page["verification"]["preuves"]["contexte-0"].append({"phrase": "Samarie", "libre": True})
+        page["verification"]["retires"] = [{"quoi": "glose « x »", "motif": "sans source."}]
+        incertain = verifier.rapport(page).split("### 🔎 À trancher par toi")[1].split("<details>")[0]
+        self.assertNotIn("contexte « Samarie »", incertain)
+        self.assertIn("sans source. La page tient-elle sans ?", incertain)
 
     def test_rapport_texte_absent(self) -> None:
         r = verifier.rapport({**_page(), "lectures": [{"reference": "Tb 3, 1"}]})
