@@ -24,7 +24,7 @@
       "reference": "Ex 22, 20-26",
       "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">21</span> Tu ne maltraiteras point l'<button class=\"mot\" data-g=\"g-ger\">étranger</button>, et tu ne l'opprimeras point ; car vous avez été étrangers dans le pays d'Égypte. <span class=\"s\">22</span> Tu n'<button class=\"mot\" data-g=\"g-anah\">affligeras</button> point la veuve, ni l'orphelin. <span class=\"s\">23</span> Si tu les affliges, et qu'ils viennent à crier à moi, j'entendrai leurs cris ; <span class=\"s\">24</span> ma colère s'enflammera, et je vous détruirai par l'épée ; vos femmes deviendront veuves, et vos enfants orphelins. <span class=\"s\">25</span> Si tu prêtes de l'argent à mon peuple, au pauvre qui est avec toi, tu ne seras point envers lui comme un créancier, tu ne lui imposeras point d'intérêt. <span class=\"s\">26</span> Si tu prends en gage le vêtement de ton prochain, tu le lui rendras avant le coucher du soleil ; <span class=\"s\">27</span> car c'est sa seule couverture, c'est le vêtement dont il s'enveloppe le corps : dans quoi coucherait-il ? S'il crie à moi, je l'entendrai, car je suis <button class=\"mot\" data-g=\"g-channun\">miséricordieux</button>.",
+      "corps_html": "<span class=\"s\">20</span> Tu ne maltraiteras point l’<button class=\"mot\" data-g=\"g-ger\">étranger</button>, et tu ne l’opprimeras point; car vous avez été étrangers dans le pays d’Égypte. <span class=\"s\">21</span> Tu n’affligeras point la veuve, ni l’orphelin. <span class=\"s\">22</span> Si tu les <button class=\"mot\" data-g=\"g-anah\">affliges</button>, et qu’ils viennent à moi, j’entendrai leurs cris; <span class=\"s\">23</span> ma colère s’enflammera, et je vous détruirai par l’épée; vos femmes deviendront veuves, et vos enfants orphelins. <span class=\"s\">24</span> Si tu prêtes de l’argent à mon peuple, au pauvre qui est avec toi, tu ne seras point à son égard comme un créancier, tu n’exigeras de lui point d’intérêt. <span class=\"s\">25</span> Si tu prends en gage le vêtement de ton prochain, tu le lui rendras avant le coucher du soleil; <span class=\"s\">26</span> car c’est sa seule couverture, c’est le vêtement dont il s’enveloppe le corps: dans quoi coucherait-il? S’il crie à moi, je l’entendrai, car je suis <button class=\"mot\" data-g=\"g-channun\">miséricordieux</button>.",
       "gloses": [
         {
           "id": "g-ger",
@@ -41,14 +41,15 @@
           "lemme": "channun",
           "html": "L'adjectif <span class=\"gr\">channun</span>, « miséricordieux », appartient au couple d'attributs que Dieu révèle lui-même à Moïse après la faute du veau d'or, associé à <span class=\"gr\">rachum</span>, « compassionné ». Segond le rend fidèlement, mais sans pouvoir restituer qu'il s'agit ici d'une citation implicite : le texte applique à Dieu lui-même, dans sa réponse au cri du pauvre, le nom qu'il s'est donné à Horeb. Calvin note dans son commentaire que Dieu prend ainsi la cause du pauvre comme la sienne propre, au point d'en faire une affaire de son propre nom."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 17 (18), 2-3, 4.20, 47.51ab",
       "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">2</span> Je t'<button class=\"mot\" data-g=\"g-racham\">aime</button>, ô Éternel, ma force ! <span class=\"s\">3</span> Éternel, mon <button class=\"mot\" data-g=\"g-tsur\">rocher</button>, ma forteresse, mon libérateur ! Mon Dieu, mon rocher, où je trouve un abri ! Mon bouclier, la force qui me sauve, ma haute retraite ! <span class=\"s\">4</span> Je m'écrie : Loué soit l'Éternel ! Et je suis délivré de mes ennemis. <span class=\"s\">20</span> Il m'a mis au large, il m'a sauvé, parce qu'il m'aime. <span class=\"s\">47</span> Vive l'Éternel, et béni soit mon rocher ! Que le Dieu de mon salut soit exalté, <span class=\"s\">51</span> tu accordes de grandes délivrances à ton roi, et tu fais miséricorde à ton oint.",
+      "corps_html": "<p><span class=\"s\">2</span> Je t’<button class=\"mot\" data-g=\"g-racham\">aime</button>, ô Éternel, ma force!</p><p><span class=\"s\">3</span> Éternel, mon <button class=\"mot\" data-g=\"g-tsur\">rocher</button>, ma forteresse, mon libérateur! Mon Dieu, mon rocher, où je trouve un abri! Mon bouclier, la force qui me sauve, ma haute retraite!</p><p><span class=\"s\">4</span> Je m’écrie: Loué soit l’Éternel! Et je suis délivré de mes ennemis.</p><p><span class=\"s\">20</span> Il m’a mis au large, Il m’a sauvé, parce qu’il m’aime.</p><p><span class=\"s\">47</span> Vive l’Éternel, et béni soit mon rocher! Que le Dieu de mon salut soit exalté,</p><p><span class=\"s\">51</span> Il accorde de grandes délivrances à son roi, Et il fait miséricorde à son oint, A David, et à sa postérité, pour toujours.</p>",
       "gloses": [
         {
           "id": "g-racham",
@@ -60,14 +61,15 @@
           "lemme": "tsur",
           "html": "<span class=\"gr\">Tsur</span>, « rocher », est un des titres divins les plus anciens d'Israël, déjà présent dans le cantique de Moïse, où il sert justement à railler les dieux étrangers, eux aussi appelés « rochers », mais incapables de sauver. Segond conserve l'image sans pouvoir en restituer la polémique sous-jacente. Calvin, commentant ce psaume, insiste sur le fait que ce rocher n'est pas une puissance abstraite mais un abri personnel, éprouvé dans des périls réels — ce qui distingue radicalement, selon lui, le vrai Dieu de toute idole de pierre."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Deuxième lecture",
       "reference": "1 Th 1, 5c-10",
       "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">5</span> … vous savez de quelle manière nous avons agi parmi vous à cause de vous. <span class=\"s\">6</span> Et vous-mêmes, vous êtes devenus nos <button class=\"mot\" data-g=\"g-mimetai\">imitateurs</button> et ceux du Seigneur, en recevant la parole au milieu de beaucoup de tribulations, avec la joie du Saint-Esprit, <span class=\"s\">7</span> en sorte que vous êtes devenus un <button class=\"mot\" data-g=\"g-typos\">modèle</button> pour tous les croyants de la Macédoine et de l'Achaïe. <span class=\"s\">8</span> Car la parole du Seigneur a retenti de chez vous, non seulement dans la Macédoine et dans l'Achaïe, mais en tout lieu votre foi en Dieu s'est fait connaître, de sorte que nous n'avons pas besoin d'en parler. <span class=\"s\">9</span> Car on raconte, à notre sujet, quel accès nous avons eu auprès de vous, et comment vous vous êtes convertis des idoles à Dieu, pour servir le Dieu <button class=\"mot\" data-g=\"g-zon\">vivant et vrai</button>, <span class=\"s\">10</span> et pour attendre des cieux son Fils, qu'il a ressuscité des morts, Jésus, qui nous délivre de la colère à venir.",
+      "corps_html": "<span class=\"s\">5</span> notre Évangile ne vous ayant pas été prêché en paroles seulement, mais avec puissance, avec l’Esprit Saint, et avec une pleine persuasion; car vous n’ignorez pas que nous nous sommes montrés ainsi parmi vous, à cause de vous. <span class=\"s\">6</span> Et vous-mêmes, vous avez été mes <button class=\"mot\" data-g=\"g-mimetai\">imitateurs</button> et ceux du Seigneur, en recevant la parole au milieu de beaucoup de tribulations, avec la joie du Saint-Esprit, <span class=\"s\">7</span> en sorte que vous êtes devenus un <button class=\"mot\" data-g=\"g-typos\">modèle</button> pour tous les croyants de la Macédoine et de l’Achaïe. <span class=\"s\">8</span> Non seulement, en effet, la parole du Seigneur a retenti de chez vous dans la Macédoine et dans l’Achaïe, mais votre foi en Dieu s’est fait connaître en tout lieu, de telle manière que nous n’avons pas besoin d’en parler. <span class=\"s\">9</span> Car on raconte, à notre sujet, quel accès nous avons eu auprès de vous, et comment vous vous êtes convertis à Dieu, en abandonnant les idoles pour servir le Dieu <button class=\"mot\" data-g=\"g-zon\">vivant et vrai</button>, <span class=\"s\">10</span> et pour attendre des cieux son Fils, qu’il a ressuscité des morts, Jésus, qui nous délivre de la colère à venir.",
       "gloses": [
         {
           "id": "g-mimetai",
@@ -84,14 +86,15 @@
           "lemme": "zônti kai alêthinô",
           "html": "L'expression grecque <span class=\"gr\">zônti kai alêthinô</span>, « vivant et vrai », reprend un couple traditionnel de la polémique biblique contre les idoles, incapables de bouger ou de parler, donc ni vivantes ni vraies — on la retrouve chez Jérémie. Segond traduit les deux adjectifs sans chercher à en restituer l'arrière-plan polémique, ce qui peut faire perdre au lecteur moderne la violence du contraste initial entre les idoles abandonnées et ce Dieu-là. Chrysostome y voit la preuve que la conversion des Thessaloniciens n'a pas été un simple changement d'opinion mais un passage d'un monde mort à un monde vivant."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Mt 22, 34-40",
       "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">34</span> Les pharisiens, ayant appris qu'il avait fermé la bouche aux sadducéens, se rassemblèrent, <span class=\"s\">35</span> et l'un d'eux, docteur de la loi, lui fit cette question, pour l'éprouver : <span class=\"s\">36</span> Maître, quel est le plus grand commandement de la loi ? <span class=\"s\">37</span> Jésus lui répondit : Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, et de toute ta <button class=\"mot\" data-g=\"g-dianoia\">pensée</button>. <span class=\"s\">38</span> C'est le premier et le plus grand commandement. <span class=\"s\">39</span> Et voici le second, qui lui est <button class=\"mot\" data-g=\"g-homoia\">semblable</button> : Tu aimeras ton <button class=\"mot\" data-g=\"g-plesion\">prochain</button> comme toi-même. <span class=\"s\">40</span> De ces deux commandements dépendent toute la loi et les prophètes.",
+      "corps_html": "<span class=\"s\">34</span> Les pharisiens, ayant appris qu’il avait réduit au silence les sadducéens, se rassemblèrent, <span class=\"s\">35</span> et l’un d’eux, docteur de la loi, lui fit cette question, pour l’éprouver: <span class=\"s\">36</span> Maître, quel est le plus grand commandement de la loi? <span class=\"s\">37</span> Jésus lui répondit: Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, et de toute ta <button class=\"mot\" data-g=\"g-dianoia\">pensée</button>. <span class=\"s\">38</span> C’est le premier et le plus grand commandement. <span class=\"s\">39</span> Et voici le second, qui lui est <button class=\"mot\" data-g=\"g-homoia\">semblable</button>: Tu aimeras ton <button class=\"mot\" data-g=\"g-plesion\">prochain</button> comme toi-même. <span class=\"s\">40</span> De ces deux commandements dépendent toute la loi et les prophètes.",
       "gloses": [
         {
           "id": "g-dianoia",
@@ -108,7 +111,8 @@
           "lemme": "plêsion",
           "html": "<span class=\"gr\">Plêsion</span>, littéralement « celui qui est proche », traduit dans la Septante l'hébreu <span class=\"gr\">rea</span> du Lévitique (19,18), que les scribes de l'époque de Jésus restreignaient volontiers au compatriote ou au coreligionnaire. Segond traduit par « prochain », terme devenu si familier en français qu'il en perd l'ambiguïté du débat juif ancien sur ses limites. C'est précisément cette question des limites du mot que Luc met en scène dans la parabole du Samaritain, et que Chrysostome commente comme une extension volontaire, par Jésus, d'un mot que ses auditeurs voulaient garder étroit."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

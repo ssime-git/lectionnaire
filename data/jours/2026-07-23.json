@@ -22,9 +22,9 @@
     {
       "etiquette": "Première lecture",
       "reference": "Jr 2, 1-3.7-8.12-13",
-      "traduction": "Louis Segond 1910",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<p><span class=\"s\">1</span> La parole de l'Éternel me fut adressée, en ces mots : <span class=\"s\">2</span> Va, crie aux oreilles de Jérusalem : Ainsi parle l'Éternel : Je me souviens de la <button class=\"mot\" data-g=\"g-affection\">affection</button> de ta jeunesse, de ton amour comme fiancée, quand tu me suivais au désert, dans une terre inculte. <span class=\"s\">3</span> Israël était consacré à l'Éternel, il était les prémices de son revenu ; tous ceux qui en mangeaient se rendaient coupables, et le malheur fondait sur eux, dit l'Éternel.</p><p><span class=\"s\">7</span> Je vous ai conduits dans un pays de vergers, pour que vous en mangiez les fruits et les meilleures productions ; mais vous êtes venus, et vous avez souillé mon pays, et vous avez fait de mon héritage une <button class=\"mot\" data-g=\"g-abomination\">abomination</button>. <span class=\"s\">8</span> Les sacrificateurs n'ont pas dit : Où est l'Éternel ? Les dépositaires de la loi ne m'ont pas connu, les bergers m'ont été infidèles, les prophètes ont prophétisé par Baal, et sont allés après ce qui n'est d'aucun profit.</p><p><span class=\"s\">12</span> Soyez étonnés de cela, cieux, frémissez, et soyez saisis d'horreur ! dit l'Éternel. <span class=\"s\">13</span> Car mon peuple a commis un double <button class=\"mot\" data-g=\"g-crime\">crime</button> : ils m'ont abandonné, moi qui suis une source d'eau vive, pour se creuser des citernes, des citernes crevassées, qui ne retiennent pas l'eau.</p>",
+      "corps_html": "<span class=\"s\">1</span> La parole de l’Éternel me fut adressée, en ces mots: <span class=\"s\">2</span> Va, et crie aux oreilles de Jérusalem: Ainsi parle l’Éternel: Je me souviens de ton amour lorsque tu étais jeune, De ton <button class=\"mot\" data-g=\"g-affection\">affection</button> lorsque tu étais fiancée, Quand tu me suivais au désert, Dans une terre inculte. <span class=\"s\">3</span> Israël était consacré à l’Éternel, Il était les prémices de son revenu; Tous ceux qui en mangeaient se rendaient coupables, Et le malheur fondait sur eux, dit l’Éternel. <span class=\"s\">7</span> Je vous ai fait venir dans un pays semblable à un verger, Pour que vous en mangiez les fruits et les meilleures productions; Mais vous êtes venus, et vous avez souillé mon pays, Et vous avez fait de mon héritage une <button class=\"mot\" data-g=\"g-abomination\">abomination</button>. <span class=\"s\">8</span> Les sacrificateurs n’ont pas dit: Où est l’Éternel? Les dépositaires de la loi ne m’ont pas connu, Les pasteurs m’ont été infidèles, Les prophètes ont prophétisé par Baal, Et sont allés après ceux qui ne sont d’aucun secours. <span class=\"s\">12</span> Cieux, soyez étonnés de cela; Frémissez d’épouvante et d’horreur! Dit l’Éternel. <span class=\"s\">13</span> Car mon peuple a commis un double <button class=\"mot\" data-g=\"g-crime\">péché</button>: Ils m’ont abandonné, moi qui suis une source d’eau vive, Pour se creuser des citernes, des citernes crevassées, Qui ne retiennent pas l’eau.",
       "gloses": [
         {
           "id": "g-affection",
@@ -41,28 +41,30 @@
           "lemme": "crime",
           "html": "Le hébreu <span class=\"gr\">ra'ah</span> signifie d'abord « mal », « calamité », puis par extension l'acte qui la provoque. Segond choisit « crime », peut-être pour marquer la gravité, mais il aliène la polyvalence du terme. Le double <span class=\"gr\">ra'ah</span> d'Israël est à la fois faute et catastrophe qui s'ensuit. Chrysostome, dans ses Homélies sur Jérémie, insiste sur cette structure : le péché porte en lui-même son châtiment, comme la citerne crevassée porte sa propre stérilité."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 35, 6-7ab, 8-9, 10-11",
-      "traduction": "Louis Segond 1910",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<p><span class=\"s\">6</span> Tes jugements sont un grand <button class=\"mot\" data-g=\"g-abime\">abîme</button>, ô Éternel ! Tu gardes les hommes et les bêtes. <span class=\"s\">7</span> Quelle est ta bonté, ô Dieu ! A l'ombre de tes ailes les fils de l'homme cherchent un refuge.</p><p><span class=\"s\">8</span> Ils se rassasient de la graisse de ta maison, Et tu les abreuves au torrent de tes délices. <span class=\"s\">9</span> Car la vie est en toi, Et dans ta lumière nous voyons la lumière.</p><p><span class=\"s\">10</span> Étends ta bonté sur ceux qui te connaissent, Et ta justice sur ceux dont le cœur est droit ! <span class=\"s\">11</span> Que le pied de l'orgueil ne m'atteigne pas, Et que la main des méchants ne me fasse pas fuir !</p>",
+      "corps_html": "<p><span class=\"s\">6</span> Éternel! Ta bonté atteint jusqu’aux cieux, Ta fidélité jusqu’aux nues.</p><p><span class=\"s\">7</span> Ta justice est comme les montagnes de Dieu, Tes jugements sont comme le grand <button class=\"mot\" data-g=\"g-abime\">abîme</button>. Éternel! Tu soutiens les hommes et les bêtes.</p><p><span class=\"s\">8</span> Combien est précieuse ta bonté, ô Dieu! A l’ombre de tes ailes les fils de l’homme cherchent un refuge.</p><p><span class=\"s\">9</span> Ils se rassasient de l’abondance de ta maison, Et tu les abreuves au torrent de tes délices.</p><p><span class=\"s\">10</span> Car auprès de toi est la source de la vie; Par ta lumière nous voyons la lumière.</p><p><span class=\"s\">11</span> Étends ta bonté sur ceux qui te connaissent, Et ta justice sur ceux dont le cœur est droit!</p>",
       "gloses": [
         {
           "id": "g-abime",
           "lemme": "abîme",
           "html": "L'hébreu <span class=\"gr\">tehom</span> évoque les eaux primordiales, l'océan sans fond sur lequel planait l'Esprit dans la Genèse. Segond traduit par « abîme », conservant l'écho cosmique que d'autres versions affaiblissent en « profondeur ». Le psalmiste ne dit pas que les jugements de Dieu sont obscurs, mais qu'ils sont insondables comme la création elle-même. La réception juive, dans le Talmud de Babylone (<span class=\"gr\">Berakhot</span> 10b), loue cette insondabilité comme la marque même de la sagesse divine ; Augustin, dans ses <span class=\"it\">Enarrationes in Psalmos</span>, la commente par l'incarnation : ce qui était abîme devient accessible dans le Verbe fait chair."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Mt 13, 10-17",
-      "traduction": "Louis Segond 1910",
+      "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<p><span class=\"s\">10</span> Les disciples s'approchèrent, et lui dirent : Pourquoi leur parles-tu en <button class=\"mot\" data-g=\"g-parabole\">paraboles</button> ? <span class=\"s\">11</span> Il leur répondit : C'est à vous qu'il est donné de connaître les <button class=\"mot\" data-g=\"g-mysteres\">mystères</button> du royaume des cieux, mais ce n'est pas donné à ceux-là. <span class=\"s\">12</span> Car on donnera à celui qui a, et il sera dans l'abondance ; mais à celui qui n'a pas, on ôtera même ce qu'il a. <span class=\"s\">13</span> C'est pourquoi je leur parle en paraboles, parce qu'ils voient et ne voient point, qu'ils entendent et n'entendent ni ne comprennent. <span class=\"s\">14</span> C'est en eux que s'accomplit la prophétie d'Ésaïe : Vous entendrez de vos oreilles, et vous ne comprendrez point ; Vous regarderez de vos yeux, et vous ne verrez point. <span class=\"s\">15</span> Car le cœur de ce peuple s'est épaissi ; Ils sont devenus durs d'oreille, et ils ont fermé leurs yeux, De peur que leurs yeux ne voient, que leurs oreilles n'entendent, Que leur cœur ne comprenne, Qu'ils ne se convertissent, Et que je ne les guérisse. <span class=\"s\">16</span> Mais heureux vos yeux, parce qu'ils voient, et vos oreilles, parce qu'elles entendent ! <span class=\"s\">17</span> En vérité, je vous le dis, beaucoup de prophètes et de justes ont désiré voir ce que vous voyez, et ne l'ont pas vu, entendre ce que vous entendez, et ne l'ont pas entendu.</p>",
+      "corps_html": "<span class=\"s\">10</span> Les disciples s’approchèrent, et lui dirent: Pourquoi leur parles-tu en <button class=\"mot\" data-g=\"g-parabole\">paraboles</button>? <span class=\"s\">11</span> Jésus leur répondit: Parce qu’il vous a été donné de connaître les <button class=\"mot\" data-g=\"g-mysteres\">mystères</button> du royaume des cieux, et que cela ne leur a pas été donné. <span class=\"s\">12</span> Car on donnera à celui qui a, et il sera dans l’abondance, mais à celui qui n’a pas on ôtera même ce qu’il a. <span class=\"s\">13</span> C’est pourquoi je leur parle en paraboles, parce qu’en voyant ils ne voient point, et qu’en entendant ils n’entendent ni ne comprennent. <span class=\"s\">14</span> Et pour eux s’accomplit cette prophétie d’Ésaïe: Vous entendrez de vos oreilles, et vous ne comprendrez point; Vous regarderez de vos yeux, et vous ne verrez point. <span class=\"s\">15</span> Car le cœur de ce peuple est devenu insensible; Ils ont endurci leurs oreilles, et ils ont fermé leurs yeux, De peur qu’ils ne voient de leurs yeux, qu’ils n’entendent de leurs oreilles, Qu’ils ne comprennent de leur cœur, Qu’ils ne se convertissent, et que je ne les guérisse. <span class=\"s\">16</span> Mais heureux sont vos yeux, parce qu’ils voient, et vos oreilles, parce qu’elles entendent! <span class=\"s\">17</span> Je vous le dis en vérité, beaucoup de prophètes et de justes ont désiré voir ce que vous voyez, et ne l’ont pas vu, entendre ce que vous entendez, et ne l’ont pas entendu.",
       "gloses": [
         {
           "id": "g-parabole",
@@ -74,7 +76,8 @@
           "lemme": "mystères",
           "html": "Le grec <span class=\"gr\">mystēria</span> désigne ce qui était caché et que le dessein de Dieu dévoile. Segond traduit par « mystères », conservant le terme technique paulinien. Mais chez Matthieu, il ne s'agit pas d'un savoir ésotérique : les <span class=\"gr\">mystēria</span> sont donnés (<span class=\"gr\">dedotai</span>), passif divin qui souligne la gratuité. Calvin, dans son <span class=\"it\">Harmonie évangélique</span>, commente : « Ce n'est point l'érudition qui ouvre, c'est la grâce qui donne ». Le mystère n'est pas une énigme à résoudre, mais un don à recevoir dans l'humilité."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

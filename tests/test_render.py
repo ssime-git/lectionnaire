@@ -177,7 +177,7 @@ class ContexteTests(unittest.TestCase):
         self.assertEqual(set(c), {"date", "titre", "references", "lectures", "gloses", "contexte", "carnet", "tradition"})
         self.assertEqual(c["date"], "2026-10-25")
         self.assertEqual(c["lectures"][0]["reference"], "Ex 22, 20-26")
-        self.assertTrue(c["lectures"][0]["texte"].startswith("21 Tu ne maltraiteras point l'étranger"))
+        self.assertTrue(c["lectures"][0]["texte"].startswith("20 Tu ne maltraiteras point l’étranger"))
         self.assertNotIn("<", json.dumps(c, ensure_ascii=False))
         self.assertEqual(c["carnet"], [{"question": "Pourquoi deux ?", "reponse": "Parce que."}])
         self.assertTrue(any(g["lemme"] == "ger" for g in c["gloses"]))

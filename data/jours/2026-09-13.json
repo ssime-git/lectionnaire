@@ -43,7 +43,7 @@
       "reference": "Ps 102 (103), 1-2, 3-4, 9-10, 11-12",
       "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">1</span><button class=\"mot\" data-g=\"g-benis\">Mon âme, bénis</button> l'Éternel! Que tout ce qui est en moi bénisse son saint nom! <span class=\"s\">2</span>Mon âme, bénis l'Éternel, Et n'oublie aucun de ses bienfaits! <span class=\"s\">3</span>C'est lui qui pardonne toutes tes iniquités, Qui te guérit de toutes tes maladies; <span class=\"s\">4</span>C'est lui qui délivre ta vie de la fosse, Qui te couronne de <button class=\"mot\" data-g=\"g-bonte\">bonté</button> et de miséricorde; <span class=\"s\">9</span>Il ne conteste pas sans cesse, Il ne garde pas sa colère à toujours; <span class=\"s\">10</span>Il ne nous traite pas selon nos péchés, Il ne nous punit pas selon nos iniquités. <span class=\"s\">11</span>Mais autant les cieux sont élevés au-dessus de la terre, Autant sa bonté est grande pour ceux qui le craignent; <span class=\"s\">12</span>Autant l'orient est éloigné de l'occident, Autant il éloigne de nous nos transgressions.",
+      "corps_html": "<p><span class=\"s\">1</span> De David. <button class=\"mot\" data-g=\"g-benis\">Mon âme, bénis</button> l’Éternel! Que tout ce qui est en moi bénisse son saint nom!</p><p><span class=\"s\">2</span> Mon âme, bénis l’Éternel, Et n’oublie aucun de ses bienfaits!</p><p><span class=\"s\">3</span> C’est lui qui pardonne toutes tes iniquités, Qui guérit toutes tes maladies;</p><p><span class=\"s\">4</span> C’est lui qui délivre ta vie de la fosse, Qui te couronne de <button class=\"mot\" data-g=\"g-bonte\">bonté</button> et de miséricorde;</p><p><span class=\"s\">9</span> Il ne conteste pas sans cesse, Il ne garde pas sa colère à toujours;</p><p><span class=\"s\">10</span> Il ne nous traite pas selon nos péchés, Il ne nous punit pas selon nos iniquités.</p><p><span class=\"s\">11</span> Mais autant les cieux sont élevés au-dessus de la terre, Autant sa bonté est grande pour ceux qui le craignent;</p><p><span class=\"s\">12</span> Autant l’orient est éloigné de l’occident, Autant il éloigne de nous nos transgressions.</p>",
       "gloses": [
         {
           "id": "g-benis",
@@ -55,14 +55,15 @@
           "lemme": "chesed",
           "html": "Le mot que Segond rend par « bonté » est ici <span class=\"gr\">chesed</span> (חֶסֶד), terme central de tout l'Ancien Testament, que les traducteurs ont rendu tour à tour par « miséricorde », « grâce » ou « fidélité », sans qu'aucun mot français ne l'épuise. Le chesed n'est pas un sentiment mais un engagement : la loyauté que Dieu maintient envers son alliance, même quand son partenaire humain y a failli. Calvin, commentant ce psaume, insiste sur le fait que cette bonté n'est pas seulement un pardon ponctuel mais une couronne — une royauté même de la grâce, posée sur la tête de qui n'avait rien mérité."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Deuxième lecture",
       "reference": "Rm 14, 7-9",
       "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">7</span>Car nul de nous ne vit pour lui-même, et nul ne meurt pour lui-même. <span class=\"s\">8</span>Si nous vivons, nous vivons pour le <button class=\"mot\" data-g=\"g-seigneur\">Seigneur</button>; et si nous mourons, nous mourons pour le Seigneur. Soit donc que nous vivions, soit que nous mourions, nous sommes du Seigneur. <span class=\"s\">9</span>Car Christ est mort et il a vécu, afin de <button class=\"mot\" data-g=\"g-dominer\">dominer</button> sur les morts et sur les vivants.",
+      "corps_html": "<span class=\"s\">7</span> En effet, nul de nous ne vit pour lui-même, et nul ne meurt pour lui-même. <span class=\"s\">8</span> Car si nous vivons, nous vivons pour le <button class=\"mot\" data-g=\"g-seigneur\">Seigneur</button>; et si nous mourons, nous mourons pour le Seigneur. Soit donc que nous vivions, soit que nous mourions, nous sommes au Seigneur. <span class=\"s\">9</span> Car Christ est mort et il a vécu, afin de <button class=\"mot\" data-g=\"g-dominer\">dominer</button> sur les morts et sur les vivants.",
       "gloses": [
         {
           "id": "g-seigneur",
@@ -74,14 +75,15 @@
           "lemme": "kurieusē",
           "html": "Le verbe grec <span class=\"gr\">kurieusē</span> (κυριεύσῃ), « afin de dominer », partage sa racine avec kurios, « Seigneur », deux versets plus haut : littéralement, le Christ meurt et revit pour « seigneurier » sur les morts et les vivants, pour être Seigneur en acte et non seulement en titre. Segond traduit par « dominer », qui rend le sens mais perd le jeu de mots que l'oreille grecque percevait aussitôt. Chrysostome, dans son homélie sur ce chapitre, note que cette seigneurie s'exerce par la mort même du Seigneur, et non malgré elle : la Pâque du Christ fonde son autorité sur les vivants et les morts au lieu de la lui retirer."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Mt 18, 21-35",
       "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">21</span>Alors Pierre, s'étant approché, lui dit: Seigneur, combien de fois <button class=\"mot\" data-g=\"g-pardonnerai\">pardonnerai-je</button> à mon frère, lorsqu'il péchera contre moi? Sera-ce jusqu'à sept fois? <span class=\"s\">22</span>Jésus lui dit: Je te dis, non pas jusqu'à sept fois, mais jusqu'à septante fois sept fois. <span class=\"s\">23</span>C'est pourquoi, le royaume des cieux est semblable à un roi qui voulut faire rendre compte à ses serviteurs. <span class=\"s\">24</span>Quand il se mit à compter, on lui en amena un qui devait dix mille <button class=\"mot\" data-g=\"g-talents\">talents</button>. <span class=\"s\">25</span>Comme il n'avait pas de quoi payer, son maître ordonna qu'il fût vendu, lui, sa femme, ses enfants, et tout ce qu'il avait, et que la dette fût acquittée. <span class=\"s\">26</span>Le serviteur, se jetant à terre, se prosterna devant lui, et dit: Seigneur, aie patience envers moi, et je te paierai tout. <span class=\"s\">27</span>Ému de <button class=\"mot\" data-g=\"g-compassion\">compassion</button>, le maître de ce serviteur le laissa aller, et lui remit la dette. <span class=\"s\">28</span>Après qu'il fut sorti, ce serviteur rencontra un de ses compagnons qui lui devait cent deniers. Il le saisit et le serra à la gorge, en disant: Paie ce que tu me dois. <span class=\"s\">29</span>Son compagnon, se jetant à terre, le suppliait, disant: Aie patience envers moi, et je te paierai. <span class=\"s\">30</span>Mais l'autre ne voulut pas, et il alla le jeter en prison, jusqu'à ce qu'il eût payé ce qu'il devait. <span class=\"s\">31</span>Ses compagnons, ayant vu ce qui était arrivé, furent profondément attristés, et ils allèrent raconter à leur maître tout ce qui s'était passé. <span class=\"s\">32</span>Alors son maître le fit appeler, et lui dit: Méchant serviteur, je t'avais remis en entier ta dette, parce que tu m'en avais supplié; <span class=\"s\">33</span>ne devais-tu pas aussi avoir pitié de ton compagnon, comme j'ai eu pitié de toi? <span class=\"s\">34</span>Et son maître, irrité, le livra aux bourreaux, jusqu'à ce qu'il eût payé tout ce qu'il devait. <span class=\"s\">35</span>C'est ainsi que mon Père céleste vous traitera, si chacun de vous ne pardonne pas à son frère de <button class=\"mot\" data-g=\"g-coeur\">tout son cœur</button>.",
+      "corps_html": "<span class=\"s\">21</span> Alors Pierre s’approcha de lui, et dit: Seigneur, combien de fois <button class=\"mot\" data-g=\"g-pardonnerai\">pardonnerai-je</button> à mon frère, lorsqu’il péchera contre moi? Sera-ce jusqu’à sept fois? <span class=\"s\">22</span> Jésus lui dit: Je ne te dis pas jusqu’à sept fois, mais jusqu’à septante fois sept fois. <span class=\"s\">23</span> C’est pourquoi, le royaume des cieux est semblable à un roi qui voulut faire rendre compte à ses serviteurs. <span class=\"s\">24</span> Quand il se mit à compter, on lui en amena un qui devait dix mille <button class=\"mot\" data-g=\"g-talents\">talents</button>. <span class=\"s\">25</span> Comme il n’avait pas de quoi payer, son maître ordonna qu’il fût vendu, lui, sa femme, ses enfants, et tout ce qu’il avait, et que la dette fût acquittée. <span class=\"s\">26</span> Le serviteur, se jetant à terre, se prosterna devant lui, et dit: Seigneur, aie patience envers moi, et je te paierai tout. <span class=\"s\">27</span> Ému de <button class=\"mot\" data-g=\"g-compassion\">compassion</button>, le maître de ce serviteur le laissa aller, et lui remit la dette. <span class=\"s\">28</span> Après qu’il fut sorti, ce serviteur rencontra un de ses compagnons qui lui devait cent deniers. Il le saisit et l’étranglait, en disant: Paie ce que tu me dois. <span class=\"s\">29</span> Son compagnon, se jetant à terre, le suppliait, disant: Aie patience envers moi, et je te paierai. <span class=\"s\">30</span> Mais l’autre ne voulut pas, et il alla le jeter en prison, jusqu’à ce qu’il eût payé ce qu’il devait. <span class=\"s\">31</span> Ses compagnons, ayant vu ce qui était arrivé, furent profondément attristés, et ils allèrent raconter à leur maître tout ce qui s’était passé. <span class=\"s\">32</span> Alors le maître fit appeler ce serviteur, et lui dit: Méchant serviteur, je t’avais remis en entier ta dette, parce que tu m’en avais supplié; <span class=\"s\">33</span> ne devais-tu pas aussi avoir pitié de ton compagnon, comme j’ai eu pitié de toi? <span class=\"s\">34</span> Et son maître, irrité, le livra aux bourreaux, jusqu’à ce qu’il eût payé tout ce qu’il devait. <span class=\"s\">35</span> C’est ainsi que mon Père céleste vous traitera, si chacun de vous ne pardonne à son frère de <button class=\"mot\" data-g=\"g-coeur\">tout son cœur</button>.",
       "gloses": [
         {
           "id": "g-pardonnerai",
@@ -103,7 +105,8 @@
           "lemme": "kardia",
           "html": "Le texte grec dit littéralement <span class=\"gr\">apo tōn kardiōn hymōn</span> (ἀπὸ τῶν καρδιῶν ὑμῶν), « du fond de vos cœurs » au pluriel, comme si chaque cœur portait sa propre part de résistance à vaincre. Segond unifie en « de tout son cœur », au singulier, ce qui lisse une nuance : Jésus ne demande pas un sentiment uniforme mais un travail intérieur propre à chacun, mené jusqu'au bout. La kardia hébraïque et grecque n'est pas le siège du sentiment mais celui de la décision et de l'intelligence pratique. Pardonner de tout cœur, ce n'est donc pas ressentir quelque chose, mais vouloir jusqu'au bout ce que la volonté seule peut soutenir dans la durée."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

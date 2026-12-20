@@ -22,9 +22,9 @@
     {
       "etiquette": "Deuxième lecture",
       "reference": "2 Co 9, 6-10",
-      "traduction": "Louis Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">6</span> Sachez-le, celui qui sème peu moissonnera peu, et celui qui sème abondamment moissonnera abondamment. <span class=\"s\">7</span> Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec <button class=\"mot\" data-g=\"g-hilaron\">joie</button>. <span class=\"s\">8</span> Et Dieu peut vous combler de toutes ses grâces, afin que, possédant toujours en toutes choses de quoi satisfaire à tous vos besoins, vous ayez encore en abondance pour toute bonne œuvre, <span class=\"s\">9</span> selon qu'il est écrit : Il a dispersé, il a donné aux <button class=\"mot\" data-g=\"g-penes\">indigents</button> ; sa <button class=\"mot\" data-g=\"g-dikaiosyne\">justice</button> subsiste à jamais. <span class=\"s\">10</span> Celui qui fournit de la semence au semeur, et du pain pour sa nourriture, vous fournira et vous multipliera la semence, et il augmentera les fruits de votre justice.",
+      "corps_html": "<span class=\"s\">6</span> Sachez-le, celui qui sème peu moissonnera peu, et celui qui sème abondamment moissonnera abondamment. <span class=\"s\">7</span> Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec <button class=\"mot\" data-g=\"g-hilaron\">joie</button>. <span class=\"s\">8</span> Et Dieu peut vous combler de toutes sortes de grâces, afin que, possédant toujours en toutes choses de quoi satisfaire à tous vos besoins, vous ayez encore en abondance pour toute bonne œuvre, <span class=\"s\">9</span> selon qu’il est écrit: Il a fait des largesses, il a donné aux <button class=\"mot\" data-g=\"g-penes\">indigents</button>; Sa <button class=\"mot\" data-g=\"g-dikaiosyne\">justice</button> subsiste à jamais. <span class=\"s\">10</span> Celui qui Fournit de la semence au semeur, Et du pain pour sa nourriture, vous fournira et vous multipliera la semence, et il augmentera les fruits de votre justice.",
       "gloses": [
         {
           "id": "g-hilaron",
@@ -41,14 +41,15 @@
           "lemme": "dikaiosynê",
           "html": "<span class=\"gr\">δικαιοσύνη</span> (dikaiosynē) traduit ici l'hébreu tsedaqah (צְדָקָה) du psaume cité, un mot qui, dans le judaïsme post-exilique, en était venu à désigner concrètement l'aumône elle-même, et pas seulement la justice au sens abstrait. Segond garde « justice », fidèle au grec, mais un lecteur juif du premier siècle aurait entendu résonner les deux sens à la fois. Calvin note que cette justice qui « subsiste à jamais » n'est pas celle que l'on acquiert en donnant, mais celle que Dieu accorde à qui donne sans arrière-pensée."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 111 (112), 1-2, 5-6, 7-8, 4b.9",
-      "traduction": "Louis Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">1</span> Louez l'Éternel ! <button class=\"mot\" data-g=\"g-esher\">Heureux</button> l'homme qui craint l'Éternel, qui trouve un grand plaisir à ses commandements. <span class=\"s\">2</span> Sa postérité sera puissante sur la terre, la génération des hommes droits sera bénie. <span class=\"s\">5</span> Heureux l'homme qui exerce la <button class=\"mot\" data-g=\"g-chesed\">miséricorde</button> et qui prête, qui règle ses actions d'après la justice. <span class=\"s\">6</span> Car il ne chancelle jamais ; la mémoire du juste dure toujours. <span class=\"s\">7</span> Il ne craint point de mauvaises nouvelles ; son cœur est ferme, confiant en l'Éternel. <span class=\"s\">8</span> Son cœur est <button class=\"mot\" data-g=\"g-affermi\">affermi</button> ; il n'a point de crainte, jusqu'à ce qu'il mette son plaisir à regarder ses adversaires. <span class=\"s\">4b</span> … sur celui qui est miséricordieux, compatissant et juste. <span class=\"s\">9</span> Il fait des largesses, il donne aux indigents ; sa justice subsiste à jamais ; sa tête s'élève avec gloire.",
+      "corps_html": "<p><span class=\"s\">1</span> Louez l’Éternel! <button class=\"mot\" data-g=\"g-esher\">Heureux</button> l’homme qui craint l’Éternel, Qui trouve un grand plaisir à ses commandements.</p><p><span class=\"s\">2</span> Sa postérité sera puissante sur la terre, La génération des hommes droits sera bénie.</p><p><span class=\"s\">5</span> Heureux l’homme qui exerce la <button class=\"mot\" data-g=\"g-chesed\">miséricorde</button> et qui prête, Qui règle ses actions d’après la justice!</p><p><span class=\"s\">6</span> Car il ne chancelle jamais; La mémoire du juste dure toujours.</p><p><span class=\"s\">7</span> Il ne craint point les mauvaises nouvelles; Son cœur est ferme, confiant en l’Éternel.</p><p><span class=\"s\">8</span> Son cœur est <button class=\"mot\" data-g=\"g-affermi\">affermi</button>; il n’a point de crainte, Jusqu’à ce qu’il mette son plaisir à regarder ses adversaires.</p><p><span class=\"s\">4</span> La lumière se lève dans les ténèbres pour les hommes droits, Pour celui qui est miséricordieux, compatissant et juste.</p><p><span class=\"s\">9</span> Il fait des largesses, il donne aux indigents; Sa justice subsiste à jamais; Sa tête s’élève avec gloire,</p>",
       "gloses": [
         {
           "id": "g-esher",
@@ -65,14 +66,15 @@
           "lemme": "samukh",
           "html": "Le verbe hébreu vient de la racine samakh (סמך), « s'appuyer, être soutenu » — la même racine que semikhah, le geste rituel de l'imposition des mains. Un cœur « affermi » n'est donc pas un cœur naturellement fort, mais un cœur qui tient parce qu'il est appuyé sur un autre que lui-même. C'est tout le sens du verset suivant : cette fermeté ne craint pas les mauvaises nouvelles, non par tempérament, mais parce qu'elle repose ailleurs qu'en elle-même."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Jn 12, 24-26",
-      "traduction": "Louis Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">24</span> En vérité, en vérité, je vous le dis, si le <button class=\"mot\" data-g=\"g-kokkos\">grain de blé</button> qui est tombé en terre ne meurt, il reste seul ; mais, s'il meurt, il porte beaucoup de fruit. <span class=\"s\">25</span> Celui qui aime sa <button class=\"mot\" data-g=\"g-psyche\">vie</button> la perdra, et celui qui hait sa vie dans ce monde la conservera pour la vie éternelle. <span class=\"s\">26</span> Si quelqu'un me sert, qu'il me suive ; et là où je suis, là aussi sera mon <button class=\"mot\" data-g=\"g-diakonos\">serviteur</button>. Si quelqu'un me sert, mon Père l'honorera.",
+      "corps_html": "<span class=\"s\">24</span> En vérité, en vérité, je vous le dis, si le <button class=\"mot\" data-g=\"g-kokkos\">grain de blé</button> qui est tombé en terre ne meurt, il reste seul; mais, s’il meurt, il porte beaucoup de fruit. <span class=\"s\">25</span> Celui qui aime sa <button class=\"mot\" data-g=\"g-psyche\">vie</button> la perdra, et celui qui hait sa vie dans ce monde la conservera pour la vie éternelle. <span class=\"s\">26</span> Si quelqu’un me sert, qu’il me suive; et là où je suis, là aussi sera mon <button class=\"mot\" data-g=\"g-diakonos\">serviteur</button>. Si quelqu’un me sert, le Père l’honorera.",
       "gloses": [
         {
           "id": "g-kokkos",
@@ -89,7 +91,8 @@
           "lemme": "diakonos",
           "html": "<span class=\"gr\">διάκονος</span> (diakonos), « celui qui sert à table, qui assiste », a donné en français le mot « diacre » : ce n'est pas un hasard si l'Église ancienne a puisé dans ce verset le nom de son ministère du service. Segond traduit simplement par « serviteur », ce qui est exact mais rend invisible ce lien lexical direct avec la fonction ecclésiale. C'est ce mot précis qui explique pourquoi ce passage a été retenu par la tradition liturgique pour la mémoire d'un diacre : suivre le Christ jusqu'à la croix s'est incarné, pour lui, dans le service concret des pauvres."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

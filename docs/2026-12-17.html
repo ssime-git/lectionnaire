@@ -265,6 +265,9 @@ section.bloc{padding:7rem 0 1rem;scroll-margin-top:2rem}
 .racine h3{font-size:1.2rem;margin-bottom:.5rem}
 .racine p{font-size:1.04rem;color:var(--ink-2)}
 .racine .attrib{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muet);margin-top:.7rem}
+.racine .attrib a,.mention-ia a,.fil-ia a,.carnet .ia a{color:inherit;text-underline-offset:.2em}
+.racine .attrib a:focus-visible,.mention-ia a:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.mention-ia{font-family:var(--ui);font-size:.74rem;color:var(--muet);margin-top:1rem}
 
 footer{border-top:1px solid var(--filet);margin-top:5rem;padding:2rem 0 7rem;font-family:var(--ui);color:var(--muet);font-size:.78rem;line-height:1.8}
 footer a{color:var(--ink-2)}
@@ -510,12 +513,12 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
     <h3>Les sources</h3>
     <div class="fil-sources">
       <div class="groupe" data-pour="textes"><p class="nom">Textes</p>
-<p>Segond 1910, domaine public</p><p>antienne du jour, domaine public</p>        <p><a href="https://www.aelf.org/2026-12-17/romain/messe" target="_blank" rel="noopener">Lectionnaire romain (AELF)</a></p>
+<p>Segond 1910, domaine public</p>        <p><a href="https://www.aelf.org/2026-12-17/romain/messe" target="_blank" rel="noopener">Lectionnaire romain (AELF)</a></p>
       </div>
 <div class="groupe" data-pour="racines contexte"><p class="nom">Les anciens</p>
-<p>Homélies sur Matthieu, III — domaine public</p><p>Commentaire sur l'harmonie évangélique — domaine public</p><p>Écart Matthieu / 1 Chroniques 3 — vérifiable, à sourcer</p>      </div><div class="groupe" data-pour="voir"><p class="nom">Vidéos</p><p><a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a></p></div>      <p class="fil-note">Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
-      <p class="fil-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</p>
-      <p class="fil-liens"><a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a></p>
+<p>Homélies sur Matthieu, III — domaine public</p><p>Commentaire sur l'harmonie évangélique — domaine public</p><p>Écart Matthieu / 1 Chroniques 3 — vérifiable, à sourcer</p><p><a href="https://fr.wikisource.org/wiki/Discours_sur_les_psaumes_(Augustin)/Psaumes_LXXI_à_LXXX" target="_blank" rel="noopener">Augustin d’Hippone, Discours sur le psaume 71</a> <small>éd. Raulx (1864), Wikisource, CC BY-SA</small></p>      </div><div class="groupe" data-pour="voir"><p class="nom">Vidéos</p><p><a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a></p></div>      <p class="fil-note">Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
+      <p class="fil-ia">Gloses, contexte, racines et carnet rédigés avec l'aide d'une IA, relus avant publication ; la question libre du carnet ne l'est pas. <a href="./approche.html">Notre approche</a></p>
+      <p class="fil-liens"><a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a> · <a href="./approche.html">Notre approche</a></p>
     </div>
   </div>
 </aside>
@@ -551,12 +554,12 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
     <div class="rail" id="r-textes" data-points="p-textes">
       <article class="feuillet " id="lecture-0">
         <p class="ref-lat"><b>Première lecture</b><span>Genèse 49, 2.8-10 · Segond 1910</span></p>
-        <div class="ecriture "><span class="init">R</span><span class="s">2</span>assemblez-vous, et écoutez, fils de Jacob ! Écoutez Israël, votre père ! <span class="s">8</span>Juda, tu recevras les hommages de tes frères ; ta main sera sur la nuque de tes ennemis. <span class="s">9</span>Juda est un jeune lion. <span class="s">10</span>Le sceptre ne s'éloignera point de Juda, ni le bâton souverain d'entre ses pieds, jusqu'à ce que vienne le <button class="mot" data-g="g-schilo">Schilo</button>, et que les peuples lui obéissent.</div>
+        <div class="ecriture "><span class="init">R</span><span class="s">2</span>assemblez-vous, et écoutez, fils de Jacob! Écoutez Israël, votre père! <span class="s">8</span> Juda, tu recevras les hommages de tes frères; Ta main sera sur la nuque de tes ennemis. Les fils de ton père se prosterneront devant toi. <span class="s">9</span> Juda est un jeune lion. Tu reviens du carnage, mon fils! Il ploie les genoux, il se couche comme un lion, Comme une lionne: qui le fera lever? <span class="s">10</span> Le sceptre ne s’éloignera point de Juda, Ni le bâton souverain d’entre ses pieds, Jusqu’à ce que vienne le <button class="mot" data-g="g-schilo">Schilo</button>, Et que les peuples lui obéissent.</div>
         <details class="glose" id="g-schilo" data-lemme="Schilo" data-lecture="Genèse 49, 2.8-10"><summary>Schilo</summary><div class="g-prose">Le mot le plus discuté de la Genèse. Segond le laisse tel quel, faute de certitude. On y a lu « celui à qui appartient le sceptre », ou « celui qui apporte la paix ». Les rabbins comme les Pères y ont vu une annonce messianique — une promesse suspendue à un mot qu'on ne sait pas traduire. Matthieu, six siècles plus tard, ouvre son évangile en rattachant Jésus à Juda.</div></details>
       </article>
       <article class="feuillet psaume" id="lecture-1">
-        <p class="ref-lat"><b>Psaume</b><span>71 (72), 1-2.3-4.7-8.17 · antienne du jour</span></p>
-        <div class="ecriture psaume"><em>« En ces jours-là, fleurira la justice, grande paix jusqu'à la fin des temps. »</em><br><br>Dieu, donne au roi tes jugements, au fils du roi ta justice. Qu'il gouverne ton peuple avec justice, qu'il fasse droit aux malheureux. En ces jours-là fleurira la justice. <button class="mot" data-g="g-nom">Que son nom dure toujours</button> ; qu'il se perpétue tant que subsistera le soleil !</div>
+        <p class="ref-lat"><b>Psaume</b><span>71 (72), 1-2.3-4.7-8.17 · Segond 1910</span></p>
+        <div class="ecriture psaume"><p><span class="s">1</span> De Salomon. O Dieu, donne tes jugements au roi, Et ta justice au fils du roi!</p><p><span class="s">2</span> Il jugera ton peuple avec justice, Et tes malheureux avec équité.</p><p><span class="s">3</span> Les montagnes porteront la paix pour le peuple, Et les collines aussi, par l’effet de ta justice.</p><p><span class="s">4</span> Il fera droit aux malheureux du peuple, Il sauvera les enfants du pauvre, Et il écrasera l’oppresseur.</p><p><span class="s">7</span> En ses jours le juste fleurira, Et la paix sera grande jusqu’à ce qu’il n’y ait plus de lune.</p><p><span class="s">8</span> Il dominera d’une mer à l’autre, Et du fleuve aux extrémités de la terre.</p><p><span class="s">17</span> Son nom subsistera <button class="mot" data-g="g-nom">toujours</button>, Aussi longtemps que le soleil, son nom se perpétuera; Par lui on se bénira mutuellement, Et toutes les nations le diront heureux.</p></div>
         <details class="glose" id="g-nom" data-lemme="Que son nom dure" data-lecture="71 (72), 1-2.3-4.7-8.17"><summary>Que son nom dure</summary><div class="g-prose">Le psaume demande qu'un nom traverse le temps. La généalogie de Matthieu est la réponse littérale : quarante-deux noms qui ont traversé mille ans pour aboutir à un seul. Ce que le psalmiste espérait pour un roi, l'évangéliste l'écrit comme un registre d'état civil.</div></details>
       </article>
       <article class="feuillet genealogie" id="lecture-2">
@@ -582,6 +585,7 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
       <div><h3>Pourquoi une liste, à sept jours de Noël</h3><p>Le 17 décembre ouvre la dernière ligne droite de l'Avent. L'Église ne commence pas par la crèche mais par un registre. Le message est délibéré : avant d'être un nouveau-né, le Christ est l'aboutissement d'une histoire longue, sale, humaine, où l'on trouve des rois, des assassins, des prostituées et des exilés.</p></div>
       <div><h3>L'architecture du texte</h3><p>Trois fois quatorze générations : Abraham→David, David→l'Exil, l'Exil→le Christ. Le compte est forcé — Matthieu saute des rois connus pour tomber juste. Quatorze est la valeur numérique de « David » en hébreu. La liste n'est pas un document d'archive : c'est une composition, et sa forme prêche autant que ses noms.</p></div>
     </div>
+    <p class="mention-ia">Rédigé avec l'aide d'une IA, relu avant publication. <a href="./approche.html">Notre approche</a></p>
   </section>
 
 
@@ -638,13 +642,14 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
       </article>
     </div>
     <div class="rail-pied"><span class="points" id="p-racines"><i class="on"></i><i ></i><i ></i></span> 3 racines</div>
+    <p class="mention-ia">Rédigé avec l'aide d'une IA, relu avant publication. <a href="./approche.html">Notre approche</a></p>
   </section>
 
   <footer>
     Références : lectionnaire romain (AELF), Férie majeure de l'Avent — Gn 49, 2.8-10 ; Ps 71 ; Mt 1, 1-17.<br>
     Texte : Louis Segond 1910, domaine public. Objet d'étude, pas une autorité — chaque affirmation reste traçable.<br>
-    <a href="./">Archive</a> · <a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a>
-    <span class="mention-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</span>
+    <a href="./">Archive</a> · <a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a> · <a href="./approche.html">Notre approche</a>
+    <span class="mention-ia">Gloses, contexte, racines et carnet rédigés avec l'aide d'une IA, relus avant publication ; la question libre du carnet ne l'est pas.</span>
   </footer>
 
 </div>
@@ -690,7 +695,7 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
       <div class="libre-saisie"><input name="question" maxlength="400" minlength="3" required placeholder="Pourquoi… ?" aria-label="Ta question sur les textes du jour"><button type="submit">Poser</button></div>
       <div class="libre-turnstile"></div>
       <p class="libre-etat" aria-live="polite"></p>
-      <div class="libre-reponse r" hidden><div class="libre-texte"></div><div class="libre-sources sources" hidden></div><p class="ia">Réponse générée par IA, non relue — à vérifier.</p></div>
+      <div class="libre-reponse r" hidden><div class="libre-texte"></div><div class="libre-sources sources" hidden></div><p class="ia">Réponse générée par IA, non relue — à vérifier. <a href="./approche.html">Notre approche</a></p></div>
     </form>
     <p class="libre-ferme" hidden></p>
   </div>

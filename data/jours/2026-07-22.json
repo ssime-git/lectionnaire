@@ -170,9 +170,9 @@
     {
       "etiquette": "Première lecture",
       "reference": "Ct 3, 1-4a",
-      "traduction": "Louis Segond 1910",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<p><span class=\"s\">1</span> Sur ma couche, pendant les nuits, j'ai cherché celui que <button class=\"mot\" data-g=\"g-nephesh\">mon âme</button> aime ; je l'ai cherché, et je ne l'ai point trouvé.</p><p><span class=\"s\">2</span> Je me lèverai, et je ferai le tour de la ville ; dans les rues et sur les places, je chercherai celui que mon âme aime. Je l'ai cherché, et je ne l'ai point trouvé.</p><p><span class=\"s\">3</span> Les gardes qui font le tour de la ville m'ont rencontrée : — Avez-vous vu celui que mon âme aime ?</p><p><span class=\"s\">4</span> A peine les avais-je quittés, que j'ai trouvé celui que mon âme aime ; <button class=\"mot\" data-g=\"g-saisi\">je l'ai saisi</button>, et je ne l'ai point lâché, jusqu'à ce que je l'aie amené dans la maison de ma mère, dans la chambre de celle qui m'a conçue.</p>",
+      "corps_html": "<span class=\"s\">1</span> Sur ma couche, pendant les nuits, J’ai cherché celui que <button class=\"mot\" data-g=\"g-nephesh\">mon cœur</button> aime; Je l’ai cherché, et je ne l’ai point trouvé… <span class=\"s\">2</span> Je me lèverai, et je ferai le tour de la ville, Dans les rues et sur les places; Je chercherai celui que mon cœur aime… Je l’ai cherché, et je ne l’ai point trouvé. <span class=\"s\">3</span> Les gardes qui font la ronde dans la ville m’ont rencontrée: Avez-vous vu celui que mon cœur aime? <span class=\"s\">4</span> A peine les avais-je passés, Que j’ai trouvé celui que mon cœur aime; <button class=\"mot\" data-g=\"g-saisi\">Je l’ai saisi</button>, et je ne l’ai point lâché Jusqu’à ce que je l’aie amené dans la maison de ma mère, Dans la chambre de celle qui m’a conçue.",
       "gloses": [
         {
           "id": "g-nephesh",
@@ -184,14 +184,15 @@
           "lemme": "je l'ai saisi",
           "html": "<span class=\"gr\">ʾeḥĕzaqtî</span>, du verbe <i>ḥazaq</i>, saisir avec force, s'emparer comme on prend un fugitif ou un trésor. Segond adoucit en « saisi », mais le terme hébraïque porte la violence de l'entreprise. L'Église des Pères y voyait l'adhésion de la foi : non pas une opinion tranquille, mais une prise de possession qui ne lâche plus. Chrysostome, dans ses <i>Homélies sur Matthieu</i>, compare cette poigne à celle de la femme hémorroïsse touchant le vêtement de Jésus."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Deuxième lecture",
       "reference": "2 Co 5, 14-17",
-      "traduction": "Louis Segond 1910",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<p><span class=\"s\">14</span> Car l'amour du <button class=\"mot\" data-g=\"g-christos\">Christ</button> nous presse, parce que nous avons jugé que si un seul est mort pour tous, tous donc sont morts ;</p><p><span class=\"s\">15</span> et qu'il est mort pour tous, afin que ceux qui vivent ne vivent plus pour eux-mêmes, mais pour celui qui est mort et ressuscité pour eux.</p><p><span class=\"s\">16</span> Ainsi, dès maintenant, nous ne connaissons personne selon la chair ; et si nous avons connu <button class=\"mot\" data-g=\"g-christ-kata-sarka\">Christ selon la chair</button>, maintenant nous ne le connaissons plus de cette manière.</p><p><span class=\"s\">17</span> Si quelqu'un est en <button class=\"mot\" data-g=\"g-christos\">Christ</button>, il est une <button class=\"mot\" data-g=\"g-ktisis\">nouvelle créature</button>. Les choses anciennes sont passées ; voici, toutes choses sont devenues nouvelles.</p>",
+      "corps_html": "<span class=\"s\">14</span> Car l’amour de <button class=\"mot\" data-g=\"g-christos\">Christ</button> nous presse, parce que nous estimons que, si un seul est mort pour tous, tous donc sont morts; <span class=\"s\">15</span> et qu’il est mort pour tous, afin que ceux qui vivent ne vivent plus pour eux-mêmes, mais pour celui qui est mort et ressuscité pour eux. <span class=\"s\">16</span> Ainsi, dès maintenant, nous ne connaissons personne selon la chair; et si nous avons connu <button class=\"mot\" data-g=\"g-christ-kata-sarka\">Christ selon la chair</button>, maintenant nous ne le connaissons plus de cette manière. <span class=\"s\">17</span> Si quelqu’un est en <button class=\"mot\" data-g=\"g-christos\">Christ</button>, il est une <button class=\"mot\" data-g=\"g-ktisis\">nouvelle créature</button>. Les choses anciennes sont passées; voici, toutes choses sont devenues nouvelles.",
       "gloses": [
         {
           "id": "g-christos",
@@ -208,28 +209,30 @@
           "lemme": "nouvelle créature",
           "html": "<span class=\"gr\">ktísis néa</span>, création absolument neuve, non pas amélioration mais <i>ex nihilo</i> spirituel. Segond choisit « créature » plutôt que « création » pour garder le personnel : ce n'est pas un monde nouveau en général, mais un moi refondu. Luther, dans ses <i>Préfaces aux Épîtres</i>, fait de ce verset la pierre de touche de la Réforme : la justice nouvelle n'est pas un vernis sur l'ancien homme, mais une naissance dont la Pâque est la maternité."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 62 (63), 2, 3-4, 5-6, 8-9",
-      "traduction": "Louis Segond 1910",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<p><span class=\"s\">2</span> O Dieu ! tu es mon Dieu, je te cherche dès l'<button class=\"mot\" data-g=\"g-shahar\">aurore</button> ; mon âme a soif de toi, mon corps soupire après toi, dans une terre aride, desséchée, sans eau.</p><p><span class=\"s\">3</span> Ainsi je te contemple dans ton sanctuaire, pour voir ta puissance et ta gloire.</p><p><span class=\"s\">4</span> Car ta bonté vaut mieux que la vie : mes lèvres te célèbrent.</p><p><span class=\"s\">5</span> Je te bénirai donc toute ma vie, et au nom de Dieu je lèverai mes mains.</p><p><span class=\"s\">6</span> Mon âme sera rassasiée comme de mets gras et d'abondance ; et, avec des cris de joie, ma bouche te louera.</p><p><span class=\"s\">8</span> Car tu es mon secours, et je suis dans l'allégresse à l'ombre de tes ailes.</p><p><span class=\"s\">9</span> Mon âme est attachée à toi ; ta droite me soutient.</p>",
+      "corps_html": "<p><span class=\"s\">2</span> O Dieu! Tu es mon Dieu, <button class=\"mot\" data-g=\"g-shahar\">je te cherche</button>; Mon âme a soif de toi, mon corps soupire après toi, Dans une terre aride, desséchée, sans eau.</p><p><span class=\"s\">3</span> Ainsi je te contemple dans le sanctuaire, Pour voir ta puissance et ta gloire.</p><p><span class=\"s\">4</span> Car ta bonté vaut mieux que la vie: Mes lèvres célèbrent tes louanges.</p><p><span class=\"s\">5</span> Je te bénirai donc toute ma vie, J’élèverai mes mains en ton nom.</p><p><span class=\"s\">6</span> Mon âme sera rassasiée comme de mets gras et succulents, Et, avec des cris de joie sur les lèvres, ma bouche te célébrera.</p><p><span class=\"s\">8</span> Car tu es mon secours, Et je suis dans l’allégresse à l’ombre de tes ailes.</p><p><span class=\"s\">9</span> Mon âme est attachée à toi; Ta droite me soutient.</p>",
       "gloses": [
         {
           "id": "g-shahar",
           "lemme": "aurore",
           "html": "<span class=\"gr\">šāḥar</span>, le blanchiment précurseur, l'aube encore incertaine avant le lever. Segond traduit « aurore » en conservant l'archaïsme poétique, mais le mot hébreu évoque la veille nocturne qui perce. Les <i>Targums</i> rattachaient ce verset au matin du troisième jour, celui de la résurrection. Jean Calvin, dans son <i>Commentaire sur les Psaumes</i>, note que David cherche Dieu « avant que le jour n'ait commencé de luire », c'est-à-dire dans l'obscurité où la foi seule discerne."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Jn 20, 1.11-18",
-      "traduction": "Louis Segond 1910",
+      "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<p><span class=\"s\">1</span> Le premier jour de la semaine, Marie de Magdala se rendit au sépulcre dès le matin, comme il faisait encore <button class=\"mot\" data-g=\"g-skotia\">obscur</button>, et elle vit que la pierre avait été ôtée du sépulcre.</p><p><span class=\"s\">11</span> Marie se tenait près du sépulcre, dehors, et elle pleurait. Comme elle pleurait, elle se pencha dans le sépulcre,</p><p><span class=\"s\">12</span> et elle vit deux anges vêtus de blanc, assis à la place où avait été couché le corps de Jésus, l'un à la tête, l'autre aux pieds.</p><p><span class=\"s\">13</span> Ils lui dirent : Femme, pourquoi pleures-tu ? Elle leur répondit : Parce qu'on a enlevé mon Seigneur, et je ne sais pas où on l'a mis.</p><p><span class=\"s\">14</span> Ayant ainsi parlé, elle se retourna, et elle vit <button class=\"mot\" data-g=\"g-iestous\">Jésus</button> debout ; mais elle ne savait pas que c'était <button class=\"mot\" data-g=\"g-iestous\">Jésus</button>.</p><p><span class=\"s\">15</span> Jésus lui dit : Femme, pourquoi pleures-tu ? Qui cherches-tu ? Elle, pensant que c'était le jardinier, lui dit : Seigneur, si c'est toi qui l'as emporté, dis-moi où tu l'as mis, et j'irai le prendre.</p><p><span class=\"s\">16</span> Jésus lui dit : <button class=\"mot\" data-g=\"g-mariam\">Marie</button> ! Elle se retourna, et lui dit en hébreu : <button class=\"mot\" data-g=\"g-rabbouni\">Rabbouni</button> ! c'est-à-dire, Maître.</p><p><span class=\"s\">17</span> Jésus lui dit : Ne me retiens pas ; car je ne suis pas encore monté vers mon Père. Va trouver mes frères, et dis-leur que je monte vers mon Père et votre Père, vers mon Dieu et votre Dieu.</p><p><span class=\"s\">18</span> Marie de Magdala alla annoncer aux disciples qu'elle avait vu le Seigneur, et qu'il lui avait dit ces choses.</p>",
+      "corps_html": "<span class=\"s\">1</span> Le premier jour de la semaine, Marie de Magdala se rendit au sépulcre dès le matin, comme il faisait encore <button class=\"mot\" data-g=\"g-skotia\">obscur</button>; et elle vit que la pierre était ôtée du sépulcre. <span class=\"s\">11</span> Cependant Marie se tenait dehors près du sépulcre, et pleurait. Comme elle pleurait, elle se baissa pour regarder dans le sépulcre; <span class=\"s\">12</span> et elle vit deux anges vêtus de blanc, assis à la place où avait été couché le corps de <button class=\"mot\" data-g=\"g-iestous\">Jésus</button>, l’un à la tête, l’autre aux pieds. <span class=\"s\">13</span> Ils lui dirent: Femme, pourquoi pleures-tu? Elle leur répondit: Parce qu’ils ont enlevé mon Seigneur, et je ne sais où ils l’ont mis. <span class=\"s\">14</span> En disant cela, elle se retourna, et elle vit <button class=\"mot\" data-g=\"g-iestous\">Jésus</button> debout; mais elle ne savait pas que c’était Jésus. <span class=\"s\">15</span> Jésus lui dit: Femme, pourquoi pleures-tu? Qui cherches-tu? Elle, pensant que c’était le jardinier, lui dit: Seigneur, si c’est toi qui l’as emporté, dis-moi où tu l’as mis, et je le prendrai. <span class=\"s\">16</span> Jésus lui dit: <button class=\"mot\" data-g=\"g-mariam\">Marie</button>! Elle se retourna, et lui dit en hébreu: <button class=\"mot\" data-g=\"g-rabbouni\">Rabbouni</button>! C’est-à-dire, Maître! <span class=\"s\">17</span> Jésus lui dit: Ne me touche pas; car je ne suis pas encore monté vers mon Père. Mais va trouver mes frères, et dis-leur que je monte vers mon Père et votre Père, vers mon Dieu et votre Dieu. <span class=\"s\">18</span> Marie de Magdala alla annoncer aux disciples qu’elle avait vu le Seigneur, et qu’il lui avait dit ces choses.",
       "gloses": [
         {
           "id": "g-skotia",
@@ -251,7 +254,8 @@
           "lemme": "Rabbouni",
           "html": "<span class=\"gr\">Rabbouní</span>, araméen emphatique, « mon grand maître », plus affectueux que le simple <i>Rabbi</i>. Segond glose « c'est-à-dire, Maître », en ramenant le terme à l'ordinaire du français biblique. Mais le mot araméen porte la reconnaissance d'une relation intacte malgré la mort. La <i>Peschitta</i> syriaque conserve ce mot comme mystère liturgique ; Cyrille d'Alexandrie, dans son <i>Commentaire sur Jean</i>, y lit l'acclamation de l'Église retrouvant sa tête."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

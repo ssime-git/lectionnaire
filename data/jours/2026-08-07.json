@@ -22,9 +22,9 @@
     {
       "etiquette": "Première lecture",
       "reference": "Na 2, 1.3 ; 3, 1-3.6-7",
-      "traduction": "Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">1</span> Voici sur les montagnes les pieds du <button class=\"mot\" data-g=\"g-mebasser\">messager qui annonce la paix</button> ! Célèbre tes fêtes, Juda, accomplis tes vœux ! Car le méchant ne passera plus au milieu de toi, il est entièrement exterminé. <span class=\"s\">3</span> Car l'Éternel rétablit la gloire de Jacob et la gloire d'Israël, parce que les pillards ont pillé ces peuples et ravagé leurs <button class=\"mot\" data-g=\"g-zemorah\">sarments</button>.<br><br><span class=\"s\">1</span> Malheur à la ville <button class=\"mot\" data-g=\"g-damim\">sanguinaire</button>, pleine de mensonge, pleine de violence, et qui ne cesse de se livrer à la rapine ! <span class=\"s\">2</span> On entend le bruit du fouet, le bruit des roues, le galop des chevaux, le roulement des chars. <span class=\"s\">3</span> Les cavaliers s'élancent, l'épée étincelle, la lance brille... Une multitude de blessés !... une foule de cadavres !... Des morts à l'infini !... On tombe sur les morts !... <span class=\"s\">6</span> Je jetterai sur toi des impuretés, je t'avilirai, et je te donnerai en spectacle. <span class=\"s\">7</span> Tous ceux qui te verront fuiront loin de toi, et diront : Ninive est détruite ! Qui la plaindra ? Où te chercherai-je des consolateurs ?",
+      "corps_html": "<span class=\"s\">1</span> Voici sur les montagnes Les pieds du <button class=\"mot\" data-g=\"g-mebasser\">messager qui annonce la paix</button>! Célèbre tes fêtes, Juda, accomplis tes vœux! Car le méchant ne passera plus au milieu de toi, Il est entièrement exterminé… <span class=\"s\">3</span> Car l’Éternel rétablit la gloire de Jacob Et la gloire d’Israël, Parce que les pillards les ont pillés Et ont détruit leurs <button class=\"mot\" data-g=\"g-zemorah\">ceps</button>… <span class=\"s\">1</span> Malheur à la ville <button class=\"mot\" data-g=\"g-damim\">sanguinaire</button>, Pleine de mensonge, pleine de violence, Et qui ne cesse de se livrer à la rapine!… <span class=\"s\">2</span> On entend le bruit du fouet, Le bruit des roues, Le galop des chevaux, Le roulement des chars. <span class=\"s\">3</span> Les cavaliers s’élancent, l’épée étincelle, la lance brille… Une multitude de blessés!… une foule de cadavres!… Des morts à l’infini!… On tombe sur les morts!… <span class=\"s\">6</span> Je jetterai sur toi des impuretés, je t’avilirai, Et je te donnerai en spectacle. <span class=\"s\">7</span> Tous ceux qui te verront fuiront loin de toi, Et l’on dira: Ninive est détruite! Qui la plaindra? Où te chercherai-je des consolateurs?",
       "gloses": [
         {
           "id": "g-mebasser",
@@ -41,14 +41,15 @@
           "lemme": "damim",
           "html": "L'hébreu ne dit pas « la ville sanguinaire » au singulier abstrait mais <span class=\"gr\">'ir damim</span>, littéralement « la ville des sangs » — un pluriel qui ne désigne pas plusieurs couleurs de sang mais le sang versé à répétition, crime après crime. Segond lisse en un adjectif ce que le texte accumule en substantifs bruts. Ézéchiel emploie l'expression exacte pour Jérusalem elle-même, en 24, 6 et 9 : le prophète ne vise donc pas seulement l'étranger assyrien, il laisse entendre que ce nom peut aussi désigner la ville de son propre peuple."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Cantique",
       "reference": "Dt 32, 35cd-36ab, 39abcd, 41",
-      "traduction": "Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">35</span> Car le jour de leur malheur est proche, et ce qui les attend ne tardera pas. <span class=\"s\">36</span> L'Éternel jugera son peuple ; mais il aura pitié de ses serviteurs, <span class=\"s\">39</span> <button class=\"mot\" data-g=\"g-anihu\">Sachez donc que c'est moi qui suis Dieu</button>, et qu'il n'y a point de dieu près de moi ; je fais vivre et je fais mourir, je blesse et je guéris, <span class=\"s\">41</span> si j'aiguise mon <button class=\"mot\" data-g=\"g-baraq\">épée fulgurante</button> et si ma main saisit la justice, <button class=\"mot\" data-g=\"g-naqam\">je me vengerai</button> de mes adversaires et je punirai ceux qui me haïssent.",
+      "corps_html": "<p><span class=\"s\">35</span> A moi la vengeance et la rétribution, Quand leur pied chancellera! Car le jour de leur malheur est proche, Et ce qui les attend ne tardera pas.</p><p><span class=\"s\">36</span> L’Éternel jugera son peuple; Mais il aura pitié de ses serviteurs, En voyant que leur force est épuisée, Et qu’il n’y a plus ni esclave ni homme libre.</p><p><span class=\"s\">39</span> <button class=\"mot\" data-g=\"g-anihu\">Sachez donc que c’est moi qui suis Dieu</button>, Et qu’il n’y a point de dieu près de moi; Je fais vivre et je fais mourir, Je blesse et je guéris, Et personne ne délivre de ma main.</p><p><span class=\"s\">41</span> Si j’aiguise l’éclair de mon <button class=\"mot\" data-g=\"g-baraq\">épée</button> Et si ma main saisit la justice, <button class=\"mot\" data-g=\"g-naqam\">Je me vengerai</button> de mes adversaires Et je punirai ceux qui me haïssent;</p>",
       "gloses": [
         {
           "id": "g-anihu",
@@ -65,14 +66,15 @@
           "lemme": "naqam",
           "html": "Le verbe que Segond traduit ici par « je me vengerai » vient de la racine hébraïque <span class=\"gr\">naqam</span>, celle-là même que ce chant emploie quelques lignes plus haut : « A moi la vengeance et la rétribution » (Dt 32, 35). Ce n'est pas un sentiment mais un acte de justice réservé à celui qui a autorité sur l'histoire entière. Paul cite ce verset presque mot pour mot en Romains 12, 19 pour interdire aux chrétiens de se faire justice eux-mêmes : « Ne vous vengez point vous-mêmes... car il est écrit : A moi la vengeance, à moi la rétribution, dit le Seigneur. » Calvin, commentant ce chant, y voit la seule limite qui retienne l'homme de s'ériger en juge de son frère."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Mt 16, 24-28",
-      "traduction": "Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">24</span> Alors Jésus dit à ses disciples : Si quelqu'un veut venir après moi, qu'il <button class=\"mot\" data-g=\"g-aparneomai\">renonce à lui-même</button>, qu'il se charge de sa croix, et qu'il me suive. <span class=\"s\">25</span> Car celui qui voudra sauver sa <button class=\"mot\" data-g=\"g-psyche\">vie</button> la perdra, mais celui qui perdra sa vie à cause de moi la trouvera. <span class=\"s\">26</span> Et que servirait-il à un homme de gagner tout le monde, s'il perdait son âme ? ou, que donnerait un homme en échange de son âme ? <span class=\"s\">27</span> Car le Fils de l'homme doit venir dans la gloire de son Père, avec ses anges ; et alors il <button class=\"mot\" data-g=\"g-apodidomi\">rendra à chacun selon ses œuvres</button>. <span class=\"s\">28</span> Je vous le dis en vérité, quelques-uns de ceux qui sont ici ne mourront point, qu'ils n'aient vu le Fils de l'homme venir dans son règne.",
+      "corps_html": "<span class=\"s\">24</span> Alors Jésus dit à ses disciples: Si quelqu’un veut venir après moi, qu’il <button class=\"mot\" data-g=\"g-aparneomai\">renonce à lui-même</button>, qu’il se charge de sa croix, et qu’il me suive. <span class=\"s\">25</span> Car celui qui voudra sauver sa <button class=\"mot\" data-g=\"g-psyche\">vie</button> la perdra, mais celui qui la perdra à cause de moi la trouvera. <span class=\"s\">26</span> Et que servirait-il à un homme de gagner tout le monde, s’il perdait son âme? Ou, que donnerait un homme en échange de son âme? <span class=\"s\">27</span> Car le Fils de l’homme doit venir dans la gloire de son Père, avec ses anges; et alors il <button class=\"mot\" data-g=\"g-apodidomi\">rendra à chacun selon ses œuvres</button>. <span class=\"s\">28</span> Je vous le dis en vérité, quelques-uns de ceux qui sont ici ne mourront point, qu’ils n’aient vu le Fils de l’homme venir dans son règne.",
       "gloses": [
         {
           "id": "g-aparneomai",
@@ -89,7 +91,8 @@
           "lemme": "apodidōmi",
           "html": "Le verbe grec <span class=\"gr\">apodōsei</span>, « il rendra », vient d'<span class=\"gr\">apodidōmi</span>, qui signifie restituer ce qui est dû, régler un compte — le même geste que le maître qui règle ses comptes dans les paraboles voisines (Mt 18, 23-35 ; 25, 19). Segond traduit « il rendra à chacun selon ses œuvres », formule qui reprend presque le vocabulaire même de la rétribution divine que chante le Deutéronome lu aujourd'hui. Le Fils de l'homme qui vient juger n'invente rien : il accomplit ce que Moïse avait déjà annoncé, que la rétribution appartient à Dieu seul."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

@@ -43,7 +43,7 @@
       "reference": "Ps 62 (63), 2, 3-4, 5-6, 7-8",
       "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">2</span> O Dieu ! tu es mon Dieu, je te cherche ; mon <button class=\"mot\" data-g=\"g-nephesh\">âme</button> a soif de toi, mon corps soupire après toi, dans une terre aride, desséchée, sans eau. <span class=\"s\">3</span> Ainsi je te contemple dans le sanctuaire, pour voir ta puissance et ta gloire. <span class=\"s\">4</span> Car ta <button class=\"mot\" data-g=\"g-hesed\">bonté</button> vaut mieux que la vie : mes lèvres célèbrent tes louanges. <span class=\"s\">5</span> Je te bénirai donc toute ma vie, j'élèverai mes mains vers toi. <span class=\"s\">6</span> Mon âme sera rassasiée comme par un mets gras et succulent, et, dans mon allégresse, ma bouche te célébrera. <span class=\"s\">7</span> Je pense à toi sur mon lit, je méditerai sur toi pendant les veilles de la nuit. <span class=\"s\">8</span> Car tu es mon secours, et je suis dans l'allégresse à l'ombre de tes ailes.",
+      "corps_html": "<p><span class=\"s\">2</span> O Dieu! Tu es mon Dieu, je te cherche; Mon <button class=\"mot\" data-g=\"g-nephesh\">âme</button> a soif de toi, mon corps soupire après toi, Dans une terre aride, desséchée, sans eau.</p><p><span class=\"s\">3</span> Ainsi je te contemple dans le sanctuaire, Pour voir ta puissance et ta gloire.</p><p><span class=\"s\">4</span> Car ta <button class=\"mot\" data-g=\"g-hesed\">bonté</button> vaut mieux que la vie: Mes lèvres célèbrent tes louanges.</p><p><span class=\"s\">5</span> Je te bénirai donc toute ma vie, J’élèverai mes mains en ton nom.</p><p><span class=\"s\">6</span> Mon âme sera rassasiée comme de mets gras et succulents, Et, avec des cris de joie sur les lèvres, ma bouche te célébrera.</p><p><span class=\"s\">7</span> Lorsque je pense à toi sur ma couche, Je médite sur toi pendant les veilles de la nuit.</p><p><span class=\"s\">8</span> Car tu es mon secours, Et je suis dans l’allégresse à l’ombre de tes ailes.</p>",
       "gloses": [
         {
           "id": "g-nephesh",
@@ -55,14 +55,15 @@
           "lemme": "bonté",
           "html": "<span class=\"gr\">Hesed</span> (חֶסֶד) est un des termes les plus chargés de l'Ancien Testament, associé au vocabulaire de l'alliance : il ne dit pas un sentiment passager mais une fidélité loyale, qui tient ses engagements. Segond le traduit tantôt par « bonté », tantôt par « grâce » ou « miséricorde », sans mot français unique capable de porter à la fois l'affection et l'engagement durable que ce terme suppose. Augustin, dans son commentaire de ce psaume, comprend cette préférence donnée à la bonté de Dieu sur la vie elle-même non comme un mépris de l'existence, mais comme la découverte que la vie ne tient que par cette fidélité-là."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Deuxième lecture",
       "reference": "1 Th 4, 13-18",
       "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">13</span> Nous ne voulons pas, frères, que vous soyez dans l'ignorance au sujet de ceux qui <button class=\"mot\" data-g=\"g-koimomenon\">dorment</button>, afin que vous ne vous affligiez pas comme les autres qui n'ont point d'espérance. <span class=\"s\">14</span> Car, si nous croyons que Jésus est mort et qu'il est ressuscité, croyons aussi que Dieu ramènera avec Jésus ceux qui sont morts en lui. <span class=\"s\">15</span> Car nous vous déclarons, d'après la parole du Seigneur, que nous les vivants, restés pour l'<button class=\"mot\" data-g=\"g-parousia\">avènement</button> du Seigneur, ne précéderons pas ceux qui sont morts. <span class=\"s\">16</span> Car le Seigneur lui-même, à un signal donné, à la voix d'un archange, et au son de la trompette de Dieu, descendra du ciel, et les morts en Christ ressusciteront premièrement. <span class=\"s\">17</span> Ensuite, nous les vivants, qui serons restés, nous serons tous ensemble <button class=\"mot\" data-g=\"g-harpazo\">enlevés</button> avec eux sur des nuées, à la rencontre du Seigneur dans les airs, et ainsi nous serons toujours avec le Seigneur. <span class=\"s\">18</span> Consolez-vous donc les uns les autres par ces paroles.",
+      "corps_html": "<span class=\"s\">13</span> Nous ne voulons pas, frères, que vous soyez dans l’ignorance au sujet de ceux qui <button class=\"mot\" data-g=\"g-koimomenon\">dorment</button>, afin que vous ne vous affligiez pas comme les autres qui n’ont point d’espérance. <span class=\"s\">14</span> Car, si nous croyons que Jésus est mort et qu’il est ressuscité, croyons aussi que Dieu ramènera par Jésus et avec lui ceux qui sont morts. <span class=\"s\">15</span> Voici, en effet, ce que nous vous déclarons d’après la parole du Seigneur: nous les vivants, restés pour l’<button class=\"mot\" data-g=\"g-parousia\">avènement</button> du Seigneur, nous ne devancerons pas ceux qui sont morts. <span class=\"s\">16</span> Car le Seigneur lui-même, à un signal donné, à la voix d’un archange, et au son de la trompette de Dieu, descendra du ciel, et les morts en Christ ressusciteront premièrement. <span class=\"s\">17</span> Ensuite, nous les vivants, qui serons restés, nous serons tous ensemble <button class=\"mot\" data-g=\"g-harpazo\">enlevés</button> avec eux sur des nuées, à la rencontre du Seigneur dans les airs, et ainsi nous serons toujours avec le Seigneur. <span class=\"s\">18</span> Consolez-vous donc les uns les autres par ces paroles.",
       "gloses": [
         {
           "id": "g-koimomenon",
@@ -79,28 +80,30 @@
           "lemme": "enlevés",
           "html": "<span class=\"gr\">Harpagēsometha</span> (ἁρπαγησόμεθα), futur passif du verbe <span class=\"gr\">harpazō</span>, « saisir avec force, ravir », est le même verbe qui sert ailleurs à décrire un rapt ou un vol. Segond traduit sobrement « enlevés », mais ce mot a servi de point d'appui, bien plus tard, à des théories de la « rapture » qui ne sont pas dans l'intention de Paul. Chrysostome, commentant ce chapitre, ramène l'attention au seul point que l'apôtre veut établir : la réunion définitive de tous les croyants, vivants et morts, avec le Seigneur — non les modalités spectaculaires de cette réunion."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Deuxième lecture (forme brève)",
       "reference": "1 Th 4, 13-14",
       "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">13</span> Nous ne voulons pas, frères, que vous soyez dans l'ignorance au sujet de ceux qui <button class=\"mot\" data-g=\"g-koimomenon-brief\">dorment</button>, afin que vous ne vous affligiez pas comme les autres qui n'ont point d'espérance. <span class=\"s\">14</span> Car, si nous croyons que Jésus est mort et qu'il est ressuscité, croyons aussi que Dieu ramènera avec Jésus ceux qui sont morts en lui.",
+      "corps_html": "<span class=\"s\">13</span> Nous ne voulons pas, frères, que vous soyez dans l’ignorance au sujet de ceux qui <button class=\"mot\" data-g=\"g-koimomenon-brief\">dorment</button>, afin que vous ne vous affligiez pas comme les autres qui n’ont point d’espérance. <span class=\"s\">14</span> Car, si nous croyons que Jésus est mort et qu’il est ressuscité, croyons aussi que Dieu ramènera par Jésus et avec lui ceux qui sont morts.",
       "gloses": [
         {
           "id": "g-koimomenon-brief",
           "lemme": "dorment",
           "html": "Paul emploie ici le participe grec <span class=\"gr\">koimōménōn</span> (κοιμωμένων), « ceux qui se sont endormis », que Segond rend par « ceux qui dorment ». C'est un euphémisme déjà attesté dans le grec profane pour la mort, dont dérive notre mot « cimetière », littéralement un dortoir. En réduisant la citation à ces deux premiers versets, la liturgie retient l'affirmation centrale sans son développement : la mort des croyants reste, dans le vocabulaire même choisi par l'apôtre, un sommeil et non une rupture."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Mt 25, 1-13",
       "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">1</span> Alors le royaume des cieux sera semblable à dix vierges qui, ayant pris leurs lampes, allèrent à la rencontre de l'<button class=\"mot\" data-g=\"g-nymphios\">époux</button>. <span class=\"s\">2</span> Cinq d'entre elles étaient <button class=\"mot\" data-g=\"g-moraiphronimoi\">folles</button>, et cinq sages. <span class=\"s\">3</span> Les folles, en prenant leurs lampes, ne prirent point d'<button class=\"mot\" data-g=\"g-elaion\">huile</button> avec elles ; <span class=\"s\">4</span> mais les sages prirent, avec leurs lampes, de l'huile dans des vases. <span class=\"s\">5</span> Comme l'époux tardait à venir, toutes s'assoupirent et s'endormirent. <span class=\"s\">6</span> Au milieu de la nuit, on entendit un cri : Voici l'époux, allez à sa rencontre ! <span class=\"s\">7</span> Alors toutes ces vierges se levèrent et préparèrent leurs lampes. <span class=\"s\">8</span> Les folles dirent aux sages : Donnez-nous de votre huile, car nos lampes s'éteignent. <span class=\"s\">9</span> Les sages répondirent : Non ; il n'y en aurait peut-être pas assez pour nous et pour vous ; allez plutôt chez ceux qui en vendent, et achetez-en pour vous. <span class=\"s\">10</span> Pendant qu'elles allaient en acheter, l'époux arriva ; celles qui étaient prêtes entrèrent avec lui dans la salle des noces, et la porte fut fermée. <span class=\"s\">11</span> Plus tard, les autres vierges arrivèrent, et dirent : Seigneur, Seigneur, ouvre-nous. <span class=\"s\">12</span> Mais il répondit : Je vous le dis en vérité, je ne vous connais pas. <span class=\"s\">13</span> <button class=\"mot\" data-g=\"g-gregoreite\">Veillez</button> donc, puisque vous ne savez ni le jour, ni l'heure.",
+      "corps_html": "<span class=\"s\">1</span> Alors le royaume des cieux sera semblable à dix vierges qui, ayant pris leurs lampes, allèrent à la rencontre de l’<button class=\"mot\" data-g=\"g-nymphios\">époux</button>. <span class=\"s\">2</span> Cinq d’entre elles étaient <button class=\"mot\" data-g=\"g-moraiphronimoi\">folles</button>, et cinq sages. <span class=\"s\">3</span> Les folles, en prenant leurs lampes, ne prirent point d’<button class=\"mot\" data-g=\"g-elaion\">huile</button> avec elles; <span class=\"s\">4</span> mais les sages prirent, avec leurs lampes, de l’huile dans des vases. <span class=\"s\">5</span> Comme l’époux tardait, toutes s’assoupirent et s’endormirent. <span class=\"s\">6</span> Au milieu de la nuit, on cria: Voici l’époux, allez à sa rencontre! <span class=\"s\">7</span> Alors toutes ces vierges se réveillèrent, et préparèrent leurs lampes. <span class=\"s\">8</span> Les folles dirent aux sages: Donnez-nous de votre huile, car nos lampes s’éteignent. <span class=\"s\">9</span> Les sages répondirent: Non; il n’y en aurait pas assez pour nous et pour vous; allez plutôt chez ceux qui en vendent, et achetez-en pour vous. <span class=\"s\">10</span> Pendant qu’elles allaient en acheter, l’époux arriva; celles qui étaient prêtes entrèrent avec lui dans la salle des noces, et la porte fut fermée. <span class=\"s\">11</span> Plus tard, les autres vierges vinrent, et dirent: Seigneur, Seigneur, ouvre-nous. <span class=\"s\">12</span> Mais il répondit: Je vous le dis en vérité, je ne vous connais pas. <span class=\"s\">13</span> <button class=\"mot\" data-g=\"g-gregoreite\">Veillez</button> donc, puisque vous ne savez ni le jour, ni l’heure.",
       "gloses": [
         {
           "id": "g-nymphios",
@@ -122,7 +125,8 @@
           "lemme": "veillez",
           "html": "L'impératif grec <span class=\"gr\">grēgoreite</span> (γρηγορεῖτε), « restez éveillés, soyez vigilants », est le même verbe que Jésus emploie à Gethsémané pour demander à ses disciples de veiller avec lui (Mt 26, 41), et ailleurs dans le même discours eschatologique (Mt 24, 42). Segond traduit fidèlement « veillez », mais en français cette répétition verbale, perceptible en grec d'un chapitre à l'autre, disparaît derrière des équivalents parfois différents selon les versets. Augustin rappelle, à propos de textes voisins, que cette veille n'est pas une tension anxieuse mais une disposition stable du cœur tourné vers Dieu."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [
