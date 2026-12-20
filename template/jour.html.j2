@@ -32,6 +32,7 @@
 }
 {## Le nuancier sombre est défini UNE fois puis servi deux fois : par la
    préférence système (si aucun choix manuel) et par le choix manuel. ##}
+{% set mention_ia %}<p class="mention-ia">{% if sources_verifiees %}Rédigé avec l'aide d'une IA à partir de sources citées, relu avant publication.{% else %}Rédigé avec l'aide d'une IA, relu avant publication.{% endif %} <a href="./approche.html">Notre approche</a></p>{% endset %}
 {% set nuancier_sombre %}
     /* Brun cacao et terre cuite : une nuit chaude, jamais noire. */
     --papier:var(--meteo-papier-sombre,#3B2E26);
@@ -258,6 +259,9 @@ section.bloc{padding:7rem 0 1rem;scroll-margin-top:2rem}
 .racine h3{font-size:1.2rem;margin-bottom:.5rem}
 .racine p{font-size:1.04rem;color:var(--ink-2)}
 .racine .attrib{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muet);margin-top:.7rem}
+.racine .attrib a,.mention-ia a,.fil-ia a,.carnet .ia a{color:inherit;text-underline-offset:.2em}
+.racine .attrib a:focus-visible,.mention-ia a:focus-visible{outline:2px solid var(--liturgie);outline-offset:2px}
+.mention-ia{font-family:var(--ui);font-size:.74rem;color:var(--muet);margin-top:1rem}
 
 footer{border-top:1px solid var(--filet);margin-top:5rem;padding:2rem 0 7rem;font-family:var(--ui);color:var(--muet);font-size:.78rem;line-height:1.8}
 footer a{color:var(--ink-2)}
@@ -509,7 +513,7 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
         <p><a href="https://www.aelf.org/{{ date | e }}/romain/messe" target="_blank" rel="noopener">Lectionnaire romain (AELF)</a></p>
       </div>
       {% if racines or peres %}<div class="groupe" data-pour="racines contexte"><p class="nom">Les anciens</p>
-        {% for r in racines %}{% if r.attribution %}<p>{{ r.attribution }}</p>{% endif %}{% endfor %}
+        {% for r in racines %}{% if r.lien %}<p><a href="{{ r.lien.url | e }}" target="_blank" rel="noopener">{{ r.lien.auteur | e }}, {{ r.lien.titre | e }}</a></p>{% elif r.attribution %}<p>{{ r.attribution }}</p>{% endif %}{% endfor %}
         {% for t in peres or [] %}<p><a href="{{ t.url | e }}" target="_blank" rel="noopener">{{ t.titre | e }}</a> <small>{{ t.credit | e }}</small></p>{% endfor %}
       </div>{% endif %}
       {% if videos %}<div class="groupe" data-pour="voir"><p class="nom">Vidéos</p><p><a href="{{ chaine.url }}" target="_blank" rel="noopener">{{ chaine.nom }}</a></p></div>{% endif %}
@@ -517,8 +521,8 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
       {% if eclairages %}<div class="groupe" data-pour="eclairages"><p class="nom">En dialogue</p>
         {% for e in eclairages %}<p>{{ e.auteur | e }}, {{ e.oeuvre | e }} · {{ e.repere | e }}</p>{% endfor %}
       </div>{% endif %}
-      <p class="fil-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</p>
-      <p class="fil-liens"><a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a></p>
+      <p class="fil-ia">Gloses, contexte, racines et carnet rédigés avec l'aide d'une IA, relus avant publication ; la question libre du carnet ne l'est pas. <a href="./approche.html">Notre approche</a></p>
+      <p class="fil-liens"><a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a> · <a href="./approche.html">Notre approche</a></p>
     </div>
   </div>
 </aside>
@@ -585,6 +589,7 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
       <div><h3>{{ c.titre }}</h3><p>{{ c.corps_html | safe }}</p></div>
       {% endfor %}
     </div>
+    {{ mention_ia }}
   </section>
 
   {% if eclairages %}
@@ -645,19 +650,20 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
         <div class="racine">
           <h3>{{ r.titre }}</h3>
           <p>{{ r.corps_html | safe }}</p>
-          {% if r.attribution %}<p class="attrib">{{ r.attribution }}</p>{% endif %}
+          {% if r.lien %}<p class="attrib">{% if r.lien.regime == 'sous_droits' %}Reformulation · {% endif %}{{ r.lien.auteur | e }}, {{ r.lien.titre | e }} · <a href="{{ r.lien.url | e }}" target="_blank" rel="noopener">{% if r.lien.regime == 'sous_droits' %}Consulter la source{% else %}Lire la source{% endif %} ↗</a></p>{% elif r.attribution %}<p class="attrib">{{ r.attribution }}</p>{% endif %}
         </div>
       </article>
       {% endfor %}
     </div>
     <div class="rail-pied"><span class="points" id="p-racines">{% for r in racines %}<i {% if loop.first %}class="on"{% endif %}></i>{% endfor %}</span> {{ racines | length }} racines</div>
+    {{ mention_ia }}
   </section>
 
   <footer>
     Références : lectionnaire romain (AELF), {{ semaine }} — {{ references_brutes }}.<br>
     Texte : {{ traduction_globale }}, domaine public. Objet d'étude, pas une autorité — chaque affirmation reste traçable.<br>
-    <a href="./">Archive</a> · <a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a>
-    <span class="mention-ia">Gloses, contexte et réponses du carnet rédigés avec l'aide d'une intelligence artificielle : à relire et vérifier.</span>
+    <a href="./">Archive</a> · <a href="./guide.html">Comment lire une page</a> · <a href="./calendrier.html">L'année liturgique</a> · <a href="./approche.html">Notre approche</a>
+    <span class="mention-ia">Gloses, contexte, racines et carnet rédigés avec l'aide d'une IA, relus avant publication ; la question libre du carnet ne l'est pas.</span>
   </footer>
 
 </div>
@@ -714,19 +720,20 @@ body.redim,body.redim .compagnon,body.redim .fil,body.redim .barre-portes,body.r
         {{ qr.reponse_html | safe }}
         <div class="sources">
           {% if qr.sources.jour %}<p>Textes du jour</p><div>{% for s in qr.sources.jour %}<span>{{ s | e }}</span>{% endfor %}</div>{% endif %}
-          {% if qr.sources.tradition %}<p>Pères et Réformateurs</p><div class="trad">{% for t in qr.sources.tradition %}<span>{{ oeuvres.get(t.oeuvre, t.oeuvre) | e }}, {{ t.reference | e }}</span>{% endfor %}</div>{% endif %}
+          {% if qr.sources.tradition %}<p>Pères et Réformateurs</p><div class="trad">{% for t in qr.sources.tradition %}{% if t.lien %}<a href="{{ t.lien.url | e }}" target="_blank" rel="noopener"><span>{{ t.lien.auteur | e }}, {{ t.lien.titre | e }}, {{ t.reference | e }}</span></a>{% else %}<span>{{ oeuvres.get(t.oeuvre, t.oeuvre) | e }}, {{ t.reference | e }}</span>{% endif %}{% endfor %}</div>{% endif %}
         </div>
         <p class="ia">Réponse générée par IA — à vérifier.</p>
       </div>
     </div>
     {% endfor %}
+    {% if carnet %}{{ mention_ia }}{% endif %}
     <!-- Question libre : visible seulement si /api/carnet est ouvert (voir JS). -->
     <form class="carnet-libre" hidden data-date="{{ date | e }}">
       <p class="libre-titre">Ta question sur les textes du jour</p>
       <div class="libre-saisie"><input name="question" maxlength="400" minlength="3" required placeholder="Pourquoi… ?" aria-label="Ta question sur les textes du jour"><button type="submit">Poser</button></div>
       <div class="libre-turnstile"></div>
       <p class="libre-etat" aria-live="polite"></p>
-      <div class="libre-reponse r" hidden><div class="libre-texte"></div><div class="libre-sources sources" hidden></div><p class="ia">Réponse générée par IA, non relue — à vérifier.</p></div>
+      <div class="libre-reponse r" hidden><div class="libre-texte"></div><div class="libre-sources sources" hidden></div><p class="ia">Réponse générée par IA, non relue — à vérifier. <a href="./approche.html">Notre approche</a></p></div>
     </form>
     <p class="libre-ferme" hidden></p>
   </div>

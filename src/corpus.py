@@ -287,7 +287,9 @@ def etendue(reference_courte: str) -> tuple[str, tuple[int, int], tuple[int, int
     """« 1 Th 1, 5c-10 » → ("1Th", (1, 5), (1, 10)). Un psaume vaut en entier,
     dans la numérotation grecque que l'AELF donne en premier et que suivent
     les Pères : « Ps 17 (18), 2-3 » → ("Ps", (17, 1), (17, 999))."""
-    psaume = re.match(r"\s*Ps\s+(\d+)\b", reference_courte)
+    # L'AELF omet parfois le sigle (« 88 (89), 2-3 ») : un double numéro en
+    # tête ne peut être qu'un psaume.
+    psaume = re.match(r"\s*(?:Ps\s+(?=\d)|(?=\d+\s*\(\d+[AB]?\)))(\d+)\b", reference_courte)
     if psaume:
         return "Ps", (int(psaume[1]), 1), (int(psaume[1]), 999)
     if "(" in reference_courte:
@@ -370,6 +372,9 @@ class Auteur:
     # Pages à lire pour un chapitre donné : par défaut tout le livre (les
     # références d'un commentaire suivi s'enchaînent d'une page à l'autre).
     choisir_pages: Callable[["Auteur", str, int], list[str]] | None = None
+    # Importé une fois en entier (Calvin, depuis les PDF) : la nuit ne lit
+    # que le dépôt, jamais le réseau.
+    importe: bool = False
 
     def pages_pour(self, sigle: str, chapitre: int) -> list[str]:
         if self.choisir_pages:
@@ -405,8 +410,43 @@ AUTEURS: dict[str, Auteur] = {
         titre=lambda u: f"Discours sur le psaume {u['numero']}"
                         + (f" ({u['rang']}e discours)" if u.get("rang", 1) > 1 else "")),
 }
-MAX_PAR_JOUR = 4
+import calvin as _calvin  # noqa: E402
+
+AUTEURS["calvin"] = Auteur(
+    cle="calvin", nom="Jean Calvin", oeuvre="calvin-commentaires",
+    credit="éd. Meyrueis (1854-1855), numérisation Université de Genève, domaine public",
+    livres={s: (n, []) for s, n in _calvin.NOMS.items()}, decouper=lambda *a, **k: ([], []),
+    nb_chapitres=dict(_calvin.NB_CHAPITRES), titre=lambda u: u["titre"], importe=True)
+MAX_PAR_JOUR = 5
 MAX_PAR_AUTEUR = 2
+
+
+def ids_de_titres(html: str) -> list[str]:
+    """Les ancres des intertitres d'une page Wikisource, dans l'ordre."""
+    return re.findall(r'<h\d[^>]*\bid="([^"]+)"', html)
+
+
+def _en_romain(n: int) -> str:
+    sortie = ""
+    for valeur, lettres in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"),
+                            (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= valeur:
+            sortie, n = sortie + lettres, n - valeur
+    return sortie
+
+
+def ancre_passage(u: dict, ids: list[str]) -> str | None:
+    """L'intertitre qui ouvre ce passage : le lien mène à la bonne homélie,
+    pas seulement à la page qui en regroupe dix."""
+    if u.get("auteur") == "augustin" or "numero" in u:
+        n = int(u["numero"])
+        motif = re.compile(rf"DISCOURS_SUR_LE_PSAUME_(?:{n}|{_en_romain(n)})(?:\[\d+\])?\.?$")
+        trouves = [i for i in ids if motif.search(i)]
+        return trouves[min(len(trouves), int(u.get("rang", 1))) - 1] if trouves else None
+    numero = str(u.get("homelie", ""))
+    numero = "(?:I|PREMIÈRE)" if numero == "I" else re.escape(numero)
+    motif = re.compile(rf"^HOMÉLIE_{numero}(?:\[\d+\])?\.?$")
+    return next((i for i in ids if motif.match(i)), None)
 
 
 def _lire(auteur: str, sigle: str, chapitre: int, cache: Path) -> list[dict]:
@@ -415,8 +455,14 @@ def _lire(auteur: str, sigle: str, chapitre: int, cache: Path) -> list[dict]:
     unites: list[dict] = []
     for page in a.pages_pour(sigle, chapitre):
         url = "https://fr.wikisource.org/wiki/" + page.replace(" ", "_")
-        u, _ = a.decouper(_texte_de_html(_html_de_la_page(page, cache)), sigle, url,
+        html = _html_de_la_page(page, cache)
+        u, _ = a.decouper(_texte_de_html(html), sigle, url,
                           nb_chapitres=a.nb_chapitres.get(sigle), precedentes=unites)
+        ids = ids_de_titres(html)
+        for x in u:
+            ancre = ancre_passage({**x, "auteur": auteur}, ids)
+            if ancre and "#" not in x["source_url"]:
+                x["source_url"] += "#" + ancre
         unites += u
     corrections = TEXTES / auteur / "corrections.json"
     if corrections.exists():
@@ -470,7 +516,7 @@ def preparer(references: list[str], racine: Path = TEXTES, cache: Path = CACHE,
             if not e or e[0] not in a.livres or pris >= MAX_PAR_AUTEUR or len(choisis) >= MAX_PAR_JOUR:
                 continue
             trouves = [(u, False) for u in passages_pour(ref, charger_passages(cle, racine))]
-            if not trouves and reseau:
+            if not trouves and reseau and not a.importe:
                 try:
                     lus = _lire(cle, e[0], e[1][0], cache)
                 except (RuntimeError, requests.RequestException) as exc:

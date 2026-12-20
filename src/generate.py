@@ -27,8 +27,11 @@ import requests
 from refs import recuperer, texte_segond  # type: ignore
 from liturgie import depuis_aelf  # type: ignore
 from valider import (CLASSES_CONNUES, GROUPES_VIDEO, MAX_CARNET, MAX_VIDEOS,  # type: ignore
-                     charger_oeuvres, valider_contrat)
+                     valider_contrat)
 from videos import charger_catalogue  # type: ignore
+from verifier import (EXTRAIT, VerificationIndisponible, controler, elements,  # type: ignore
+                      texte_de_la_source)
+from sources import ATTRIBUTION_LIBRE, CITATIONS_SOURCEES, citables, eclairages_pour  # type: ignore
 from corpus import AUTEURS, oublier as oublier_passage, preparer as preparer_passages  # type: ignore
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -276,12 +279,17 @@ dans corps_html, autour du mot que la glose commente, avec le même id ;
 - un bouton sans glose : ajoute la glose manquante dans la liste gloses ;
 - une classe inconnue : remplace par '' ou 'psaume' ou 'evangile' ou \
 'genealogie' — minuscules, sans accent, jamais 'évangile'.
+- une racine manquante ou retirée : écris-en une nouvelle {titre, corps_html, \
+source, attribution}, d'après UNE entrée de sources_citables et seulement ce que \
+dit son extrait ; si rien ne convient, une note historique sans nommer d'auteur, \
+sans source, attribution « Note historique ».
 Tu réponds STRICTEMENT avec le JSON complet corrigé, sans texte autour."""
 
 # Ce qui ne vient pas du modèle n'est jamais repris de sa réponse.
 CHAMPS_DETERMINISTES = (
     "date", "date_humaine", "semaine", "ferie", "liturgie", "deuterocanonique",
     "references_brutes", "traduction_globale", "gravure_svg", "passages_tradition",
+    "citations", "verification",
 )
 
 
@@ -302,7 +310,7 @@ def _normaliser_classes(contenu: dict) -> None:
 
 def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
              catalogue: dict[str, str] | None = None,
-             oeuvres: dict[str, str] | None = None) -> dict:
+             permis: set[str] | None = None, sources: list[dict] | None = None) -> dict:
     """Renvoie le contrat au modèle avec ses fautes jusqu'à ce que la
     validation passe. Lève ValueError une fois les essais épuisés."""
     for essai in range(essais):
@@ -310,9 +318,10 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
               f"réparation {essai + 1}/{essais}…")
         # La gravure sort d'un circuit déjà validé : inutile de l'exposer.
         allege = {k: v for k, v in contrat.items() if k != "gravure_svg"}
-        demande = json.dumps(
-            {"json_a_reparer": allege, "fautes": fautes}, ensure_ascii=False
-        )
+        charge = {"json_a_reparer": allege, "fautes": fautes}
+        if sources is not None:
+            charge["sources_citables"] = sources  # pour remplacer une racine retirée
+        demande = json.dumps(charge, ensure_ascii=False)
         try:
             repare = _json_propre(_appel(REPARATEUR, demande))
         except (RuntimeError, json.JSONDecodeError) as exc:
@@ -324,8 +333,9 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
         _normaliser_classes(repare)
         if catalogue is not None:
             _filtrer_videos(repare, catalogue)
-        if oeuvres is not None:
-            _filtrer_carnet(repare, oeuvres)
+        if permis is not None:
+            _filtrer_carnet(repare, permis)
+            _filtrer_racines(repare, permis)
         contrat = repare
         fautes = valider_contrat(contrat)
         if not fautes:
@@ -360,12 +370,13 @@ après, servir sans voir de fruit) et le conduit devant Dieu — concrète sans 
 définition de dictionnaire est un ÉCHEC. Chaque glose part du mot original \
 (hébreu ou grec translittéré, balisé <span class=\"gr\">…</span>), dit ce que \
 Segond a choisi de traduire et pourquoi c'est discutable ou éclairant, et \
-cite la réception (un Père nommé, Calvin, les rabbins) quand elle existe. \
+cite la réception (un Père nommé, les rabbins) quand elle existe. \
 Deux à quatre phrases pleines par glose, jamais une seule.
 - Ton : sobre, chaleureux, une image centrale par jour. Style écrit, pas \
 « assistant IA » : pas de listes à puces, pas de formules creuses, pas d'emphase \
 automatique. Prose française soignée.
-- Sources : domaine public uniquement (Segond 1910, Calvin, Chrysostome, Pères).
+- Sources : texte biblique en Segond 1910. Un auteur ne se cite que depuis \
+sources_citables, par son id : jamais de mémoire.
 - Tu ne choisis AUCUNE couleur : la teinte de la page vient du calendrier
 liturgique, jamais d'une intuition esthétique. On ne te demande pas de palette.
 Tu réponds STRICTEMENT en JSON valide, sans texte autour."""
@@ -420,7 +431,7 @@ def construire_json(date_iso: str) -> dict:
             "analogie {titre, variantes: [3 paragraphes distincts], choisi: 0}, "
             "invitation {intro, geste, note}, "
             "question (une seule, ouverte), "
-            "racines (liste de 3 {titre, corps_html, attribution}), "
+            "racines (liste de 3 {titre, corps_html, source, attribution}, voir sources_citables), "
             "pauses (liste d'UNE pause {question, suite} placée après les "
             "textes : une question spirituelle structurante, plus large que la "
             "question finale, et une phrase brève qui aide à rester dans le "
@@ -433,7 +444,7 @@ def construire_json(date_iso: str) -> dict:
             "Gloses : 2 à 4 phrases chacune, partant du mot hébreu/grec, "
             "discutant le choix de Segond, citant la réception quand elle "
             "existe. Contexte et racines : paragraphes nourris (300 à 450 "
-            "caractères), avec sources nommées (Chrysostome, Calvin, note "
+            "caractères), appuyés sur sources_citables (ou une note "
             "historique datée) — jamais de généralités. Analogie : chaque "
             "variante part d'une expérience spirituelle intérieure du lecteur "
             "(adressée au « tu ») et l'amène à la promesse du texte du jour — "
@@ -467,11 +478,14 @@ def construire_json(date_iso: str) -> dict:
     }
     catalogue = charger_catalogue()
     _ajouter_catalogue(demande, catalogue)
-    oeuvres = charger_oeuvres()
-    _ajouter_carnet(demande, oeuvres)
     # Le corpus se complète ici, au besoin : seules les homélies du jour.
     candidates = preparer_passages([lec.reference_courte for lec in jour.lectures])
     _ajouter_passages(demande, candidates)
+    lectures_refs = [{"reference": lec.reference_courte} for lec in jour.lectures]
+    eclairages = eclairages_pour(lectures_refs, maximum=None)
+    sources = citables(lectures_refs, candidates)
+    _ajouter_sources(demande, sources)
+    _ajouter_carnet(demande)
     brut = _appel(VOIX, json.dumps(demande, ensure_ascii=False))
     contenu = _json_propre(brut)
     # Si le modèle rédacteur a produit un SVG malgré la consigne, on l'écarte :
@@ -481,7 +495,7 @@ def construire_json(date_iso: str) -> dict:
     # 3) Assemblage du contrat. Ce qui est DÉTERMINISTE ne passe pas par le LLM :
     #    la couleur vient du calendrier, les références de l'API, le texte de
     #    Segond. Le LLM ne fournit que la langue.
-    contrat = {
+    contrat = _assembler({
         "date": date_iso,
         "date_humaine": jour.informations.get("jour", date_iso),
         "semaine": jour.informations.get("semaine", ""),
@@ -490,12 +504,12 @@ def construire_json(date_iso: str) -> dict:
         "deuterocanonique": jour.deuterocanonique,
         "references_brutes": jour.references_brutes,
         "traduction_globale": "Louis Segond 1910",
+        "citations": CITATIONS_SOURCEES,
         # Le bois gravé sort d'un second appel dédié, cadré par un exemple réel
         # et validé strictement (g/path seulement). En cas d'échec : SVG vide,
         # la page paraît sans image — dégradé mais lisible, jamais bloquant.
         "gravure_svg": _generer_gravure(contenu.get("gravure_alt", "")),
-        **contenu,
-    }
+    }, contenu)
 
     manquantes = _cles_manquantes(contrat)
     if manquantes:
@@ -507,11 +521,15 @@ def construire_json(date_iso: str) -> dict:
     #    réparation, au lieu de faire échouer le workflow deux étapes plus loin.
     _normaliser_classes(contrat)
     _filtrer_videos(contrat, catalogue)
-    _filtrer_carnet(contrat, oeuvres)
     _filtrer_passages(contrat, candidates)
+    permis = _permis(contrat, eclairages)
+    _filtrer_carnet(contrat, permis)
+    _filtrer_racines(contrat, permis)
     fautes = valider_contrat(contrat)
     if fautes:
-        contrat = _reparer(contrat, fautes, catalogue=catalogue, oeuvres=oeuvres)
+        contrat = _reparer(contrat, fautes, catalogue=catalogue, permis=permis, sources=sources)
+    # 5) Seconde lecture : chaque citation est comparée au texte de sa source.
+    contrat = _verifier(contrat, permis, sources, catalogue)
     if contrat["gravure_svg"] is _GRAVURE_ABSENTE:
         print("⚠  Pas de bois gravé pour ce jour : la page paraîtra sans image. "
               "Ajoute 'gravure_svg' à la main dans le JSON.")
@@ -562,24 +580,124 @@ def _filtrer_videos(contrat: dict, catalogue: dict[str, str]) -> None:
     contrat["videos"] = gardees[:MAX_VIDEOS]
 
 
-def _ajouter_carnet(demande: dict, oeuvres: dict[str, str]) -> None:
-    """Le carnet ne cite que la liste blanche : Pères et Réformateurs."""
-    demande["oeuvres_tradition"] = [f"{i} | {t}" for i, t in oeuvres.items()]
+def _assembler(fixes: dict, contenu: dict) -> dict:
+    """Le contrat : la langue vient du modèle, mais les champs déterministes
+    (date, couleur, marque des citations…) ne peuvent pas être écrasés."""
+    return {**contenu, **fixes}
+
+
+MAX_VERIFICATIONS = 3
+
+
+def _retirer(contrat: dict, infideles: dict[str, str]) -> list[dict]:
+    """Ôte racines et réponses infidèles ; renvoie ce qui a été retiré."""
+    retires = []
+    for quoi, champ in (("racine", "racines"), ("carnet", "carnet")):
+        gardes = []
+        for i, x in enumerate(contrat.get(champ) or []):
+            motif = infideles.get(f"{quoi}-{i}")
+            if motif is None:
+                gardes.append(x)
+                continue
+            idents = [x["source"]] if quoi == "racine" else [t["source"] for t in x["sources"]["tradition"]]
+            retires.append({"quoi": quoi, "titre": x.get("titre") or x.get("question", ""),
+                            "sources": idents, "motif": motif})
+        contrat[champ] = gardes
+    return retires
+
+
+def _verifier(contrat: dict, permis: set[str], sources: list[dict],
+              catalogue: dict[str, str] | None = None) -> dict:
+    """Retire ce qui s'écarte de sa source, fait réécrire les racines retirées,
+    revérifie. Une panne du vérificateur ne casse pas la nuit : la page le dit
+    (mention neutre) et la pull request aussi."""
+    detail = [{**s, "extrait": texte_de_la_source(s["id"])} for s in sources if s["id"] in permis]
+    retires: list[dict] = []
+
+    def appel(systeme: str, demande: str) -> dict:
+        for essai in (1, 2):
+            try:
+                return _json_propre(_appel(systeme, demande))
+            except (RuntimeError, ValueError) as exc:  # JSONDecodeError comprise
+                erreur = exc
+                print(f"⚠  Vérification, essai {essai}/2 échoué ({exc}).")
+        raise VerificationIndisponible(str(erreur))
+
+    for _ in range(MAX_VERIFICATIONS):
+        controles = len(elements(contrat))
+        try:
+            infideles = controler(contrat, appel)
+        except VerificationIndisponible:
+            contrat["verification"] = {"etat": "indisponible", "controles": 0, "retires": retires}
+            return contrat
+        nouveaux = _retirer(contrat, infideles)
+        retires += nouveaux
+        for r in nouveaux:
+            print(f"⚠  {r['quoi']} « {r['titre']} » retirée : {r['motif']}")
+        racines = [r for r in nouveaux if r["quoi"] == "racine"]
+        if not racines:
+            print(f"✓ {controles - len(nouveaux)} citation(s) conformes à leur source.")
+            contrat["verification"] = {"etat": "faite", "controles": controles, "retires": retires}
+            return contrat
+        fautes = valider_contrat(contrat) + [
+            f"racine « {r['titre']} » retirée, infidèle à {', '.join(r['sources'])} : {r['motif']}" for r in racines]
+        contrat = _reparer(contrat, fautes, catalogue=catalogue, permis=permis, sources=detail)
+    raise ValueError("Racines toujours infidèles à leur source après réécriture : "
+                     + " ; ".join(r["titre"] for r in racines))
+
+
+def _ajouter_sources(demande: dict, sources: list[dict]) -> None:
+    """Ce que le modèle peut citer aujourd'hui : un id par source, jamais d'URL
+    (le lien d'origine est retrouvé au rendu)."""
+    demande["sources_citables"] = sources
     demande["consigne"] += (
-        " Ajoute aussi la clé carnet (3 à 5 {question, reponse_html, sources: "
-        "{jour: [références ou éléments de la page], tradition: [{oeuvre, "
-        "reference}]}}) : les questions qu'un lecteur se pose vraiment sur ces "
-        "textes ; réponse de 3 à 6 phrases, sobre, qui s'appuie sur les textes "
-        "du jour et, quand c'est juste, sur une œuvre de oeuvres_tradition "
-        "(oeuvre = son id) avec une référence précise (chapitre, question, "
-        "homélie), sans répéter le titre de l'œuvre (ex. « sur Luc 6, 12 », "
-        "« Q. 4 », « homélie V sur Éphésiens ») ; n'invente aucune citation ; mieux vaut aucune source de "
-        "tradition qu'une source douteuse."
+        " RACINES : chaque racine s'appuie sur UNE entrée de sources_citables et "
+        "donne son id dans la clé source ; l'attribution reprend l'auteur et le "
+        "titre de cette entrée. Pour une source sous_droits : paraphrase, et au "
+        "plus une courte citation entre « », de 200 caractères au plus. Si aucune "
+        "source ne convient, la racine porte sur le contexte historique ou "
+        "biblique, SANS nommer d'auteur : pas de clé source, attribution « Note "
+        "historique » ou la référence biblique (ex. « Rm 8, 22 »). N'attribue "
+        "jamais une idée à un auteur absent de sources_citables."
     )
 
 
-def _filtrer_carnet(contrat: dict, oeuvres: dict[str, str]) -> None:
-    """Une question mal formée ou qui cite une œuvre hors liste est retirée,
+def _ajouter_carnet(demande: dict) -> None:
+    """Le carnet ne cite que les sources citables du jour."""
+    demande["consigne"] += (
+        " Ajoute aussi la clé carnet (3 à 5 {question, reponse_html, sources: "
+        "{jour: [références ou éléments de la page], tradition: [{source, "
+        "reference}]}}) : les questions qu'un lecteur se pose vraiment sur ces "
+        "textes ; réponse de 3 à 6 phrases, sobre, qui s'appuie sur les textes "
+        "du jour et, quand c'est juste, sur une entrée de sources_citables "
+        "(source = son id) avec une référence précise (paragraphe, chapitre, "
+        "homélie), sans répéter le titre ; n'invente aucune citation ; mieux "
+        "vaut aucune source de tradition qu'une source douteuse."
+    )
+
+
+def _permis(contrat: dict, eclairages: list[dict]) -> set[str]:
+    """Les ids citables après confirmation : passages retenus et éclairages."""
+    return set(contrat.get("passages_tradition") or []) | {e["id"] for e in eclairages}
+
+
+def _filtrer_racines(contrat: dict, permis: set[str]) -> None:
+    """Une racine dont la source n'est pas permise, ou qui nomme un auteur sans
+    source, est retirée ; s'il en manque, le validateur la fait réparer."""
+    gardees = []
+    for r in contrat.get("racines") or []:
+        if not isinstance(r, dict):
+            continue
+        if r.get("source"):
+            if r["source"] in permis:
+                gardees.append(r)
+        elif ATTRIBUTION_LIBRE.match(str(r.get("attribution", "")).strip()):
+            gardees.append({k: v for k, v in r.items() if k != "source"})
+    contrat["racines"] = gardees
+
+
+def _filtrer_carnet(contrat: dict, permis: set[str]) -> None:
+    """Une question mal formée ou qui cite une source non permise est retirée,
     plutôt que de faire échouer la nuit."""
     gardees = []
     for qr in contrat.get("carnet") or []:
@@ -591,12 +709,12 @@ def _filtrer_carnet(contrat: dict, oeuvres: dict[str, str]) -> None:
         tradition = sources.get("tradition") or []
         if not q or not r or not (jour or tradition):
             continue
-        if any(not isinstance(t, dict) or t.get("oeuvre") not in oeuvres
+        if any(not isinstance(t, dict) or t.get("source") not in permis
                or not str(t.get("reference", "")).strip() for t in tradition):
             continue
         gardees.append({"question": q, "reponse_html": r, "sources": {
             "jour": jour,
-            "tradition": [{"oeuvre": t["oeuvre"], "reference": str(t["reference"]).strip()} for t in tradition],
+            "tradition": [{"source": t["source"], "reference": str(t["reference"]).strip()} for t in tradition],
         }})
     contrat["carnet"] = gardees[:MAX_CARNET]
 
@@ -608,17 +726,16 @@ def _ajouter_passages(demande: dict, candidates: list[dict]) -> None:
     demande["passages_tradition"] = [{
         "id": u["id"],
         "titre": f"{AUTEURS[u['auteur']].nom}, {u['titre']}",
-        "oeuvre": AUTEURS[u["auteur"]].oeuvre,
         "verset_cite": u.get("lemme", ""),
         "resume": u.get("analyse", ""),
-        "extrait": u.get("texte", "")[:1200],
+        "extrait": u.get("texte", "")[:EXTRAIT],
     } for u in candidates]
     demande["consigne"] += (
         " Ajoute aussi la clé passages_tradition (liste des id de passages_tradition "
         "qui commentent réellement un passage lu aujourd'hui : compare verset_cite et "
-        "resume aux lectures ; liste vide si aucun). Dans le carnet, tu peux citer et "
-        "faire dialoguer ces Pères (oeuvre = leur « oeuvre », reference = leur titre "
-        "sans le nom de l'auteur) uniquement d'après les passages confirmés."
+        "resume ou extrait aux lectures ; liste vide si aucun). Racines et carnet ne "
+        "peuvent citer que les passages confirmés, et seulement pour ce que dit leur "
+        "extrait : une seconde lecture comparera chaque phrase à ce texte."
     )
 
 

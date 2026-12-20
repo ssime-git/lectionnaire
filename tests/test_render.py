@@ -79,8 +79,8 @@ class TemplateCompagnonTests(unittest.TestCase):
         self.assertTrue('class="compagnon"' in html, 'Le carnet libre doit avoir son panneau sans vidéos ni questions relues')
         self.assertIn('data-porte="lire"', html)
         self.assertIn('data-porte="comprendre"', html)
-        self.assertIn("Gloses, contexte et réponses du carnet rédigés avec l'aide d'une "
-                      "intelligence artificielle : à relire et vérifier.", html)
+        self.assertIn("rédigés avec l'aide d'une IA, relus avant publication ; "
+                      "la question libre du carnet ne l'est pas.", html)
 
     def test_videos_affichees_avec_credit_et_sans_youtube_avant_clic(self) -> None:
         html = render.rendre_html(_jour([
@@ -324,3 +324,97 @@ class ListeDesJoursTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CitationsSourceesRenduTests(unittest.TestCase):
+    """Chaque attribution mène à sa source d'origine ; l'URL vient du corpus."""
+
+    def _jour(self) -> dict:
+        d = render.charger_jour("2026-10-25")
+        return d
+
+    def _avec_racines(self, *racines: dict) -> dict:
+        d = self._jour()
+        d["citations"] = "sourcees"
+        d["verification"] = {"etat": "faite"}
+        base = {"titre": "Note", "corps_html": "Un paragraphe.", "attribution": "Note historique"}
+        d["racines"] = list(racines) + [dict(base)] * (3 - len(racines))
+        d["carnet"] = []
+        render.resoudre_sources(d)
+        return d
+
+    def test_attribution_derivee_de_la_source(self) -> None:
+        d = self._avec_racines({"titre": "R", "corps_html": "x", "source": "chrysostome-Mt-L",
+                                "attribution": "Jean Calvin, sur Matthieu 14"})
+        html = render.rendre_html(d)
+        self.assertIn("Jean Chrysostome, Homélie L sur Matthieu", html)
+        self.assertIn('href="https://fr.wikisource.org/', html)
+        self.assertIn("Lire la source", html)
+        self.assertNotIn("Jean Calvin, sur Matthieu 14", html)
+
+    def test_racine_sous_droits_reformulation(self) -> None:
+        html = render.rendre_html(self._avec_racines(
+            {"titre": "R", "corps_html": "x", "source": "lewis-charite", "attribution": ""}))
+        self.assertIn("Reformulation · C. S. Lewis", html)
+        self.assertIn('href="https://www.cslewisinstitute.org/', html)
+
+    def test_mention_sources_citees_si_tout_est_lie(self) -> None:
+        d = self._avec_racines({"titre": "R", "corps_html": "x", "source": "chrysostome-Mt-L"})
+        self.assertTrue(d["sources_verifiees"])
+        html = render.rendre_html(d)
+        self.assertIn("à partir de sources citées, relu avant publication", html)
+        self.assertIn('href="./approche.html"', html)
+
+    def test_jour_ancien_mention_neutre(self) -> None:
+        d = render.charger_jour("2026-12-07")
+        self.assertFalse(d["sources_verifiees"])
+        html = render.rendre_html(d)
+        self.assertNotIn("à partir de sources citées", html)
+        self.assertIn("Rédigé avec l'aide d'une IA, relu avant publication.", html)
+        self.assertIn(d["racines"][0]["attribution"], html)
+        self.assertNotIn('href=""', html)
+
+    def test_carnet_lie_ou_ancien_format(self) -> None:
+        d = self._jour()
+        d["carnet"] = [
+            {"question": "Q1 ?", "reponse_html": "<p>R</p>",
+             "sources": {"jour": [], "tradition": [{"source": "chrysostome-Mt-L", "reference": "§ 2"}]}},
+            {"question": "Q2 ?", "reponse_html": "<p>R</p>",
+             "sources": {"jour": [], "tradition": [{"oeuvre": "heidelberg", "reference": "Q. 4"}]}},
+        ]
+        render.resoudre_sources(d)
+        html = render.rendre_html(d)
+        self.assertRegex(html, r'class="trad"><a href="https://fr\.wikisource\.org/[^"]+"[^>]*><span>Jean Chrysostome')
+        self.assertIn("Catéchisme de Heidelberg", html)
+
+    def test_carnet_libre_non_relu_lie_a_approche(self) -> None:
+        html = render.rendre_html(self._jour())
+        self.assertRegex(html, r"non relue — à vérifier\.\s*<a href=\"\./approche\.html\"")
+
+
+class PageApprocheTests(unittest.TestCase):
+    def test_liens_approche(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(render, "DOCS", Path(tmp)):
+            render.reconstruire_index()
+            index = (Path(tmp) / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="./approche.html"', index)
+        html = render.rendre_html(render.charger_jour("2026-10-25"))
+        self.assertGreaterEqual(html.count('href="./approche.html"'), 3)  # fil, pied, mentions
+
+    def test_page_approche(self) -> None:
+        page = (render.DOCS / "approche.html").read_text(encoding="utf-8")
+        for attendu in ("Dt 4, 2", "Pr 30, 6", "Ap 22, 18-19", "relu", "Segond 1910",
+                        "Wikisource", "Université de Genève", "basculer-theme"):
+            with self.subTest(attendu=attendu):
+                self.assertIn(attendu, page)
+        self.assertIn('href="./approche.html"', (render.DOCS / "guide.html").read_text(encoding="utf-8"))
+
+
+class ApprocheVeriteTests(unittest.TestCase):
+    def test_pas_de_promesse_non_tenue(self) -> None:
+        page = (render.DOCS / "approche.html").read_text(encoding="utf-8")
+        self.assertNotIn("publiée par\nl'éditeur ou les ayants droit", page)
+        self.assertNotIn("L'IA ne cite pas de mémoire. Elle", page)
+        # Segond n'est pas encore dans le dépôt : le modèle écrit le texte.
+        self.assertNotIn("n'écrit jamais le texte biblique", page)
+        self.assertNotIn("reprise telle quelle", " ".join(page.split()))

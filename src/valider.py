@@ -19,6 +19,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sources import ATTRIBUTION_LIBRE, SOUS_DROITS, est_sourcee, resoudre  # noqa: E402
+
 CLES_REQUISES = {
     "date", "date_humaine", "semaine", "ferie", "liturgie", "deuterocanonique",
     "titre", "titre_html", "sous_titre", "traduction_globale",
@@ -36,6 +39,35 @@ MAX_CARNET = 5
 TEXTES_TRADITION = Path(__file__).resolve().parent.parent / "data" / "tradition" / "textes"
 SOURCES_INTERDITES = re.compile(
     r"\b(TOB|Bible de Jérusalem|Segond 21|traduction liturgique)\b", re.I)
+
+
+MAX_CITATION_SOUS_DROITS = 200
+
+
+def _sans_balises(fragment: str) -> str:
+    return re.sub(r"<[^>]+>", "", str(fragment))
+
+
+def longueur_citee(fragment: str) -> int:
+    """Caractères cités : entre « » (au niveau le plus extérieur, guillemets
+    imbriqués compris) et entre “ ”."""
+    texte, total, profondeur, morceau = _sans_balises(fragment), 0, 0, []
+    for c in texte:
+        if c == "«":
+            profondeur += 1
+            if profondeur == 1:
+                morceau = []
+                continue
+        elif c == "»" and profondeur:
+            profondeur -= 1
+            if profondeur == 0:
+                total += len("".join(morceau).strip())
+                continue
+        if profondeur:
+            morceau.append(c)
+    if profondeur:
+        total += len("".join(morceau).strip())
+    return total + sum(len(x.strip()) for x in re.findall(r"“([^”]*)”", texte))
 
 
 def valider(chemin: Path) -> list[str]:
@@ -144,11 +176,29 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
         fautes.append(f"source sous droits citée : {m!r}. "
                       f"Domaine public uniquement (Segond 1910, Calvin, Pères).")
 
-    # 8. Traçabilité des racines
+    # 8. Traçabilité des racines : pas de lien, pas de citation (pages
+    #    sourcées ; les pages plus anciennes gardent l'ancienne règle).
+    sourcee = est_sourcee(d)
     for r in d.get("racines", []):
-        if not r.get("attribution"):
-            fautes.append(f"racine {r.get('titre', '?')!r} : attribution manquante. "
-                          f"Le site est anonyme : son autorité vient de ses sources.")
+        nom = f"racine {r.get('titre', '?')!r}"
+        if not sourcee:
+            if not r.get("attribution"):
+                fautes.append(f"{nom} : attribution manquante. "
+                              f"Le site est anonyme : son autorité vient de ses sources.")
+            continue
+        if r.get("source"):
+            s = resoudre(r["source"])
+            if s is None:
+                fautes.append(f"{nom} : source inconnue {r['source']!r} "
+                              f"(ni passage du corpus, ni éclairage).")
+            elif s["regime"] == SOUS_DROITS:
+                cite = longueur_citee(r.get("corps_html", ""))
+                if cite > MAX_CITATION_SOUS_DROITS:
+                    fautes.append(f"{nom} : citation trop longue ({cite} caractères entre « », "
+                                  f"{MAX_CITATION_SOUS_DROITS} au plus pour un auteur sous droits).")
+        elif not ATTRIBUTION_LIBRE.match(str(r.get("attribution", "")).strip()):
+            fautes.append(f"{nom} : attribution sans source {r.get('attribution')!r}. "
+                          f"Donner une source (id du corpus ou d'éclairage), ou « Note historique ».")
 
     # 9. Vidéos (optionnelles) : uniquement le catalogue, chacune justifiée
     videos = d.get("videos") or []
@@ -187,7 +237,18 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
             jour, tradition = sources.get("jour") or [], sources.get("tradition") or []
             if not jour and not tradition:
                 fautes.append(f"{etiquette} : réponse sans source.")
+            if any((resoudre(t.get("source")) or {}).get("regime") == SOUS_DROITS for t in tradition):
+                cite = longueur_citee(qr.get("reponse_html", ""))
+                if cite > MAX_CITATION_SOUS_DROITS:
+                    fautes.append(f"{etiquette} : citation trop longue ({cite} caractères entre guillemets, "
+                                  f"{MAX_CITATION_SOUS_DROITS} au plus pour un auteur sous droits).")
             for t in tradition:
+                if sourcee or "source" in t:
+                    if resoudre(t.get("source")) is None:
+                        fautes.append(f"{etiquette} : source inconnue {t.get('source')!r}.")
+                    if not str(t.get("reference", "")).strip():
+                        fautes.append(f"{etiquette} : référence manquante pour {t.get('source')!r}.")
+                    continue
                 if t.get("oeuvre") not in permises:
                     fautes.append(f"{etiquette} : œuvre {t.get('oeuvre')!r} hors liste blanche "
                                   f"(data/tradition/oeuvres.json).")

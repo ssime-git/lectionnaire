@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import json
 import sys
 import tempfile
@@ -401,3 +402,116 @@ class PrioritePreparerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AncreWikisourceTests(unittest.TestCase):
+    """Une page Wikisource regroupe plusieurs homélies : le lien vise la bonne."""
+
+    IDS = ["headertemplate", "HOMÉLIE_XL", "ANALYSE.", "HOMÉLIE_XLI", "HOMÉLIE_L.", "HOMÉLIE_LI."]
+
+    def test_homelie_exacte(self) -> None:
+        self.assertEqual(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "L"}, self.IDS), "HOMÉLIE_L.")
+        self.assertEqual(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "XL"}, self.IDS), "HOMÉLIE_XL")
+
+    def test_appel_de_note_dans_l_ancre(self) -> None:
+        self.assertEqual(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "IX"},
+                                              ["HOMÉLIE_IX[8].", "HOMÉLIE_XIX."]), "HOMÉLIE_IX[8].")
+        self.assertEqual(corpus.ancre_passage({"auteur": "augustin", "numero": 94, "rang": 1},
+                                              ["DISCOURS_SUR_LE_PSAUME_94[191]."]), "DISCOURS_SUR_LE_PSAUME_94[191].")
+
+    def test_homelie_absente(self) -> None:
+        self.assertIsNone(corpus.ancre_passage({"auteur": "chrysostome", "homelie": "IX"}, self.IDS))
+
+    def test_psaume_augustin_arabe_ou_romain(self) -> None:
+        ids = ["DISCOURS_SUR_LE_PSAUME_84", "SERMON_AU_PEUPLE.", "DISCOURS_SUR_LE_PSAUME_LXXXV."]
+        self.assertEqual(corpus.ancre_passage({"auteur": "augustin", "numero": 84, "rang": 1}, ids),
+                         "DISCOURS_SUR_LE_PSAUME_84")
+        self.assertEqual(corpus.ancre_passage({"auteur": "augustin", "numero": 85, "rang": 1}, ids),
+                         "DISCOURS_SUR_LE_PSAUME_LXXXV.")
+
+    def test_ids_de_titres(self) -> None:
+        html = '<h3 id="HOMÉLIE_L." class="x"><span id="HOM.C3.89LIE_L."></span> HOMÉLIE L.</h3><p id="321">'
+        self.assertEqual(corpus.ids_de_titres(html), ["HOMÉLIE_L."])
+
+    def test_lire_ancre_les_passages(self) -> None:
+        html = '<h3 id="HOMÉLIE_L.">HOMÉLIE L.</h3>'
+        unite = {"id": "chrysostome-Mt-L", "livre": "Mt", "homelie": "L", "debut": [14, 23],
+                 "fin": [14, 999], "source_url": "https://fr.wikisource.org/wiki/P"}
+        faux = dataclasses.replace(corpus.AUTEURS["chrysostome"], decouper=lambda *a, **k: ([unite], []),
+                                   choisir_pages=lambda *a: ["P"])
+        with patch("corpus._html_de_la_page", return_value=html), \
+                patch("corpus._texte_de_html", return_value=""), \
+                patch.dict(corpus.AUTEURS, {"chrysostome": faux}):
+            u, = corpus._lire("chrysostome", "Mt", 14, Path(tempfile.gettempdir()))
+        self.assertEqual(u["source_url"], "https://fr.wikisource.org/wiki/P#HOMÉLIE_L.")
+
+
+class CalvinCorpusTests(unittest.TestCase):
+    """Calvin est importé une fois depuis les PDF : la nuit ne lit que le dépôt."""
+
+    def test_concordance_trouvee_depuis_marc(self) -> None:
+        self.assertTrue(corpus.passages_pour("Mc 2, 1-12", corpus.charger_passages("calvin")))
+
+    def test_epitre_trouvee(self) -> None:
+        u, = corpus.passages_pour("Ga 4, 4-7", corpus.charger_passages("calvin"))[:1]
+        self.assertEqual(u["livre"], "Ga")
+        self.assertEqual(u["debut"][0], 4)
+        self.assertLessEqual(u["debut"][1], 7)
+
+    def test_preparer_ne_lit_jamais_le_reseau_pour_calvin(self) -> None:
+        appels = []
+        def lire(cle, *a, **k):
+            appels.append(cle)
+            return []
+        with tempfile.TemporaryDirectory() as tmp, patch("corpus._lire", side_effect=lire):
+            choisis = corpus.preparer(["Ga 4, 4-7"], racine=Path(tmp), reseau=True)
+        self.assertNotIn("calvin", appels)
+        self.assertEqual(choisis, [])  # dépôt vide : rien, et pas de réseau
+
+    def test_calvin_dans_le_depot_choisi_sans_reseau(self) -> None:
+        def lire(cle, *a, **k):
+            self.assertNotEqual(cle, "calvin")
+            return []
+        with patch("corpus._lire", side_effect=lire):
+            choisis = corpus.preparer(["Ga 4, 4-7"], reseau=True)
+        self.assertTrue([c for c in choisis if c["auteur"] == "calvin"])
+
+    def test_lien_vers_la_page_du_pdf(self) -> None:
+        import sources
+        u = corpus.passages_pour("Mt 6, 1-4", corpus.charger_passages("calvin"))[0]
+        s = sources.resoudre(u["id"])
+        self.assertEqual(s["auteur"], "Jean Calvin")
+        self.assertRegex(s["url"], r"^https://www\.unige\.ch/theologie/numerisation/Calvin_NT/volume1\.pdf#page=\d+$")
+        self.assertEqual(s["regime"], "domaine_public")
+
+    def test_aucun_commentaire_vide(self) -> None:
+        for unites in corpus.charger_passages("calvin").values():
+            for u in unites:
+                self.assertGreaterEqual(len(u["texte"]), 300, u["id"])
+
+    def test_annonciation_ouvre_la_bonne_page(self) -> None:
+        """Régression du 2026-12-20 : le lien menait au début de Luc 1 (p. 30)."""
+        u = corpus.passages_pour("Lc 1, 26-38", corpus.charger_passages("calvin"))[0]
+        self.assertEqual(u["page_pdf"], 45)
+        self.assertIn("Vierge", u["texte"])
+
+
+class PsaumeSansSigleTests(unittest.TestCase):
+    """L'AELF écrit parfois « 88 (89), 2-3 » sans « Ps »."""
+
+    def test_etendue(self) -> None:
+        self.assertEqual(corpus.etendue("88 (89), 2-3, 4-5, 27.29"), ("Ps", (88, 1), (88, 999)))
+        self.assertEqual(corpus.etendue("146 (147A), 1-2, 3-4"), ("Ps", (146, 1), (146, 999)))
+
+    def test_eclairages(self) -> None:
+        import sources
+        self.assertEqual(sources._passage("22 (23), 1-6"), sources._passage("Ps 22 (23), 1-6"))
+        self.assertEqual(sources._passage("146 (147A), 1-2")[:2], ("Ps", 147))
+
+    def test_reference_a_l_entree(self) -> None:
+        import refs
+        j = refs._parse_aelf("2026-12-20", {"messes": [{"lectures": [
+            {"type": "psaume", "ref": "88 (89), 2-3, 4-5"}, {"type": "evangile", "ref": "Lc 1, 26-38"}]}]})
+        self.assertEqual([l.reference_courte for l in j.lectures], ["Ps 88 (89), 2-3, 4-5", "Lc 1, 26-38"])
+        self.assertEqual(j.lectures[0].reference, "Ps 88 (89), 2-3, 4-5")
+        self.assertEqual(j.lectures[0].sigle, "Ps")
