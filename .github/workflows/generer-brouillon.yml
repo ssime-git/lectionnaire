@@ -10,6 +10,11 @@ on:
         description: Date liturgique au format AAAA-MM-JJ
         required: true
         type: string
+      a_blanc:
+        description: "Test à blanc : code de la branche choisie, ni PR ni issue (page en artefact)"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "20 2 * * *"
 
@@ -43,10 +48,12 @@ jobs:
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           echo "Date retenue : $DATE"
 
-      - name: Récupérer main
+      # La nuit et un lancement normal partent de main. Un test à blanc part de
+      # la branche choisie dans « Run workflow », pour essayer un changement.
+      - name: Récupérer le code
         uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ inputs.a_blanc && github.ref || 'main' }}
 
       # Un jour déjà écrit (démo à la main, brouillon déjà mergé) ne se
       # régénère pas : la PR proposerait d'écraser une page relue par un
@@ -120,8 +127,17 @@ jobs:
         if: steps.existe.outputs.deja == 'false'
         run: make render DATE=${{ steps.date.outputs.date }}
 
+      - name: Garder la page du test à blanc
+        if: steps.existe.outputs.deja == 'false' && inputs.a_blanc
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-${{ steps.date.outputs.date }}
+          path: |
+            data/jours/${{ steps.date.outputs.date }}.json
+            docs/${{ steps.date.outputs.date }}.html
+
       - name: Ouvrir la pull request de relecture
-        if: steps.existe.outputs.deja == 'false'
+        if: steps.existe.outputs.deja == 'false' && !inputs.a_blanc
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -159,7 +175,7 @@ jobs:
       # Pas de page cette nuit : une issue le dit le matin même, avec le
       # lien vers le journal, plutôt qu'un jour qui manque sans bruit.
       - name: Signaler l'échec de la nuit
-        if: failure()
+        if: failure() && !inputs.a_blanc
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DATE: ${{ steps.date.outputs.date }}

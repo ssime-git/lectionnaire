@@ -60,6 +60,8 @@ workflow.
 
 Pour une autre date : **Actions → Générer un brouillon du lectionnaire → Run
 workflow**. Un jour déjà publié n'est pas régénéré.
+Coche « Test à blanc » pour essayer le code d'une branche : la page est
+générée et testée, laissée en artefact du run, sans PR ni issue.
 
 ## En local
 
