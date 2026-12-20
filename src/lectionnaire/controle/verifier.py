@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from lectionnaire.bible.ecriture import DEPOT, mots
-from lectionnaire.controle.blocs import SAVOIR, Bloc, blocs
+from lectionnaire.controle.blocs import SAVOIR, Bloc, blocs, nu, phrases
 from lectionnaire.controle.dossier import Dossier
 from lectionnaire.controle.preuves import contient, corpus_du_bloc, fautes
 from lectionnaire.tradition.sources import est_stricte, resoudre
@@ -133,8 +133,12 @@ def rapport(contrat: dict) -> str:
     lectures = contrat.get("lectures") or []
     sans_texte = [lec.get("reference", "") for lec in lectures if lec.get("texte_biblique") != DEPOT]
     noms = {b.cle: b.quoi for b in blocs(contrat)}
+    # Un titre ou une question n'affirme rien : inutile de le faire trancher.
+    annonces = {p for b in blocs(contrat) for c in ("titre", "question")
+                if c in b.textes for p in phrases(nu(b.textes[c]))}
     preuves = {cle: [p for p in liste if "extrait" in p] for cle, liste in (v.get("preuves") or {}).items()}
-    libres = {cle: [p["phrase"] for p in liste if p.get("libre")] for cle, liste in (v.get("preuves") or {}).items()}
+    libres = {cle: [p["phrase"] for p in liste if p.get("libre") and p["phrase"] not in annonces]
+              for cle, liste in (v.get("preuves") or {}).items()}
 
     lignes = ["## Compte rendu de la vérification", ""]
     if v.get("etat") != "faite":
@@ -168,7 +172,7 @@ def rapport(contrat: dict) -> str:
         lignes.append("- Sources citées, toutes prises dans le registre :")
         lignes += [f"  - {titre} → {_lien(ident)}" for titre, ident in citees]
 
-    points = [f"Retiré faute de preuve, {r['quoi']} : {r['motif']}. La page tient-elle sans ?"
+    points = [f"Retiré faute de preuve, {r['quoi']} : {r['motif'].rstrip('. ')}. La page tient-elle sans ?"
               for r in v.get("retires") or []]
     if sans_texte:
         suite = "la page renvoie le lecteur à sa Bible" if stricte else "écrit par le modèle, à comparer à une Bible"

@@ -389,6 +389,14 @@ class RapportTests(unittest.TestCase):
             self.assertIn(attendu, incertain)
         self.assertNotIn("Samarie est une capitale", r.split("Les preuves, phrase par phrase")[1])
 
+    def test_titres_et_questions_hors_de_la_liste_a_trancher(self) -> None:
+        page = verification.derouler(_page(), _verificateur())
+        page["verification"]["preuves"]["contexte-0"].append({"phrase": "Samarie", "libre": True})
+        page["verification"]["retires"] = [{"quoi": "glose « x »", "motif": "sans source."}]
+        incertain = verifier.rapport(page).split("### 🔎 À trancher par toi")[1].split("<details>")[0]
+        self.assertNotIn("contexte « Samarie »", incertain)
+        self.assertIn("sans source. La page tient-elle sans ?", incertain)
+
     def test_rapport_texte_absent(self) -> None:
         r = verifier.rapport({**_page(), "lectures": [{"reference": "Tb 3, 1"}]})
         self.assertIn("NON VÉRIFIÉ", r)
