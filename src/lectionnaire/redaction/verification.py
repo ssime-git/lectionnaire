@@ -98,12 +98,14 @@ def _acquis(contrat: dict, dossier: Dossier) -> dict[str, list[dict]]:
 
 def _second_avis(refuses: list[Bloc], refus: dict[str, list[str]], preuves: dict[str, list[dict]],
                  dossier: Dossier, appel: Appel) -> dict[str, str]:
-    """Refait juger, un par un, les blocs refusés par le seul modèle. Le refus
-    tient si le second avis refuse aussi. Sinon le bloc est gardé avec les preuves
-    du second avis (clé → motif du premier avis, pour les divergences)."""
+    """Refait juger, en un seul envoi, les blocs refusés par le seul modèle. Le
+    refus tient si le second avis refuse aussi. Sinon le bloc est gardé avec les
+    preuves du second avis (clé → motif du premier avis, pour les divergences)."""
     divergences: dict[str, str] = {}
+    if not refuses:
+        return divergences
+    refus2, preuves2, _ = controler(refuses, dossier, appel)
     for b in refuses:
-        refus2, preuves2, _ = controler([b], dossier, appel)
         if b.cle in preuves2 and b.cle not in refus2:
             divergences[b.cle] = " ; ".join(refus.pop(b.cle))
             preuves[b.cle] = preuves2[b.cle]
