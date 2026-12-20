@@ -24,7 +24,7 @@
       "reference": "Ap 15, 1-4",
       "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<p><span class=\"s\">1</span> Puis je vis dans le ciel un autre signe, grand et admirable : sept anges, ayant les sept derniers <button class=\"mot\" data-g=\"g-fleaux\">fléaux</button>, par lesquels la colère de Dieu va s'accomplir.</p><p><span class=\"s\">2</span> Et je vis comme une <button class=\"mot\" data-g=\"g-hyaline\">mer de verre</button> mêlée de feu, et sur cette mer debout ceux qui avaient vaincu la bête, et son image, et le nombre de son nom, ayant des harpes de Dieu.</p><p><span class=\"s\">3</span> Ils chantaient le cantique de Moïse, serviteur de Dieu, et le cantique de l'<button class=\"mot\" data-g=\"g-arnion\">Agneau</button>, en disant : Grandes et admirables sont tes œuvres, Seigneur Dieu tout-puissant ! Justes et véritables sont tes voies, Roi des nations !</p><p><span class=\"s\">4</span> Qui ne te craindrait, Seigneur, et qui ne glorifierait ton nom ? Car tu es seul saint, et toutes les nations viendront et se prosterneront devant toi, parce que tes jugements ont été manifestés.</p>",
+      "corps_html": "<span class=\"s\">1</span> Puis je vis dans le ciel un autre signe, grand et admirable: sept anges, qui tenaient sept <button class=\"mot\" data-g=\"g-fleaux\">fléaux</button>, les derniers, car par eux s’accomplit la colère de Dieu. <span class=\"s\">2</span> Et je vis comme une <button class=\"mot\" data-g=\"g-hyaline\">mer de verre</button>, mêlée de feu, et ceux qui avaient vaincu la bête, et son image, et le nombre de son nom, debout sur la mer de verre, ayant des harpes de Dieu. <span class=\"s\">3</span> Et ils chantent le cantique de Moïse, le serviteur de Dieu, et le cantique de l’<button class=\"mot\" data-g=\"g-arnion\">agneau</button>, en disant: Tes œuvres sont grandes et admirables, Seigneur Dieu tout-puissant! Tes voies sont justes et véritables, roi des nations! <span class=\"s\">4</span> Qui ne craindrait, Seigneur, et ne glorifierait ton nom? Car seul tu es saint. Et toutes les nations viendront, et se prosterneront devant toi, parce que tes jugements ont été manifestés.",
       "gloses": [
         {
           "id": "g-fleaux",
@@ -44,14 +44,15 @@
           "html": "Le grec <span class=\"gr\">arnion</span>, diminutif, revient vingt-neuf fois dans l'Apocalypse pour désigner l'Agneau, là où l'évangile de Jean emploie <span class=\"gr\">amnos</span>. Segond unifie en « agneau » et efface cette insistance sur le petit, le vulnérable. Le même être reste nommé par sa mise à mort (Ap 5,6) alors même qu'il se tient victorieux : les Pères, à commencer par Irénée, y ont lu que la blessure et la victoire ne s'effacent pas l'une l'autre mais se portent ensemble dans un seul nom.",
           "aujourdhui": "Il y a des personnes qu'on continue d'appeler par leur fragilité des années après qu'elles s'en sont relevées — le mot reste collé à la blessure. Ici c'est l'inverse : l'agneau est nommé par sa mort et pourtant debout, vainqueur, comme si la cicatrice et la victoire se portaient ensemble sans que l'une efface l'autre."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 97 (98), 1, 2-3ab, 7-8, 9",
       "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<p><span class=\"s\">1</span> Chantez à l'Éternel un <button class=\"mot\" data-g=\"g-shir\">cantique nouveau</button> ! Car il a fait des prodiges. Sa <button class=\"mot\" data-g=\"g-zeroa\">droite et son bras saint</button> lui sont venus en aide.</p><p><span class=\"s\">2</span> L'Éternel a manifesté son salut, il a révélé sa justice aux yeux des nations. <span class=\"s\">3ab</span> Il s'est souvenu de sa bonté et de sa fidélité envers la maison d'Israël.</p><p><span class=\"s\">7</span> Que la mer retentisse avec tout ce qu'elle contient, que le monde et ceux qui l'habitent éclatent d'allégresse, <span class=\"s\">8</span> que les fleuves battent des mains, que toutes les montagnes poussent des cris de joie,</p><p><span class=\"s\">9</span> devant l'Éternel ! Car il vient pour <button class=\"mot\" data-g=\"g-shaphat\">juger</button> la terre ; il jugera le monde avec justice, et les peuples avec équité.</p>",
+      "corps_html": "<p><span class=\"s\">1</span> Psaume. Chantez à l’Éternel un <button class=\"mot\" data-g=\"g-shir\">cantique nouveau</button>! Car il a fait des prodiges. Sa <button class=\"mot\" data-g=\"g-zeroa\">droite et son bras saint</button> lui sont venus en aide.</p><p><span class=\"s\">2</span> L’Éternel a manifesté son salut, Il a révélé sa justice aux yeux des nations.</p><p><span class=\"s\">3</span> Il s’est souvenu de sa bonté et de sa fidélité envers la maison d’Israël, Toutes les extrémités de la terre ont vu le salut de notre Dieu.</p><p><span class=\"s\">7</span> Que la mer retentisse avec tout ce qu’elle contient, Que le monde et ceux qui l’habitent éclatent d’allégresse,</p><p><span class=\"s\">8</span> Que les fleuves battent des mains, Que toutes les montagnes poussent des cris de joie,</p><p><span class=\"s\">9</span> Devant l’Éternel! Car il vient pour <button class=\"mot\" data-g=\"g-shaphat\">juger</button> la terre; Il jugera le monde avec justice, Et les peuples avec équité.</p>",
       "gloses": [
         {
           "id": "g-shir",
@@ -71,14 +72,15 @@
           "html": "L'hébreu <span class=\"gr\">shaphat</span> ne signifie pas d'abord condamner, mais trancher en faveur de celui qui n'a pas de recours, rétablir un droit bafoué — c'est le même mot qui donne le titre des Juges d'Israël, ceux qui délivrent plus qu'ils ne punissent. Segond traduit « juger », qui en français penche vers le tribunal pénal, quand l'hébreu penche vers la restauration de la justice due à l'opprimé ; c'est pourquoi le psaume fait suivre ce jugement non de crainte, mais d'applaudissements de la mer et des montagnes (v. 7-8).",
           "aujourdhui": "Attendre d'être jugé équitablement, après avoir vécu une injustice qu'on ne pouvait pas prouver, n'a pas le goût de la peur du tribunal : c'est l'espoir que quelqu'un remette enfin les choses à leur juste place, pas qu'on soit puni."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Lc 21, 12-19",
       "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<p><span class=\"s\">12</span> Mais, avant tout cela, on mettra la main sur vous, et l'on vous persécutera ; on vous <button class=\"mot\" data-g=\"g-paradidomi\">livrera</button> aux synagogues, on vous jettera en prison, on vous mènera devant des rois et devant des gouverneurs, à cause de mon nom.</p><p><span class=\"s\">13</span> Cela vous arrivera pour que vous me serviez de <button class=\"mot\" data-g=\"g-martyrion\">témoignage</button>.</p><p><span class=\"s\">14</span> Mettez-vous donc dans l'esprit de ne pas préméditer votre défense ; <span class=\"s\">15</span> car je vous donnerai une bouche et une sagesse à laquelle tous vos adversaires ne pourront résister ni répliquer.</p><p><span class=\"s\">16</span> Vous serez livrés même par vos parents, par vos frères, par vos proches et par vos amis, et ils feront mourir plusieurs d'entre vous. <span class=\"s\">17</span> Vous serez haïs de tous, à cause de mon nom.</p><p><span class=\"s\">18</span> Mais il ne se perdra pas un cheveu de votre tête ; <span class=\"s\">19</span> par votre <button class=\"mot\" data-g=\"g-hypomone\">persévérance</button> vous sauverez vos âmes.</p>",
+      "corps_html": "<span class=\"s\">12</span> Mais, avant tout cela, on mettra la main sur vous, et l’on vous persécutera; on vous <button class=\"mot\" data-g=\"g-paradidomi\">livrera</button> aux synagogues, on vous jettera en prison, on vous mènera devant des rois et devant des gouverneurs, à cause de mon nom. <span class=\"s\">13</span> Cela vous arrivera pour que vous serviez de <button class=\"mot\" data-g=\"g-martyrion\">témoignage</button>. <span class=\"s\">14</span> Mettez-vous donc dans l’esprit de ne pas préméditer votre défense; <span class=\"s\">15</span> car je vous donnerai une bouche et une sagesse à laquelle tous vos adversaires ne pourront résister ou contredire. <span class=\"s\">16</span> Vous serez livrés même par vos parents, par vos frères, par vos proches et par vos amis, et ils feront mourir plusieurs d’entre vous. <span class=\"s\">17</span> Vous serez haïs de tous, à cause de mon nom. <span class=\"s\">18</span> Mais il ne se perdra pas un cheveu de votre tête; <span class=\"s\">19</span> par votre <button class=\"mot\" data-g=\"g-hypomone\">persévérance</button> vous sauverez vos âmes.",
       "gloses": [
         {
           "id": "g-paradidomi",
@@ -98,7 +100,8 @@
           "html": "Le grec <span class=\"gr\">hypomonê</span> signifie littéralement « rester dessous », tenir sous une charge sans la fuir — une résistance active, non une patience passive. Segond traduit « persévérance », choix plus juste que « patience » adopté par d'autres traductions : Paul emploie le même mot en Romains 5,3-4, où « la tribulation produit la persévérance ». C'est ce même mot, et non un synonyme de résignation, qui porte toute la promesse du dernier verset.",
           "aujourdhui": "Tenir un engagement, une relation ou une tâche bien après que l'enthousiasme du début s'est épuisé, sans relâchement permis ni fuite possible, demande une endurance qui ne ressemble pas à de la patience tranquille — c'est porter un poids qui ne s'allège pas tout de suite."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

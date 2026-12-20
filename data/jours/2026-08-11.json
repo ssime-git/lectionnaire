@@ -22,9 +22,9 @@
     {
       "etiquette": "Première lecture",
       "reference": "Ez 2, 8 – 3, 4",
-      "traduction": "Louis Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">8</span> Toi, <button class=\"mot\" data-g=\"g-fils-homme\">fils de l'homme</button>, écoute ce que je vais te dire ! Ne sois pas rebelle, comme cette famille de rebelles ! Ouvre ta bouche, et mange ce que je te donne ! <span class=\"s\">9</span> Je regardai, et voici, une main était étendue vers moi, et elle tenait un <button class=\"mot\" data-g=\"g-rouleau\">livre en rouleau</button>. <span class=\"s\">10</span> Il le déploya devant moi, et il était écrit en dedans et en dehors ; des <button class=\"mot\" data-g=\"g-lamentations\">lamentations</button>, des plaintes et des gémissements y étaient écrits. <span class=\"s\">3,1</span> Il me dit : Fils de l'homme, mange ce que tu trouves, mange ce rouleau, et va, parle à la maison d'Israël ! <span class=\"s\">2</span> J'ouvris la bouche, et il me fit manger ce rouleau. <span class=\"s\">3</span> Il me dit : Fils de l'homme, nourris ton ventre et remplis tes entrailles de ce rouleau que je te donne ! Je le mangeai, et il fut dans ma bouche <button class=\"mot\" data-g=\"g-doux-miel\">doux comme du miel</button>. <span class=\"s\">4</span> Il me dit : Fils de l'homme, va vers la maison d'Israël, et tu leur diras mes paroles.",
+      "corps_html": "<span class=\"s\">8</span> Et toi, <button class=\"mot\" data-g=\"g-fils-homme\">fils de l’homme</button>, écoute ce que je vais te dire! Ne sois pas rebelle, comme cette famille de rebelles! Ouvre ta bouche, et mange ce que je te donnerai! <span class=\"s\">9</span> Je regardai, et voici, une main était étendue vers moi, et elle tenait un <button class=\"mot\" data-g=\"g-rouleau\">livre en rouleau</button>. <span class=\"s\">10</span> Il le déploya devant moi, et il était écrit en dedans et en dehors; des <button class=\"mot\" data-g=\"g-lamentations\">lamentations</button>, des plaintes et des gémissements y étaient écrits. <span class=\"s\">1</span> Il me dit: Fils de l’homme, mange ce que tu trouves, mange ce rouleau, et va, parle à la maison d’Israël! <span class=\"s\">2</span> J’ouvris la bouche, et il me fit manger ce rouleau. <span class=\"s\">3</span> Il me dit: Fils de l’homme, nourris ton ventre et remplis tes entrailles de ce rouleau que je te donne! Je le mangeai, et il fut dans ma bouche <button class=\"mot\" data-g=\"g-doux-miel\">doux comme du miel</button>. <span class=\"s\">4</span> Il me dit: Fils de l’homme, va vers la maison d’Israël, et dis-leur mes paroles!",
       "gloses": [
         {
           "id": "g-fils-homme",
@@ -46,14 +46,15 @@
           "lemme": "matoq kidevash",
           "html": "Hébreu <span class=\"gr\">matoq kidevash</span>, « doux comme le miel » — Segond, ici, traduit presque mot à mot, ce qui est rare pour lui, sans doute parce que l'image est déjà limpide et qu'elle fait écho à la manne d'Exode 16 comme au vocabulaire du Psaume 119. Calvin note que cette douceur ne fait pas disparaître l'amertume du contenu — les lamentations du verset 10 — mais la précède et l'accompagne : la parole de Dieu est douce à recevoir même quand ce qu'elle porte est sévère, parce que c'est Dieu lui-même qu'on y goûte, non seulement son message."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 118 (119), 14.24, 72.103, 111.131",
-      "traduction": "Louis Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">14</span> Je me réjouis en suivant tes préceptes, Comme si je possédais tous les <button class=\"mot\" data-g=\"g-tresors\">trésors</button>. <span class=\"s\">24</span> Tes préceptes font mes délices, Ce sont mes <button class=\"mot\" data-g=\"g-conseillers\">conseillers</button>. <span class=\"s\">72</span> Mieux vaut pour moi la loi de ta bouche Que des milliers d'or et d'argent. <span class=\"s\">103</span> Que ta parole est <button class=\"mot\" data-g=\"g-douce\">douce</button> à mon palais, Plus que le miel à ma bouche ! <span class=\"s\">111</span> Tes préceptes sont pour toujours mon héritage, Car ils sont la joie de mon cœur. <span class=\"s\">131</span> J'<button class=\"mot\" data-g=\"g-ouvre-bouche\">ouvre la bouche</button> et je soupire, Car je désire tes commandements.",
+      "corps_html": "<p><span class=\"s\">14</span> Je me réjouis en suivant tes préceptes, Comme si je possédais tous les <button class=\"mot\" data-g=\"g-tresors\">trésors</button>.</p><p><span class=\"s\">24</span> Tes préceptes font mes délices, Ce sont mes <button class=\"mot\" data-g=\"g-conseillers\">conseillers</button>.</p><p><span class=\"s\">72</span> Mieux vaut pour moi la loi de ta bouche Que mille objets d’or et d’argent.</p><p><span class=\"s\">103</span> Que tes paroles sont <button class=\"mot\" data-g=\"g-douce\">douces</button> à mon palais, Plus que le miel à ma bouche!</p><p><span class=\"s\">111</span> Tes préceptes sont pour toujours mon héritage, Car ils sont la joie de mon cœur.</p><p><span class=\"s\">131</span> J’<button class=\"mot\" data-g=\"g-ouvre-bouche\">ouvre la bouche</button> et je soupire, Car je suis avide de tes commandements.</p>",
       "gloses": [
         {
           "id": "g-tresors",
@@ -75,14 +76,15 @@
           "lemme": "pi-paarti",
           "html": "Hébreu <span class=\"gr\">pi-paarti</span>, de <span class=\"gr\">pa'ar</span>, « j'ai ouvert grand ma bouche » — un verbe physique, employé aussi pour la gueule béante d'un animal, bien plus fort que le poli « ouvrir la bouche ». Segond adoucit l'image et perd le halètement presque animal de l'hébreu, celui d'une bouche grande ouverte comme dans la soif ou comme l'oisillon attendant d'être nourri. Lu contre Ézéchiel 3,2 (« j'ouvris la bouche, et il me fit manger »), ce verset donne au geste du prophète sa disposition intérieure : une faim qui précède et attend le don."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Mt 18, 1-5.10.12-14",
-      "traduction": "Louis Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">1</span> En ce moment, les disciples s'approchèrent de Jésus, et dirent : Qui donc est le plus grand dans le royaume des cieux ? <span class=\"s\">2</span> Jésus, ayant appelé un petit enfant, le plaça au milieu d'eux, <span class=\"s\">3</span> et dit : Je vous le dis en vérité, si vous ne vous <button class=\"mot\" data-g=\"g-convertissez\">convertissez</button> et si vous ne devenez comme les petits enfants, vous n'entrerez pas dans le royaume des cieux. <span class=\"s\">4</span> C'est pourquoi, quiconque se rendra humble comme ce petit enfant sera le plus grand dans le royaume des cieux. <span class=\"s\">5</span> Et quiconque reçoit en mon nom un petit enfant comme celui-ci, me reçoit moi-même. (…) <span class=\"s\">10</span> Gardez-vous de <button class=\"mot\" data-g=\"g-petits\">mépriser un seul de ces petits</button> ; car je vous dis que leurs <button class=\"mot\" data-g=\"g-anges\">anges</button> dans les cieux voient continuellement la face de mon Père qui est dans les cieux. (…) <span class=\"s\">12</span> Que vous en semble ? Si un homme a cent brebis, et que l'une d'elles <button class=\"mot\" data-g=\"g-egare\">s'égare</button>, ne laisse-t-il pas les quatre-vingt-dix-neuf autres sur les montagnes, pour aller chercher celle qui s'est égarée ? <span class=\"s\">13</span> Et, s'il la trouve, je vous le dis en vérité, elle lui cause plus de joie que les quatre-vingt-dix-neuf qui ne se sont pas égarées. <span class=\"s\">14</span> De même, ce n'est pas la volonté de votre Père qui est dans les cieux, qu'il se perde un seul de ces petits.",
+      "corps_html": "<span class=\"s\">1</span> En ce moment, les disciples s’approchèrent de Jésus, et dirent: Qui donc est le plus grand dans le royaume des cieux? <span class=\"s\">2</span> Jésus, ayant appelé un petit enfant, le plaça au milieu d’eux, <span class=\"s\">3</span> et dit: Je vous le dis en vérité, si vous ne vous <button class=\"mot\" data-g=\"g-convertissez\">convertissez</button> et si vous ne devenez comme les petits enfants, vous n’entrerez pas dans le royaume des cieux. <span class=\"s\">4</span> C’est pourquoi, quiconque se rendra humble comme ce petit enfant sera le plus grand dans le royaume des cieux. <span class=\"s\">5</span> Et quiconque reçoit en mon nom un petit enfant comme celui-ci, me reçoit moi-même. <span class=\"s\">10</span> Gardez-vous de <button class=\"mot\" data-g=\"g-petits\">mépriser un seul de ces petits</button>; car je vous dis que leurs <button class=\"mot\" data-g=\"g-anges\">anges</button> dans les cieux voient continuellement la face de mon Père qui est dans les cieux. <span class=\"s\">12</span> Que vous en semble? Si un homme a cent brebis, et que l’une d’elles <button class=\"mot\" data-g=\"g-egare\">s’égare</button>, ne laisse-t-il pas les quatre-vingt-dix-neuf autres sur les montagnes, pour aller chercher celle qui s’est égarée? <span class=\"s\">13</span> Et, s’il la trouve, je vous le dis en vérité, elle lui cause plus de joie que les quatre-vingt-dix-neuf qui ne se sont pas égarées. <span class=\"s\">14</span> De même, ce n’est pas la volonté de votre Père qui est dans les cieux qu’il se perde un seul de ces petits.",
       "gloses": [
         {
           "id": "g-convertissez",
@@ -104,7 +106,8 @@
           "lemme": "planaomai",
           "html": "Grec <span class=\"gr\">planaomai</span>, passif de <span class=\"gr\">planaō</span>, « être égaré, errer » — racine qui donnera « planète », l'astre errant, et plus tard « hérésie ». Segond traduit par un réfléchi, « s'égare », alors que la forme passive grecque laisse ouverte la question de savoir si la brebis s'est éloignée d'elle-même ou a été entraînée. La scène, qui prolonge Ézéchiel 34 et annonce la parabole de Luc 15, forme l'une des images les plus continues des deux Testaments pour dire l'attention de Dieu portée un par un, et non en masse, à ce qui est perdu."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

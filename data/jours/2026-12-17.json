@@ -24,28 +24,30 @@
       "etiquette": "Première lecture",
       "reference": "Genèse 49, 2.8-10",
       "traduction": "Segond 1910",
-      "corps_html": "<span class=\"init\">R</span><span class=\"s\">2</span>assemblez-vous, et écoutez, fils de Jacob ! Écoutez Israël, votre père ! <span class=\"s\">8</span>Juda, tu recevras les hommages de tes frères ; ta main sera sur la nuque de tes ennemis. <span class=\"s\">9</span>Juda est un jeune lion. <span class=\"s\">10</span>Le sceptre ne s'éloignera point de Juda, ni le bâton souverain d'entre ses pieds, jusqu'à ce que vienne le <button class=\"mot\" data-g=\"g-schilo\">Schilo</button>, et que les peuples lui obéissent.",
+      "corps_html": "<span class=\"init\">R</span><span class=\"s\">2</span>assemblez-vous, et écoutez, fils de Jacob! Écoutez Israël, votre père! <span class=\"s\">8</span> Juda, tu recevras les hommages de tes frères; Ta main sera sur la nuque de tes ennemis. Les fils de ton père se prosterneront devant toi. <span class=\"s\">9</span> Juda est un jeune lion. Tu reviens du carnage, mon fils! Il ploie les genoux, il se couche comme un lion, Comme une lionne: qui le fera lever? <span class=\"s\">10</span> Le sceptre ne s’éloignera point de Juda, Ni le bâton souverain d’entre ses pieds, Jusqu’à ce que vienne le <button class=\"mot\" data-g=\"g-schilo\">Schilo</button>, Et que les peuples lui obéissent.",
       "gloses": [
         {
           "id": "g-schilo",
           "lemme": "Schilo",
           "html": "Le mot le plus discuté de la Genèse. Segond le laisse tel quel, faute de certitude. On y a lu « celui à qui appartient le sceptre », ou « celui qui apporte la paix ». Les rabbins comme les Pères y ont vu une annonce messianique — une promesse suspendue à un mot qu'on ne sait pas traduire. Matthieu, six siècles plus tard, ouvre son évangile en rattachant Jésus à Juda."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "classe": "psaume",
       "etiquette": "Psaume",
       "reference": "71 (72), 1-2.3-4.7-8.17",
-      "traduction": "antienne du jour",
-      "corps_html": "<em>« En ces jours-là, fleurira la justice, grande paix jusqu'à la fin des temps. »</em><br><br>Dieu, donne au roi tes jugements, au fils du roi ta justice. Qu'il gouverne ton peuple avec justice, qu'il fasse droit aux malheureux. En ces jours-là fleurira la justice. <button class=\"mot\" data-g=\"g-nom\">Que son nom dure toujours</button> ; qu'il se perpétue tant que subsistera le soleil !",
+      "traduction": "Segond 1910",
+      "corps_html": "<p><span class=\"s\">1</span> De Salomon. O Dieu, donne tes jugements au roi, Et ta justice au fils du roi!</p><p><span class=\"s\">2</span> Il jugera ton peuple avec justice, Et tes malheureux avec équité.</p><p><span class=\"s\">3</span> Les montagnes porteront la paix pour le peuple, Et les collines aussi, par l’effet de ta justice.</p><p><span class=\"s\">4</span> Il fera droit aux malheureux du peuple, Il sauvera les enfants du pauvre, Et il écrasera l’oppresseur.</p><p><span class=\"s\">7</span> En ses jours le juste fleurira, Et la paix sera grande jusqu’à ce qu’il n’y ait plus de lune.</p><p><span class=\"s\">8</span> Il dominera d’une mer à l’autre, Et du fleuve aux extrémités de la terre.</p><p><span class=\"s\">17</span> Son nom subsistera <button class=\"mot\" data-g=\"g-nom\">toujours</button>, Aussi longtemps que le soleil, son nom se perpétuera; Par lui on se bénira mutuellement, Et toutes les nations le diront heureux.</p>",
       "gloses": [
         {
           "id": "g-nom",
           "lemme": "Que son nom dure",
           "html": "Le psaume demande qu'un nom traverse le temps. La généalogie de Matthieu est la réponse littérale : quarante-deux noms qui ont traversé mille ans pour aboutir à un seul. Ce que le psalmiste espérait pour un roi, l'évangéliste l'écrit comme un registre d'état civil."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "classe": "genealogie",

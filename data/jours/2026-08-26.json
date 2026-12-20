@@ -22,9 +22,9 @@
     {
       "etiquette": "Lecture",
       "reference": "2 Th 3, 6-10.16-18",
-      "traduction": "Segond",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">6</span> Nous vous recommandons, frères, au nom de notre Seigneur Jésus-Christ, de vous éloigner de tout frère qui vit dans le <button class=\"mot\" data-g=\"g-ataktos\">désordre</button>, et non selon les instructions que vous avez reçues de nous. <span class=\"s\">7</span> Vous savez vous-mêmes comment il faut nous imiter, car nous n'avons pas vécu parmi vous dans le désordre. <span class=\"s\">8</span> Nous n'avons mangé gratuitement le pain de personne ; mais, dans le travail et dans la peine, nous avons été nuit et jour à l'œuvre, pour n'être à charge à aucun de vous. <span class=\"s\">9</span> Ce n'est pas que nous n'en eussions le droit, mais nous avons voulu vous donner en nous-mêmes un <button class=\"mot\" data-g=\"g-typos\">modèle</button> à imiter. <span class=\"s\">10</span> Car, lorsque nous étions chez vous, nous vous disions expressément : Si quelqu'un ne veut pas travailler, qu'il ne mange pas non plus. <span class=\"s\">16</span> Que le Seigneur de la paix vous donne lui-même la paix en tout temps, de toute manière ! Que le Seigneur soit avec vous tous ! <span class=\"s\">17</span> Je vous salue, moi Paul, de ma propre main, ce qui est un signe dans chaque lettre ; c'est ainsi que j'écris. <span class=\"s\">18</span> Que la grâce de notre Seigneur Jésus-Christ soit avec vous tous !",
+      "corps_html": "<span class=\"s\">6</span> nous vous recommandons, frères, au nom de notre Seigneur Jésus-Christ, de vous éloigner de tout frère qui vit dans le <button class=\"mot\" data-g=\"g-ataktos\">désordre</button>, et non selon les instructions que vous avez reçues de nous. <span class=\"s\">7</span> Vous savez vous-mêmes comment il faut nous imiter, car nous n’avons pas vécu parmi vous dans le désordre. <span class=\"s\">8</span> Nous n’avons mangé gratuitement le pain de personne; mais, dans le travail et dans la peine, nous avons été nuit et jour à l’œuvre, pour n’être à charge à aucun de vous. <span class=\"s\">9</span> Ce n’est pas que nous n’en eussions le droit, mais nous avons voulu vous donner en nous-mêmes un <button class=\"mot\" data-g=\"g-typos\">modèle</button> à imiter. <span class=\"s\">10</span> Car, lorsque nous étions chez vous, nous vous disions expressément: Si quelqu’un ne veut pas travailler, qu’il ne mange pas non plus. <span class=\"s\">16</span> Que le Seigneur de la paix vous donne lui-même la paix en tout temps, de toute manière! Que le Seigneur soit avec vous tous! <span class=\"s\">17</span> Je vous salue, moi Paul, de ma propre main. C’est là ma signature dans toutes mes lettres; c’est ainsi que j’écris. <span class=\"s\">18</span> Que la grâce de notre Seigneur Jésus-Christ soit avec vous tous!",
       "gloses": [
         {
           "id": "g-ataktos",
@@ -36,14 +36,15 @@
           "lemme": "typos",
           "html": "<span class=\"gr\">typos</span> désigne d'abord la marque laissée par un coup, l'empreinte du sceau dans la cire — c'est le mot que Jean emploiera pour les marques des clous dans les mains du Christ ressuscité. Segond le traduit ici par « modèle », traduction juste mais qui perd la dimension physique de l'empreinte : Paul ne propose pas une doctrine à admirer mais un corps, sa propre fatigue, dans lequel les Thessaloniciens doivent venir se couler comme le métal dans le moule. Calvin note que Paul choisit délibérément l'exemple plutôt que le seul précepte, parce qu'une vie regardée instruit plus sûrement qu'une parole entendue."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 127 (128), 1-2, 4-5",
-      "traduction": "Segond",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">1</span> <button class=\"mot\" data-g=\"g-ashrei\">Heureux</button> tout homme qui <button class=\"mot\" data-g=\"g-yare\">craint</button> l'Éternel, Qui marche dans ses voies ! <span class=\"s\">2</span> Tu jouis alors du travail de tes mains, Tu es heureux, tu prospères. <span class=\"s\">4</span> C'est ainsi qu'est béni L'homme qui craint l'Éternel. <span class=\"s\">5</span> L'Éternel te bénira de Sion, Et tu verras le bonheur de Jérusalem Tous les jours de ta vie ;",
+      "corps_html": "<p><span class=\"s\">1</span> Cantique des degrés. <button class=\"mot\" data-g=\"g-ashrei\">Heureux</button> tout homme qui <button class=\"mot\" data-g=\"g-yare\">craint</button> l’Éternel, Qui marche dans ses voies!</p><p><span class=\"s\">2</span> Tu jouis alors du travail de tes mains, Tu es heureux, tu prospères.</p><p><span class=\"s\">4</span> C’est ainsi qu’est béni L’homme qui craint l’Éternel.</p><p><span class=\"s\">5</span> L’Éternel te bénira de Sion, Et tu verras le bonheur de Jérusalem Tous les jours de ta vie;</p>",
       "gloses": [
         {
           "id": "g-ashrei",
@@ -55,14 +56,15 @@
           "lemme": "yare’",
           "html": "Le verbe <span class=\"gr\">yare’</span> couvre en hébreu un spectre qui va de la terreur pure à la révérence la plus intime ; Segond choisit uniformément « craindre », ce qui en français moderne penche vers la peur et masque l'autre pôle du mot, celui de l'homme qui se tient devant Dieu avec un respect qui ne fuit pas mais s'approche. Calvin, commentant ce psaume, insiste sur le fait que cette crainte n'est jamais servile chez le fidèle : elle est la racine d'où sort le travail même de ses mains, évoqué au verset suivant."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Mt 23, 27-32",
-      "traduction": "Segond",
+      "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">27</span> Malheur à vous, scribes et pharisiens <button class=\"mot\" data-g=\"g-hypocrites\">hypocrites</button> ! parce que vous ressemblez à des <button class=\"mot\" data-g=\"g-sepulcres\">sépulcres blanchis</button>, qui paraissent beaux au dehors, et qui, au dedans, sont pleins d'ossements de morts et de toute espèce d'impuretés. <span class=\"s\">28</span> Vous de même, au dehors, vous paraissez justes aux hommes, mais, au dedans, vous êtes remplis d'hypocrisie et d'iniquité. <span class=\"s\">29</span> Malheur à vous, scribes et pharisiens hypocrites ! parce que vous bâtissez les tombeaux des prophètes et ornez les sépulcres des justes, <span class=\"s\">30</span> et que vous dites : Si nous avions vécu du temps de nos pères, nous ne nous serions pas joints à eux pour répandre le sang des prophètes. <span class=\"s\">31</span> Vous témoignez ainsi contre vous-mêmes que vous êtes les fils de ceux qui ont tué les prophètes. <span class=\"s\">32</span> Vous aussi, <button class=\"mot\" data-g=\"g-combler\">comblez la mesure</button> de vos pères.",
+      "corps_html": "<span class=\"s\">27</span> Malheur à vous, scribes et pharisiens <button class=\"mot\" data-g=\"g-hypocrites\">hypocrites</button>! Parce que vous ressemblez à des <button class=\"mot\" data-g=\"g-sepulcres\">sépulcres blanchis</button>, qui paraissent beaux au-dehors, et qui, au-dedans, sont pleins d’ossements de morts et de toute espèce d’impuretés. <span class=\"s\">28</span> Vous de même, au-dehors, vous paraissez justes aux hommes, mais, au-dedans, vous êtes pleins d’hypocrisie et d’iniquité. <span class=\"s\">29</span> Malheur à vous, scribes et pharisiens hypocrites! Parce que vous bâtissez les tombeaux des prophètes et ornez les sépulcres des justes, <span class=\"s\">30</span> et que vous dites: Si nous avions vécu du temps de nos pères, nous ne nous serions pas joints à eux pour répandre le sang des prophètes. <span class=\"s\">31</span> Vous témoignez ainsi contre vous-mêmes que vous êtes les fils de ceux qui ont tué les prophètes. <span class=\"s\">32</span> <button class=\"mot\" data-g=\"g-combler\">Comblez</button> donc la mesure de vos pères.",
       "gloses": [
         {
           "id": "g-hypocrites",
@@ -79,7 +81,8 @@
           "lemme": "plērōsate to metron",
           "html": "<span class=\"gr\">plēroō</span>, remplir, achever, est le même verbe que Matthieu emploie pour dire que l'Écriture s'« accomplit » en Jésus. Segond traduit ici « comblez la mesure », formule presque commerciale, celle du grain qu'on tasse dans le boisseau jusqu'au bord. L'ironie est amère : le mot de l'accomplissement, réservé ailleurs aux promesses de Dieu qui se réalisent en Christ, sert ici à dire l'achèvement d'une faute, comme si l'iniquité elle-même avait sa plénitude et son heure."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [

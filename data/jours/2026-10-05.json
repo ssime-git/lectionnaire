@@ -22,9 +22,9 @@
     {
       "etiquette": "Première lecture",
       "reference": "Ga 1, 6-12",
-      "traduction": "Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "",
-      "corps_html": "<span class=\"s\">6</span> Je m'étonne que vous vous détourniez si promptement de celui qui vous a appelés par la grâce de Christ, pour passer à un <button class=\"mot\" data-g=\"g-heteron\">autre Évangile</button>. <span class=\"s\">7</span> Non pas qu'il y ait un autre Évangile, mais il y a des gens qui vous troublent, et qui veulent renverser l'Évangile de Christ. <span class=\"s\">8</span> Si quelqu'un vous annonce un autre Évangile que celui que nous avons prêché, qu'il soit <button class=\"mot\" data-g=\"g-anathema\">anathème</button>! <span class=\"s\">9</span> Nous l'avons dit précédemment, et je le répète à cette heure: si quelqu'un vous annonce un autre Évangile que celui que vous avez <button class=\"mot\" data-g=\"g-parelabon\">reçu</button>, qu'il soit anathème! <span class=\"s\">10</span> Et maintenant, est-ce la faveur des hommes que je désire, ou celle de Dieu? Est-ce des hommes que je veux plaire? Si je plaisais encore aux hommes, je ne serais pas serviteur de Christ. <span class=\"s\">11</span> Je vous déclare, frères, que l'Évangile que j'ai annoncé ne vient pas de l'homme; <span class=\"s\">12</span> car je ne l'ai ni reçu ni appris d'un homme, mais par une <button class=\"mot\" data-g=\"g-apokalypsis\">révélation</button> de Jésus-Christ.",
+      "corps_html": "<span class=\"s\">6</span> Je m’étonne que vous vous détourniez si promptement de celui qui vous a appelés par la grâce de Christ, pour passer à un <button class=\"mot\" data-g=\"g-heteron\">autre Évangile</button>. <span class=\"s\">7</span> Non pas qu’il y ait un autre Évangile, mais il y a des gens qui vous troublent, et qui veulent renverser l’Évangile de Christ. <span class=\"s\">8</span> Mais, quand nous-mêmes, quand un ange du ciel annoncerait un autre Évangile que celui que nous vous avons prêché, qu’il soit <button class=\"mot\" data-g=\"g-anathema\">anathème</button>! <span class=\"s\">9</span> Nous l’avons dit précédemment, et je le répète à cette heure: si quelqu’un vous annonce un autre Évangile que celui que vous avez <button class=\"mot\" data-g=\"g-parelabon\">reçu</button>, qu’il soit anathème! <span class=\"s\">10</span> Et maintenant, est-ce la faveur des hommes que je désire, ou celle de Dieu? Est-ce que je cherche à plaire aux hommes? Si je plaisais encore aux hommes, je ne serais pas serviteur de Christ. <span class=\"s\">11</span> Je vous déclare, frères, que l’Évangile qui a été annoncé par moi n’est pas de l’homme; <span class=\"s\">12</span> car je ne l’ai ni reçu ni appris d’un homme, mais par une <button class=\"mot\" data-g=\"g-apokalypsis\">révélation</button> de Jésus-Christ.",
       "gloses": [
         {
           "id": "g-heteron",
@@ -46,14 +46,15 @@
           "lemme": "apokalypsis",
           "html": "Le mot grec signifie littéralement un dévoilement, de <span class=\"gr\">apo</span> (loin de) et <span class=\"gr\">kalyptō</span> (couvrir, voiler) — c'est le même mot qui donnera son titre à l'Apocalypse. Segond traduit « révélation », fidèle au sens, mais l'image française perd le geste concret du voile qu'on arrache. Paul oppose ainsi deux manières radicalement différentes de recevoir une vérité: l'enseignement qui se transmet de bouche à oreille, et le dévoilement qui vient d'en haut sans intermédiaire humain — c'est cette seconde origine qu'il revendique pour son Évangile."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Psaume",
       "reference": "Ps 110 (111), 1-2, 7-8, 9.10c",
-      "traduction": "Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "psaume",
-      "corps_html": "<span class=\"s\">1</span> Louez l'Éternel! Je louerai l'Éternel de tout mon cœur, dans la compagnie des hommes droits et dans l'assemblée. <span class=\"s\">2</span> Les <button class=\"mot\" data-g=\"g-maasim\">œuvres</button> de l'Éternel sont grandes, recherchées par tous ceux qui les aiment. <span class=\"s\">7</span> Les œuvres de ses mains sont vérité et justice, tous ses préceptes sont solides. <span class=\"s\">8</span> Ils sont affermis pour toujours, à perpétuité, ils sont faits avec fidélité et droiture. <span class=\"s\">9</span> Il a envoyé la <button class=\"mot\" data-g=\"g-pedout\">rédemption</button> à son peuple, il a établi pour toujours son alliance; son nom est <button class=\"mot\" data-g=\"g-qadosh\">saint</button> et redoutable. <span class=\"s\">10c</span> Sa gloire subsiste à jamais.",
+      "corps_html": "<p><span class=\"s\">1</span> Louez l’Éternel! Je louerai l’Éternel de tout mon cœur, Dans la réunion des hommes droits et dans l’assemblée.</p><p><span class=\"s\">2</span> Les <button class=\"mot\" data-g=\"g-maasim\">œuvres</button> de l’Éternel sont grandes, Recherchées par tous ceux qui les aiment.</p><p><span class=\"s\">7</span> Les œuvres de ses mains sont fidélité et justice; Toutes ses ordonnances sont véritables,</p><p><span class=\"s\">8</span> Affermies pour l’éternité, Faites avec fidélité et droiture.</p><p><span class=\"s\">9</span> Il a envoyé la <button class=\"mot\" data-g=\"g-pedout\">délivrance</button> à son peuple, Il a établi pour toujours son alliance; Son nom est <button class=\"mot\" data-g=\"g-qadosh\">saint</button> et redoutable.</p><p><span class=\"s\">10</span> La crainte de l’Éternel est le commencement de la sagesse; Tous ceux qui l’observent ont une raison saine. Sa gloire subsiste à jamais.</p>",
       "gloses": [
         {
           "id": "g-maasim",
@@ -70,14 +71,15 @@
           "lemme": "qadosh",
           "html": "La racine signifie séparer, mettre à part: le nom de Dieu est « saint » en ce sens qu'il est d'un autre ordre que tout le reste, inaccessible et pourtant nommé. Segond garde « saint », traduction constante depuis la Vulgate (sanctus) et reçue par toute la tradition chrétienne, mais le mot hébreu porte davantage l'idée d'une altérité radicale que celle, plus morale en français, de pureté. Calvin, commentant les psaumes, insiste sur le fait que craindre ce nom-là n'est pas terreur servile mais reconnaissance de la distance infinie entre créateur et créature."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     },
     {
       "etiquette": "Évangile",
       "reference": "Lc 10, 25-37",
-      "traduction": "Segond, 1910",
+      "traduction": "Segond 1910",
       "classe": "evangile",
-      "corps_html": "<span class=\"s\">25</span> Un <button class=\"mot\" data-g=\"g-nomikos\">docteur de la loi</button> se leva, et dit à Jésus, pour l'<button class=\"mot\" data-g=\"g-ekpeirazo\">éprouver</button>: Maître, que dois-je faire pour hériter la vie éternelle? <span class=\"s\">26</span> Jésus lui dit: Qu'est-il écrit dans la loi? Qu'y lis-tu? <span class=\"s\">27</span> Il répondit: Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, de toute ta force, et de toute ta pensée; et ton <button class=\"mot\" data-g=\"g-plesion\">prochain</button> comme toi-même. <span class=\"s\">28</span> Tu as bien répondu, lui dit Jésus. Fais cela, et tu vivras. <span class=\"s\">29</span> Mais lui, voulant se justifier, dit à Jésus: Et qui est mon prochain? <span class=\"s\">30</span> Jésus reprit la parole, et dit: Un homme descendait de Jérusalem à Jéricho. Il tomba au milieu des brigands, qui le dépouillèrent, le chargèrent de coups, et s'en allèrent, le laissant à demi mort. <span class=\"s\">31</span> Un sacrificateur, qui par hasard descendait par le même chemin, ayant vu cet homme, passa outre. <span class=\"s\">32</span> Un Lévite, qui arriva aussi dans ce lieu, l'ayant vu, passa outre. <span class=\"s\">33</span> Mais un Samaritain, qui voyageait, étant venu là, fut <button class=\"mot\" data-g=\"g-splagchnizomai\">saisi de compassion</button> lorsqu'il le vit. <span class=\"s\">34</span> Il s'approcha, et banda ses plaies, en y versant de l'huile et du vin; puis il le mit sur sa propre monture, le conduisit à une hôtellerie, et prit soin de lui. <span class=\"s\">35</span> Le lendemain, il tira deux deniers, les donna à l'hôte, et dit: Aie soin de lui, et ce que tu dépenseras de plus, je te le rendrai quand je repasserai. <span class=\"s\">36</span> Lequel de ces trois te semble avoir été le prochain de celui qui était tombé au milieu des brigands? <span class=\"s\">37</span> C'est celui qui a exercé la compassion envers lui, répondit le docteur de la loi. Et Jésus lui dit: Va, et fais de même.",
+      "corps_html": "<span class=\"s\">25</span> Un <button class=\"mot\" data-g=\"g-nomikos\">docteur de la loi</button> se leva, et dit à Jésus, pour l’<button class=\"mot\" data-g=\"g-ekpeirazo\">éprouver</button>: Maître, que dois-je faire pour hériter la vie éternelle? <span class=\"s\">26</span> Jésus lui dit: Qu’est-il écrit dans la loi? Qu’y lis-tu? <span class=\"s\">27</span> Il répondit: Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, de toute ta force, et de toute ta pensée; et ton <button class=\"mot\" data-g=\"g-plesion\">prochain</button> comme toi-même. <span class=\"s\">28</span> Tu as bien répondu, lui dit Jésus; fais cela, et tu vivras. <span class=\"s\">29</span> Mais lui, voulant se justifier, dit à Jésus: Et qui est mon prochain? <span class=\"s\">30</span> Jésus reprit la parole, et dit: Un homme descendait de Jérusalem à Jéricho. Il tomba au milieu des brigands, qui le dépouillèrent, le chargèrent de coups, et s’en allèrent, le laissant à demi mort. <span class=\"s\">31</span> Un sacrificateur, qui par hasard descendait par le même chemin, ayant vu cet homme, passa outre. <span class=\"s\">32</span> Un Lévite, qui arriva aussi dans ce lieu, l’ayant vu, passa outre. <span class=\"s\">33</span> Mais un Samaritain, qui voyageait, étant venu là, fut ému de <button class=\"mot\" data-g=\"g-splagchnizomai\">compassion</button> lorsqu’il le vit. <span class=\"s\">34</span> Il s’approcha, et banda ses plaies, en y versant de l’huile et du vin; puis il le mit sur sa propre monture, le conduisit à une hôtellerie, et prit soin de lui. <span class=\"s\">35</span> Le lendemain, il tira deux deniers, les donna à l’hôte, et dit: Aie soin de lui, et ce que tu dépenseras de plus, je te le rendrai à mon retour. <span class=\"s\">36</span> Lequel de ces trois te semble avoir été le prochain de celui qui était tombé au milieu des brigands? <span class=\"s\">37</span> C’est celui qui a exercé la miséricorde envers lui, répondit le docteur de la loi. Et Jésus lui dit: Va, et toi, fais de même.",
       "gloses": [
         {
           "id": "g-nomikos",
@@ -99,7 +101,8 @@
           "lemme": "splagchnizomai",
           "html": "Le verbe vient de <span class=\"gr\">splagchna</span>, les entrailles, siège physique de l'émotion la plus profonde dans l'anthropologie grecque antique — Segond traduit « fut saisi de compassion », juste mais qui perd la viscéralité du terme original. Dans les évangiles, ce verbe n'est jamais employé pour un geste humain ordinaire: on le trouve pour le père du fils prodigue en Luc 15, 20, et pour Jésus devant les foules — jamais pour les prêtres ni les lévites. Origène, dans son homélie trente-quatre sur Luc, en tire que le Samaritain figure le Christ lui-même, seul capable de cette compassion-là, et non un simple modèle à imiter à la force de nos propres sentiments."
         }
-      ]
+      ],
+      "texte_biblique": "depot"
     }
   ],
   "contexte": [
