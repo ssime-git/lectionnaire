@@ -4,7 +4,7 @@ dossier.py — le dossier de preuves d'une page.
 Tout ce que la page a le droit d'affirmer se trouve ici, assemblé par le
 programme et jamais par le modèle : texte biblique du dépôt, mots hébreux et
 grecs avec leur définition, extraits des auteurs enregistrés, lectures de la
-veille, titres des vidéos.
+veille.
 
     python -m lectionnaire.controle.dossier AAAA-MM-JJ     (ou : make dossier)
 """
@@ -21,7 +21,6 @@ from lectionnaire.bible.ecriture import _SIGLES, _plat, analyser, dernier_verset
 from lectionnaire.chemins import JOURS
 from lectionnaire.tradition.corpus import texte_passage
 from lectionnaire.tradition.sources import eclairages_pour, fiche_eclairage, resoudre
-from lectionnaire.videos import charger_catalogue
 
 # Le rédacteur et le vérificateur lisent exactement le même extrait.
 EXTRAIT = 4000
@@ -71,7 +70,6 @@ class Dossier:
     sources: dict[str, dict] = field(default_factory=dict)     # id → {auteur, titre, extrait…}
     alentours: dict[str, str] = field(default_factory=dict)
     veille: dict[str, str] = field(default_factory=dict)
-    videos: dict[str, str] = field(default_factory=dict)       # id → titre au catalogue
 
     def mot(self, strong: str, lecture: str) -> dict | None:
         """La fiche d'un mot, seulement s'il est bien dans cette lecture."""
@@ -107,13 +105,11 @@ class Dossier:
             preuves["versets_cites"] = cites
         if bloc.cle == "suite_hier":
             preuves["veille"] = self.veille
-        if bloc.cle.startswith("video-"):
-            preuves["titre_de_la_video"] = self.videos.get(bloc.cle.removeprefix("video-"), "")
         return preuves
 
 
 def monter(references: list[str], sources: list[str], veille: list[str] = ()) -> Dossier:
-    d = Dossier(videos=charger_catalogue())
+    d = Dossier()
     for ref in references:
         if texte := _texte_biblique(ref):
             d.lectures[ref] = texte

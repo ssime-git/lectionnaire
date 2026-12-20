@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 from lectionnaire.bible import ecriture, refs
 from lectionnaire.controle import valider
-from lectionnaire.redaction import composition, generate, moteurs
+from lectionnaire.redaction import composition, generate, moteurs, sections
 
 SECRETS = {
     "CLOUDFLARE_ACCOUNT_ID": "account-id",
@@ -382,11 +382,12 @@ class ReparerTests(unittest.TestCase):
         casse = self._casser(_contrat_valide())
         fautes = valider.valider_contrat(casse)
         repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
-        repare["videos"] = [{"id": "inventee123", "raison": "x", "groupe": "mot"},
-                            {"id": "1g4u57TSY0g", "raison": 7, "groupe": "mot"}]
+        repare["videos"] = [{"id": "inventee123", "lecture": "Mt 11, 25-27", "groupe": "mot"},
+                            {"id": "1g4u57TSY0g", "lecture": "Mt 11, 25-27", "raison": "inventée", "groupe": "mot"}]
         with patch("lectionnaire.redaction.generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
             resultat = generate._reparer(casse, fautes, catalogue={"1g4u57TSY0g": "Shema / Écouter"})
-        self.assertEqual(resultat["videos"], [{"id": "1g4u57TSY0g", "raison": "7", "groupe": "mot"}])
+        self.assertEqual(resultat["videos"], [{"id": "1g4u57TSY0g", "lecture": "Mt 11, 25-27", "groupe": "mot",
+                                               "raison": "En lien avec Mt 11, 25-27 : « Shema / Écouter »"}])
 
     def test_reparer_reimpose_les_champs_deterministes(self) -> None:
         casse = self._casser(_contrat_valide())
@@ -462,11 +463,33 @@ class ContratTests(unittest.TestCase):
 
 class VideosTests(unittest.TestCase):
     CATALOGUE = {f"vid{i:08d}": f"Titre {i}" for i in range(12)}
+    LECTURES = [{"reference": "Lc 1, 26-38"}, {"reference": "Ps 24 (23), 1-6"}]
+
+    def test_la_raison_est_composee_par_le_programme(self) -> None:
+        contrat = {"lectures": self.LECTURES, "videos": [
+            {"id": "vid00000003", "lecture": "Lc 1, 26-38", "raison": "Gabriel annonce un fils.", "groupe": "mot"}]}
+        generate._filtrer_videos(contrat, self.CATALOGUE)
+        self.assertEqual(contrat["videos"], [{"id": "vid00000003", "lecture": "Lc 1, 26-38", "groupe": "mot",
+                                              "raison": "En lien avec Lc 1, 26-38 : « Titre 3 »"}])
+
+    def test_une_lecture_qui_n_est_pas_du_jour_retire_la_video(self) -> None:
+        contrat = {"lectures": self.LECTURES, "videos": [
+            {"id": "vid00000001", "lecture": "Jn 3, 16", "groupe": "mot"},
+            {"id": "vid00000002", "raison": "sans lecture", "groupe": "mot"}]}
+        generate._filtrer_videos(contrat, self.CATALOGUE)
+        self.assertEqual(contrat["videos"], [])
+
+    def test_la_consigne_ne_demande_plus_de_raison(self) -> None:
+        demande = {"consigne": "Produis le JSON."}
+        generate._ajouter_catalogue(demande, self.CATALOGUE)
+        self.assertIn("{id, lecture, groupe", demande["consigne"])
+        self.assertNotIn("{id, raison", demande["consigne"])
 
     def test_filtrer_retire_inconnues_doublons_et_tronque(self) -> None:
-        bonnes = [{"id": f"vid{i:08d}", "raison": "Lien au jour.", "groupe": "mot", "titre": "inventé"}
+        bonnes = [{"id": f"vid{i:08d}", "lecture": "Lc 1, 26-38", "groupe": "mot", "titre": "inventé"}
                   for i in range(10)]
-        contrat = {"videos": [{"id": "inventee123", "raison": "x", "groupe": "mot"}, bonnes[0], *bonnes]}
+        contrat = {"lectures": self.LECTURES,
+                   "videos": [{"id": "inventee123", "lecture": "Lc 1, 26-38", "groupe": "mot"}, bonnes[0], *bonnes]}
         generate._filtrer_videos(contrat, self.CATALOGUE)
         ids = [v["id"] for v in contrat["videos"]]
         self.assertEqual(len(ids), 8)
@@ -474,10 +497,11 @@ class VideosTests(unittest.TestCase):
         self.assertNotIn("inventee123", ids)
         self.assertTrue(all("titre" not in v for v in contrat["videos"]))
 
-    def test_filtrer_retire_sans_raison_et_groupe_inconnu(self) -> None:
-        contrat = {"videos": [{"id": "vid00000000", "raison": " ", "groupe": "mot"},
-                              {"id": "vid00000001", "raison": "Lien.", "groupe": "theme"},
-                              {"id": "vid00000002", "raison": "Lien.", "groupe": "livre"}]}
+    def test_filtrer_retire_sans_lecture_et_groupe_inconnu(self) -> None:
+        contrat = {"lectures": self.LECTURES,
+                   "videos": [{"id": "vid00000000", "lecture": " ", "groupe": "mot"},
+                              {"id": "vid00000001", "lecture": "Lc 1, 26-38", "groupe": "theme"},
+                              {"id": "vid00000002", "lecture": "Lc 1, 26-38", "groupe": "livre"}]}
         generate._filtrer_videos(contrat, self.CATALOGUE)
         self.assertEqual([v["id"] for v in contrat["videos"]], ["vid00000002"])
 
@@ -491,6 +515,103 @@ class VideosTests(unittest.TestCase):
         generate._ajouter_catalogue(demande, {"1g4u57TSY0g": "Shema / Écouter"})
         self.assertEqual(demande["catalogue_videos"], ["1g4u57TSY0g | Shema / Écouter"])
         self.assertIn("videos (0 à 8", demande["consigne"])
+
+
+class SectionManquanteTests(unittest.TestCase):
+    """_reparer ne redemande que la section quand c'est la seule faute."""
+    CONTEXTE = [{"titre": "Le lieu", "corps_html": "Le texte parle de Mt 11, 25."},
+                {"titre": "La suite", "corps_html": "Le verset 27 continue."}]
+
+    @staticmethod
+    def _sans(champ: str) -> tuple[dict, list[str]]:
+        casse = {**_contrat_valide(), champ: []}
+        return casse, valider.valider_contrat(casse)
+
+    def test_une_seule_faute_de_minimum_n_appelle_que_la_section(self) -> None:
+        casse, fautes = self._sans("contexte")
+        self.assertEqual(fautes, ["contexte : 0 entrées, 2 attendues"])
+        with patch("lectionnaire.redaction.generate._appel",
+                   return_value=generate.json.dumps({"contexte": self.CONTEXTE})) as appel:
+            resultat = generate._reparer(casse, fautes)
+        self.assertEqual(appel.call_count, 1)
+        systeme, demande = appel.call_args.args
+        self.assertEqual(systeme, sections.SECTION)
+        charge = json.loads(demande)
+        self.assertEqual(set(charge), {"section", "consigne", "lectures", "alentours"})
+        self.assertIn("Mt 11, 25-27", charge["lectures"])
+        self.assertEqual(valider.valider_contrat(resultat), [])
+        self.assertEqual([c["titre"] for c in resultat["contexte"]], ["Le lieu", "La suite"])
+
+    def test_les_racines_recoivent_les_sources_citables(self) -> None:
+        casse, fautes = self._sans("racines")
+        racines = [{"titre": f"r{i}", "corps_html": "c", "attribution": a}
+                   for i, a in enumerate(("Rm 10, 17", "Rm 8, 22", "Is 7, 9"))]
+        src = [{"id": "lewis-charite", "auteur": "C. S. Lewis", "titre": "t", "extrait": "x", "regime": "sous_droits"}]
+        with patch("lectionnaire.redaction.generate._appel",
+                   return_value=generate.json.dumps({"racines": racines})) as appel:
+            resultat = generate._reparer(casse, fautes, sources=src)
+        self.assertEqual(appel.call_count, 1)
+        self.assertEqual(json.loads(appel.call_args.args[1])["sources_citables"], src)
+        self.assertEqual(valider.valider_contrat(resultat), [])
+
+    def test_une_autre_faute_garde_la_reparation_de_toute_la_page(self) -> None:
+        casse, _ = self._sans("contexte")
+        casse["lectures"][0]["corps_html"] = "<p>loue</p>"  # glose orpheline en plus
+        fautes = valider.valider_contrat(casse)
+        self.assertGreater(len(fautes), 1)
+        repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
+        with patch("lectionnaire.redaction.generate._appel",
+                   return_value=generate.json.dumps(repare, ensure_ascii=False)) as appel:
+            generate._reparer(casse, fautes)
+        self.assertEqual(appel.call_args.args[0], generate.REPARATEUR)
+
+    def test_section_illisible_compte_comme_un_essai_sans_relance(self) -> None:
+        casse, fautes = self._sans("contexte")
+        with patch("lectionnaire.redaction.generate._appel", return_value="pas du JSON") as appel:
+            with self.assertRaisesRegex(generate.BrouillonRejete, "toujours invalide"):
+                generate._reparer(casse, fautes)
+        self.assertEqual(appel.call_count, 2)  # les deux essais de _reparer, rien de plus
+
+
+class JourLiturgiqueTests(unittest.TestCase):
+    INFOS = {"jour_liturgique_nom": "4e dimanche de l'Avent", "annee": "C", "couleur": "violet",
+             "semaine": "4e semaine de l'Avent", "jour": "dimanche"}
+
+    def test_compose_depuis_l_aelf(self) -> None:
+        self.assertEqual(generate.jour_liturgique(self.INFOS), "4e dimanche de l'Avent — année C")
+        self.assertEqual(generate.jour_liturgique({"jour_liturgique_nom": "Noël"}), "Noël")
+        self.assertEqual(generate.jour_liturgique({"annee": "C"}), "")
+        self.assertEqual(generate.jour_liturgique({}), "")
+
+    def test_champ_deterministe(self) -> None:
+        self.assertIn("jour_liturgique", generate.CHAMPS_DETERMINISTES)
+        self.assertIn("ni le titre ni le sous-titre ne le disent", generate.VOIX)
+
+    def test_construire_json_le_prend_de_l_aelf_et_non_du_modele(self) -> None:
+        from lectionnaire.bible.refs import JourLiturgique, Lecture
+        lecture = Lecture("evangile", "Mt", "Matthieu 11, 25-27", "Mt 11, 25-27")
+        jour = JourLiturgique("2026-12-20", self.INFOS, [lecture])
+        contenu = {k: v for k, v in _contrat_valide().items() if k not in ("gravure_svg", "date")}
+        contenu["lectures"][0]["gloses"] = []
+        contenu["lectures"][0]["corps_html"] = "<p>x</p>"
+        contenu["jour_liturgique"] = "3e dimanche inventé"
+        contenu["videos"] = [{"id": "1g4u57TSY0g", "lecture": "Mt 11, 25-27", "raison": "inventée", "groupe": "mot"}]
+        vu: list[str] = []
+
+        def appel(systeme: str, demande: str, **_) -> str:
+            vu.append(demande)
+            return generate.json.dumps(contenu, ensure_ascii=False)
+        with patch.object(generate, "recuperer", return_value=jour), \
+                patch.object(generate, "_veille", return_value=[]), \
+                patch.object(generate, "preparer_passages", return_value=[]), \
+                patch.object(generate, "charger_catalogue", return_value={"1g4u57TSY0g": "Shema / Écouter"}), \
+                patch.object(generate, "_appel", side_effect=appel), \
+                patch.object(generate, "_generer_gravure", return_value=generate._GRAVURE_ABSENTE), \
+                patch.object(generate, "derouler", side_effect=lambda c: {**c, "verification": {}}):
+            contrat = generate.construire_json("2026-12-20")
+        self.assertEqual(contrat["jour_liturgique"], "4e dimanche de l'Avent — année C")
+        self.assertIn("sans le jour liturgique", json.loads(vu[0])["consigne"])
+        self.assertEqual(contrat["videos"][0]["raison"], "En lien avec Mt 11, 25-27 : « Shema / Écouter »")
 
 
 class CarnetGenerationTests(unittest.TestCase):

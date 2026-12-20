@@ -5,7 +5,9 @@ verification.py — la boucle suivie par chaque génération et chaque retouche.
 
 Un bloc toujours refusé au dernier tour est retiré. S'il est indispensable, ou
 si le vérificateur ne répond pas, tout s'arrête : une page non vérifiée n'est
-jamais écrite.
+jamais écrite. Si ce retrait laisse une section sous le minimum du contrat
+(contexte, racines), elle est rédigée de nouveau, seule, puis vérifiée : refusée,
+la page l'est aussi.
 
     python -m lectionnaire.redaction.verification AAAA-MM-JJ [--reecrire]
 """
@@ -21,8 +23,10 @@ from lectionnaire.chemins import JOURS
 from lectionnaire.controle.blocs import Bloc, blocs, empreinte
 from lectionnaire.controle.dossier import Dossier, depuis_contrat
 from lectionnaire.controle.preuves import corpus_du_bloc, fautes
+from lectionnaire.controle.valider import SECTIONS, minimum_section
 from lectionnaire.controle.verifier import Appel, VerificationIndisponible, _recevable, controler
 from lectionnaire.redaction.moteurs import _appel, _json_propre
+from lectionnaire.redaction.sections import produire_section
 from lectionnaire.tradition.sources import est_stricte
 
 TOURS = 3
@@ -138,6 +142,31 @@ def _reecrire(refuses: list[Bloc], refus: dict[str, list[str]], dossier: Dossier
     return a_retirer
 
 
+def _regenerer(champ: str, contrat: dict, dossier: Dossier, appel: Appel, valides: dict,
+               divergents: dict) -> bool:
+    """Rédige de nouveau une section sous son minimum, puis la fait vérifier,
+    second avis compris. Une section refusée, ou impossible à rédiger, refuse la page."""
+    mini, plein = minimum_section(champ, est_stricte(contrat)), SECTIONS[champ][1]
+    if len(contrat.get(champ) or []) >= mini:
+        return False
+    print(f"⚠  {champ} : sous son minimum ({mini}), rédigée de nouveau, seule.")
+    try:
+        nouvelles = produire_section(champ, dossier, appel)
+    except ValueError as exc:
+        raise PageRefusee(f"{champ} : sous son minimum et impossible à rédiger de nouveau : {exc}") from exc
+    contrat[champ] = ((contrat.get(champ) or []) + nouvelles)[:plein]
+    a_voir = [b for b in blocs(contrat) if _signature(b) not in valides]
+    refus, preuves, par_modele = controler(a_voir, dossier, appel)
+    par_cle = {b.cle: b for b in a_voir}
+    for cle, motif in _second_avis([par_cle[c] for c in par_modele], refus, preuves, dossier, appel).items():
+        divergents[_signature(par_cle[cle])] = {"quoi": par_cle[cle].quoi, "motif": motif}
+    if refus:
+        raise PageRefusee(f"{champ} rédigée de nouveau, toujours refusée :\n"
+                          + "\n".join(f"- {b.quoi} : {' ; '.join(refus[b.cle])}" for b in a_voir if b.cle in refus))
+    valides |= {_signature(b): preuves[b.cle] for b in a_voir if b.cle in preuves}
+    return True
+
+
 def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
              dossier: Dossier | None = None) -> dict:
     """Vérifie toute la page, sur place. Sans `reecrire` (texte retouché par un
@@ -156,11 +185,14 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
                       for d in ancien.get("divergences") or [] if d.get("quoi") == b.quoi}
     if valides:
         print(f"Vérification : {len(valides)} bloc(s) déjà vérifié(s) et inchangé(s), non rejugé(s).")
+    a_refaire: set[str] = set()           # sections tombées sous leur minimum
 
     def retirer(b: Bloc, motifs: list[str]) -> None:
         if b.retirer is None:
             raise PageRefusee(f"{b.quoi}, indispensable, reste sans preuve : {' ; '.join(motifs)}")
         b.retirer()
+        a_refaire.update(c for c in SECTIONS
+                         if len(contrat.get(c) or []) < minimum_section(c, est_stricte(contrat)))
         retires.append({"quoi": b.quoi, "motif": " ; ".join(motifs)})
         print(f"⚠  {b.quoi} : retiré. {' ; '.join(motifs)}")
 
@@ -192,6 +224,7 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
         ote = {r["quoi"] for r in retires}
         reecrits |= {b.quoi: None for b in refuses if b.quoi not in ote}
 
+    regeneres = [c for c in sorted(a_refaire) if _regenerer(c, contrat, dossier, appel, valides, divergents)]
     restants = blocs(contrat)
     oublies = [b.quoi for b in restants if _signature(b) not in valides]
     if oublies:  # ne doit pas arriver : un bloc changé sans être revu
@@ -201,7 +234,7 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
     gardes = {k: v for k, v in (contrat.get("verification") or {}).items() if k in ("alertes", "essais")}
     contrat["verification"] = {
         **gardes, "etat": "faite", "empreinte": empreinte(contrat), "controles": len(restants),
-        "reecrits": [q for q in reecrits if q not in ote], "retires": retires,
+        "reecrits": [q for q in reecrits if q not in ote], "retires": retires, "regeneres": regeneres,
         "preuves": {b.cle: valides[_signature(b)] for b in restants},
         "signatures": {b.cle: _empreinte_bloc(b) for b in restants},
         "divergences": [divergents[_signature(b)] for b in restants if _signature(b) in divergents],

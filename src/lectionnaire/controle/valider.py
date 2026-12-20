@@ -39,6 +39,10 @@ MAX_VIDEOS = 8
 CATALOGUE_VIDEOS = DATA / "videos.json"
 OEUVRES_TRADITION = TRADITION / "oeuvres.json"
 MAX_CARNET = 5
+# Les comptes que le template attend : (minimum d'une page stricte, plein). Une
+# page stricte en a parfois moins : on ne remplit pas pour remplir. La
+# vérification s'y tient aussi : elle ne laisse jamais une section sous son minimum.
+SECTIONS = {"contexte": (1, 2), "racines": (1, 3)}
 TEXTES_TRADITION = TRADITION / "textes"
 SOURCES_INTERDITES = re.compile(
     r"\b(TOB|Bible de Jérusalem|Segond 21|traduction liturgique)\b", re.I)
@@ -91,6 +95,23 @@ def _verification_absente(d: dict) -> list[str]:
     if v.get("empreinte") != empreinte(d):
         return ["texte modifié depuis sa vérification : lancer « make verifier DATE=… »"]
     return []
+
+
+def minimum_section(champ: str, stricte: bool) -> int:
+    """Le moins d'entrées qu'une section peut avoir."""
+    mini, plein = SECTIONS[champ]
+    return mini if stricte else plein
+
+
+def fautes_de_sections(d: dict) -> dict[str, str]:
+    """champ → faute, pour chaque section dont le compte est hors des bornes."""
+    stricte = est_stricte(d)
+    sortie = {}
+    for champ, (_, plein) in SECTIONS.items():
+        n = len(d.get(champ) or [])
+        if not minimum_section(champ, stricte) <= n <= plein:
+            sortie[champ] = f"{champ} : {n} entrées, {'1 à ' if stricte else ''}{plein} attendues"
+    return sortie
 
 
 def _ids_du_catalogue() -> set[str]:
@@ -188,10 +209,7 @@ def valider_contrat(d: dict, catalogue: set[str] | None = None,
     # 6. Contexte et racines : les comptes attendus par le template
     #    Une page stricte en a parfois moins : on ne remplit pas pour remplir.
     stricte = est_stricte(d)
-    for champ, plein in (("contexte", 2), ("racines", 3)):
-        n = len(d.get(champ) or [])
-        if not (1 if stricte else plein) <= n <= plein:
-            fautes.append(f"{champ} : {n} entrées, {'1 à ' if stricte else ''}{plein} attendues")
+    fautes += fautes_de_sections(d).values()
     if stricte:
         for lec in d.get("lectures", []):
             for g in lec.get("gloses") or []:

@@ -12,7 +12,7 @@ from unittest.mock import patch
 from lectionnaire.bible import mots
 from lectionnaire.bible.ecriture import poser
 from lectionnaire.controle import blocs, dossier, preuves, valider, verifier
-from lectionnaire.redaction import generate, verification
+from lectionnaire.redaction import generate, sections, verification
 from lectionnaire.rendu import render
 
 SOURCE = "chrysostome-Mt-L"
@@ -79,13 +79,15 @@ class BlocsTests(unittest.TestCase):
         """Chaque champ rédigé reçoit un jeton : aucun ne doit échapper au contrôle."""
         page = _page()
         page["suite_hier"] = "x"
-        page["videos"] = [{"id": "v", "raison": "x", "groupe": "mot"}]
+        page["videos"] = [{"id": "v", "lecture": "Is 7, 9", "raison": "x", "groupe": "mot"}]
         page["pauses"] = [{"question": "x", "suite": "x"}]
         page["carnet"] = [{"question": "x", "reponse_html": "x", "sources": {"jour": [], "tradition": []}}]
         hors_controle = {
             "date", "date_humaine", "semaine", "ferie", "nom", "hex", "hex_sombre", "traduction_globale",
             "references_brutes", "gravure_svg", "citations", "preuves", "reference", "classe", "etiquette", "id",
-            "groupe", "attribution", "traduction", "texte_biblique", "mots",
+            "groupe", "attribution",
+            "lecture@videos", "raison",      # composées par le programme, hors vérification (voir SectionsTests)
+ "traduction", "texte_biblique", "mots",
             "corps_html@lectures",           # texte biblique, comparé au dépôt
             "titre_html", "lemme",           # ramenés au titre et au mot du verset
         }
@@ -420,6 +422,98 @@ class MemoireTests(unittest.TestCase):
                     return _verificateur()(systeme, demande)
             return base(systeme, demande)
         self.assertEqual(verification.stabilite(_page(), appel), ["contexte « Samarie »"])
+
+
+class SectionsTests(unittest.TestCase):
+    """Les minimums du contrat, la section régénérée, la raison des vidéos."""
+    NEUF = {"contexte": [{"titre": "Samarie", "corps_html": "Le verset nomme Samarie."}]}
+
+    def _appel(self, section: dict | None, refuser: str = "INVENTION"):
+        verdict = _verificateur(refuser)
+        self.vus: list[str] = []
+
+        def appel(systeme: str, demande: str) -> dict:
+            self.vus.append(systeme)
+            if systeme == verification.REECRIVAIN:   # le modèle s'obstine
+                return {"blocs": [{"cle": b["cle"], "textes": b["textes"]} for b in json.loads(demande)["blocs"]]}
+            if systeme == sections.SECTION:
+                return section or {}
+            return verdict(systeme, demande)
+        return appel
+
+    def _page_sans_bon_contexte(self) -> dict:
+        page = _page()
+        page["contexte"][0]["corps_html"] = "Une INVENTION."
+        return page
+
+    def test_les_minimums_viennent_de_valider(self) -> None:
+        self.assertIs(verification.SECTIONS, valider.SECTIONS)
+        self.assertEqual(valider.SECTIONS, {"contexte": (1, 2), "racines": (1, 3)})
+        with patch.dict(valider.SECTIONS, {"contexte": (2, 2)}):
+            self.assertEqual(list(valider.fautes_de_sections(_page())), ["contexte"])
+            self.assertTrue(any("contexte" in f for f in valider.valider_contrat(_page())))
+        self.assertEqual(valider.fautes_de_sections(_page()), {})
+
+    def test_retirer_le_dernier_contexte_regenere_la_section_puis_la_verifie(self) -> None:
+        page = self._page_sans_bon_contexte()
+        verification.derouler(page, self._appel(self.NEUF))
+        self.assertEqual(self.vus.count(verification.REECRIVAIN), verification.TOURS - 1)
+        self.assertEqual(self.vus.count(sections.SECTION), 1)
+        # Après la section, un dernier appel : sa vérification.
+        self.assertNotIn(self.vus[-1], (verification.REECRIVAIN, sections.SECTION))
+        self.assertGreater(len(self.vus) - 1, self.vus.index(sections.SECTION))
+        v = page["verification"]
+        self.assertEqual((v["regeneres"], [r["quoi"] for r in v["retires"]]), (["contexte"], ["contexte « Samarie »"]))
+        self.assertEqual(page["contexte"][0]["corps_html"], "Le verset nomme Samarie.")
+        self.assertIn("contexte-0", v["preuves"])
+        self.assertEqual(valider.valider_contrat(page), [])
+        self.assertEqual(valider._verification_absente(page), [])
+
+    def test_section_regeneree_refusee_refuse_la_page(self) -> None:
+        page = self._page_sans_bon_contexte()
+        mauvaise = {"contexte": [{"titre": "Autre", "corps_html": "Une INVENTION."}]}
+        with self.assertRaisesRegex(verification.PageRefusee, "contexte rédigée de nouveau, toujours refusée"):
+            verification.derouler(page, self._appel(mauvaise))
+        self.assertEqual(self.vus.count(sections.SECTION), 1)   # pas de seconde chance
+
+    def test_section_impossible_a_rediger_refuse_la_page(self) -> None:
+        with self.assertRaisesRegex(verification.PageRefusee, "impossible à rédiger"):
+            verification.derouler(self._page_sans_bon_contexte(), self._appel({"contexte": []}))
+
+    def test_au_dessus_du_minimum_rien_n_est_regenere(self) -> None:
+        page = self._page_sans_bon_contexte()
+        page["contexte"].append({"titre": "Juda", "corps_html": "Le verset nomme Juda."})
+        verification.derouler(page, self._appel(self.NEUF))
+        self.assertNotIn(sections.SECTION, self.vus)
+        self.assertEqual(page["verification"]["regeneres"], [])
+        self.assertEqual([c["titre"] for c in page["contexte"]], ["Juda"])
+
+    def test_le_minimum_de_valider_commande_la_regeneration(self) -> None:
+        page = self._page_sans_bon_contexte()
+        page["contexte"].append({"titre": "Juda", "corps_html": "Le verset nomme Juda."})
+        with patch.dict(valider.SECTIONS, {"contexte": (2, 2)}):
+            verification.derouler(page, self._appel(self.NEUF))
+        self.assertEqual(page["verification"]["regeneres"], ["contexte"])
+        self.assertEqual([c["titre"] for c in page["contexte"]], ["Juda", "Samarie"])
+
+    def test_la_raison_d_une_video_n_est_pas_verifiee(self) -> None:
+        page = _page()
+        page["videos"] = [{"id": "v", "lecture": "Is 7, 9", "groupe": "mot",
+                           "raison": "En lien avec Is 7, 9 : « Shema / Écouter »"}]
+        envoyes: list[str] = []
+        verdict = _verificateur()
+
+        def appel(systeme: str, demande: str) -> dict:
+            envoyes.extend(b["cle"] for b in json.loads(demande)["blocs"])
+            return verdict(systeme, demande)
+        v = verification.derouler(page, appel)["verification"]
+        self.assertTrue(envoyes)
+        self.assertFalse([c for c in envoyes + list(v["preuves"]) if c.startswith("video-")])
+        self.assertFalse([b for b in blocs.blocs(page) if "raison" in b.champs])
+        # Mais l'empreinte la suit : la retoucher à la main se voit.
+        avant = blocs.empreinte(page)
+        page["videos"][0]["raison"] = "Autre"
+        self.assertNotEqual(blocs.empreinte(page), avant)
 
 
 class CommandeTests(unittest.TestCase):

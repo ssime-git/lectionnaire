@@ -4,7 +4,7 @@
 
 Seuls les jours sans clé « videos » sont traités, par lots (un appel pour
 plusieurs jours, pour ménager le quota). Mêmes règles que la nuit : ids du
-catalogue uniquement, une raison par vidéo, filtrées avant écriture. Relancer
+catalogue uniquement, une lecture par vidéo, filtrées avant écriture. Relancer
 reprend là où l'on s'est arrêté.
 """
 from __future__ import annotations
@@ -24,11 +24,11 @@ LOT = 10
 CONSIGNE = (
     "Tu choisis des vidéos de la chaîne BibleProject - Français pour des pages "
     "de lectionnaire. Pour chaque jour, 0 à " + str(MAX_VIDEOS) + " vidéos "
-    "{id, raison, groupe: 'mot'|'livre'}, uniquement des ids de catalogue_videos : "
+    "{id, lecture, groupe: 'mot'|'livre'}, uniquement des ids de catalogue_videos : "
     "'mot' pour une étude de mot ou un thème qui touche un verset précis du jour, "
-    "'livre' pour le panorama d'un livre lu ce jour ; raison = une phrase qui relie "
-    "la vidéo à un verset ou à un livre du jour. Une liste vide vaut mieux qu'une "
-    "vidéo sans lien réel. Réponds UNIQUEMENT par un objet JSON {date: [vidéos]}."
+    "'livre' pour le panorama d'un livre lu ce jour ; lecture = la référence "
+    "EXACTE d'une lecture du jour (champ lectures), sans raison : le programme la "
+    "compose. Une liste vide vaut mieux qu'une vidéo sans lien réel. Réponds UNIQUEMENT par un objet JSON {date: [vidéos]}."
 )
 
 

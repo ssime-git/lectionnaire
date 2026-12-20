@@ -88,7 +88,7 @@
   <section id="haut"><div class="ouverture">
     <div class="dire">
       <p class="date"><i aria-hidden="true"></i><span>{{ date_complete | default(date_humaine) | capitalize }}</span></p>
-      <p class="semaine">{{ semaine }}{% if liturgie.nom %}, {{ liturgie.nom }}{% endif %}{% if ferie %}, {{ ferie }}{% endif %}</p>
+      <p class="semaine">{{ jour_liturgique or semaine }}{% if liturgie.nom %}, {{ liturgie.nom }}{% endif %}{% if ferie %}, {{ ferie }}{% endif %}</p>
       <h1{% if titre | length > 18 %} class="moyen"{% endif %}>{{ titre_html | safe }}</h1>
       <p class="chapeau">{{ sous_titre }}</p>
       {% if deuterocanonique %}<p class="badge">Comprend un livre deutérocanonique</p>{% endif %}
