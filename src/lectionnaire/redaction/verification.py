@@ -12,13 +12,16 @@ jamais écrite.
 
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
 import sys
 
 from lectionnaire.chemins import JOURS
 from lectionnaire.controle.blocs import Bloc, blocs, empreinte
 from lectionnaire.controle.dossier import Dossier, depuis_contrat
-from lectionnaire.controle.verifier import Appel, VerificationIndisponible, controler
+from lectionnaire.controle.preuves import corpus_du_bloc, fautes
+from lectionnaire.controle.verifier import Appel, VerificationIndisponible, _recevable, controler
 from lectionnaire.redaction.moteurs import _appel, _json_propre
 from lectionnaire.tradition.sources import est_stricte
 
@@ -45,7 +48,12 @@ mots_de_la_lecture."""
 
 
 class PageRefusee(ValueError):
-    """La page contient des affirmations sans preuve qu'on n'a pas pu ôter."""
+    """La page contient des affirmations sans preuve qu'on n'a pas pu ôter.
+    `refuses` : les clés des blocs refusés."""
+
+    def __init__(self, message: str, refuses: list[str] | None = None) -> None:
+        super().__init__(message)
+        self.refuses = refuses or []
 
 
 def appel_json(systeme: str, demande: str) -> dict:
@@ -63,6 +71,44 @@ def appel_json(systeme: str, demande: str) -> dict:
 
 def _signature(b: Bloc) -> str:
     return json.dumps([b.quoi, b.lecture, b.textes, b.mots, b.sources], ensure_ascii=False)
+
+
+def _empreinte_bloc(b: Bloc) -> str:
+    """Empreinte courte de la signature d'un bloc, gardée dans le JSON."""
+    return hashlib.sha256(_signature(b).encode("utf-8")).hexdigest()[:16]
+
+
+def _acquis(contrat: dict, dossier: Dossier) -> dict[str, list[dict]]:
+    """Les blocs déjà acceptés par une vérification précédente et qui n'ont pas
+    bougé : même signature, extraits toujours retrouvés dans le dossier, contrôles
+    du programme toujours passés. Aucun appel au modèle (signature → preuves)."""
+    v = contrat.get("verification") or {}
+    signatures, enregistrees = v.get("signatures") or {}, v.get("preuves") or {}
+    acquis: dict[str, list[dict]] = {}
+    for b in blocs(contrat):
+        liste = enregistrees.get(b.cle)
+        if signatures.get(b.cle) != _empreinte_bloc(b) or not isinstance(liste, list):
+            continue
+        corpus = corpus_du_bloc(b, dossier)
+        if all(p.get("libre") or _recevable(str(p.get("extrait") or ""), corpus) for p in liste) \
+                and not fautes(b, dossier):
+            acquis[_signature(b)] = liste
+    return acquis
+
+
+def _second_avis(refuses: list[Bloc], refus: dict[str, list[str]], preuves: dict[str, list[dict]],
+                 dossier: Dossier, appel: Appel) -> dict[str, str]:
+    """Refait juger, un par un, les blocs refusés par le seul modèle. Le refus
+    tient si le second avis refuse aussi. Sinon le bloc est gardé avec les preuves
+    du second avis (clé → motif du premier avis, pour les divergences)."""
+    divergences: dict[str, str] = {}
+    for b in refuses:
+        refus2, preuves2, _ = controler([b], dossier, appel)
+        if b.cle in preuves2 and b.cle not in refus2:
+            divergences[b.cle] = " ; ".join(refus.pop(b.cle))
+            preuves[b.cle] = preuves2[b.cle]
+            print(f"   · {b.quoi} : refusé au premier avis, accepté au second, gardé.")
+    return divergences
 
 
 def _reecrire(refuses: list[Bloc], refus: dict[str, list[str]], dossier: Dossier, appel: Appel) -> list[Bloc]:
@@ -95,9 +141,19 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
     """Vérifie toute la page, sur place. Sans `reecrire` (texte retouché par un
     humain), rien n'est modifié : un refus lève PageRefusee avec la liste."""
     dossier = dossier or depuis_contrat(contrat)
-    valides: dict[str, list[dict]] = {}   # bloc accepté → ses preuves
+    ancien = contrat.get("verification") or {}
+    valides = _acquis(contrat, dossier)   # signature d'un bloc accepté → ses preuves
     reecrits: dict[str, None] = {}
     retires: list[dict] = []
+    divergents: dict[str, dict] = {}      # signature → {quoi, motif} : gardé au second avis
+    if valides:  # même page revue : on garde l'historique des blocs encore présents
+        quoi = {b.quoi for b in blocs(contrat)}
+        reecrits = {q: None for q in ancien.get("reecrits") or [] if q in quoi}
+        retires = [r for r in ancien.get("retires") or [] if r.get("quoi") not in quoi]
+        divergents = {_signature(b): d for b in blocs(contrat) if _signature(b) in valides
+                      for d in ancien.get("divergences") or [] if d.get("quoi") == b.quoi}
+    if valides:
+        print(f"Vérification : {len(valides)} bloc(s) déjà vérifié(s) et inchangé(s), non rejugé(s).")
 
     def retirer(b: Bloc, motifs: list[str]) -> None:
         if b.retirer is None:
@@ -108,7 +164,10 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
 
     for tour in range(1, TOURS + 1):
         a_voir = [b for b in blocs(contrat) if _signature(b) not in valides]
-        refus, preuves = controler(a_voir, dossier, appel)
+        refus, preuves, par_modele = controler(a_voir, dossier, appel)
+        par_cle = {b.cle: b for b in a_voir}
+        for cle, motif in _second_avis([par_cle[c] for c in par_modele], refus, preuves, dossier, appel).items():
+            divergents[_signature(par_cle[cle])] = {"quoi": par_cle[cle].quoi, "motif": motif}
         valides |= {_signature(b): preuves[b.cle] for b in a_voir if b.cle in preuves}
         refuses = [b for b in a_voir if b.cle in refus]
         print(f"Vérification, tour {tour}/{TOURS} : {len(a_voir) - len(refuses)} bloc(s) accepté(s), "
@@ -116,7 +175,8 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
         if not refuses:
             break
         if not reecrire:
-            raise PageRefusee("\n".join(f"- {b.quoi} : {' ; '.join(refus[b.cle])}" for b in refuses))
+            raise PageRefusee("\n".join(f"- {b.quoi} : {' ; '.join(refus[b.cle])}" for b in refuses),
+                              [b.cle for b in refuses])
         if tour == TOURS:
             for b in refuses:
                 retirer(b, refus[b.cle])
@@ -141,6 +201,8 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
         **gardes, "etat": "faite", "empreinte": empreinte(contrat), "controles": len(restants),
         "reecrits": [q for q in reecrits if q not in ote], "retires": retires,
         "preuves": {b.cle: valides[_signature(b)] for b in restants},
+        "signatures": {b.cle: _empreinte_bloc(b) for b in restants},
+        "divergences": [divergents[_signature(b)] for b in restants if _signature(b) in divergents],
     }
     return contrat
 
@@ -150,9 +212,39 @@ def a_jour(contrat: dict) -> bool:
     return v.get("etat") == "faite" and v.get("empreinte") == empreinte(contrat)
 
 
+PASSAGES = 3
+
+
+def stabilite(contrat: dict, appel: Appel = appel_json, passages: int = PASSAGES) -> list[str]:
+    """Rejuge la page `passages` fois à froid (copie sans mémoire, rien d'écrit)
+    et rend les `quoi` des blocs dont le verdict change d'un passage à l'autre."""
+    froid = {k: v for k, v in contrat.items() if k != "verification"}
+    verdicts: list[dict[str, bool]] = []
+    for i in range(1, passages + 1):
+        copie = copy.deepcopy(froid)
+        noms = {b.cle: b.quoi for b in blocs(copie)}
+        try:
+            derouler(copie, appel, reecrire=False)
+            refuses: set[str] = set()
+        except PageRefusee as exc:
+            refuses = set(exc.refuses)
+        print(f"Passage {i}/{passages} : {len(refuses)} bloc(s) refusé(s).")
+        verdicts.append({quoi: cle not in refuses for cle, quoi in noms.items()})
+    return [q for q in verdicts[0] if len({v[q] for v in verdicts}) > 1]
+
+
 def main(args: list[str]) -> int:
     chemin = JOURS / f"{args[0]}.json"
     contrat = json.loads(chemin.read_text(encoding="utf-8"))
+    if "--stabilite" in args:
+        try:
+            instables = stabilite(contrat)
+        except VerificationIndisponible as exc:
+            print(f"✗ {chemin.name} : mesure impossible.\n{exc}")
+            return 1
+        print(f"{len(instables)} bloc(s) sur {len(blocs(contrat))} changent de verdict d'un passage à l'autre"
+              + "".join(f"\n  - {q}" for q in instables))
+        return 0
     if not est_stricte(contrat):
         print(f"{chemin.name} : page antérieure au dossier de preuves, rien à revérifier.")
         return 0
