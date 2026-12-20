@@ -135,8 +135,10 @@ def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
     if oublies:  # ne doit pas arriver : un bloc changé sans être revu
         raise PageRefusee(f"blocs jamais vérifiés : {', '.join(oublies)}")
     ote = {r["quoi"] for r in retires}
+    # Ce que la génération a noté (alertes, essais) survit à une revérification.
+    gardes = {k: v for k, v in (contrat.get("verification") or {}).items() if k in ("alertes", "essais")}
     contrat["verification"] = {
-        "etat": "faite", "empreinte": empreinte(contrat), "controles": len(restants),
+        **gardes, "etat": "faite", "empreinte": empreinte(contrat), "controles": len(restants),
         "reecrits": [q for q in reecrits if q not in ote], "retires": retires,
         "preuves": {b.cle: valides[_signature(b)] for b in restants},
     }

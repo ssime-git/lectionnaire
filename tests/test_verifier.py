@@ -255,6 +255,13 @@ class BoucleTests(unittest.TestCase):
         self.assertTrue(verification.a_jour(page))
         self.assertEqual(valider._verification_absente(page), [])
 
+    def test_reverification_garde_alertes_et_essais(self) -> None:
+        page = _page()
+        page["verification"] = {"alertes": ["Pas de bois gravé."], "essais": {"nombre": 2, "echecs": ["x"]},
+                                "retires": [{"quoi": "ancien", "motif": "ancien"}]}
+        v = verification.derouler(page, self._appel("", None))["verification"]
+        self.assertEqual((v["alertes"], v["essais"]["nombre"], v["retires"]), (["Pas de bois gravé."], 2, []))
+
     def test_bloc_refuse_puis_reecrit(self) -> None:
         page = _page()
         page["contexte"][0]["corps_html"] = "Une INVENTION."

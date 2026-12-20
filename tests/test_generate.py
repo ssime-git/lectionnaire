@@ -411,6 +411,23 @@ class ReparerTests(unittest.TestCase):
         self.assertEqual(appel.call_count, 2)
         self.assertEqual(resultat["lectures"][0]["gloses"], [])
 
+    def test_panne_de_claude_pendant_la_reparation_remonte(self) -> None:
+        # Une panne n'est pas un brouillon rejeté : elle ne doit pas faire régénérer la page.
+        casse = self._casser(_contrat_valide())
+        with patch("lectionnaire.redaction.generate._appel", side_effect=RuntimeError("Claude en panne")):
+            with self.assertRaises(RuntimeError) as ctx:
+                generate._reparer(casse, valider.valider_contrat(casse))
+        self.assertNotIsInstance(ctx.exception, generate.BrouillonRejete)
+
+    def test_reparation_qui_change_le_nombre_de_lectures_refusee(self) -> None:
+        casse = self._casser(_contrat_valide())
+        repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
+        repare["lectures"] = repare["lectures"] * 2
+        with patch("lectionnaire.redaction.generate._appel",
+                   return_value=generate.json.dumps(repare, ensure_ascii=False)):
+            with self.assertRaises(generate.BrouillonRejete):
+                generate._reparer(casse, valider.valider_contrat(casse))
+
     def test_reparer_remet_le_texte_et_la_reference(self) -> None:
         casse = self._casser(_contrat_valide())
         repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
@@ -724,10 +741,27 @@ class BoucleDeLaNuitTests(unittest.TestCase):
         self.assertIn("contrat invalide", contrat["verification"]["essais"]["echecs"][0])
         self.assertEqual(ecrit, contrat)
 
-    def test_page_refusee_ou_json_illisible_sont_des_rejets(self) -> None:
-        for rejet in (generate.PageRefusee("sans preuve"), json.JSONDecodeError("illisible", "x", 0)):
-            contrat, appels, _ = self._lancer([rejet, {"verification": {}}])
-            self.assertEqual(appels, 2)
+    def test_page_refusee_est_un_rejet(self) -> None:
+        contrat, appels, _ = self._lancer([generate.PageRefusee("sans preuve"), {"verification": {}}])
+        self.assertEqual(appels, 2)
+
+    def test_json_illisible_hors_du_redacteur_arrete(self) -> None:
+        # Un catalogue ou une réponse AELF illisible n'est pas la faute du brouillon.
+        erreur, appels, ecrit = self._lancer(json.JSONDecodeError("illisible", "x", 0))
+        self.assertIsInstance(erreur, RuntimeError)
+        self.assertEqual(appels, 1)
+        self.assertFalse(ecrit)
+
+    def test_un_test_qui_plante_ne_laisse_aucun_fichier(self) -> None:
+        def plante(_):
+            raise KeyError("gabarit")
+        with tempfile.TemporaryDirectory() as t, \
+                patch.object(generate, "JOURS", Path(t)), \
+                patch.object(generate, "construire_json", return_value={"verification": {}}), \
+                patch.object(generate, "tester", side_effect=plante):
+            with self.assertRaises(KeyError):
+                generate.generer("2026-12-22")
+            self.assertEqual(list(Path(t).iterdir()), [])
 
     def test_deux_rejets_aucune_page(self) -> None:
         erreur, appels, ecrit = self._lancer(generate.BrouillonRejete("contrat invalide"))

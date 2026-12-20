@@ -268,15 +268,24 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
         if sources is not None:
             charge["sources_citables"] = sources  # pour remplacer une racine retirée
         demande = json.dumps(charge, ensure_ascii=False)
+        # Une panne de Claude (RuntimeError) remonte : elle n'a rien à voir avec
+        # le brouillon et ne doit pas le faire régénérer.
         try:
             repare = _json_propre(_appel(REPARATEUR, demande))
-        except (RuntimeError, json.JSONDecodeError) as exc:
-            print(f"⚠  Réparation {essai + 1} échouée ({exc}).")
+        except json.JSONDecodeError as exc:
+            print(f"⚠  Réparation {essai + 1} illisible ({exc}).")
+            continue
+        references = [lec.get("reference", "") for lec in contrat.get("lectures", [])]
+        if len(repare.get("lectures") or []) != len(references):
+            # Les références viennent de l'AELF : une réparation qui en ajoute ou
+            # en fusionne ne peut pas les garder.
+            print(f"⚠  Réparation {essai + 1} refusée : {len(repare.get('lectures') or [])} lecture(s), "
+                  f"{len(references)} attendues.")
             continue
         for cle in CHAMPS_DETERMINISTES:
             if cle in contrat:
                 repare[cle] = contrat[cle]
-        _fixer_references(repare, [l.get("reference", "") for l in contrat.get("lectures", [])])
+        _fixer_references(repare, references)
         _normaliser_classes(repare)
         _poser_textes(repare, abandonner=essai == essais - 1)
         if catalogue is not None:
@@ -447,7 +456,10 @@ def construire_json(date_iso: str) -> dict:
     pieces = dossier.pour_redaction()
     demande |= {k: pieces[k] for k in ("mots_originaux", "lexique", "alentours", "veille")}
     brut = _appel(VOIX, json.dumps(demande, ensure_ascii=False))
-    contenu = _json_propre(brut)
+    try:
+        contenu = _json_propre(brut)
+    except json.JSONDecodeError as exc:
+        raise BrouillonRejete(f"réponse du rédacteur illisible : {exc}") from exc
     # Si le modèle rédacteur a produit un SVG malgré la consigne, on l'écarte :
     # la gravure vient du second appel dédié, jamais de celui-ci.
     contenu.pop("gravure_svg", None)
@@ -519,12 +531,12 @@ _GRAVURE_ABSENTE = '<svg viewBox="0 0 340 8" aria-hidden="true"></svg>'
 
 
 # --------- La boucle de la nuit : générer, tester, recommencer -----------
-# Seul un brouillon rejeté (contrat invalide, page refusée, JSON illisible) est
+# Seul un brouillon rejeté (contrat invalide, page refusée, réponse illisible) est
 # refait de zéro : un nouveau tirage du modèle peut réussir. Une panne (Claude,
 # API AELF) est déjà relancée là où elle se produit ; un échec du test est un
 # bug de code. Dans ces deux cas, régénérer brûlerait l'abonnement pour rien.
 ESSAIS = 2
-REJETS = (BrouillonRejete, PageRefusee, json.JSONDecodeError)
+REJETS = (BrouillonRejete, PageRefusee)
 
 
 def tester(date_iso: str) -> list[str]:
@@ -540,6 +552,13 @@ def tester(date_iso: str) -> list[str]:
     except Exception as exc:  # le gabarit sur un contrat inattendu
         return [f"rendu impossible : {type(exc).__name__} : {exc}"]
     return []
+
+
+def _ecrire(sortie, contrat: dict) -> None:
+    """Écrit d'un coup : un arrêt brutal ne laisse jamais un JSON tronqué."""
+    provisoire = sortie.with_suffix(".json.tmp")
+    provisoire.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
+    provisoire.replace(sortie)
 
 
 def generer(date_iso: str, essais: int = ESSAIS) -> dict:
@@ -558,13 +577,17 @@ def generer(date_iso: str, essais: int = ESSAIS) -> dict:
         except Exception as exc:
             raise RuntimeError(f"Génération du {date_iso} arrêtée, ce n'est pas le brouillon "
                                f"qui est en cause : {type(exc).__name__} : {exc}") from exc
-        sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
-        if fautes := tester(date_iso):
+        contrat["verification"]["essais"] = {"nombre": essai, "echecs": echecs}
+        try:
+            _ecrire(sortie, contrat)
+            fautes = tester(date_iso)
+        except BaseException:
+            sortie.unlink(missing_ok=True)
+            raise
+        if fautes:
             sortie.unlink(missing_ok=True)
             raise RuntimeError(f"La page du {date_iso} a passé la vérification mais échoue au test, "
                                "c'est un bug de code : " + " ; ".join(fautes))
-        contrat["verification"]["essais"] = {"nombre": essai, "echecs": echecs}
-        sortie.write_text(json.dumps(contrat, ensure_ascii=False, indent=2), encoding="utf-8")
         return contrat
     raise RuntimeError(f"Aucune page pour le {date_iso} après {essais} brouillons rejetés :\n" + "\n".join(echecs))
 
