@@ -555,7 +555,9 @@ class PassagesTraditionTests(unittest.TestCase):
         self.assertEqual(p[0]["titre"], "Jean Chrysostome, Homélie LXXI sur Matthieu")
         self.assertEqual(p[1]["titre"], "Augustin d’Hippone, Discours sur le psaume 17")
         self.assertIn("PHARISIENS", p[0]["verset_cite"])
-        self.assertLessEqual(len(p[0]["extrait"]), 1200)
+        self.assertLessEqual(len(p[0]["extrait"]), generate.EXTRAIT)
+        self.assertNotIn("oeuvre", p[0])
+        self.assertNotIn("oeuvre", demande["consigne"])
         self.assertIn("passages_tradition (liste des id", demande["consigne"])
 
     def test_filtrer_ne_garde_que_les_candidats(self) -> None:

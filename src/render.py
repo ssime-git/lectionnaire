@@ -25,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from videos import CHAINE, charger_catalogue, telecharger_vignette
 from valider import charger_oeuvres
 from corpus import AUTEURS, MAX_PAR_AUTEUR, charger_passages, passages_pour
-from sources import ATTRIBUTION_LIBRE, ECLAIRAGES, eclairages_pour, resoudre
+from sources import ATTRIBUTION_LIBRE, ECLAIRAGES, eclairages_pour, est_sourcee, resoudre
 from scene import FILTRES, composition, fond_ouverture
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -237,6 +237,10 @@ def resoudre_sources(d: dict) -> None:
             t["lien"] = resoudre(t.get("source"))
             if not t["lien"]:
                 verifiees = False
+    # Pages sourcées : un lien ne suffit pas, il faut que la seconde lecture
+    # ait comparé les citations à leur source (verifier.py).
+    if est_sourcee(d) and (d.get("verification") or {}).get("etat") != "faite":
+        verifiees = False
     d["sources_verifiees"] = verifiees
 
 

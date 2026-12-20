@@ -93,6 +93,22 @@ jobs:
         if: steps.existe.outputs.deja == 'false'
         run: make validate DATE=${{ steps.date.outputs.date }}
 
+      # La vérification elle-même a lieu dans `make generate` : chaque citation
+      # est comparée au texte de sa source, puis retirée ou réécrite. Ici, on
+      # en publie le compte rendu pour la relecture humaine.
+      - name: Compte rendu de la vérification
+        if: steps.existe.outputs.deja == 'false'
+        id: verification
+        run: |
+          make --silent rapport DATE=${{ steps.date.outputs.date }} > "$RUNNER_TEMP/rapport.md"
+          cat "$RUNNER_TEMP/rapport.md" >> "$GITHUB_STEP_SUMMARY"
+          FIN="FIN_$(openssl rand -hex 8)"
+          {
+            echo "rapport<<$FIN"
+            cat "$RUNNER_TEMP/rapport.md"
+            echo "$FIN"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Rendre l'aperçu HTML
         if: steps.existe.outputs.deja == 'false'
         run: make render DATE=${{ steps.date.outputs.date }}
@@ -116,17 +132,19 @@ jobs:
             L'accueil de l'aperçu ne liste pas encore ce brouillon : l'index
             sera actualisé après fusion.
 
+            ${{ steps.verification.outputs.rapport }}
+
             ## Checklist de relecture
 
             - [ ] Exactitude biblique : références, texte Segond, versets
             - [ ] Gloses : mot original, choix de traduction, réception — pas de définition de dictionnaire
-            - [ ] Racines : attributions patristiques vérifiées (rien d'inventé)
+            - [ ] Racines : chaque lien ouvert, le texte dit bien ce que la racine lui prête
             - [ ] Analogie : choisir la variante (`analogie.choisi` : 0, 1 ou 2)
             - [ ] Ton : sobre, sans formules creuses
             - [ ] Gravure : vérifier le bois gravé (généré ; le retoucher à la main si besoin)
             - [ ] Vidéos : chaque vidéo a un lien réel avec le jour (sinon la retirer de `videos`)
             - [ ] Carnet : réponses justes, sources de la tradition vérifiées (rien d'inventé)
-            - [ ] Chrysostome : les homélies retenues (`homelies`) commentent bien les lectures du jour
+            - [ ] Pères et Calvin : les passages retenus (`passages_tradition`) commentent bien les lectures du jour
 
             Pour corriger : éditer `data/jours/${{ steps.date.outputs.date }}.json`
             directement dans la PR — le HTML est re-rendu automatiquement à

@@ -287,7 +287,9 @@ def etendue(reference_courte: str) -> tuple[str, tuple[int, int], tuple[int, int
     """« 1 Th 1, 5c-10 » → ("1Th", (1, 5), (1, 10)). Un psaume vaut en entier,
     dans la numérotation grecque que l'AELF donne en premier et que suivent
     les Pères : « Ps 17 (18), 2-3 » → ("Ps", (17, 1), (17, 999))."""
-    psaume = re.match(r"\s*Ps\s+(\d+)\b", reference_courte)
+    # L'AELF omet parfois le sigle (« 88 (89), 2-3 ») : un double numéro en
+    # tête ne peut être qu'un psaume.
+    psaume = re.match(r"\s*(?:Ps\s+(?=\d)|(?=\d+\s*\(\d+[AB]?\)))(\d+)\b", reference_courte)
     if psaume:
         return "Ps", (int(psaume[1]), 1), (int(psaume[1]), 999)
     if "(" in reference_courte:

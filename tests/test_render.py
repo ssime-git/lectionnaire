@@ -336,6 +336,7 @@ class CitationsSourceesRenduTests(unittest.TestCase):
     def _avec_racines(self, *racines: dict) -> dict:
         d = self._jour()
         d["citations"] = "sourcees"
+        d["verification"] = {"etat": "faite"}
         base = {"titre": "Note", "corps_html": "Un paragraphe.", "attribution": "Note historique"}
         d["racines"] = list(racines) + [dict(base)] * (3 - len(racines))
         d["carnet"] = []
@@ -414,3 +415,6 @@ class ApprocheVeriteTests(unittest.TestCase):
         page = (render.DOCS / "approche.html").read_text(encoding="utf-8")
         self.assertNotIn("publiée par\nl'éditeur ou les ayants droit", page)
         self.assertNotIn("L'IA ne cite pas de mémoire. Elle", page)
+        # Segond n'est pas encore dans le dépôt : le modèle écrit le texte.
+        self.assertNotIn("n'écrit jamais le texte biblique", page)
+        self.assertNotIn("reprise telle quelle", " ".join(page.split()))

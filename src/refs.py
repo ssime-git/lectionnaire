@@ -114,6 +114,8 @@ def _parse_aelf(date_iso: str, data: dict) -> JourLiturgique:
     for lb in lectures_brutes:
         ref_longue = (lb.get("ref") or lb.get("reference") or "").strip()
         type_ = lb.get("type", "")
+        if type_ == "psaume" and re.match(r"\d", ref_longue):
+            ref_longue = f"Ps {ref_longue}"  # l'AELF omet parfois le sigle
         sigle = _sigle_depuis_reference(ref_longue)
         ref_courte = _reference_courte(ref_longue, sigle)
         lectures.append(Lecture(

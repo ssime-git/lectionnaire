@@ -29,6 +29,8 @@ from liturgie import depuis_aelf  # type: ignore
 from valider import (CLASSES_CONNUES, GROUPES_VIDEO, MAX_CARNET, MAX_VIDEOS,  # type: ignore
                      valider_contrat)
 from videos import charger_catalogue  # type: ignore
+from verifier import (EXTRAIT, VerificationIndisponible, controler, elements,  # type: ignore
+                      texte_de_la_source)
 from sources import ATTRIBUTION_LIBRE, CITATIONS_SOURCEES, citables, eclairages_pour  # type: ignore
 from corpus import AUTEURS, oublier as oublier_passage, preparer as preparer_passages  # type: ignore
 
@@ -277,13 +279,17 @@ dans corps_html, autour du mot que la glose commente, avec le même id ;
 - un bouton sans glose : ajoute la glose manquante dans la liste gloses ;
 - une classe inconnue : remplace par '' ou 'psaume' ou 'evangile' ou \
 'genealogie' — minuscules, sans accent, jamais 'évangile'.
+- une racine manquante ou retirée : écris-en une nouvelle {titre, corps_html, \
+source, attribution}, d'après UNE entrée de sources_citables et seulement ce que \
+dit son extrait ; si rien ne convient, une note historique sans nommer d'auteur, \
+sans source, attribution « Note historique ».
 Tu réponds STRICTEMENT avec le JSON complet corrigé, sans texte autour."""
 
 # Ce qui ne vient pas du modèle n'est jamais repris de sa réponse.
 CHAMPS_DETERMINISTES = (
     "date", "date_humaine", "semaine", "ferie", "liturgie", "deuterocanonique",
     "references_brutes", "traduction_globale", "gravure_svg", "passages_tradition",
-    "citations",
+    "citations", "verification",
 )
 
 
@@ -522,6 +528,8 @@ def construire_json(date_iso: str) -> dict:
     fautes = valider_contrat(contrat)
     if fautes:
         contrat = _reparer(contrat, fautes, catalogue=catalogue, permis=permis, sources=sources)
+    # 5) Seconde lecture : chaque citation est comparée au texte de sa source.
+    contrat = _verifier(contrat, permis, sources, catalogue)
     if contrat["gravure_svg"] is _GRAVURE_ABSENTE:
         print("⚠  Pas de bois gravé pour ce jour : la page paraîtra sans image. "
               "Ajoute 'gravure_svg' à la main dans le JSON.")
@@ -576,6 +584,66 @@ def _assembler(fixes: dict, contenu: dict) -> dict:
     """Le contrat : la langue vient du modèle, mais les champs déterministes
     (date, couleur, marque des citations…) ne peuvent pas être écrasés."""
     return {**contenu, **fixes}
+
+
+MAX_VERIFICATIONS = 3
+
+
+def _retirer(contrat: dict, infideles: dict[str, str]) -> list[dict]:
+    """Ôte racines et réponses infidèles ; renvoie ce qui a été retiré."""
+    retires = []
+    for quoi, champ in (("racine", "racines"), ("carnet", "carnet")):
+        gardes = []
+        for i, x in enumerate(contrat.get(champ) or []):
+            motif = infideles.get(f"{quoi}-{i}")
+            if motif is None:
+                gardes.append(x)
+                continue
+            idents = [x["source"]] if quoi == "racine" else [t["source"] for t in x["sources"]["tradition"]]
+            retires.append({"quoi": quoi, "titre": x.get("titre") or x.get("question", ""),
+                            "sources": idents, "motif": motif})
+        contrat[champ] = gardes
+    return retires
+
+
+def _verifier(contrat: dict, permis: set[str], sources: list[dict],
+              catalogue: dict[str, str] | None = None) -> dict:
+    """Retire ce qui s'écarte de sa source, fait réécrire les racines retirées,
+    revérifie. Une panne du vérificateur ne casse pas la nuit : la page le dit
+    (mention neutre) et la pull request aussi."""
+    detail = [{**s, "extrait": texte_de_la_source(s["id"])} for s in sources if s["id"] in permis]
+    retires: list[dict] = []
+
+    def appel(systeme: str, demande: str) -> dict:
+        for essai in (1, 2):
+            try:
+                return _json_propre(_appel(systeme, demande))
+            except (RuntimeError, ValueError) as exc:  # JSONDecodeError comprise
+                erreur = exc
+                print(f"⚠  Vérification, essai {essai}/2 échoué ({exc}).")
+        raise VerificationIndisponible(str(erreur))
+
+    for _ in range(MAX_VERIFICATIONS):
+        controles = len(elements(contrat))
+        try:
+            infideles = controler(contrat, appel)
+        except VerificationIndisponible:
+            contrat["verification"] = {"etat": "indisponible", "controles": 0, "retires": retires}
+            return contrat
+        nouveaux = _retirer(contrat, infideles)
+        retires += nouveaux
+        for r in nouveaux:
+            print(f"⚠  {r['quoi']} « {r['titre']} » retirée : {r['motif']}")
+        racines = [r for r in nouveaux if r["quoi"] == "racine"]
+        if not racines:
+            print(f"✓ {controles - len(nouveaux)} citation(s) conformes à leur source.")
+            contrat["verification"] = {"etat": "faite", "controles": controles, "retires": retires}
+            return contrat
+        fautes = valider_contrat(contrat) + [
+            f"racine « {r['titre']} » retirée, infidèle à {', '.join(r['sources'])} : {r['motif']}" for r in racines]
+        contrat = _reparer(contrat, fautes, catalogue=catalogue, permis=permis, sources=detail)
+    raise ValueError("Racines toujours infidèles à leur source après réécriture : "
+                     + " ; ".join(r["titre"] for r in racines))
 
 
 def _ajouter_sources(demande: dict, sources: list[dict]) -> None:
@@ -658,17 +726,16 @@ def _ajouter_passages(demande: dict, candidates: list[dict]) -> None:
     demande["passages_tradition"] = [{
         "id": u["id"],
         "titre": f"{AUTEURS[u['auteur']].nom}, {u['titre']}",
-        "oeuvre": AUTEURS[u["auteur"]].oeuvre,
         "verset_cite": u.get("lemme", ""),
         "resume": u.get("analyse", ""),
-        "extrait": u.get("texte", "")[:1200],
+        "extrait": u.get("texte", "")[:EXTRAIT],
     } for u in candidates]
     demande["consigne"] += (
         " Ajoute aussi la clé passages_tradition (liste des id de passages_tradition "
         "qui commentent réellement un passage lu aujourd'hui : compare verset_cite et "
-        "resume aux lectures ; liste vide si aucun). Dans le carnet, tu peux citer et "
-        "faire dialoguer ces Pères (oeuvre = leur « oeuvre », reference = leur titre "
-        "sans le nom de l'auteur) uniquement d'après les passages confirmés."
+        "resume ou extrait aux lectures ; liste vide si aucun). Racines et carnet ne "
+        "peuvent citer que les passages confirmés, et seulement pour ce que dit leur "
+        "extrait : une seconde lecture comparera chaque phrase à ce texte."
     )
 
 

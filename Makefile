@@ -5,10 +5,10 @@ DEMO_DAYS := 2026-07-08 2026-12-17 2026-02-21
 # Moteur de rédaction : claude (abonnement Pro) ; MOTEUR=workers-ai pour Workers AI.
 MOTEUR ?= claude
 
-.PHONY: help setup test check validate render index catalogue calvin generate serve
+.PHONY: help setup test check validate render index catalogue calvin generate rapport serve
 
 help:
-	@echo "make setup | test | check | validate DATE=AAAA-MM-JJ | render DATE=AAAA-MM-JJ | index | catalogue | calvin | generate DATE=AAAA-MM-JJ | serve"
+	@echo "make setup | test | check | validate DATE=AAAA-MM-JJ | render DATE=AAAA-MM-JJ | index | catalogue | calvin | generate DATE=AAAA-MM-JJ | rapport DATE=AAAA-MM-JJ | serve"
 
 setup:
 	uv sync
@@ -41,6 +41,11 @@ catalogue:
 generate:
 	@test -n "$(DATE)" || (echo "DATE=AAAA-MM-JJ requis"; exit 2)
 	LECTIONNAIRE_MOTEUR=$(MOTEUR) $(PYTHON) src/generate.py $(DATE)
+
+# Compte rendu de la vérification des citations (joint à la pull request).
+rapport:
+	@test -n "$(DATE)" || (echo "DATE=AAAA-MM-JJ requis"; exit 2)
+	@$(PYTHON) src/verifier.py data/jours/$(DATE).json
 
 serve:
 	$(PYTHON) -m http.server --directory docs 8000

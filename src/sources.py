@@ -56,6 +56,10 @@ def _passage_du_corpus(ident: str, racine: Path) -> dict | None:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
+def fiche_eclairage(ident: str, chemin: Path = ECLAIRAGES) -> dict | None:
+    return next((e for e in _eclairages(chemin) if e["id"] == ident), None)
+
+
 def resoudre(ident: str | None, racine: Path = TEXTES,
              eclairages: Path = ECLAIRAGES) -> dict | None:
     """id → {id, auteur, titre, url, credit, regime}, ou None si inconnu."""
@@ -76,7 +80,9 @@ def resoudre(ident: str | None, racine: Path = TEXTES,
 def _passage(reference: str) -> tuple[str | None, int | None, list[int]]:
     """« Ps 22 (23), 1-6 » → ("Ps", 23, [1..6]) : pour les psaumes, la
     numérotation hébraïque (entre parenthèses, celle de Segond) fait foi."""
-    m = re.match(r"\s*(\S+)\s+(\d+)\s*\((\d+)\)\s*,\s*(.+)", reference)
+    if re.match(r"\s*\d+\s*\(\d+[AB]?\)", reference):  # « 88 (89), 2-3 » sans sigle
+        reference = "Ps " + reference.strip()
+    m = re.match(r"\s*(\S+)\s+(\d+)\s*\((\d+)[AB]?\)\s*,\s*(.+)", reference)
     if m:
         reference = f"{m.group(1)} {m.group(3)}, {m.group(4)}"
     tete = re.match(r"\s*\S+\s+(\d+)\s*,(.*)", reference)
