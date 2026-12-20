@@ -18,7 +18,7 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from corpus import texte_passage  # noqa: E402
-from refs import texte_segond  # noqa: E402
+from ecriture import DEPOT  # noqa: E402
 from sources import fiche_eclairage, resoudre  # noqa: E402
 
 # Le rédacteur et le vérificateur lisent exactement le même extrait.
@@ -123,9 +123,12 @@ def rapport(contrat: dict) -> str:
         lignes += ["", "Sources citées sur la page :"]
         lignes += [f"- {titre} → {_lien(ident)}" for titre, ident in citees]
     sans_texte = [l.get("reference", "") for l in contrat.get("lectures") or []
-                  if not texte_segond(l.get("reference", ""))]
+                  if l.get("texte_biblique") != DEPOT]
+    if len(sans_texte) < len(contrat.get("lectures") or []):
+        lignes += ["", "✅ Texte biblique repris mot pour mot du dépôt (Segond 1910)"
+                   + (", sauf exception ci-dessous." if sans_texte else ".")]
     if sans_texte:
-        lignes += ["", "⚠️ Texte biblique écrit par le modèle, non contrôlé (Segond absente du dépôt) : "
+        lignes += ["", "⚠️ Texte biblique écrit par le modèle, à comparer à une Bible (absent du dépôt) : "
                    + " ; ".join(sans_texte) + "."]
     return "\n".join(lignes)
 

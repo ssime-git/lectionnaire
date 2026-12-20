@@ -8,6 +8,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+import ecriture  # noqa: E402
 import generate  # noqa: E402
 import valider  # noqa: E402
 
@@ -379,13 +380,28 @@ class ReparerTests(unittest.TestCase):
         self.assertEqual(resultat["date"], "2026-07-15")
         self.assertEqual(resultat["gravure_svg"], generate._GRAVURE_ABSENTE)
 
-    def test_reparer_abandonne_apres_deux_essais(self) -> None:
+    def test_glose_sans_mot_dans_le_verset_retiree_au_dernier_essai(self) -> None:
         casse = self._casser(_contrat_valide())
+        repare = {k: v for k, v in self._casser(_contrat_valide()).items() if k != "gravure_svg"}
+        with patch("generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)) as appel:
+            resultat = generate._reparer(casse, valider.valider_contrat(casse))
+        self.assertEqual(appel.call_count, 2)
+        self.assertEqual(resultat["lectures"][0]["gloses"], [])
+
+    def test_reparer_remet_le_texte_et_la_reference(self) -> None:
+        casse = self._casser(_contrat_valide())
+        repare = {k: v for k, v in _contrat_valide().items() if k != "gravure_svg"}
+        repare["lectures"][0]["reference"] = "Mt 5, 1"
+        with patch("generate._appel", return_value=generate.json.dumps(repare, ensure_ascii=False)):
+            lec = generate._reparer(casse, valider.valider_contrat(casse))["lectures"][0]
+        self.assertEqual(lec["reference"], "Mt 11, 25-27")
+        self.assertIn("Je te <button class=\"mot\" data-g=\"g-loue\">loue</button>, Père", lec["corps_html"])
+        self.assertEqual(ecriture.ecarts(lec), [])
+
+    def test_reparer_abandonne_apres_deux_essais(self) -> None:
+        casse = {**_contrat_valide(), "racines": []}
         fautes = valider.valider_contrat(casse)
-        toujours_casse = {
-            k: v for k, v in self._casser(_contrat_valide()).items()
-            if k != "gravure_svg"
-        }
+        toujours_casse = {k: v for k, v in casse.items() if k != "gravure_svg"}
         with patch(
             "generate._appel",
             return_value=generate.json.dumps(toujours_casse, ensure_ascii=False),

@@ -24,7 +24,8 @@ from typing import Any
 
 import requests
 
-from refs import recuperer, texte_segond  # type: ignore
+from ecriture import poser, versets  # type: ignore
+from refs import recuperer  # type: ignore
 from liturgie import depuis_aelf  # type: ignore
 from valider import (CLASSES_CONNUES, GROUPES_VIDEO, MAX_CARNET, MAX_VIDEOS,  # type: ignore
                      valider_contrat)
@@ -277,6 +278,8 @@ UNIQUEMENT ce que les fautes exigent, sans réécrire le reste :
 - une glose sans bouton : insère <button class="mot" data-g="ID">mot</button> \
 dans corps_html, autour du mot que la glose commente, avec le même id ;
 - un bouton sans glose : ajoute la glose manquante dans la liste gloses ;
+- dans corps_html, le texte biblique ne se change jamais : le bouton entoure des \
+mots qui y sont déjà, et le lemme de la glose s'y accorde ;
 - une classe inconnue : remplace par '' ou 'psaume' ou 'evangile' ou \
 'genealogie' — minuscules, sans accent, jamais 'évangile'.
 - une racine manquante ou retirée : écris-en une nouvelle {titre, corps_html, \
@@ -308,6 +311,34 @@ def _normaliser_classes(contenu: dict) -> None:
             lec["classe"] = aplati
 
 
+def _fixer_references(contrat: dict, references: list[str]) -> None:
+    """Les références viennent de l'AELF : c'est d'elles que dépend le texte
+    posé. Le modèle rend une lecture par référence, dans le même ordre ; s'il en
+    a fusionné ou ajouté, on garde les siennes et on le signale."""
+    lectures = contrat.get("lectures") or []
+    if len(lectures) != len(references):
+        print(f"⚠  {len(lectures)} lecture(s) rendues par le modèle, {len(references)} attendues.")
+        return
+    for lec, reference in zip(lectures, references):
+        lec["reference"] = reference
+
+
+def _poser_textes(contrat: dict, abandonner: bool = False) -> None:
+    """Le texte biblique vient du dépôt, quoi qu'ait écrit le modèle. Avec
+    `abandonner`, une glose dont le mot n'est pas dans le verset est retirée :
+    la perdre vaut mieux que perdre la page."""
+    for lec in contrat.get("lectures", []):
+        if not poser(lec):
+            print(f"⚠  {lec.get('reference')} : texte absent du dépôt, écrit par le modèle.")
+        elif abandonner:
+            corps = lec["corps_html"]
+            gardees = [g for g in lec.get("gloses", []) if f'data-g="{g.get("id")}"' in corps]
+            for g in lec.get("gloses", []):
+                if g not in gardees:
+                    print(f"⚠  Glose retirée, mot absent du verset : {g.get('lemme')}")
+            lec["gloses"] = gardees
+
+
 def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
              catalogue: dict[str, str] | None = None,
              permis: set[str] | None = None, sources: list[dict] | None = None) -> dict:
@@ -330,7 +361,9 @@ def _reparer(contrat: dict, fautes: list[str], essais: int = 2,
         for cle in CHAMPS_DETERMINISTES:
             if cle in contrat:
                 repare[cle] = contrat[cle]
+        _fixer_references(repare, [l.get("reference", "") for l in contrat.get("lectures", [])])
         _normaliser_classes(repare)
+        _poser_textes(repare, abandonner=essai == essais - 1)
         if catalogue is not None:
             _filtrer_videos(repare, catalogue)
         if permis is not None:
@@ -375,7 +408,10 @@ Deux à quatre phrases pleines par glose, jamais une seule.
 - Ton : sobre, chaleureux, une image centrale par jour. Style écrit, pas \
 « assistant IA » : pas de listes à puces, pas de formules creuses, pas d'emphase \
 automatique. Prose française soignée.
-- Sources : texte biblique en Segond 1910. Un auteur ne se cite que depuis \
+- Texte biblique : tu recopies texte_segond mot pour mot, sans rien ajouter, \
+retirer ni moderniser. Le programme remet de toute façon le texte exact : un \
+bouton posé sur un mot absent du verset est perdu.
+- Sources : un auteur ne se cite que depuis \
 sources_citables, par son id : jamais de mémoire.
 - Tu ne choisis AUCUNE couleur : la teinte de la page vient du calendrier
 liturgique, jamais d'une intuition esthétique. On ne te demande pas de palette.
@@ -388,11 +424,11 @@ def construire_json(date_iso: str) -> dict:
     # 1) Texte biblique : Segond, jamais le LLM (fiabilité) ----------------
     lectures_ctx = []
     for lec in jour.lectures:
-        versets = texte_segond(lec.reference_courte)
+        numerotes, _ = versets(lec.reference_courte)
         lectures_ctx.append({
             "type": lec.type, "reference": lec.reference,
             "reference_courte": lec.reference_courte,
-            "texte_segond": " ".join(versets) if versets else "(à charger)",
+            "texte_segond": " ".join(f"[{n}] {t}" for n, t in numerotes) or "(absent du dépôt)",
         })
 
     # 2) Rédaction des 7 slots : un seul appel cadré par la VOIX ----------
@@ -519,7 +555,9 @@ def construire_json(date_iso: str) -> dict:
         )
     # 4) Le validateur passe AVANT l'écriture : ce qu'il refuse part en
     #    réparation, au lieu de faire échouer le workflow deux étapes plus loin.
+    _fixer_references(contrat, [lec.reference_courte for lec in jour.lectures])
     _normaliser_classes(contrat)
+    _poser_textes(contrat)
     _filtrer_videos(contrat, catalogue)
     _filtrer_passages(contrat, candidates)
     permis = _permis(contrat, eclairages)
