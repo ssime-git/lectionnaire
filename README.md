@@ -46,10 +46,13 @@ workflow.
 ## Relire et publier
 
 1. Ouvre la PR `draft/AAAA-MM-JJ` et son lien « Relire la page du jour ».
-2. Lis le compte rendu. « Vérifié par la machine » n'est pas à refaire ;
-   « À trancher par toi » liste ce qui reste incertain : blocs retirés, phrases
-   de savoir sans preuve, alertes de la génération, vidéos, gravure.
-3. Choisis l'analogie : `analogie.choisi` (0, 1 ou 2) dans
+2. Lis le compte rendu. « Vérifié par la machine » n'est pas à refaire.
+   « Tranché par la machine » dit ce que la génération a décidé seule : blocs
+   retirés, refus contestés et interprétations jugés par un arbitre, vidéos
+   écartées, variante d'analogie choisie. « À trancher par toi » ne garde que
+   ce qu'elle n'a pas pu décider (alertes, texte absent du dépôt, retouches
+   humaines). Jette un œil à la gravure et au ton dans l'aperçu.
+3. Pour changer l'analogie : `analogie.choisi` (0, 1 ou 2) dans
    `data/jours/AAAA-MM-JJ.json`.
 4. Pour corriger, au choix :
    - commente **`/claude-feedback <consignes>`** : Claude retravaille la page,
