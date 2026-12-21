@@ -316,14 +316,19 @@ class BoucleTests(unittest.TestCase):
 class MemoireTests(unittest.TestCase):
     """Les verdicts acquis survivent d'un lancement à l'autre ; second avis avant refus."""
 
-    def _compteur(self, refuser: str = "", premier_refus: str = ""):
+    def _compteur(self, refuser: str = "", premier_refus: str = "", fonde: bool = False):
         """Un faux appel qui compte les blocs envoyés au vérificateur. `refuser` : refus à chaque fois ;
-        `premier_refus` : refus la première fois seulement (un avis qui diverge)."""
+        `premier_refus` : refus la première fois seulement (un avis qui diverge) ; `fonde` : verdict de l'arbitre."""
         base, deja = _verificateur(refuser), set()
         self.jugements: list[str] = []
+        self.arbitres: list[str] = []
         self.reecritures = 0
 
         def appel(systeme: str, demande: str) -> dict:
+            if systeme == verification.ARBITRE:
+                cles = [b["cle"] for b in json.loads(demande)["blocs"]]
+                self.arbitres += cles
+                return {"blocs": [{"cle": c, "fonde": fonde, "motif": "Anne a déjà l'enfant"} for c in cles]}
             if systeme == verification.REECRIVAIN:
                 self.reecritures += 1
                 return {"blocs": [{"cle": b["cle"], "textes": b["textes"]} for b in json.loads(demande)["blocs"]]}
@@ -374,9 +379,101 @@ class MemoireTests(unittest.TestCase):
         self.assertEqual([d["quoi"] for d in v["divergences"]], ["contexte « Samarie »"])
         self.assertIn("absent", v["divergences"][0]["motif"])
         self.assertEqual(self.jugements.count("contexte-0"), 2)
+        self.assertEqual(self.arbitres, ["contexte-0"])
+        self.assertEqual(v["divergences"][0]["arbitre"], "Anne a déjà l'enfant")
         # La divergence survit à une revérification sans changement.
         verification.derouler(page, self._compteur())
         self.assertEqual(len(page["verification"]["divergences"]), 1)
+
+    def test_premier_refus_fonde_selon_l_arbitre_reecrit_puis_retire(self) -> None:
+        # #182 : la pause disait qu'Anne attendait encore, alors que le récit montre
+        # l'enfant déjà né. Un second avis l'avait gardée ; l'arbitre la renvoie.
+        page = _page()
+        page["contexte"].append({"titre": "Anne", "corps_html": "Anne attend encore l'enfant."})
+        base, motifs = self._compteur(premier_refus="attend encore", fonde=True), []
+
+        def appel(systeme: str, demande: str) -> dict:
+            if systeme == verification.REECRIVAIN:
+                lot = json.loads(demande)["blocs"]
+                motifs.extend(m for b in lot for m in b["motifs"])
+                return {"blocs": [{"cle": b["cle"], "textes": {"titre": "Anne", "corps_html": "Anne rend l'enfant."}}
+                                  for b in lot]}
+            return base(systeme, demande)
+        verification.derouler(page, appel)
+        self.assertEqual(page["contexte"][1]["corps_html"], "Anne rend l'enfant.")
+        self.assertEqual(motifs, ["« Anne attend encore l'enfant. » : absent", "arbitre : Anne a déjà l'enfant"])
+        self.assertEqual(page["verification"]["divergences"], [])
+
+    def test_arbitre_sans_verdict_clair_refuse(self) -> None:
+        page = _page()
+        base = self._compteur(premier_refus="Samarie")
+
+        def appel(systeme: str, demande: str) -> dict:
+            return {"blocs": []} if systeme == verification.ARBITRE else base(systeme, demande)
+        with self.assertRaises(verification.PageRefusee):
+            verification.derouler(page, appel, reecrire=False)
+
+    def _interpretation(self, fonde: bool):
+        """Le vérificateur juge « libre » une phrase du contexte ; l'arbitre tranche."""
+        base = self._compteur(fonde=fonde)
+
+        def appel(systeme: str, demande: str) -> dict:
+            reponse = base(systeme, demande)
+            if systeme == verifier.VERIFICATEUR:
+                for b in reponse["blocs"]:
+                    for p in b["phrases"]:
+                        if b["cle"] == "contexte-0" and str(p["n"]) == "3":
+                            p.update(verdict="libre", extrait="")
+            if systeme == verification.REECRIVAIN:
+                for b in reponse["blocs"]:
+                    b["textes"] = {"titre": "Samarie", "corps_html": "Le verset nomme Samarie."}
+            return reponse
+        page = _page()
+        page["contexte"][0]["corps_html"] = "Le verset nomme Samarie. On peut y voir une ville fière."
+        return page, appel
+
+    def test_interpretation_gardee_par_l_arbitre(self) -> None:
+        page, appel = self._interpretation(fonde=False)
+        verification.derouler(page, appel)
+        libre = page["verification"]["preuves"]["contexte-0"][-1]
+        self.assertEqual((libre["phrase"], libre["arbitre"]), ("On peut y voir une ville fière.", "Anne a déjà l'enfant"))
+        texte = verifier.rapport(page)
+        self.assertIn("Interprétation sans preuve gardée par l'arbitre", texte)
+        self.assertNotIn("- [ ] Sans preuve", texte)
+
+    def test_interpretation_refusee_par_l_arbitre_est_reecrite(self) -> None:
+        page, appel = self._interpretation(fonde=True)
+        verification.derouler(page, appel)
+        self.assertIn("contexte-0", self.arbitres)
+        self.assertEqual(self.reecritures, 1)
+        self.assertEqual(page["contexte"][0]["corps_html"], "Le verset nomme Samarie.")
+
+    def test_divergence_et_interpretation_posees_ensemble(self) -> None:
+        page, appel_base = self._interpretation(fonde=False)
+        page["contexte"][0]["corps_html"] += " Samarie divise."
+        vues, premier = [], {"fait": False}
+
+        def appel(systeme: str, demande: str) -> dict:
+            if systeme == verification.ARBITRE:
+                vues.extend(json.loads(demande)["blocs"])
+            reponse = appel_base(systeme, demande)
+            if systeme == verifier.VERIFICATEUR and not premier["fait"]:
+                premier["fait"] = True
+                for b in reponse["blocs"]:
+                    for p in b["phrases"]:
+                        if b["cle"] == "contexte-0" and str(p["n"]) == "4":
+                            p.update(verdict="refusee", motif="absent")
+            return reponse
+        verification.derouler(page, appel)
+        bloc = next(b for b in vues if b["cle"] == "contexte-0")
+        self.assertEqual((bloc["refus"] != "", bloc["interpretations"]),
+                         (True, ["On peut y voir une ville fière."]))
+
+    def test_retouche_humaine_interpretation_non_arbitree(self) -> None:
+        page, appel = self._interpretation(fonde=True)
+        verification.derouler(page, appel, reecrire=False)
+        self.assertEqual(self.arbitres, [])
+        self.assertIn("- [ ] Sans preuve, jugé interprétation", verifier.rapport(page))
 
     def test_refus_confirme_par_les_deux_avis(self) -> None:
         page = _page()
@@ -407,8 +504,13 @@ class MemoireTests(unittest.TestCase):
         page = _page()
         verification.derouler(page, self._compteur(premier_refus="Samarie"))
         texte = verifier.rapport(page)
-        self.assertIn("- [ ] Gardé malgré un premier refus du vérificateur, contexte « Samarie »", texte)
-        self.assertIn("absent", texte)
+        self.assertIn("- Gardé, contexte « Samarie » : un premier refus (", texte)
+        self.assertIn("écarté par l'arbitre : Anne a déjà l'enfant.", texte)
+        self.assertNotIn("- [ ] Gardé", texte)
+        # Une page d'avant l'arbitre garde sa case à cocher.
+        del page["verification"]["divergences"][0]["arbitre"]
+        self.assertIn("- [ ] Gardé malgré un premier refus du vérificateur, contexte « Samarie »",
+                      verifier.rapport(page))
 
     def test_stabilite(self) -> None:
         self.assertEqual(verification.stabilite(_page(), self._compteur()), [])
@@ -598,9 +700,11 @@ class RapportTests(unittest.TestCase):
         page = verification.derouler(_page(), _verificateur())
         page["verification"]["preuves"]["contexte-0"].append({"phrase": "Samarie", "libre": True})
         page["verification"]["retires"] = [{"quoi": "glose « x »", "motif": "sans source."}]
-        incertain = verifier.rapport(page).split("### 🔎 À trancher par toi")[1].split("<details>")[0]
+        texte = verifier.rapport(page)
+        incertain = texte.split("### 🔎 À trancher par toi")[1].split("<details>")[0]
         self.assertNotIn("contexte « Samarie »", incertain)
-        self.assertIn("sans source. La page tient-elle sans ?", incertain)
+        # Un retrait est tranché par la machine : pour information, sans case.
+        self.assertIn("- Retiré faute de preuve, glose « x » : sans source.", texte.split("### 🔎")[0])
 
     def test_rapport_texte_absent(self) -> None:
         r = verifier.rapport({**_page(), "lectures": [{"reference": "Tb 3, 1"}]})

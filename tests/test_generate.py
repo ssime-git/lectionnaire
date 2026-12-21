@@ -607,7 +607,8 @@ class JourLiturgiqueTests(unittest.TestCase):
                 patch.object(generate, "charger_catalogue", return_value={"1g4u57TSY0g": "Shema / Écouter"}), \
                 patch.object(generate, "_appel", side_effect=appel), \
                 patch.object(generate, "_generer_gravure", return_value=generate._GRAVURE_ABSENTE), \
-                patch.object(generate, "derouler", side_effect=lambda c: {**c, "verification": {}}):
+                patch.object(generate, "derouler", side_effect=lambda c: {**c, "verification": {}}), \
+                patch.object(generate, "choisir", side_effect=lambda c, _: c):
             contrat = generate.construire_json("2026-12-20")
         self.assertEqual(contrat["jour_liturgique"], "4e dimanche de l'Avent — année C")
         self.assertIn("sans le jour liturgique", json.loads(vu[0])["consigne"])

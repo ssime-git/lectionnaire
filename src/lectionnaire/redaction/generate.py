@@ -29,6 +29,7 @@ from lectionnaire.controle.blocs import nu
 from lectionnaire.controle.dossier import depuis_contrat, monter
 from lectionnaire.controle.valider import CLASSES_CONNUES, fautes_de_sections, minimum_section, valider, valider_contrat
 from lectionnaire.liturgie import depuis_aelf
+from lectionnaire.redaction.choix import choisir
 from lectionnaire.redaction.composition import (
     _ajouter_carnet,
     _ajouter_catalogue,
@@ -44,7 +45,7 @@ from lectionnaire.redaction.composition import (
 )
 from lectionnaire.redaction.moteurs import _appel, _json_propre
 from lectionnaire.redaction.sections import produire_section
-from lectionnaire.redaction.verification import PageRefusee, derouler
+from lectionnaire.redaction.verification import PageRefusee, appel_json, derouler
 from lectionnaire.tradition.corpus import preparer as preparer_passages
 from lectionnaire.tradition.sources import CITATIONS_SOURCEES, PREUVES_STRICTES, citables, eclairages_pour, est_stricte
 from lectionnaire.videos import charger_catalogue
@@ -562,7 +563,8 @@ def construire_json(date_iso: str) -> dict:
         _alerte("Pas de bois gravé pour ce jour : la page paraîtra sans image. "
                 "Ajoute 'gravure_svg' à la main dans le JSON.")
     contrat["verification"]["alertes"] = list(ALERTES)
-    return contrat
+    # 6) Vidéos et analogie : choisies par un juge, plus par la relecture.
+    return choisir(contrat, appel_json)
 
 
 # Le template exige ces clés. On échoue ICI, avec un message clair, plutôt que
@@ -642,4 +644,4 @@ if __name__ == "__main__":
         print(f"✗ {exc}")
         raise SystemExit(1) from None
     print(f"✓ {(JOURS / f'{d}.json').relative_to(RACINE)} généré et testé. "
-          f"Relis-le, choisis l'analogie, puis : make render DATE={d}")
+          f"Relis-le, puis : make render DATE={d}")

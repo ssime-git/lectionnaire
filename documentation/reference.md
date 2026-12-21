@@ -37,7 +37,8 @@ réglages, les sources et le design.
 | découpage de la page en blocs | [controle/blocs.py](../src/lectionnaire/controle/blocs.py) |
 | contrôles du programme | [controle/preuves.py](../src/lectionnaire/controle/preuves.py) |
 | seconde lecture et compte rendu | [controle/verifier.py](../src/lectionnaire/controle/verifier.py) |
-| boucle de réécriture et de retrait | [redaction/verification.py](../src/lectionnaire/redaction/verification.py) |
+| boucle de réécriture, arbitre et retrait | [redaction/verification.py](../src/lectionnaire/redaction/verification.py) |
+| tri des vidéos et choix de l'analogie | [redaction/choix.py](../src/lectionnaire/redaction/choix.py) |
 
 Une page vérifiée garde ses preuves et une empreinte dans la clé `verification`
 de son JSON. Si le texte change, `make validate` la refuse jusqu'au prochain

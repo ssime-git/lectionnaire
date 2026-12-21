@@ -147,6 +147,8 @@ def rapport(contrat: dict) -> str:
     preuves = {cle: [p for p in liste if "extrait" in p] for cle, liste in (v.get("preuves") or {}).items()}
     libres = {cle: [p["phrase"] for p in liste if p.get("libre") and p["phrase"] not in annonces]
               for cle, liste in (v.get("preuves") or {}).items()}
+    arbitre = {cle: {p["phrase"] for p in liste if p.get("libre") and p.get("arbitre")}
+               for cle, liste in (v.get("preuves") or {}).items()}
 
     lignes = ["## Compte rendu de la vérification", ""]
     if v.get("etat") != "faite":
@@ -180,29 +182,53 @@ def rapport(contrat: dict) -> str:
         lignes.append("- Sources citées, toutes prises dans le registre :")
         lignes += [f"  - {titre} → {_lien(ident)}" for titre, ident in citees]
 
-    points = [f"Retiré faute de preuve, {r['quoi']} : {r['motif'].rstrip('. ')}. La page tient-elle sans ?"
-              for r in v.get("retires") or []]
+    # Ce que la machine a tranché (arbitre, juge des choix) : pour information.
+    # Ce qu'elle n'a pas pu trancher (pages anciennes, retouches humaines,
+    # alertes) : une case à cocher.
+    tranche = [f"Retiré faute de preuve, {r['quoi']} : {r['motif'].rstrip('. ')}." for r in v.get("retires") or []]
+    points: list[str] = []
     if sans_texte:
         suite = "la page renvoie le lecteur à sa Bible" if stricte else "écrit par le modèle, à comparer à une Bible"
         points.append(f"Texte absent du dépôt, {suite} : {' ; '.join(sans_texte)}.")
     points += list(v.get("alertes") or [])
-    points += [f"Gardé malgré un premier refus du vérificateur, {d['quoi']} : un second avis l'a accepté. "
-               f"Premier avis : {d['motif']}" for d in v.get("divergences") or []]
+    for d in v.get("divergences") or []:
+        if d.get("arbitre") is not None:
+            tranche.append(f"Gardé, {d['quoi']} : un premier refus ({d['motif'].rstrip('. ')}) écarté par l'arbitre"
+                           + (f" : {d['arbitre']}" if d["arbitre"] else "") + ".")
+        else:
+            points.append(f"Gardé malgré un premier refus du vérificateur, {d['quoi']} : un second avis l'a accepté. "
+                          f"Premier avis : {d['motif']}")
     for cle, phrases_libres in libres.items():
-        if phrases_libres:
+        arbitrees = [p for p in phrases_libres if p in arbitre.get(cle, set())]
+        if arbitrees:
+            tranche.append(f"Interprétation sans preuve gardée par l'arbitre, {noms.get(cle, cle)} : "
+                           + " ".join(f"« {p} »" for p in arbitrees))
+        if reste := [p for p in phrases_libres if p not in arbitrees]:
             points.append(f"Sans preuve, jugé interprétation par le vérificateur, {noms.get(cle, cle)} : "
                           "est-ce bien une lecture du texte et non un fait ?"
-                          + "".join(f"\n  - « {p} »" for p in phrases_libres))
-    for video in contrat.get("videos") or []:
-        points.append(f"Vidéo `{video.get('id')}` : le lien avec le jour est-il réel ? ({video.get('raison', '')})")
+                          + "".join(f"\n  - « {p} »" for p in reste))
+    choix = v.get("choix")
+    if choix is not None:
+        tranche += [f"Vidéo `{e.get('id')}` écartée : {e.get('motif')}" for e in choix.get("videos_ecartees") or []]
+        if videos := contrat.get("videos") or []:
+            ids = ", ".join(f"`{x.get('id')}`" for x in videos)
+            tranche.append(f"Vidéo(s) gardée(s) par le juge : {ids}.")
+        if a := choix.get("analogie"):
+            tranche.append(f"Analogie : variante {a['choisi']} choisie" + (f" ({a['motif']})" if a.get("motif") else "")
+                           + ".")
+    else:
+        points += [f"Vidéo `{x.get('id')}` : le lien avec le jour est-il réel ? ({x.get('raison', '')})"
+                   for x in contrat.get("videos") or []]
+    if not (choix or {}).get("analogie"):
+        points.append("Analogie : choisir la variante (`analogie.choisi` : 0, 1 ou 2).")
     if passages := contrat.get("passages_tradition") or []:
-        points.append(f"Pères et Réformateurs : les {len(passages)} passage(s) retenu(s) commentent-ils "
-                      "bien les lectures du jour ?")
-    points.append("Analogie : choisir la variante (`analogie.choisi` : 0, 1 ou 2).")
-    points.append("Gravure : regarder le bois gravé dans l'aperçu.")
-    points.append("Ton : sobre, sans formules creuses.")
-    lignes += ["", f"### 🔎 À trancher par toi ({len(points)} points)", ""]
-    lignes += [f"- [ ] {p}" for p in points]
+        tranche.append(f"Pères et Réformateurs : {len(passages)} passage(s), trouvés par référence au verset, "
+                       "confirmés par le rédacteur ; chaque phrase qui les cite est vérifiée sur leur extrait.")
+    if tranche:
+        lignes += ["", "### 🤖 Tranché par la machine", ""] + [f"- {t}" for t in tranche]
+    lignes += ["", f"### 🔎 À trancher par toi ({len(points)} point{'s' if len(points) > 1 else ''})", ""]
+    lignes += [f"- [ ] {p}" for p in points] or ["Rien : la machine a tout tranché."]
+    lignes += ["", "Coup d'œil à l'aperçu avant de fusionner : gravure et ton."]
 
     if any(preuves.values()):
         lignes += ["", "<details><summary>Les preuves, phrase par phrase</summary>", ""]
