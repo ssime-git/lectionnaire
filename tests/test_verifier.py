@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
 import json
 import tempfile
 import unittest
@@ -640,6 +642,28 @@ class CommandeTests(unittest.TestCase):
         page = verification.derouler(_page(), _verificateur())
         page["analogie"]["choisi"] = 1
         self.assertEqual(self._lancer(page, side_effect=AssertionError("appel inutile"))[0], 0)
+
+    def test_page_verifiee_avant_une_regle_de_langue_est_revue(self) -> None:
+        page = _page()
+        page["contexte"][0]["corps_html"] = "Le verset nommoit Samarie."
+        page["verification"] = {"etat": "faite", "empreinte": blocs.empreinte(page)}
+        self.assertTrue(verification.a_jour(page))
+        code, _ = self._lancer(page, side_effect=lambda s, d: json.dumps(_verificateur()(s, d)))
+        self.assertEqual(code, 1)
+
+    def test_balise_dans_un_champ_de_texte_simple_est_otee(self) -> None:
+        page = _page()
+        glose = page["lectures"][0]["gloses"][0]
+        glose["aujourdhui"] = 'Sur <span class="gr">quoi</span> t\'appuies-tu ?'
+        html = glose["html"]
+        page["verification"] = {"etat": "faite", "empreinte": blocs.empreinte(page)}
+        with contextlib.redirect_stdout(io.StringIO()):
+            verification.derouler(page, _verificateur())
+        self.assertEqual(glose["aujourdhui"], "Sur quoi t'appuies-tu ?")
+        self.assertEqual(glose["html"], html)
+        bloc = next(b for b in blocs.blocs(page) if b.cle.startswith("aujourdhui"))
+        bloc.ecrire({"aujourdhui": "<em>Et toi ?</em>"})
+        self.assertEqual(glose["aujourdhui"], "Et toi ?")
 
     def test_page_ancienne_ignoree(self) -> None:
         self.assertEqual(self._lancer({"date": "x"}, side_effect=AssertionError("appel inutile"))[0], 0)

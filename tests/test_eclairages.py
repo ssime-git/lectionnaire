@@ -26,6 +26,15 @@ class EclairagesTests(unittest.TestCase):
         d = {'lectures': [{'reference': 'Mt 22, 39'}, {'reference': 'Mt 5, 43-48'}]}
         self.assertEqual(len(render._eclairages(d)), 1)
 
+    def test_la_voix_de_la_veille_ne_revient_pas(self):
+        hier = {'lectures': [{'reference': 'Lc 1, 57-66'}]}
+        jour = {'lectures': [{'reference': 'Lc 1, 67-79'}]}
+        vus = {e['id'] for e in render._eclairages(hier)}
+        self.assertTrue(vus & {e['id'] for e in render._eclairages(jour)})
+        apres = {e['id'] for e in render._eclairages({**jour, 'veille': ['Lc 1, 57-66']})}
+        self.assertTrue(apres)
+        self.assertFalse(vus & apres)
+
     def test_rendu_conditionnel_et_source_echappee(self):
         d = render.charger_jour('2026-10-25')
         html = render.rendre_html(d)

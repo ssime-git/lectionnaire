@@ -5,10 +5,10 @@ DEMO_DAYS := 2026-07-08 2026-12-17 2026-02-21
 # Moteur de rédaction : claude (abonnement Pro) ; MOTEUR=workers-ai pour Workers AI.
 MOTEUR ?= claude
 
-.PHONY: help setup lint test check validate render pages index catalogue calvin segond crampon ecarts mots generate dossier verifier stabilite rapport serve
+.PHONY: help setup lint test check validate render parcours pages index catalogue calvin segond crampon ecarts mots generate dossier verifier stabilite rapport serve
 
 help:
-	@echo "make setup | lint | test | check | validate DATE=AAAA-MM-JJ | render DATE=AAAA-MM-JJ | pages | index | catalogue | calvin | segond | crampon | mots | ecarts [DATE=AAAA-MM-JJ] | generate DATE=AAAA-MM-JJ | dossier DATE=AAAA-MM-JJ | verifier DATE=AAAA-MM-JJ [REECRIRE=1] | stabilite DATE=AAAA-MM-JJ | rapport DATE=AAAA-MM-JJ | serve"
+	@echo "make setup | lint | test | check | validate DATE=AAAA-MM-JJ | render DATE=AAAA-MM-JJ | parcours DATE=AAAA-MM-JJ | pages | index | catalogue | calvin | segond | crampon | mots | ecarts [DATE=AAAA-MM-JJ] | generate DATE=AAAA-MM-JJ | dossier DATE=AAAA-MM-JJ | verifier DATE=AAAA-MM-JJ [REECRIRE=1] | stabilite DATE=AAAA-MM-JJ | rapport DATE=AAAA-MM-JJ | serve"
 
 setup:
 	uv sync
@@ -30,6 +30,11 @@ validate:
 render:
 	@test -n "$(DATE)" || (echo "DATE=AAAA-MM-JJ requis"; exit 2)
 	$(PYTHON) -m lectionnaire.rendu.render $(DATE)
+
+# Suit la page rendue comme un lecteur, dans un vrai navigateur (Chrome ou Chromium).
+parcours:
+	@test -n "$(DATE)" || (echo "DATE=AAAA-MM-JJ requis"; exit 2)
+	node tests/js/parcours.mjs docs/$(DATE).html
 
 # Guide, année liturgique, approche (template/pages/).
 pages:

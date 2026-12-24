@@ -3,7 +3,7 @@ preuves.py — les contrôles qui ne demandent aucun modèle.
 
 Un modèle peut se tromper en vérifiant un modèle. Ce qui peut être décidé par
 comparaison l'est donc ici : mots hébreux et grecs, citations entre guillemets,
-références bibliques, autorités nommées, dates.
+références bibliques, autorités nommées, dates, langue lisible.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from dataclasses import replace
 from lectionnaire.bible.ecriture import mots, versets
 from lectionnaire.controle.blocs import SAVOIR, Bloc, nu
 from lectionnaire.controle.dossier import _REFERENCE, Dossier, references_citees
+from lectionnaire.controle.langue import fautes_de_langue
 from lectionnaire.tradition.corpus import AUTEURS
 from lectionnaire.tradition.sources import SOUS_DROITS, _eclairages
 
@@ -169,5 +170,6 @@ def fautes(bloc: Bloc, dossier: Dossier) -> list[str]:
     for date in dict.fromkeys(m[0] for m in _DATE.finditer(sans_references)):
         if f" {date} " not in corpus:
             sortie.append(f"date ou siècle sans source : {date}")
+    sortie += fautes_de_langue(brut)
     return list(dict.fromkeys(sortie))
 

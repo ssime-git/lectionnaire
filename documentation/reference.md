@@ -35,7 +35,7 @@ réglages, les sources et le design.
 | dossier de preuves | [controle/dossier.py](../src/lectionnaire/controle/dossier.py) |
 | rédaction | [redaction/generate.py](../src/lectionnaire/redaction/generate.py) |
 | découpage de la page en blocs | [controle/blocs.py](../src/lectionnaire/controle/blocs.py) |
-| contrôles du programme | [controle/preuves.py](../src/lectionnaire/controle/preuves.py) |
+| contrôles du programme | [controle/preuves.py](../src/lectionnaire/controle/preuves.py), [controle/langue.py](../src/lectionnaire/controle/langue.py) |
 | seconde lecture et compte rendu | [controle/verifier.py](../src/lectionnaire/controle/verifier.py) |
 | boucle de réécriture, arbitre et retrait | [redaction/verification.py](../src/lectionnaire/redaction/verification.py) |
 | tri des vidéos et choix de l'analogie | [redaction/choix.py](../src/lectionnaire/redaction/choix.py) |
@@ -104,7 +104,8 @@ Pour ajouter un éclairage, vérifier la source avant d’écrire une reformulat
 originale, puis renseigner les champs du corpus et ses ancrages
 `[livre, chapitre, verset]` ou `[livre, chapitre, début, fin]` (psaumes en
 numérotation hébraïque, celle de Segond). Au plus deux encarts par jour,
-d'auteurs différents, l'évangile d'abord. Les références multichapitres ne
+d'auteurs différents, l'évangile d'abord, et jamais une voix que les lectures
+de la veille appelaient déjà. Les références multichapitres ne
 déclenchent pas d’encart. Relancer le rendu des jours concernés après une
 modification du corpus ; les brouillons futurs le prennent en compte au rendu.
 
