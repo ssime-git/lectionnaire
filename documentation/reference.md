@@ -25,7 +25,7 @@ réglages, les sources et le design.
   `CARNET_KV`, variables `TURNSTILE_SITEKEY` et `TURNSTILE_SECRET`. Sans elles,
   il reste fermé. `PLAFOND_JOUR` et `PLAFOND_VISITEUR` limitent l'usage. Le quota
   gratuit de Workers AI lui est réservé.
-- **Modèle de rédaction** : `MODELE_CLAUDE`, dans
+- **Modèles** : `MODELE_REDACTEUR` (premier jet) et `MODELE_CLAUDE` (le reste), dans
   [moteurs.py](../src/lectionnaire/redaction/moteurs.py).
 
 ## Vérification, dans le code

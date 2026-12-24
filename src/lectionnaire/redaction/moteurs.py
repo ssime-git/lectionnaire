@@ -23,14 +23,16 @@ WORKERS_AI_URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run
 # Moteur de secours : Claude Code en mode headless, couvert par l'abonnement
 # Claude Pro (voie officiellement supportée : `claude setup-token` +
 # CLAUDE_CODE_OAUTH_TOKEN). Sélection par LECTIONNAIRE_MOTEUR=claude.
-# Sonnet 5 : excellent en prose française, économe en limites d'abonnement.
-MODELE_CLAUDE = "claude-sonnet-5"
+# Opus écrit le premier jet, un seul appel par page ; Sonnet, plus économe en
+# limites d'abonnement, fait le reste (gravure, vérification, réécriture, choix).
+MODELE_REDACTEUR = "claude-opus-5-6"
+MODELE_CLAUDE = "claude-sonnet-5-6"
 
 
-def _appel(systeme: str, user: str, max_tokens: int = 12000) -> str:
+def _appel(systeme: str, user: str, max_tokens: int = 12000, modele: str = MODELE_CLAUDE) -> str:
     """Route l'appel vers le moteur choisi et retourne le texte du modèle."""
     if os.environ.get("LECTIONNAIRE_MOTEUR") == "claude":
-        return _appel_claude(systeme, user)
+        return _appel_claude(systeme, user, modele)
     return _appel_workers_ai(systeme, user, max_tokens)
 
 
@@ -40,26 +42,26 @@ def _appel(systeme: str, user: str, max_tokens: int = 12000) -> str:
 ATTENTES_CLAUDE = (30, 120)
 
 
-def _appel_claude(systeme: str, user: str) -> str:
+def _appel_claude(systeme: str, user: str, modele: str = MODELE_CLAUDE) -> str:
     """Appelle Claude Code en mode headless (`claude -p`), sans outils :
     le prompt entre par stdin, le JSON ressort par stdout."""
     for attente in ATTENTES_CLAUDE:
         try:
-            return _un_appel_claude(systeme, user)
+            return _un_appel_claude(systeme, user, modele)
         except _EchecPassager as exc:
             print(f"⚠  {exc} Nouvel essai dans {attente} s.")
             time.sleep(attente)
-    return _un_appel_claude(systeme, user)
+    return _un_appel_claude(systeme, user, modele)
 
 
 class _EchecPassager(RuntimeError):
     """Claude Code a répondu en erreur ou à vide : un nouvel essai a ses chances."""
 
 
-def _un_appel_claude(systeme: str, user: str) -> str:
+def _un_appel_claude(systeme: str, user: str, modele: str = MODELE_CLAUDE) -> str:
     cmd = [
         "claude", "-p",
-        "--model", MODELE_CLAUDE,
+        "--model", modele,
         "--system-prompt", systeme,
     ]
     try:
