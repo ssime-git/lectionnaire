@@ -64,7 +64,7 @@ function lecteur() {
 
 async function ouvrir(binaire, profil) {
   const chrome = spawn(binaire, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
-    '--remote-debugging-port=0', `--user-data-dir=${profil}`, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
+    '--remote-debugging-port=0', `--user-data-dir=${profil}`, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe'], detached: true});
   const port = await new Promise((ok, non) => {
     let journal = '';
     const garde = setTimeout(() => non(Error(`navigateur muet :\n${journal}`)), 60000);
@@ -118,8 +118,15 @@ async function parcourir(pages) {
       await nav.evaluer('localStorage.clear()').catch(() => {});
     }
   } finally {
-    if (chrome) { const fin = new Promise((r) => chrome.once('exit', r)); chrome.kill('SIGKILL'); await fin; }
-    rmSync(profil, {recursive: true, force: true, maxRetries: 5, retryDelay: 100});
+    // Tout le groupe : les processus fils de Chrome écrivent encore dans le profil après lui.
+    if (chrome && chrome.exitCode === null) {
+      const fin = new Promise((r) => chrome.once('exit', r));
+      process.kill(-chrome.pid, 'SIGKILL');
+      await fin;
+    }
+    // Un reste dans le dossier temporaire n'est pas une faute de la page.
+    try { rmSync(profil, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}); }
+    catch (e) { console.error(`Profil temporaire laissé en place : ${e.message}`); }
   }
   if (!total) console.log(`✓ ${pages.length} page(s) parcourue(s) : la suite, les flèches et les mots originaux marchent.`);
   return total ? 1 : 0;
