@@ -175,9 +175,16 @@ class ClaudeFallbackTests(unittest.TestCase):
         cmd = run.call_args.args[0]
         self.assertEqual(cmd[0], "claude")
         self.assertIn("-p", cmd)
-        self.assertIn("claude-sonnet-5", cmd)
+        self.assertIn(moteurs.MODELE_CLAUDE, cmd)
         self.assertIn("système", cmd)
         self.assertEqual(run.call_args.kwargs["input"], "user")
+
+    def test_le_modele_demande_est_celui_appele(self) -> None:
+        ok = Mock(returncode=0, stdout="{}", stderr="")
+        with patch.dict("os.environ", {"LECTIONNAIRE_MOTEUR": "claude"}), \
+                patch("lectionnaire.redaction.moteurs.subprocess.run", return_value=ok) as run:
+            moteurs._appel("système", "user", modele=moteurs.MODELE_REDACTEUR)
+        self.assertIn(moteurs.MODELE_REDACTEUR, run.call_args.args[0])
 
     def test_appel_claude_traduit_un_echec_du_cli(self) -> None:
         resultat = Mock(returncode=1, stdout="", stderr="Invalid OAuth token")
