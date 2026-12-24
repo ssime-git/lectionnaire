@@ -43,7 +43,7 @@ from lectionnaire.redaction.composition import (
     _filtrer_videos,
     _permis,
 )
-from lectionnaire.redaction.moteurs import _appel, _json_propre
+from lectionnaire.redaction.moteurs import MODELE_REDACTEUR, _appel, _json_propre
 from lectionnaire.redaction.sections import produire_section
 from lectionnaire.redaction.verification import PageRefusee, appel_json, derouler
 from lectionnaire.tradition.corpus import preparer as preparer_passages
@@ -501,7 +501,7 @@ def construire_json(date_iso: str) -> dict:
     _ajouter_carnet(demande)
     pieces = dossier.pour_redaction()
     demande |= {k: pieces[k] for k in ("mots_originaux", "lexique", "alentours", "veille")}
-    brut = _appel(VOIX, json.dumps(demande, ensure_ascii=False))
+    brut = _appel(VOIX, json.dumps(demande, ensure_ascii=False), modele=MODELE_REDACTEUR)
     try:
         contenu = _json_propre(brut)
     except json.JSONDecodeError as exc:
