@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Collection
 from pathlib import Path
 
 from lectionnaire.bible.refs import parser_versets
@@ -114,13 +115,15 @@ def _ancre(a: list) -> tuple[str, int, set[int]]:
     return a[0], a[1], set(range(a[2], fin + 1))
 
 
-def eclairages_pour(lectures: list[dict], maximum: int | None = MAX_ECLAIRAGES) -> list[dict]:
+def eclairages_pour(lectures: list[dict], maximum: int | None = MAX_ECLAIRAGES,
+                    sauf: Collection[str] = ()) -> list[dict]:
     """Corpus relu, apparié à un verset effectivement présent dans les lectures.
 
     Aucun appel au modèle : on ne lui demande pas d'inventer une attribution.
     L'évangile passe en premier ; deux auteurs différents au plus.
+    `sauf` : ids à laisser de côté (déjà montrés la veille).
     """
-    corpus = _eclairages()
+    corpus = _eclairages() if lectures else []
     resultat, auteurs = [], set()
     for lecture in reversed(lectures):
         reference = lecture.get("reference", "")
@@ -128,7 +131,7 @@ def eclairages_pour(lectures: list[dict], maximum: int | None = MAX_ECLAIRAGES) 
         if not livre:
             continue
         for e in corpus:
-            if e["auteur"] in auteurs or any(r["id"] == e["id"] for r in resultat):
+            if e["id"] in sauf or e["auteur"] in auteurs or any(r["id"] == e["id"] for r in resultat):
                 continue
             if any(l == livre and c == chapitre and v & set(versets)
                    for l, c, v in map(_ancre, e["ancrages"])):

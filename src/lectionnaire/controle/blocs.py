@@ -20,6 +20,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 SAVOIR, ADRESSE = "savoir", "adresse"
+# Champs que la page affiche en texte simple : une balise s'y lirait telle quelle.
+TEXTE_SIMPLE = frozenset({"aujourdhui", "titre", "sous_titre", "suite_hier", "gravure_alt", "question", "suite"})
 
 
 @dataclass
@@ -54,7 +56,14 @@ class Bloc:
         for c in self.champs:
             if str(c) in self.textes:
                 self.cible[c] = textes[str(c)].strip()
+        self.depouiller()
         return True
+
+    def depouiller(self) -> None:
+        """Ôte les balises des champs affichés en texte simple."""
+        for c in self.champs:
+            if c in TEXTE_SIMPLE and _present(self.cible, c) and "<" in self.cible[c]:
+                self.cible[c] = nu(self.cible[c])
 
 
 def _present(cible: Any, champ: Any) -> bool:

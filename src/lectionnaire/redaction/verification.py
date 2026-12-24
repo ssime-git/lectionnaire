@@ -45,7 +45,8 @@ que disent les lectures du jour, les versets voisins et ces preuves : supprime c
 n'ajoute aucun fait, aucun auteur, aucune date, aucune tradition de mémoire. \
 Plus court vaut mieux qu'inventé. Garde la voix (français soigné, sobre, deux à \
 quatre phrases), les balises HTML, et mets tout mot hébreu ou grec dans <span \
-class="gr">…</span>, recopié des preuves. Traduis le lexique anglais, sans \
+class="gr">…</span>, recopié des preuves ; sauf dans les champs titre, question, suite, \
+suite_hier et aujourdhui : texte simple, sans balise ni mot hébreu ou grec. Traduis le lexique anglais, sans \
 citer l'anglais ni le numéro Strong. Une citation entre « » est recopiée \
 mot pour mot ; dans le doute, paraphrase sans guillemets. Une source en ancien \
 français (Calvin) ne se recopie jamais : redis son idée en français \
@@ -259,7 +260,9 @@ def _regenerer(champ: str, contrat: dict, dossier: Dossier, appel: Appel, valide
 def derouler(contrat: dict, appel: Appel = appel_json, reecrire: bool = True,
              dossier: Dossier | None = None) -> dict:
     """Vérifie toute la page, sur place. Sans `reecrire` (texte retouché par un
-    humain), rien n'est modifié : un refus lève PageRefusee avec la liste."""
+    humain), rien n'est réécrit : un refus lève PageRefusee avec la liste."""
+    for b in blocs(contrat):
+        b.depouiller()
     dossier = dossier or depuis_contrat(contrat)
     ancien = contrat.get("verification") or {}
     valides = _acquis(contrat, dossier)   # signature d'un bloc accepté → ses preuves
@@ -369,6 +372,8 @@ def main(args: list[str]) -> int:
     if not est_stricte(contrat):
         print(f"{chemin.name} : page antérieure au dossier de preuves, rien à revérifier.")
         return 0
+    for b in blocs(contrat):  # une balise ôtée change l'empreinte : la page est alors revue
+        b.depouiller()
     # Une règle de langue ajoutée depuis vaut aussi pour une page déjà vérifiée.
     if a_jour(contrat) and not any(fautes_de_langue(" ".join(b.textes.values())) for b in blocs(contrat)):
         print(f"✓ {chemin.name} : rien n'a changé depuis la dernière vérification.")

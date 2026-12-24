@@ -271,8 +271,10 @@ def resoudre_sources(d: dict) -> None:
 
 
 def _eclairages(d: dict) -> list[dict]:
-    """Les voix d'aujourd'hui ancrées sur les lectures (voir sources.py)."""
-    return eclairages_pour(d.get("lectures", []))
+    """Les voix d'aujourd'hui ancrées sur les lectures (voir sources.py),
+    sans celles que les lectures de la veille appelaient déjà."""
+    hier = eclairages_pour([{"reference": r} for r in d.get("veille") or []])
+    return eclairages_pour(d.get("lectures", []), sauf={e["id"] for e in hier})
 
 
 def _environnement() -> Environment:
