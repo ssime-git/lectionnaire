@@ -63,7 +63,7 @@
           "mots": [
             "H3925"
           ],
-          "html": "Le verbe <span class=\"gr\">lamad</span> signifie apprendre, et au piel enseigner. Il revient trois fois dans ce psaume : « enseigne-moi tes sentiers », « instruis-moi », puis « il enseigne aux humbles sa voie ». Segond traduit ce même verbe hébreu tantôt par enseigner, tantôt par instruire.",
+          "html": "Le verbe <span class=\"gr\">lamad</span> revient trois fois dans ce psaume : « enseigne-moi tes sentiers », « instruis-moi », puis « il enseigne aux humbles sa voie ». Il signifie d'abord apprendre ; appliqué à l'action de Dieu envers celui qui prie, il prend le sens de faire apprendre, c'est-à-dire enseigner ou instruire. Segond rend ainsi ce même mot hébreu tantôt par enseigner, tantôt par instruire.",
           "aujourdhui": "Ce que tu as fini par savoir sans l’avoir appris une seule fois, mais repris et corrigé des années durant, ressemble à ce que demande le psaume : non un enseignement reçu une fois, mais une main qui reprend sans cesse la même leçon jusqu’à ce qu’elle devienne ton pas naturel."
         },
         {
@@ -161,7 +161,7 @@
     },
     {
       "titre": "Une coutume qui attendait d’être rompue",
-      "corps_html": "Calvin remarque que l'usage voulait qu'on redonne aux enfants un nom déjà porté dans la famille : « les gens se sont contentez des noms anciens, el qui estoyent desjà usitez, et ont nommé les enfans par le nom de leurs prédécesseurs. » C'est cette coutume, et non une raison plus profonde, que l'entourage attend de voir respectée pour cet enfant.",
+      "corps_html": "Calvin note que l'usage, à l'époque, consistait à redonner aux enfants un nom déjà porté par un ancêtre de la famille, plutôt que d'en inventer un nouveau. C'est cette habitude, et non une raison plus profonde, que l'entourage attend de voir respectée pour cet enfant.",
       "source": "calvin-Lc-1-56",
       "attribution": "Jean Calvin, Commentaire sur Luc 1, 56-58 (Harmonie évangélique)"
     }
@@ -208,7 +208,7 @@
     },
     {
       "question": "Pourquoi l’entourage veut-il absolument appeler l’enfant Zacharie ?",
-      "reponse_html": "Le texte dit seulement qu’il n’y a « personne » dans la parenté « qui soit appelé de ce nom » de Jean (Lc 1, 61), ce qui ne les arrête pas pour autant à réclamer Zacharie. Calvin explique que l'usage, à défaut d'une raison plus profonde, consistait à redonner aux enfants le nom déjà porté dans la famille : les gens se sont contentez des noms anciens et ont nommé les enfans par le nom de leurs prédécesseurs. C'est cette habitude, plus qu'une décision réfléchie, qui est bousculée par la réponse d'Élisabeth puis de Zacharie.",
+      "reponse_html": "Le texte dit seulement qu’il n’y a « personne » dans la parenté « qui soit appelé de ce nom » de Jean (Lc 1, 61), ce qui ne les arrête pas pour autant à réclamer Zacharie. Calvin explique que l'usage, faute d'une raison plus profonde, consistait à redonner aux enfants un nom déjà porté par un ancêtre de la famille plutôt que d'en inventer un nouveau. C'est cette habitude, plus qu'une décision réfléchie, qui est bousculée par la réponse d'Élisabeth puis de Zacharie.",
       "sources": {
         "jour": [
           "Lc 1, 61"
@@ -270,8 +270,36 @@
     "Lc 1, 46-56"
   ],
   "verification": {
+    "alertes": [],
+    "choix": {
+      "videos_ecartees": [
+        {
+          "id": "FuQp4baBpPU",
+          "raison": "En lien avec Ml 3, 1-4.23-24 : « Lev / Cœur »",
+          "motif": "Titre réduit à deux mots vagues (« Lev / Cœur »), sans indication claire qu'il traite le passage visé."
+        },
+        {
+          "id": "T-DvRiiLS1Y",
+          "raison": "En lien avec Ps 24 (25), 4-5ab, 8-9, 10.14 : « Psaumes - Panorama »",
+          "motif": "Panorama général des 150 psaumes, sans rapport spécifique avec ce psaume précis."
+        },
+        {
+          "id": "xqUPT7BoX-w",
+          "raison": "En lien avec Ps 24 (25), 4-5ab, 8-9, 10.14 : « Fidèle »",
+          "motif": "Titre réduit à un mot commun (« Fidèle »), trop vague pour attester un traitement du psaume visé."
+        }
+      ],
+      "analogie": {
+        "choisi": 1,
+        "motif": "Relie concrètement le messager annoncé par Malachie (le chemin préparé) et les « voies » demandées dans le psaume, avec une reconnaissance après coup fidèle au texte ; sobre, sans formule creuse, contrairement à la variante 2 qui finit sur une image convenue, et plus large que la variante 0, centrée sur le seul épisode de Zacharie."
+      }
+    },
+    "essais": {
+      "nombre": 1,
+      "echecs": []
+    },
     "etat": "faite",
-    "empreinte": "6529dad53b796f19",
+    "empreinte": "6d5f908f76941e86",
     "controles": 37,
     "reecrits": [
       "glose « mon messager »",
@@ -282,7 +310,9 @@
       "glose « éclater »",
       "glose « appelaient »",
       "« aujourd'hui » de « appelaient »",
-      "glose « ouvrit »"
+      "glose « ouvrit »",
+      "racine « Une coutume qui attendait d’être rompue »",
+      "carnet « Pourquoi l’entourage veut-il absolument appeler l’enfant Zacharie ? »"
     ],
     "retires": [
       {
@@ -358,15 +388,15 @@
       ],
       "glose-1-g-enseigne": [
         {
-          "phrase": "Le verbe lamad signifie apprendre, et au piel enseigner.",
-          "extrait": "1a) (Qal) to learn 1b) (Piel) to teach"
+          "phrase": "Le verbe lamad revient trois fois dans ce psaume : « enseigne-moi tes sentiers », « instruis-moi », puis « il enseigne aux humbles sa voie ».",
+          "extrait": "Il enseigne aux humbles sa voie"
         },
         {
-          "phrase": "Il revient trois fois dans ce psaume : « enseigne-moi tes sentiers », « instruis-moi », puis « il enseigne aux humbles sa voie ».",
-          "extrait": "Enseigne-moi tes sentiers"
+          "phrase": "Il signifie d'abord apprendre ; appliqué à l'action de Dieu envers celui qui prie, il prend le sens de faire apprendre, c'est-à-dire enseigner ou instruire.",
+          "extrait": "to learn: teach"
         },
         {
-          "phrase": "Segond traduit ce même verbe hébreu tantôt par enseigner, tantôt par instruire.",
+          "phrase": "Segond rend ainsi ce même mot hébreu tantôt par enseigner, tantôt par instruire.",
           "extrait": "Enseigne-moi tes sentiers. [5] Conduis-moi dans ta vérité, et instruis-moi"
         }
       ],
@@ -518,8 +548,13 @@
           "libre": true
         },
         {
-          "phrase": "Calvin remarque que l'usage voulait qu'on redonne aux enfants un nom déjà porté dans la famille : « les gens se sont contentez des noms anciens, el qui estoyent desjà usitez, et ont nommé les enfans par le nom de leurs prédécesseurs. » C'est cette coutume, et non une raison plus profonde, que l'entourage attend de voir respectée pour cet enfant.",
-          "extrait": "les gens se sont contentez des noms anciens, el qui estoyent desjà usitez, et ont nommé les enfans par le nom de leurs prédécesseurs."
+          "phrase": "Calvin note que l'usage, à l'époque, consistait à redonner aux enfants un nom déjà porté par un ancêtre de la famille, plutôt que d'en inventer un nouveau.",
+          "extrait": "il estoit mal-aisé d'en forger tous les jours de nouveaux, les gens se sont contentez des noms anciens"
+        },
+        {
+          "phrase": "C'est cette habitude, et non une raison plus profonde, que l'entourage attend de voir respectée pour cet enfant.",
+          "libre": true,
+          "arbitre": "L'exclusion « et non une raison plus profonde » reprend le contraste que Calvin fait lui-même sous Lc 1,59 entre les noms donnés jadis par inspiration prophétique et la simple reprise du nom d'un ancêtre, confirmé par Lc 1,59.61."
         }
       ],
       "carnet-0": [
@@ -550,13 +585,13 @@
           "extrait": "Il n’y a dans ta parenté personne qui soit appelé de ce nom."
         },
         {
-          "phrase": "Calvin explique que l'usage, à défaut d'une raison plus profonde, consistait à redonner aux enfants le nom déjà porté dans la famille : les gens se sont contentez des noms anciens et ont nommé les enfans par le nom de leurs prédécesseurs.",
-          "extrait": "les gens se sont contentez des noms anciens"
+          "phrase": "Calvin explique que l'usage, faute d'une raison plus profonde, consistait à redonner aux enfants un nom déjà porté par un ancêtre de la famille plutôt que d'en inventer un nouveau.",
+          "extrait": "il estoit mal-aisé d'en forger tous les jours de nouveaux, les gens se sont contentez des noms anciens"
         },
         {
           "phrase": "C'est cette habitude, plus qu'une décision réfléchie, qui est bousculée par la réponse d'Élisabeth puis de Zacharie.",
           "libre": true,
-          "arbitre": "Calvin explique lui-même que la coutume de reprendre les noms anciens tenait lieu de raison faute de mieux, ce qui appuie l'idée d'une habitude plutôt que d'une décision réfléchie."
+          "arbitre": "La phrase se contente de résumer, sans ajout, l'ordre Élisabeth puis Zacharie donné par Lc 1, 60.63."
         }
       ],
       "carnet-2": [
@@ -622,7 +657,7 @@
       "aujourdhui-0-g-ramenera": "3704159ef341f4be",
       "glose-1-g-voies": "061b59586210c8e7",
       "aujourdhui-1-g-voies": "e4d2de55af95e20e",
-      "glose-1-g-enseigne": "d49c4a67b2e8b2f9",
+      "glose-1-g-enseigne": "3e83ea30ec67157a",
       "aujourdhui-1-g-enseigne": "51cefc9c74644b4d",
       "glose-1-g-chesed-emet": "6fe880a899e7726c",
       "aujourdhui-1-g-chesed-emet": "f092cbe1e5ac974a",
@@ -636,9 +671,9 @@
       "contexte-1": "b8dea9e778df53ef",
       "racine-0": "cab917183097063a",
       "racine-1": "6dbff521af14fb9c",
-      "racine-2": "ab2a305ca8ebbb64",
+      "racine-2": "8e625ee6dc02c62b",
       "carnet-0": "bd7b83759dd2bccd",
-      "carnet-1": "30a21f571c5d7779",
+      "carnet-1": "a9d75325d42be3b8",
       "carnet-2": "c62a4be5c745b7b8",
       "carnet-3": "ed2ea2fd0519550f",
       "suite_hier": "10963e9bda37f8d6",
@@ -652,35 +687,7 @@
       "question": "afc914683fbdd6d6",
       "pause-0": "d1ae3b8aab149d57"
     },
-    "divergences": [],
-    "alertes": [],
-    "choix": {
-      "videos_ecartees": [
-        {
-          "id": "FuQp4baBpPU",
-          "raison": "En lien avec Ml 3, 1-4.23-24 : « Lev / Cœur »",
-          "motif": "Titre réduit à deux mots vagues (« Lev / Cœur »), sans indication claire qu'il traite le passage visé."
-        },
-        {
-          "id": "T-DvRiiLS1Y",
-          "raison": "En lien avec Ps 24 (25), 4-5ab, 8-9, 10.14 : « Psaumes - Panorama »",
-          "motif": "Panorama général des 150 psaumes, sans rapport spécifique avec ce psaume précis."
-        },
-        {
-          "id": "xqUPT7BoX-w",
-          "raison": "En lien avec Ps 24 (25), 4-5ab, 8-9, 10.14 : « Fidèle »",
-          "motif": "Titre réduit à un mot commun (« Fidèle »), trop vague pour attester un traitement du psaume visé."
-        }
-      ],
-      "analogie": {
-        "choisi": 1,
-        "motif": "Relie concrètement le messager annoncé par Malachie (le chemin préparé) et les « voies » demandées dans le psaume, avec une reconnaissance après coup fidèle au texte ; sobre, sans formule creuse, contrairement à la variante 2 qui finit sur une image convenue, et plus large que la variante 0, centrée sur le seul épisode de Zacharie."
-      }
-    },
-    "essais": {
-      "nombre": 1,
-      "echecs": []
-    }
+    "divergences": []
   },
   "gravure_svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g class=\"trait-encre\"><path d=\"M6 120 h328\"/><path d=\"M248 40 a10 10 0 1 0 -20 0 a10 10 0 1 0 20 0\"/><path d=\"M224 50 q-6 35 -4 60 q14 10 28 0 q2 -25 -4 -60 z\"/><path d=\"M210 122 h56\"/><path d=\"M246 52 q12 -6 18 -22\"/><path d=\"M264 30 l10 -12\"/><path d=\"M159 58 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0\"/><path d=\"M145 67 q10 28 8 53\"/><path d=\"M108 68 a8 8 0 1 0 -16 0 a8 8 0 1 0 16 0\"/><path d=\"M96 76 q4 24 6 46\"/><path d=\"M104 82 q10 -4 16 -18\"/></g><g class=\"trait-rubrique\"><path d=\"M233 44 q3 4 6 0\"/></g><g class=\"trait-liturgie\"><path d=\"M212 96 h34 v14 h-34 z\"/><path d=\"M218 101 h5\"/><path d=\"M227 101 h5\"/></g></svg>"
 }
