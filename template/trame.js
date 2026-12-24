@@ -14,10 +14,16 @@ function rejouer(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c
 for(var nt,mar=document.createTreeWalker(r,4);nt=mar.nextNode();)if(/ [?!:;»]|« /.test(nt.data)&&!/SCRIPT|STYLE/.test(nt.parentNode.tagName))nt.data=nt.data.replace(/ (?=[?!:;»])/g,'\u00a0').replace(/« /g,'«\u00a0');
 
 /* ---------- Un texte long commence par une phrase ; le reste vient quand on le demande. ---------- */
+/* La première phrase garde ses balises : un mot hébreu ou grec reste reconnaissable. */
+function debut(boite,n){
+  var p=el('p'),z=document.createRange(),m=document.createTreeWalker(boite,4),t,reste=n+boite.textContent.search(/\S/);
+  while((t=m.nextNode())&&reste>t.length)reste-=t.length;
+  z.setStart(boite,0);z.setEnd(t,reste);p.append(z.cloneContents());
+  qa('p',p).forEach(function(x){x.replaceWith.apply(x,[].slice.call(x.childNodes))});return p}
 function abreger(boite,voir){
   var t=boite.textContent.trim(),c=t.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/)[0];
   if(t.length<=c.length+40)return;
-  var entier=[].slice.call(boite.childNodes),court=el('p','',c),b=el('button','lien',voir);b.setAttribute('aria-expanded','false');
+  var entier=[].slice.call(boite.childNodes),court=debut(boite,c.length),b=el('button','lien',voir);b.setAttribute('aria-expanded','false');
   boite.replaceChildren(court);boite.after(b);
   b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';
     boite.replaceChildren.apply(boite,o?entier:[court]);b.setAttribute('aria-expanded',o);b.textContent=o?'Réduire':voir})}
@@ -77,8 +83,9 @@ function fiche(id){
   return d}
 var vitre=q('[data-vitre=mot]',pan),feuille=document.getElementById('feuille');
 function choisir(id){
-  var ou=groupes[iLec].findIndex(function(g){return g.some(function(v){return q('.mot[data-g="'+id+'"]',v)})});
-  if(!entier&&ou>-1&&ou!==pg){pg=ou;page()}
+  // Un mot peut revenir dans plusieurs passages : on ne tourne la page que s'il manque à celui-ci.
+  var ici=groupes[iLec].map(function(g){return g.some(function(v){return q('.mot[data-g="'+id+'"]',v)})}),ou=ici.indexOf(true);
+  if(!entier&&ou>-1&&!ici[pg]){pg=ou;page()}
   sel=id;qa('.mot').forEach(function(m){m.setAttribute('aria-pressed',m.dataset.g===id)});
   vitre.replaceChildren(fiche(id));pan.scrollTop=0;retracer()}
 function etudier(){var l=lectures[iLec],m=qa('.mot',l).find(visible);if(m)return choisir(m.dataset.g);
@@ -86,7 +93,11 @@ function etudier(){var l=lectures[iLec],m=qa('.mot',l).find(visible);if(m)return
   var d=el('div'),gs=glosesDe(l);d.append(el('p','sens',gs.length?'Pas de mot à étudier dans ce passage. Ailleurs dans ce texte :':'Pas de mot à étudier dans ce texte.'));
   if(gs.length){var b=el('div','boutons');gs.forEach(function(g){var x=el('button','b',g.dataset.lemme||g.id);x.dataset.mot=g.id;b.append(x)});d.append(b)}
   vitre.replaceChildren(d)}
-function ouvrirFeuille(id){q('[data-vitre=mot]',feuille).replaceChildren(fiche(id));feuille.showModal();feuille.scrollTop=0}
+function remplirFeuille(id){q('[data-vitre=mot]',feuille).replaceChildren(fiche(id));feuille.scrollTop=0}
+function ouvrirFeuille(id){remplirFeuille(id);feuille.showModal()}
+/* Mot précédent ou suivant : là où on lit, panneau ou feuille ; le bouton garde le focus. */
+function motVoisin(b){var ou=b.closest('[data-vitre]'),nom=b.getAttribute('aria-label');choisir(b.dataset.mot);if(feuille.open)remplirFeuille(b.dataset.mot);
+  var n=nom&&q('.pas [aria-label="'+nom+'"]',ou);if(n)n.focus({preventScroll:true})}
 function allerMot(id){var l=document.getElementById(id).closest('.lecture');ouvrirEtape(etapes[0]);lecture(lectures.indexOf(l),id);replier(false);
   var m=q('.mot[data-g="'+id+'"]',l);if(m)defiler(m,'center');if(!large.matches)ouvrirFeuille(id)}
 /* Le fil : du mot au panneau, sous la ligne de texte puis dans la gouttière. */
@@ -250,7 +261,7 @@ r.addEventListener('click',function(ev){
   var b=ev.target.closest('button');if(!b)return;var D=b.dataset;
   if(D.g){if(foyer.open||!large.matches)return ouvrirFeuille(D.g);
     var plie=lect.classList.contains('replie');if(D.g===sel&&!plie)return replier(true);choisir(D.g);if(plie)replier(false);return}
-  if(D.mot)return choisir(D.mot);
+  if(D.mot)return motVoisin(b);
   if(D.aller)return allerMot(D.aller);
   if('replier' in D){replier(true);return rouvre.focus({preventScroll:true})}
   if('etude' in D){replier(false);return q('[data-replier]').focus({preventScroll:true})}

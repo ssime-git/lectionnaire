@@ -25,6 +25,7 @@ import sys
 from lectionnaire.chemins import JOURS
 from lectionnaire.controle.blocs import SAVOIR, Bloc, blocs, empreinte, nu, phrases
 from lectionnaire.controle.dossier import Dossier, depuis_contrat
+from lectionnaire.controle.langue import fautes_de_langue
 from lectionnaire.controle.preuves import corpus_du_bloc, fautes
 from lectionnaire.controle.valider import SECTIONS, minimum_section
 from lectionnaire.controle.verifier import Appel, VerificationIndisponible, _recevable, controler
@@ -38,7 +39,7 @@ TOURS = 3
 RELECTURES_JSON = 2
 
 REECRIVAIN = """Tu corriges des blocs d'une page d'étude biblique, refusés parce \
-qu'ils affirment des choses sans preuve. Pour chaque bloc tu reçois ses textes, \
+qu'ils affirment des choses sans preuve ou ne se lisent pas en français d'aujourd'hui. Pour chaque bloc tu reçois ses textes, \
 les motifs du refus et les preuves recevables. Récris-le en n'affirmant QUE ce \
 que disent les lectures du jour, les versets voisins et ces preuves : supprime ce qui est refusé, \
 n'ajoute aucun fait, aucun auteur, aucune date, aucune tradition de mémoire. \
@@ -46,8 +47,10 @@ Plus court vaut mieux qu'inventé. Garde la voix (français soigné, sobre, deux
 quatre phrases), les balises HTML, et mets tout mot hébreu ou grec dans <span \
 class="gr">…</span>, recopié des preuves. Traduis le lexique anglais, sans \
 citer l'anglais ni le numéro Strong. Une citation entre « » est recopiée \
-mot pour mot, ancienne orthographe comprise ; dans le doute, paraphrase sans \
-guillemets. Si les preuves ne permettent rien de solide, demande le retrait.
+mot pour mot ; dans le doute, paraphrase sans guillemets. Une source en ancien \
+français (Calvin) ne se recopie jamais : redis son idée en français \
+d'aujourd'hui, sans guillemets. Aucun terme de grammaire (piel, hiphil, \
+aoriste…) : dis ce que la forme change au sens. Si les preuves ne permettent rien de solide, demande le retrait.
 Réponds STRICTEMENT en JSON, sans texte autour : {"blocs": [{"cle": "…", \
 "textes": {mêmes champs que reçus}}, {"cle": "…", "retirer": true}]}. Pour une \
 glose dont le mot original est faux, ajoute "mots": ["H0000"], pris dans \
@@ -366,7 +369,8 @@ def main(args: list[str]) -> int:
     if not est_stricte(contrat):
         print(f"{chemin.name} : page antérieure au dossier de preuves, rien à revérifier.")
         return 0
-    if a_jour(contrat):
+    # Une règle de langue ajoutée depuis vaut aussi pour une page déjà vérifiée.
+    if a_jour(contrat) and not any(fautes_de_langue(" ".join(b.textes.values())) for b in blocs(contrat)):
         print(f"✓ {chemin.name} : rien n'a changé depuis la dernière vérification.")
         return 0
     try:

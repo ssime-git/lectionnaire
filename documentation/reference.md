@@ -35,7 +35,7 @@ réglages, les sources et le design.
 | dossier de preuves | [controle/dossier.py](../src/lectionnaire/controle/dossier.py) |
 | rédaction | [redaction/generate.py](../src/lectionnaire/redaction/generate.py) |
 | découpage de la page en blocs | [controle/blocs.py](../src/lectionnaire/controle/blocs.py) |
-| contrôles du programme | [controle/preuves.py](../src/lectionnaire/controle/preuves.py) |
+| contrôles du programme | [controle/preuves.py](../src/lectionnaire/controle/preuves.py), [controle/langue.py](../src/lectionnaire/controle/langue.py) |
 | seconde lecture et compte rendu | [controle/verifier.py](../src/lectionnaire/controle/verifier.py) |
 | boucle de réécriture, arbitre et retrait | [redaction/verification.py](../src/lectionnaire/redaction/verification.py) |
 | tri des vidéos et choix de l'analogie | [redaction/choix.py](../src/lectionnaire/redaction/choix.py) |
