@@ -46,7 +46,8 @@ CONSIGNES = {
         "clé source ; l'attribution reprend l'auteur et le titre de cette entrée. Pour une "
         "source sous_droits, l'extrait est notre résumé, pas les mots de l'auteur : paraphrase "
         "sans guillemets, et ne cite que ce que l'extrait met déjà entre « », 200 caractères "
-        "au plus. Tu ne dis que ce que dit son extrait. Si aucune source ne convient, rapproche "
+        "au plus. Une source en ancien français (Calvin) ne se recopie jamais : redis son idée "
+        "en français d'aujourd'hui, sans guillemets. Tu ne dis que ce que dit son extrait. Si aucune source ne convient, rapproche "
         "la lecture d'un autre verset donné dans les textes, SANS nommer d'auteur : pas de clé "
         "source, attribution = la référence (ex. « Rm 8, 22 »). Une seule racine solide vaut "
         "mieux que trois dont deux sont remplies de mémoire."),

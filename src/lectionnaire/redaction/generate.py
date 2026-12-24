@@ -363,6 +363,8 @@ traducteur, si le dossier ne le dit pas.
 - Un auteur ne se cite que depuis l'extrait de sources_citables, par son id.
 - Un autre passage biblique se cite par sa référence exacte (« Rm 10, 19 ») ; tu \
 n'en dis que ce que son texte dit. Entre « », tu recopies mot pour mot.
+- Une source en ancien français ne se recopie jamais, même en partie : tu \
+redis son idée en français d'aujourd'hui, sans guillemets.
 
 Le reste :
 - Rigueur exégétique : texte, puis sens, puis application. Jamais plaquer \
@@ -372,7 +374,9 @@ class=\"gr\">…</span>), dit ce que sa définition au lexique ouvre, ce que la 
 traduction française a choisi, et ce que cela change dans CE verset. Deux à \
 quatre phrases pleines. Ne parle de l'hébreu et du grec que là, et vérifie le \
 numéro Strong avant de dire que deux mots français traduisent le même verbe. Le lexique est \
-en anglais : traduis-le, sans citer l'anglais, ni le numéro, ni « le lexique ». Pas une définition de dictionnaire recopiée.
+en anglais : traduis-le, sans citer l'anglais, ni le numéro, ni « le lexique ». Pas une définition de dictionnaire recopiée. \
+Aucun terme de grammaire (piel, hiphil, qal, aoriste…) : le lecteur ne le connaît \
+pas, dis ce que cette forme change au sens.
 - Analogies : jamais de saynètes anecdotiques qui paraphrasent le texte. \
 Chaque analogie part d'une expérience spirituelle intérieure que le lecteur \
 reconnaît (prier sans rien ressentir, une parole qui remonte des années \
