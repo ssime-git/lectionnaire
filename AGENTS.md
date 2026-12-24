@@ -18,6 +18,7 @@ Cloudflare Pages (dossier `docs/`, branche `main`).
 | `make verifier DATE=AAAA-MM-JJ` | revérifie une page retouchée |
 | `make validate DATE=AAAA-MM-JJ` | contrôle un jour |
 | `make render DATE=AAAA-MM-JJ` | produit la page HTML |
+| `make parcours DATE=AAAA-MM-JJ` | suit la page rendue dans un navigateur : « La suite », flèches, mots |
 | `make ecarts` | compare les pages au texte biblique du dépôt |
 | `make serve` | aperçu sur http://localhost:8000 |
 
@@ -55,6 +56,8 @@ fichiers de chaque étape dans [documentation/reference.md](documentation/refere
 ## Règles
 
 - **La fusion publie.** Ne fusionne jamais une PR ; l'utilisateur le fait après relecture.
+- La page se lit en français d'aujourd'hui : ni ancien français recopié (Calvin), ni terme
+  de grammaire (« piel »). `controle/langue.py` les refuse, la réécriture les corrige.
 - **Le texte biblique vient du dépôt**, jamais du modèle. Ne retouche pas à la main
   une lecture marquée `texte_biblique: "depot"`.
 - Une glose qui dit « Segond traduit… » cite les mots exacts de la lecture.

@@ -641,6 +641,14 @@ class CommandeTests(unittest.TestCase):
         page["analogie"]["choisi"] = 1
         self.assertEqual(self._lancer(page, side_effect=AssertionError("appel inutile"))[0], 0)
 
+    def test_page_verifiee_avant_une_regle_de_langue_est_revue(self) -> None:
+        page = _page()
+        page["contexte"][0]["corps_html"] = "Le verset nommoit Samarie."
+        page["verification"] = {"etat": "faite", "empreinte": blocs.empreinte(page)}
+        self.assertTrue(verification.a_jour(page))
+        code, _ = self._lancer(page, side_effect=lambda s, d: json.dumps(_verificateur()(s, d)))
+        self.assertEqual(code, 1)
+
     def test_page_ancienne_ignoree(self) -> None:
         self.assertEqual(self._lancer({"date": "x"}, side_effect=AssertionError("appel inutile"))[0], 0)
 

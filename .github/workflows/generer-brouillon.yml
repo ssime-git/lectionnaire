@@ -130,6 +130,11 @@ jobs:
         if: steps.existe.outputs.deja == 'false'
         run: make render DATE=${{ steps.date.outputs.date }}
 
+      # Boutons, flèches, mots originaux : suivis dans un vrai navigateur.
+      - name: Parcourir la page comme un lecteur
+        if: steps.existe.outputs.deja == 'false'
+        run: make parcours DATE=${{ steps.date.outputs.date }}
+
       - name: Garder la page du test à blanc
         if: steps.existe.outputs.deja == 'false' && inputs.a_blanc
         uses: actions/upload-artifact@v4
