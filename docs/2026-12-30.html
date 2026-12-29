@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ce qui demeure — mercredi 30 décembre 2026</title>
+<meta name="description" content="Une veuve qui ne quitte pas le temple, une lettre sur le monde qui passe, un psaume où la terre tient ferme parce que Dieu règne.">
+<meta name="theme-color" content="#FFE3A6">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Cardo&display=swap" rel="stylesheet">
+<style>
+/* Trame — sobre et précis : filets, une famille de caractères, un fil.
+   Une teinte claire par étape ; angles droits ; clair seulement. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;color-scheme:light}
+.trame{
+  --texte:Geist,system-ui,-apple-system,'Segoe UI',sans-serif;--origine:Cardo,'Times New Roman',serif;
+  --sable:#FFF8E7;--lavande:#E6DFF8;--menthe:#D3EFDD;--argile:#FFC9B4;--foret:#0F5450;
+  --fond:var(--sable);--carte:#FFFEFA;--creux:#FBF1DA;--teinte:#F3EAD2;
+  --ink:#123B3A;--doux:#43605E;--filet:rgb(18 59 58/.13);--fort:rgb(18 59 58/.3);
+  --signal:#E06A48;--marque:#FFE08F;--marge:clamp(1.25rem,4vw,3rem);--barre:3.5rem;
+  --mvt:cubic-bezier(.2,.7,.2,1);
+  min-height:100svh;overflow-x:clip;background:var(--fond);color:var(--ink);font:400 1rem/1.6 var(--texte)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--fort);text-underline-offset:.25em}
+a:hover{text-decoration-color:var(--signal)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.1}
+h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.02em}
+p{text-wrap:pretty}
+em,i,.it{font-style:normal}
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:var(--barre)}.volet{scroll-margin-top:10rem}
+::selection{background:var(--signal);color:#161B26}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+html:not(.js) .jsq{display:none!important}
+/* Ce que le script replie : visible sans lui, et à l'impression. */
+@media screen{.js .clos{display:none!important}}
+.ouvre{animation:eclot .7s var(--mvt)}
+@keyframes eclot{from{opacity:0;transform:translateY(24px)}}
+.gr{font-family:var(--origine);font-size:1.1em}
+
+/* Boutons, onglets, liens */
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:0 1.35rem;font-weight:500;font-size:.97rem;line-height:1.2;border:1px solid var(--filet);background:var(--carte);color:var(--ink);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.b:hover{border-color:var(--fort);background:var(--creux)}.b:active{transform:scale(.98)}
+.b.plein{background:var(--ink);border-color:var(--ink);color:var(--fond)}
+.b.plein:hover{background:color-mix(in srgb,var(--ink) 86%,var(--fond))}
+.b.rond{width:2.9rem;padding:0}.b:disabled{opacity:.4;pointer-events:none}
+.boutons{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.lien{font-weight:500;font-size:.95rem;margin-top:.7rem;padding:.2rem 0;text-decoration:underline;text-decoration-color:var(--fort);text-underline-offset:.3em}
+.lien:hover{text-decoration-color:var(--signal)}
+.onglets{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;background:var(--teinte)}
+.onglets button{flex:none;min-height:2.25rem;padding:0 .95rem;font-size:.9rem;font-weight:500;color:var(--doux);transition:color .2s}
+.onglets button:hover{color:var(--ink)}
+.onglets button[aria-pressed=true]{background:var(--carte);color:var(--ink);box-shadow:0 1px 2px rgb(22 27 38/.12)}
+kbd{font:500 .75rem var(--texte);padding:.1rem .4rem;background:var(--teinte);color:var(--doux)}
+
+/* Barre : elle prend la couleur de l'étape qui passe dessous */
+.barre{--carte:rgb(255 255 255/.5);--teinte:rgb(255 255 255/.45);position:sticky;top:0;z-index:20;height:var(--barre);border-bottom:1px solid var(--filet);background:var(--sous,var(--ciel));color:var(--ink);transition:background .4s,color .4s,border-color .4s}
+.barre[data-sous=""]{border-color:transparent}
+.barre[data-sous=textes],.barre[data-sous=comprendre]{--sous:var(--sable);--teinte:rgb(18 59 58/.08)}
+.barre[data-sous=mediter]{--sous:var(--foret);--fond:var(--foret);--ink:#FFF8E7;--doux:#D3E2DA;--carte:rgb(255 248 231/.1);--creux:rgb(255 248 231/.2);--teinte:rgb(255 248 231/.16);--filet:rgb(255 248 231/.16)}
+.barre[data-sous=questions]{--sous:var(--menthe)}.barre[data-sous=invitation]{--sous:var(--argile)}
+.barre>div{max-width:75rem;height:100%;margin:auto;padding:0 1.5rem;display:flex;align-items:center;gap:1rem}
+.barre .marque{font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.menu{display:flex;align-items:center;gap:.55rem;height:2.2rem;padding:0 .8rem 0 .6rem;margin-left:-.6rem;font-size:.9rem;font-weight:500}
+.menu:hover{background:var(--teinte)}
+.menu i{width:1rem;height:.6rem;border:solid currentColor;border-width:1.5px 0}
+.barre nav{display:flex;gap:.1rem;margin-right:auto}
+.barre nav a{color:var(--doux);text-decoration:none;font-size:.9rem;padding:.35rem .7rem;transition:color .2s,background .2s}
+.barre nav a:hover{color:var(--ink)}
+.barre nav a[aria-current]{color:var(--ink);background:var(--teinte)}
+.cherche{display:flex;align-items:center;gap:1.2rem;height:2.2rem;padding:0 .4rem 0 .8rem;border:1px solid var(--filet);color:var(--doux);font-size:.88rem;background:var(--carte);white-space:nowrap}
+.cherche:hover{border-color:var(--fort);color:var(--ink)}
+.barre .demander{min-height:2.2rem;padding:0 .95rem;font-size:.88rem}
+
+/* Le cadre : deux filets verticaux tiennent toute la page */
+.page-cadre{max-width:75rem;margin:auto;border-inline:1px solid var(--filet)}
+.page-cadre>section{border-bottom:1px solid var(--filet)}
+.tete{padding:clamp(3rem,7vw,5.5rem) var(--marge) 2rem}
+.tete>p:not([class]){color:var(--doux);font-size:1.1rem;margin-top:.7rem;max-width:36rem}
+/* Sur grand écran, la couleur de l'étape va jusqu'aux bords, comme la barre */
+.ouverture,#mediter,#questions,#invitation{background:var(--bord);box-shadow:0 0 0 100vmax var(--bord);clip-path:inset(0 -100vmax)}
+.ouverture{--bord:var(--ciel)}#mediter{--bord:var(--foret)}#questions{--bord:var(--menthe)}#invitation{--bord:var(--argile)}
+.vers-suite{display:flex;justify-content:center;padding:2.2rem 1.25rem 3rem}
+
+/* Ouverture */
+.ouverture{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(42rem,calc(100svh - var(--barre)))}
+.dire{align-self:center;padding:clamp(2.5rem,5vw,4rem) var(--marge)}
+.date{display:flex;align-items:center;gap:.55rem;font-weight:500;font-size:.98rem}
+.date i,.temps i{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--lit)}
+.semaine{color:var(--doux);font-size:.95rem;padding-left:1.15rem}
+h1{font-size:clamp(3.2rem,8vw,6rem);line-height:.96;letter-spacing:-.055em;margin:1.4rem 0}
+h1.moyen{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1}
+.chapeau{font-size:1.2rem;line-height:1.5;color:var(--doux);max-width:27rem}
+.badge{width:fit-content;margin-top:1.2rem;padding:.3rem .7rem;font-size:.88rem;font-weight:500;background:rgb(255 255 255/.5)}
+.dire .hier{margin-top:1.2rem;padding-left:1rem;border-left:2px solid var(--fort);font-size:.95rem;line-height:1.55;color:var(--doux);max-width:30rem}
+.ambiance{margin-top:1.4rem;font-size:.88rem;color:var(--doux)}
+.scene-ouverture{position:relative;overflow:hidden;min-height:24rem;margin-right:min(0px,calc((75rem - 100vw)/2))}
+.scene-ouverture svg{position:absolute;inset:0;width:100%;height:100%}
+.scene-ouverture g g{animation:compose .8s var(--mvt) both}
+@keyframes compose{from{opacity:0;transform:translateY(22px)}}
+.cartel{position:absolute;left:0;bottom:0;max-width:100%;padding:1rem 1.5rem 1.15rem;text-align:left;background:var(--carte)}
+.cartel span{display:block;font:400 clamp(2.3rem,4.4vw,3.4rem)/1.3 var(--origine);letter-spacing:-.02em}
+.cartel small{font-size:.92rem;color:var(--doux)}
+.cartel:hover small{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+
+/* Le lecteur : texte, gouttière, panneau */
+.lecteur{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--filet);transition:grid-template-columns .45s var(--mvt)}
+.js .lecteur{grid-template-columns:minmax(0,1fr) 23.5rem}
+.js .lecteur.replie{grid-template-columns:minmax(0,1fr) 0rem}
+.replie .fil-svg{display:none}
+.replie .lateral{visibility:hidden;border-color:transparent}
+.replie .colonne{padding-inline:max(var(--marge),calc(50% - 21.5rem))}
+.replie .mot[aria-pressed=true]{border-color:transparent}
+.colonne{padding:1.5rem var(--marge) 3.5rem;transition:padding .45s var(--mvt)}
+.outils{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:2rem}
+.droite{display:flex;gap:.5rem}
+.lectures{scroll-margin-top:calc(var(--barre) + 1.5rem)}
+html:not(.js) .lecture+.lecture{margin-top:3.5rem}
+.ref{font-size:.95rem;color:var(--doux);margin-bottom:1.1rem}
+.ref b{display:block;color:var(--ink);font-weight:600;font-size:1.5rem;line-height:1.3;letter-spacing:-.03em}
+.ecriture{font-size:1.22rem;line-height:1.8;letter-spacing:-.008em;max-width:37rem}
+.ecriture p+p{margin-top:.35rem}
+.v{position:relative;padding-left:2.4rem}
+.s{font-size:.6em;vertical-align:.5em;margin:0 .35em 0 .1em;font-weight:500;color:var(--doux)}
+.v .s{position:absolute;left:0;top:.42rem;margin:0;font-size:.82rem;line-height:1.8;vertical-align:0;font-variant-numeric:tabular-nums}
+.ecriture.passages{min-height:19rem}
+.tourne{animation:eclot .45s var(--mvt)}
+.mot{display:inline;font:inherit;font-weight:500;letter-spacing:inherit;text-align:inherit;padding:0 .12em;margin:0 -.12em;border-bottom:1.5px solid transparent;background:linear-gradient(var(--marque),var(--marque)) 0 100%/100% .42em no-repeat;transition:background-size .25s,border-color .2s}
+.mot:hover{background-size:100% 100%}
+.mot[aria-pressed=true]{border-color:var(--signal)}
+.js .lecture .glose{display:none}
+.glose{margin-top:.8rem;max-width:37rem;border:1px solid var(--filet);background:var(--carte)}
+.glose .g-prose,.glose .aujourdhui{padding:0 1.35rem 1.1rem}
+/* Mises en forme faites à la main dans certaines lectures */
+.chaine{list-style:none;margin:.4rem 0 0;font-size:1.1rem;line-height:1.5}
+.chaine li{position:relative;padding:.18rem 0 .18rem 1.4rem}
+.chaine li::before{content:"";position:absolute;left:.35rem;top:0;bottom:0;width:1px;background:var(--fort)}
+.chaine li::after{content:"";position:absolute;left:.1rem;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--doux)}
+.chaine .femme{font-weight:600}.chaine .femme::after{background:var(--signal)}
+.chaine .rupture{font-weight:600;font-size:1.18rem;padding-block:.6rem .2rem}
+.chaine .section{padding-left:0;margin:1.2rem 0 .4rem;color:var(--doux);font-size:.92rem;font-weight:500}
+.chaine .section::before,.chaine .section::after{display:none}
+.compte{font-size:.9rem;color:var(--doux);margin-top:1rem}
+
+.pied{display:flex;align-items:center;gap:.9rem;margin-top:1.6rem;max-width:37rem}
+.pied button{white-space:nowrap;flex:none}
+.pied .lien{margin:0 0 0 auto}
+.pied.tout .rond,.pied.tout .points{display:none}
+.points{display:flex;gap:5px}
+.points i{width:7px;height:7px;background:var(--ink);opacity:.25;transition:width .3s}
+.points i.on{width:20px;opacity:.85}
+
+/* Étude du mot : panneau à droite, feuille sur téléphone */
+.lateral{border-left:1px solid var(--filet);background:var(--lavande);--teinte:rgb(255 255 255/.35);overflow:clip;transition:visibility .45s}
+.panneau{width:23.5rem;max-height:calc(100svh - var(--barre));overflow-y:auto;position:sticky;top:var(--barre);padding:1.7rem}
+.haut{display:flex;justify-content:space-between;align-items:center;margin:-.5rem 0 1rem;font-size:.9rem;color:var(--doux)}
+.haut button{padding:.35rem .8rem;margin-right:-.8rem;font-weight:500;color:var(--ink)}
+.haut button:hover{background:var(--teinte)}
+.orig{font:400 3.2rem/1.2 var(--origine);overflow-wrap:anywhere}
+.lemme{color:var(--doux);font-size:.95rem;margin:.3rem 0 1.2rem}
+.sens{font-size:.98rem;line-height:1.62}
+[data-vitre=mot]>div{animation:glisse .4s var(--mvt)}
+@keyframes glisse{from{opacity:0;transform:translateX(10px)}}
+.toi,.tous{margin-top:1.3rem;background:var(--carte);font-size:.98rem}
+.toi summary,.tous summary{padding:.95rem 1.1rem;font-size:1rem}
+.toi p{padding:0 1.1rem 1.1rem;color:var(--doux)}
+.pas{display:flex;align-items:center;gap:.5rem;padding-top:1.3rem;color:var(--doux);font-size:.9rem}
+.pas span{margin-right:auto;font-variant-numeric:tabular-nums}
+.pas .b{width:2.5rem;min-height:2.5rem;padding:0}
+.tous{background:none;border-top:1px solid var(--filet)}
+.tous summary{padding:1rem 0;font-size:.95rem}.tous summary:hover{background:none}
+.tous div{display:flex;flex-wrap:wrap;gap:.4rem;padding-bottom:.5rem}
+.tous .b{min-height:2.3rem;padding:0 .8rem;font-size:.9rem}
+.fil-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.fil-svg path{fill:none;stroke:var(--signal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fil-svg circle{fill:var(--signal)}
+.fil-svg.trace path{stroke-dasharray:1;animation:tisse .7s var(--mvt) both}
+.fil-svg.trace circle{animation:noeud .25s .55s both}
+@keyframes tisse{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes noeud{from{opacity:0}}
+
+/* Méditer : l'œuvre du jour dans une fenêtre ronde, qui respire */
+.silence{position:relative;overflow:hidden;min-height:min(46rem,calc(100svh - var(--barre)));padding:clamp(3.5rem,8vw,5.5rem) var(--marge) 15rem;text-align:center;color:var(--ink);--ink:#FFF8E7;--fond:#0F5450;--carte:#1C625D;--creux:#256C67;--filet:rgb(255 248 231/.2);--fort:rgb(255 248 231/.4);--halo:rgb(255 223 138/.16)}
+.silence>*{position:relative}
+.silence h2{max-width:21em;margin:0 auto;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.22;font-weight:500}
+.silence .dit{margin:1.1rem auto 1.6rem;min-height:1.6em}
+.silence .boutons{justify-content:center;margin-top:0}
+.cadre{overflow:hidden;border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 clamp(1.5rem,4vw,3.2rem) var(--halo),0 0 9rem 3rem var(--halo);transition:transform 1.6s var(--mvt)}
+.cadre svg{width:100%;height:100%}
+.silence .cadre{position:absolute;width:19rem;left:calc(50% - 9.5rem);top:calc(100% - 8rem)}
+.va .cadre{animation:respire 10s ease-in-out infinite}
+@keyframes respire{40%{transform:scale(1.28)}}
+
+/* Comprendre */
+.volets{padding:0 var(--marge) 1rem}
+.volet{padding-top:1.4rem}
+.js .volet{animation:eclot .5s var(--mvt)}
+.volet>h3{margin:1.2rem 0 .9rem}.volet>h3:first-child{margin-top:.3rem}
+.volet>.titre{font-size:1.5rem;letter-spacing:-.03em}
+.peres{list-style:none;border-top:1px solid var(--filet)}
+.peres a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.1rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--filet);text-decoration:none}
+.peres b{font-weight:500}.peres a:hover b{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:.25em}
+.peres span{color:var(--doux);font-size:.95rem}.peres small{grid-column:1/-1;color:var(--doux);font-size:.86rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:start;gap:1rem}
+#videos .grille{grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.grille.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.carte{background:var(--carte);border:1px solid var(--filet);padding:1.6rem}
+.carte h3{margin-bottom:.5rem}
+.carte p,.long{color:var(--doux);line-height:1.6}
+.long p+p{margin-top:.8rem}
+.carte p+p,.echo{margin-top:.9rem}
+.carte .attrib{font-size:.88rem;margin-top:1rem;color:var(--ink)}
+.carte .auteur{font-size:.92rem;margin-bottom:.6rem}.carte .auteur b{color:var(--ink)}
+.carte strong{color:var(--ink);font-weight:600}
+.echo{padding:1rem 1.2rem;background:var(--creux)}.echo b{font-weight:600}
+.carte .limite{font-size:.9rem;padding-left:1rem;border-left:2px solid var(--fort)}
+.pont{padding:clamp(1.6rem,4vw,3rem);background:var(--argile);border-color:transparent}
+.pont h3{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.12;letter-spacing:-.035em}
+.pont .long{font-size:1.12rem;color:var(--ink);max-width:44rem}
+.mention-ia{margin-top:1.2rem;font-size:.86rem;color:var(--doux)}
+.raison{font-size:.92rem;line-height:1.5;color:var(--doux)}
+.vignette{display:block;text-decoration:none}
+.vignette b{display:block;margin:.8rem 0 .2rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.image,.video{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--teinte)}
+.image img,.video img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vignette:hover img,.video:hover img{transform:scale(1.04)}
+.facade-titre{display:grid;place-items:center;height:100%;padding:1rem;text-align:center;font-weight:600}
+.lire{position:absolute;left:0;bottom:0;padding:.5rem .9rem;background:var(--carte);font-size:.88rem;font-weight:500}
+
+/* Questions */
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.deux:not(:has(.reponses,.gravure)){grid-template-columns:minmax(0,1fr)}
+.reponses{border-left:1px solid var(--filet)}
+#questions .mention-ia{margin-top:1.6rem}
+#questions summary:hover{background:rgb(255 255 255/.28)}
+details+details{border-top:1px solid var(--filet)}
+summary{display:flex;justify-content:space-between;gap:1.5rem;padding:1.35rem clamp(1.25rem,3vw,2.2rem);cursor:pointer;list-style:none;font-weight:500;font-size:1.08rem;line-height:1.4;letter-spacing:-.012em;transition:background .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--creux)}
+summary::after{content:"";flex:none;width:.5rem;height:.5rem;margin:.35rem .2rem 0;border:solid var(--doux);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s var(--mvt)}
+details[open]>summary::after{transform:translateY(.25rem) rotate(225deg)}
+.qr{scroll-margin-top:calc(var(--barre) + 1rem)}
+.rep{padding:0 clamp(1.25rem,3vw,2.2rem) 1.6rem;max-width:44rem}
+.rep>p+p,.bulle>p+p,.libre-texte p+p{margin-top:.8rem}
+.sources{margin-top:1.1rem;font-size:.84rem}
+.sources p{color:var(--doux);margin:.7rem 0 .35rem}
+.sources div{display:flex;flex-wrap:wrap;gap:.4rem}
+.sources span{display:inline-block;padding:.2rem .6rem;border:1px solid var(--filet);background:rgb(255 255 255/.4);color:var(--ink)}
+.sources a:hover span{border-color:var(--fort)}
+.ia{margin-top:1rem;font-size:.84rem;color:var(--doux)}
+
+/* Emporter */
+.emporter>.deux{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:var(--marge);padding:clamp(3.5rem,8vw,6rem) var(--marge)}
+.emporter h2,.question h3{font-size:1.1rem;letter-spacing:-.015em;font-weight:500}
+.grand{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.3;letter-spacing:-.03em;font-weight:500;max-width:25em;margin-top:1.2rem;text-wrap:balance}
+.intro{margin-top:1.2rem;max-width:40rem}.note{margin-top:1.3rem;color:var(--doux);max-width:36rem}
+.gravure svg{width:100%;height:auto;--c:var(--ink)}
+.gravure .trait-encre,.gravure svg.trait-encre,.gravure .trait-liturgie,.gravure .trait-rubrique{stroke:var(--ink)}
+.gravure .trait-rubrique,.gravure .trait-liturgie{stroke-width:2}
+.question{--halo:rgb(255 255 255/.25);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(3rem,7vw,6rem);padding:clamp(4rem,8vw,6rem) calc(var(--marge) + 3.2rem);border-top:1px solid var(--filet)}
+.question .cadre{width:clamp(11rem,20vw,15rem)}
+.question .dit:empty{display:none}.question .dit{margin-top:1rem}
+.etat{align-self:center;color:var(--doux);font-size:.92rem}
+footer{padding:2.5rem var(--marge) 3.5rem;color:var(--doux);font-size:.88rem}
+main>footer p+p{margin-top:.8rem;max-width:52rem}
+main>footer p:first-child,.fil-liens{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+main>footer p:first-child{font-size:.95rem;color:var(--ink);margin-bottom:1.3rem}
+
+/* Volets : le fil à gauche, le compagnon à droite */
+.fil,.compagnon{position:fixed;z-index:40;top:0;bottom:0;display:flex;flex-direction:column;background:var(--carte);visibility:hidden;transition:transform .4s var(--mvt),visibility .4s}
+html:not(.js) .fil,html:not(.js) .compagnon{display:none}
+.fil{left:0;width:var(--fil,330px);max-width:92vw;border-right:1px solid var(--fort);transform:translateX(-102%)}
+.compagnon{right:0;width:var(--panneau,460px);max-width:92vw;border-left:1px solid var(--fort);transform:translateX(102%)}
+.fil.ouvert,.compagnon.ouvert{transform:none;visibility:visible;box-shadow:0 0 80px -20px rgb(18 59 58/.45)}
+.entete{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--barre);padding:.5rem 1.4rem;border-bottom:1px solid var(--filet);font-weight:600;letter-spacing:-.01em}
+.replier{min-height:2.4rem;padding:0 .8rem;margin-right:-.8rem;font-size:.9rem;font-weight:500}
+.replier:hover{background:var(--teinte)}
+.corps{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1.4rem 1.4rem 2rem}
+.poignee{position:absolute;top:0;bottom:0;width:14px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;z-index:1}
+.fil .poignee{right:-7px}.compagnon .poignee{left:-7px}
+.poignee span{width:4px;height:44px;background:var(--fort);transition:background .2s}
+.poignee:hover span,.poignee.tire span{background:var(--signal)}
+.redim{user-select:none}.redim .fil,.redim .compagnon{transition:none}
+.fil-date{font-weight:600;font-size:1.15rem;letter-spacing:-.02em}.fil-date::first-letter{text-transform:uppercase}
+.temps{display:flex;align-items:center;gap:.55rem;color:var(--doux);font-size:.93rem}
+.fil .hier{margin-top:.8rem;font-size:.92rem;color:var(--doux)}
+.fil-voisins{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.fil-voisins a{padding:.45rem .7rem;border:1px solid var(--filet);font-size:.88rem;font-weight:500;text-decoration:none}
+.fil-voisins a:hover{border-color:var(--fort);background:var(--creux)}
+.fil h3{margin:1.8rem 0 .5rem;font-size:1rem}
+.fil ol{list-style:none;margin:0 -.7rem}
+.fil ol a,.fil ol button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:.5rem .7rem;text-align:left;text-decoration:none;font-size:.95rem}
+.fil ol a:hover,.fil ol button:hover{background:var(--creux)}
+.fil ol .on{background:var(--teinte);font-weight:500}
+.fil ol small{color:var(--doux);font-size:.84rem;text-align:right}
+.fil-sources{font-size:.9rem;line-height:1.5;color:var(--doux)}
+.fil-sources p+p{margin-top:.35rem}.fil-sources .nom{color:var(--ink);font-weight:500;margin-top:.9rem}
+.fil-note{margin-top:1.2rem;font-size:.86rem;color:var(--doux)}.fil-liens{margin-top:1.2rem;font-size:.92rem}
+
+/* Vidéos */
+.vitre .video{cursor:pointer}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.compteur{margin-top:.9rem;color:var(--doux);font-size:.88rem}
+.vtitre{margin:.8rem 0 .3rem;font-weight:600;font-size:1.2rem;line-height:1.3;letter-spacing:-.02em}.compteur+.vtitre{margin-top:.1rem}
+.credit{margin-top:.8rem;font-size:.88rem;color:var(--doux)}
+.pellicule{margin-top:1.4rem;border-top:1px solid var(--filet)}
+.pellicule .groupe{display:block;padding:1.1rem 0 .5rem;font-weight:500;font-size:.92rem}
+.pellicule button{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;gap:.9rem;width:100%;padding:.4rem;text-align:left;font-size:.94rem;line-height:1.35}
+.pellicule button:hover{background:var(--creux)}.pellicule .on{background:var(--teinte)}
+.pellicule img,.sans-image{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--teinte)}
+
+/* La conversation */
+.carnet{display:flex;flex-direction:column;min-height:100%}
+.avert{font-size:.86rem;line-height:1.5;color:var(--doux)}
+.bulle{margin-top:1rem;padding:1.1rem 1.2rem;font-size:.98rem;line-height:1.6;animation:eclot .4s var(--mvt)}
+.bulle.moi{width:fit-content;max-width:88%;margin-left:auto;background:var(--foret);color:#FFF8E7;font-weight:500}
+.bulle.lui{margin-right:6%;background:var(--menthe)}
+.bulle{scroll-margin-top:1rem}
+.amorces{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin-top:1.5rem}
+.amorces p{font-size:.92rem;font-weight:500}
+.amorces button{padding:.65rem .9rem;border:1px solid var(--filet);background:var(--sable);text-align:left;font-size:.94rem;line-height:1.4}
+.amorces button:hover{border-color:var(--fort);background:var(--creux)}
+.carnet-libre{position:sticky;bottom:-2rem;margin:auto -1.4rem -2rem;padding:1.4rem;background:var(--carte)}
+.carnet-libre::before{content:"";position:absolute;inset:0 1.4rem auto;border-top:1px solid var(--filet)}
+.libre-titre{display:block;margin-bottom:.5rem;font-weight:500;font-size:.95rem}
+.libre-saisie{display:flex;gap:.5rem}
+.libre-saisie input{flex:1;min-width:0;height:2.9rem;padding:0 .9rem;border:1px solid var(--fort);border-radius:0;background:#fff;color:var(--ink);font:400 1rem var(--texte)}
+.libre-saisie input::placeholder{color:var(--doux)}
+.libre-turnstile{margin-top:.7rem}.libre-etat{margin-top:.5rem;font-size:.88rem;color:var(--doux)}.libre-etat:empty{display:none}
+.libre-ferme{margin-top:1.5rem;padding:1rem 1.2rem;background:var(--creux);font-size:.94rem}
+
+/* Dialogues */
+dialog{margin:auto;border:1px solid var(--filet);color:var(--ink);background:var(--carte)}
+dialog::backdrop{background:rgb(40 28 20/.45);backdrop-filter:blur(4px)}
+#feuille{width:min(94vw,42rem);max-height:86svh;overflow:auto;padding:1.8rem 1.4rem 1.4rem}
+#feuille .pas{display:none}
+#feuille form{margin-top:1.4rem}#feuille form .b{width:100%}
+#feuille .toi{background:var(--lavande)}
+.palette{margin:min(16vh,9rem) auto auto;width:min(94vw,38rem);overflow:hidden;box-shadow:0 30px 80px -30px rgb(15 19 27/.5)}
+.palette input{width:100%;border:0;outline:0;background:none;color:inherit;font:400 1.08rem var(--texte);padding:1.1rem 1.2rem;border-bottom:1px solid var(--filet)}
+.palette input::placeholder{color:var(--doux)}
+.palette ul{list-style:none;max-height:min(52vh,23rem);overflow:auto;padding:.4rem}
+.palette li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem .8rem;cursor:pointer;font-size:.97rem;line-height:1.4}
+.palette li small{flex:none;max-width:45%;color:var(--doux);font-size:.85rem}
+.palette li[aria-selected=true]{background:var(--teinte)}
+.palette .vide{color:var(--doux);cursor:default}
+.foyer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--fond)}
+.foyer[open]{display:grid;grid-template-rows:auto 1fr auto}
+.foyer header,.foyer footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--marge)}
+.foyer header{color:var(--doux);font-size:.95rem}
+.foyer .un{align-self:center;justify-self:center;max-width:24em;padding:1rem var(--marge);font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.42;letter-spacing:-.025em;font-weight:500;animation:eclot .5s var(--mvt)}
+.foyer .un .s{display:none}
+.foyer .avance{height:2px;background:var(--filet);flex:1;max-width:20rem}
+.foyer .avance i{display:block;height:100%;background:var(--signal);transform-origin:left;transition:transform .4s var(--mvt)}
+.foyer footer div:last-child{display:flex;gap:.5rem}
+dialog[open]{animation:fondu .22s ease-out}
+@keyframes fondu{from{opacity:0}}
+
+/* Barre du bas : téléphone seulement */
+.barre-portes{display:none}
+
+@media(max-width:1080px){.cherche kbd,.menu span{display:none}.cherche{padding:0 .8rem}.menu{padding:0 .6rem}}
+@media(max-width:960px){
+  .js .lecteur,.js .lecteur.replie{grid-template-columns:minmax(0,1fr)}
+  [data-etude],.lateral,.fil-svg{display:none}
+  #questions .deux,.emporter>.deux{grid-template-columns:minmax(0,1fr)}
+  .reponses{border-left:0;border-top:1px solid var(--filet)}
+  .gravure{max-width:26rem}
+}
+@media(max-width:760px){
+  body.trame{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
+  .barre nav,.barre .demander{display:none}.barre .marque{margin-right:auto}
+  .ouverture{grid-template-columns:minmax(0,1fr);min-height:0}.scene-ouverture{min-height:22rem}
+  .ecriture{font-size:1.14rem}.v{padding-left:1.9rem}
+  .onglets button{padding:0 .7rem}
+  .outils .b{min-height:2.5rem}
+  .pied{flex-wrap:wrap}.pied .plein{margin-left:auto}.pied .lien{margin:0;flex-basis:100%;text-align:center}
+  .question{grid-template-columns:minmax(0,1fr);padding-inline:var(--marge)}.question .cadre{margin:0 auto}
+  #feuille{margin:auto auto 0;width:100%;max-width:none;border-width:1px 0 0}
+  .barre-portes{position:fixed;z-index:30;inset:auto 0 0;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--carte);border-top:1px solid var(--fort)}
+  .barre-portes a,.barre-portes button{flex:1 1 auto;min-height:3.5rem;display:grid;place-items:center;padding:0 .3rem;font-size:.9rem;font-weight:500;text-decoration:none;color:var(--doux)}
+  .barre-portes .on{color:var(--ink);background:var(--teinte)}
+  .barre-portes .avance{position:absolute;inset:-1px 0 auto;height:2px;pointer-events:none}
+  .barre-portes .avance i{display:block;height:100%;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left}
+  .compagnon{top:auto;left:0;width:auto;max-width:none;height:var(--volet,78vh);border-left:0;border-top:1px solid var(--fort);transform:translateY(102%)}
+  .compagnon .poignee{left:0;right:0;top:0;bottom:auto;width:auto;height:22px;cursor:ns-resize}
+  .compagnon .poignee span{width:44px;height:4px}
+  .compagnon .entete{padding-top:1.2rem}
+  .fil .poignee{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .jsq,.fil,.compagnon,.barre,.barre-portes,dialog,.scene-ouverture,.cadre{display:none!important}
+  .ouverture,.deux,.question,.js .lecteur{display:block}
+  .js .lecture .glose{display:block}
+  .lecture{margin-bottom:2rem}
+}</style>
+</head>
+<body class="trame" style="--ciel:#FFE3A6;--lit:#8C7B4E">
+
+<header class="barre" data-sous=""><div>
+  <button id="ouvrir-fil" class="menu jsq" aria-controls="fil" aria-expanded="false" aria-label="Le fil du jour"><i aria-hidden="true"></i><span>Le fil</span></button>
+  <a class="marque" href="./">Lectionnaire</a>
+  <nav aria-label="Sections">
+    <a href="#textes">Lire</a>
+<a href="#mediter">Méditer</a>    <a href="#comprendre">Comprendre</a>
+    <a href="#questions">Questions</a>
+    <a href="#invitation">Emporter</a>
+  </nav>
+  <button class="cherche jsq" data-palette>Rechercher <kbd>⌘K</kbd></button>
+  <button class="b plein demander jsq" data-porte="demander" aria-controls="compagnon" aria-expanded="false">Demander</button>
+</div></header>
+
+<!-- LE FIL DU JOUR : se repérer (jour, lectures, plan, sources). -->
+<aside class="fil" id="fil" aria-label="Le fil du jour">
+  <div class="poignee" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="fil" aria-label="Élargir ou réduire le fil du jour (glisser, flèches ; double-clic pour la taille d'origine)"><span></span></div>
+  <div class="entete"><p>Le fil du jour</p><button class="replier">Fermer</button></div>
+  <div class="corps">
+    <p class="fil-date">mercredi 30 décembre 2026</p>
+    <p class="temps"><i aria-hidden="true"></i>6ème jour dans l'octave de Noël</p>
+<p class="hier">Hier, Siméon recevait l’enfant dans ses bras et bénissait Dieu (Lc 2, 28) ; aujourd’hui, « à cette même heure », Anne survient et se met à parler de lui.</p>    <p class="fil-voisins"><a id="fil-veille" hidden>← La veille</a><a href="./">Archive</a><a id="fil-lendemain" hidden>Le lendemain →</a></p>
+    <h3>Les lectures</h3>
+    <ol class="fil-lectures">
+<li><button data-lecture="0"><span>1 Jn 2, 12-17</span><small>Première lecture</small></button></li>
+<li><button data-lecture="1"><span>Ps 95 (96), 7-8a, 8b-9, 10</span><small>Psaume</small></button></li>
+<li><button data-lecture="2"><span>Lc 2, 36-40</span><small>Évangile</small></button></li>
+    </ol>
+    <h3>La page</h3>
+    <ol class="fil-plan">
+      <li><a href="#textes" data-plan>Le texte</a></li>
+<li><a href="#mediter" data-plan>Un temps de silence</a></li>      <li><a href="#contexte" data-plan>Le contexte</a></li>
+      <li><a href="#analogie" data-plan>Pour toi</a></li>
+      <li><a href="#racines" data-plan>Les anciens</a></li>
+<li><a href="#videos" data-plan>Les vidéos</a></li>      <li><a href="#questions" data-plan>Les questions</a></li>
+      <li><a href="#invitation" data-plan>Le geste</a></li>
+      <li><a href="#question" data-plan>La question</a></li>
+    </ol>
+    <h3>Les sources</h3>
+    <div class="fil-sources">
+      <p class="nom">Textes</p>
+<p>Segond 1910, domaine public</p>      <p><a href="https://www.aelf.org/2026-12-30/romain/messe" target="_blank" rel="noopener">Lectionnaire romain (AELF)</a></p>
+<p class="nom">Les anciens</p>
+<p><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume1.pdf#page=109" target="_blank" rel="noopener">Jean Calvin, Commentaire sur Luc 2, 36-39 (Harmonie évangélique)</a></p><p><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume4.pdf#page=640" target="_blank" rel="noopener">Jean Calvin, Commentaire sur 1 Jean 2, 15-17</a></p><p><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume1.pdf#page=109" target="_blank" rel="noopener">Jean Calvin, Commentaire sur Luc 2, 36-39 (Harmonie évangélique)</a> <small>éd. Meyrueis (1854-1855), numérisation Université de Genève, domaine public</small></p><p><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume4.pdf#page=640" target="_blank" rel="noopener">Jean Calvin, Commentaire sur 1 Jean 2, 15-17</a> <small>éd. Meyrueis (1854-1855), numérisation Université de Genève, domaine public</small></p><p class="nom">Vidéos</p><p><a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a></p>    </div>
+    <p class="fil-note">Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
+    <p class="fil-note">Gloses, contexte, racines et carnet rédigés avec l'aide d'une IA, relus avant publication ; la question libre du carnet ne l'est pas. <a href="./approche.html">Notre approche</a></p>
+    <p class="fil-liens"><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a></p>
+  </div>
+</aside>
+
+<main class="page-cadre">
+
+  <!-- OUVERTURE : l'œuvre du jour, une par date. -->
+  <section id="haut"><div class="ouverture">
+    <div class="dire">
+      <p class="date"><i aria-hidden="true"></i><span>Mercredi 30 décembre 2026</span></p>
+      <p class="semaine">6ème jour dans l'octave de Noël — année B, blanc, férie</p>
+      <h1>Ce qui <span class="it">demeure</span></h1>
+      <p class="chapeau">Une veuve qui ne quitte pas le temple, une lettre sur le monde qui passe, un psaume où la terre tient ferme parce que Dieu règne.</p>
+<p class="hier">Hier, Siméon recevait l’enfant dans ses bras et bénissait Dieu (Lc 2, 28) ; aujourd’hui, « à cette même heure », Anne survient et se met à parler de lui.</p>      <div class="boutons">
+        <a class="b plein" href="#textes" data-porte="lire">Commencer la lecture</a>
+<a class="b" href="#videos">5 vidéos</a>      </div>
+      <p class="ambiance" id="ambiance" aria-live="polite" hidden></p>
+    </div>
+    <figure class="scene-ouverture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="oeuvre"><rect width="600" height="720" fill="#BFE4EE"/><g style="animation-delay:0ms"><rect x="0" y="0" width="600" height="720" fill="#FFF8E7"/></g><g style="animation-delay:0ms"><rect x="0" y="0" width="300.5" height="240.5" fill="#8CC7D8"/></g><g style="animation-delay:180ms"><path d="M230.9 142.3Q270.6 163.2 261.9 175.3Q253.1 187.4 213.4 170.2Q173.6 153.1 168.1 155Q162.5 157 150.1 192.1Q137.7 227.1 121.2 224Q104.8 220.9 112.8 184.2Q120.7 147.4 117 143.9Q113.2 140.3 70.5 141.4Q27.8 142.5 26.4 129.2Q24.9 115.8 65.1 109.9Q105.3 104 108.5 99.5Q111.7 95 97.1 60.3Q82.5 25.5 98.3 20Q114.2 14.4 134.5 46Q154.9 77.7 161.4 78.9Q167.8 80.2 198.5 63Q229.1 45.8 239.3 55.5Q249.5 65.2 219.9 88.9Q190.3 112.6 190.7 117Q191.2 121.4 230.9 142.3Z" fill="#123B3A"/></g><g style="animation-delay:90ms"><rect x="300" y="0" width="300.5" height="240.5" fill="#FFF8E7"/></g><g style="animation-delay:270ms"><path d="M506.6 65.5Q536.8 48.6 546.5 59Q556.1 69.4 523.2 90.3Q490.3 111.2 491 115.6Q491.7 120 528 132.8Q564.3 145.6 558.4 157.3Q552.5 169.1 516.2 157Q479.9 144.9 475.5 147.6Q471.2 150.4 477.5 188Q483.8 225.6 466.9 227.4Q449.9 229.3 443 195.8Q436.2 162.3 429.8 160.1Q423.5 157.9 389.4 177.9Q355.3 197.9 344.8 186.5Q334.3 175.1 372.3 151.9Q410.3 128.7 409.6 124.3Q408.9 120 365.3 105.6Q321.7 91.3 328.4 78.1Q335 65 373.8 76.9Q412.6 88.9 418 85.4Q423.5 82 420.7 51.1Q418 20.2 434.1 18.5Q450.1 16.7 456.9 47.4Q463.8 78 470.1 80.2Q476.4 82.3 506.6 65.5Z" fill="#F2A07F"/></g><g style="animation-delay:180ms"><rect x="0" y="240" width="300.5" height="240.5" fill="#123B3A"/></g><g style="animation-delay:360ms"><path d="M144.1 432.8Q136.8 469 120.1 465.8Q103.4 462.5 115.4 428.7Q127.4 394.8 122.4 391.8Q117.3 388.9 82.2 409.3Q47 429.7 37.9 417.6Q28.8 405.5 69.9 387.6Q111 369.7 110.1 365.4Q109.3 361.1 72.1 355.8Q34.8 350.5 38.3 338.4Q41.7 326.3 74.4 333.7Q107.2 341 110.9 336.8Q114.5 332.6 96.3 309.9Q78 287.2 90.5 280.8Q103 274.4 119.9 299.2Q136.9 324 142.7 323.2Q148.5 322.4 156.2 283.8Q163.9 245.2 181.5 248.6Q199.1 252 187.1 286.7Q175 321.4 180.6 324.7Q186.2 328 216.2 311.5Q246.2 294.9 254.7 306.2Q263.2 317.6 226.8 333.7Q190.3 349.9 191.2 354.4Q192.1 358.8 231.4 364.4Q270.7 370 267.1 382.6Q263.5 395.3 228.4 387.3Q193.3 379.2 189.6 383.5Q185.9 387.8 206.5 412.8Q227.1 437.9 213.7 444.8Q200.3 451.7 181.5 423.4Q162.8 395.1 157.1 395.8Q151.5 396.6 144.1 432.8Z" fill="#FFC93C"/></g><g style="animation-delay:270ms"><rect x="300" y="240" width="300.5" height="240.5" fill="#FFF8E7"/></g><g style="animation-delay:450ms"><path d="M396.8 295Q383.6 258.4 400.5 253Q417.4 247.7 436.9 284.1Q456.4 320.5 462.4 321.8Q468.5 323.2 499.4 306.7Q530.4 290.3 539.8 300Q549.3 309.7 522 331.5Q494.6 353.2 494.9 358.1Q495.2 363 526.9 383Q558.5 403 550 413.8Q541.5 424.7 507.2 409.8Q472.8 395 467 396.8Q461.2 398.6 447.9 426.8Q434.6 455 420.1 451.7Q405.6 448.5 412.8 417.3Q420 386.1 416.4 382.4Q412.9 378.8 374.8 378Q336.7 377.2 336 364.8Q335.2 352.5 368.8 346.8Q402.5 341.2 406.2 336.4Q409.9 331.7 396.8 295Z" fill="#F2A07F"/></g><g style="animation-delay:360ms"><rect x="0" y="480" width="300.5" height="240.5" fill="#FFF8E7"/></g><g style="animation-delay:540ms"><path d="M65.7 575.2Q22.2 555.2 31.3 542.3Q40.5 529.5 79.9 548Q119.4 566.4 125.1 563.7Q130.9 561.1 132 524Q133.2 486.9 151.1 487Q168.9 487.1 170 523Q171.1 558.9 177.1 561.8Q183.2 564.8 221.7 548Q260.3 531.3 269.1 544.1Q278 557 235.6 576.3Q193.3 595.6 193.3 600.3Q193.2 605 231.2 623.4Q269.1 641.8 260.6 653.8Q252.1 665.7 216.3 649.5Q180.4 633.4 174.7 636Q169 638.7 167.4 672.2Q165.7 705.8 149 705.7Q132.3 705.6 132.8 669.1Q133.3 632.6 128.5 630.3Q123.7 628 88.7 644Q53.7 660 46 648.8Q38.3 637.5 73.7 620.8Q109.1 604.2 109.1 599.7Q109.1 595.3 65.7 575.2Z" fill="#F2A07F"/></g><g style="animation-delay:450ms"><rect x="300" y="480" width="300.5" height="240.5" fill="#8CC7D8"/></g><g style="animation-delay:630ms"><path d="M400.5 546.3Q388.1 520.4 401.5 515.1Q415 509.9 431.5 537.7Q448 565.6 453.4 565.9Q458.8 566.3 486.6 531.5Q514.4 496.7 529.4 505.3Q544.4 513.9 516 546.9Q487.7 580 490.2 584.3Q492.7 588.7 535.3 591.8Q578 595 576.6 608.6Q575.2 622.3 530.7 618.9Q486.1 615.4 483.1 619Q480.1 622.5 495.7 650.7Q511.3 678.9 498 684.1Q484.7 689.3 468.6 665.5Q452.4 641.8 445.9 641.4Q439.3 640.9 415 668.1Q390.6 695.2 376.8 687.3Q363 679.4 388.9 649.1Q414.7 618.7 412.4 614.7Q410.1 610.6 359.5 608.1Q308.8 605.6 310.3 590.5Q311.9 575.4 358.7 578.2Q405.5 581 409.2 576.6Q412.9 572.2 400.5 546.3Z" fill="#123B3A"/></g></g></svg>
+<button class="cartel jsq" data-aller="g-delivrance"><span>lutrōsis</span><small>délivrance, Lc 2, 36-40</small></button>    </figure>
+  </div></section>
+
+  <!-- LIRE -->
+  <section class="etape" id="textes">
+    <div class="tete"><h2>Lire</h2><p>Touche un mot surligné : tu verras d'où il vient.</p></div>
+    <div class="lecteur">
+      <div class="colonne">
+        <div class="outils jsq">
+          <div class="onglets" role="group" aria-label="Lecture"><button data-lec="0" aria-pressed="true">Première lecture</button><button data-lec="1" aria-pressed="false">Psaume</button><button data-lec="2" aria-pressed="false">Évangile</button></div>
+          <div class="droite"><button class="b" data-etude hidden>Étude du mot</button><button class="b" data-foyer>Verset par verset</button></div>
+        </div>
+        <div class="lectures">
+        <article class="lecture " id="lecture-0" data-reference="1 Jn 2, 12-17" data-etiquette="Première lecture">
+          <p class="ref"><b>1 Jn 2, 12-17</b>Première lecture, Segond 1910</p>
+          <div class="ecriture"><p class="v"><span class="s">12</span> Je vous écris, petits enfants, parce que vos péchés vous sont pardonnés à cause de son nom.</p>
+<p class="v"><span class="s">13</span> Je vous écris, pères, parce que vous avez connu celui qui est dès le commencement. Je vous écris, jeunes gens, parce que vous avez vaincu le malin. Je vous ai écrit, petits enfants, parce que vous avez connu le Père.</p>
+<p class="v"><span class="s">14</span> Je vous ai écrit, pères, parce que vous avez connu celui qui est dès le commencement. Je vous ai écrit, jeunes gens, parce que vous êtes forts, et que la parole de Dieu demeure en vous, et que vous avez vaincu le malin.</p>
+<p class="v"><span class="s">15</span> N’aimez point le monde, ni les choses qui sont dans le monde. Si quelqu’un aime le monde, l’amour du Père n’est point en lui;</p>
+<p class="v"><span class="s">16</span> car tout ce qui est dans le monde, la <button class="mot" data-g="g-convoitise">convoitise</button> de la chair, la convoitise des yeux, et l’<button class="mot" data-g="g-orgueil">orgueil</button> de la vie, ne vient point du Père, mais vient du monde.</p>
+<p class="v"><span class="s">17</span> Et le monde passe, et sa convoitise aussi; mais celui qui fait la volonté de Dieu <button class="mot" data-g="g-demeure">demeure</button> éternellement.</p>
+</div>
+          <details class="glose" id="g-convoitise" data-lemme="convoitise" data-original="epithumia" data-lecture="1 Jn 2, 12-17"><summary>convoitise</summary><div class="g-prose">Le grec <span class="gr">epithumia</span> dit d’abord le désir, l’élan vers ce qui manque ; il prend souvent le sens d’un désir tourné vers ce qui est défendu. Segond choisit « convoitise », et ferme ainsi le mot sur son côté sombre. Le verset lui donne raison, puisque ce désir-là « ne vient point du Père ». Mais entendre « désir » sous « convoitise » aide à voir que Jean parle d’une force que chacun connaît, et de la direction qu’elle prend.</div><p class="aujourdhui">On fait défiler des images le soir, et une envie naît de quelque chose dont on ignorait l’existence une minute plus tôt. Elle occupe toute la place, puis une autre la remplace. On peut simplement le remarquer, et se demander ce que l’on cherchait vraiment.</p></details>
+          <details class="glose" id="g-orgueil" data-lemme="orgueil de la vie" data-original="alazoneia" data-lecture="1 Jn 2, 12-17"><summary>orgueil de la vie</summary><div class="g-prose">Le premier mot, <span class="gr">alazoneia</span>, désigne la vantardise, l’étalage de soi. Le second, <span class="gr">bios</span>, est la vie dans son cours, mais aussi ce dont on vit : les moyens, les ressources. Segond traduit « l’orgueil de la vie », qui peut sembler vague. Le grec laisse voir une chose plus précise : faire de sa vie et de ses biens une vitrine.</div><p class="aujourdhui">On choisit la photo où tout va bien et l’on tait la semaine difficile. Puis il faut tenir cette image, jour après jour, et cela fatigue. Être connu sans vitrine est un repos.</p></details>
+          <details class="glose" id="g-demeure" data-lemme="demeure" data-original="menō" data-lecture="1 Jn 2, 12-17"><summary>demeure</summary><div class="g-prose">Le verbe <span class="gr">menō</span> veut dire rester, séjourner, ne pas s’en aller. Jean l’emploie déjà au verset 14 : la parole de Dieu « demeure en vous ». Segond garde le même verbe français aux deux endroits, et l’écho s’entend : la parole reste en quelqu’un, et ce quelqu’un reste à son tour. Face à un monde qui « passe », demeurer n’est donc pas se raidir, c’est être habité par ce qui ne s’en va pas.</div><p class="aujourdhui">Après un déménagement, une rupture ou un deuil, on fait le compte de ce qui est resté. C’est parfois une seule phrase, une seule présence. On découvre alors qu’elle nous portait depuis longtemps.</p></details>
+        </article>
+        <article class="lecture psaume" id="lecture-1" data-reference="Ps 95 (96), 7-8a, 8b-9, 10" data-etiquette="Psaume">
+          <p class="ref"><b>Ps 95 (96), 7-8a, 8b-9, 10</b>Psaume, Segond 1910</p>
+          <div class="ecriture"><p class="v"><span class="s">7</span> Familles des peuples, <button class="mot" data-g="g-rendez">rendez</button> à l’Éternel, Rendez à l’Éternel gloire et honneur!</p>
+<p class="v"><span class="s">8</span> Rendez à l’Éternel gloire pour son nom! Apportez des offrandes, et entrez dans ses parvis!</p>
+<p class="v"><span class="s">9</span> Prosternez-vous devant l’Éternel avec des ornements sacrés. <button class="mot" data-g="g-tremblez">Tremblez</button> devant lui, vous tous, habitants de la terre!</p>
+<p class="v"><span class="s">10</span> Dites parmi les nations: L’Éternel règne; Aussi le monde est <button class="mot" data-g="g-ferme">ferme</button>, il ne chancelle pas; L’Éternel juge les peuples avec droiture.</p>
+</div>
+          <details class="glose" id="g-rendez" data-lemme="rendez" data-original="yahav" data-lecture="Ps 95 (96), 7-8a, 8b-9, 10"><summary>rendez</summary><div class="g-prose">L’hébreu <span class="gr">yahav</span> signifie donner, et aussi attribuer, reconnaître à quelqu’un ce qui est à lui. L’appel revient trois fois en deux versets. Segond traduit « rendez », et ce choix est parlant : la gloire n’est pas un cadeau que les peuples ajouteraient à Dieu. Ils reconnaissent celle qui appartient déjà à « son nom ».</div><p class="aujourdhui">Devant un ciel d’hiver très clair, il arrive qu’un merci monte sans qu’on l’ait décidé. On n’a rien ajouté à la beauté du ciel. On a seulement cessé de passer devant sans la voir.</p></details>
+          <details class="glose" id="g-tremblez" data-lemme="tremblez" data-original="chul" data-lecture="Ps 95 (96), 7-8a, 8b-9, 10"><summary>tremblez</summary><div class="g-prose">Le verbe <span class="gr">chul</span> évoque un corps en mouvement : se tordre, tournoyer, danser, trembler. Segond retient « Tremblez », qui vient dans le verset après l’appel à se prosterner. Le mot hébreu est plus large que la seule peur.</div><p class="aujourdhui">Avant une grande nouvelle, les mains tremblent, et l’on ne sait pas toujours si c’est de crainte ou de joie. Le corps a compris avant nous que quelque chose d’important arrivait. La prière connaît aussi de tels moments.</p></details>
+          <details class="glose" id="g-ferme" data-lemme="ferme" data-original="kun" data-lecture="Ps 95 (96), 7-8a, 8b-9, 10"><summary>ferme</summary><div class="g-prose">Le verbe <span class="gr">kun</span> dit ce qui est établi, stable, assuré ; en face, <span class="gr">mot</span> dit ce qui vacille et glisse. Segond traduit « ferme » puis « il ne chancelle pas » : la même certitude, affirmée deux fois. Dans ce verset, elle suit l’annonce « L’Éternel règne ».</div><p class="aujourdhui">Certains soirs, les nouvelles donnent l’impression que tout glisse à la fois. Dire alors que Dieu règne n’efface aucune inquiétude. Cela permet de poser le pied quelque part.</p></details>
+        </article>
+        <article class="lecture evangile" id="lecture-2" data-reference="Lc 2, 36-40" data-etiquette="Évangile">
+          <p class="ref"><b>Lc 2, 36-40</b>Évangile, Segond 1910</p>
+          <div class="ecriture"><p class="v"><span class="s">36</span> Il y avait aussi une prophétesse, Anne, fille de Phanuel, de la tribu d’Aser. Elle était fort avancée en âge, et elle avait vécu sept ans avec son mari depuis sa virginité.</p>
+<p class="v"><span class="s">37</span> Restée veuve, et âgée de quatre vingt-quatre ans, elle ne <button class="mot" data-g="g-quittait">quittait</button> pas le temple, et elle servait Dieu nuit et jour dans le jeûne et dans la prière.</p>
+<p class="v"><span class="s">38</span> Étant survenue, elle aussi, à cette même heure, elle louait Dieu, et elle parlait de Jésus à tous ceux qui <button class="mot" data-g="g-attendaient">attendaient</button> la <button class="mot" data-g="g-delivrance">délivrance</button> de Jérusalem.</p>
+<p class="v"><span class="s">39</span> Lorsqu’ils eurent accompli tout ce qu’ordonnait la loi du Seigneur, Joseph et Marie retournèrent en Galilée, à Nazareth, leur ville.</p>
+<p class="v"><span class="s">40</span> Or, l’enfant croissait et se fortifiait. Il était rempli de sagesse, et la grâce de Dieu était sur lui.</p>
+</div>
+          <details class="glose" id="g-quittait" data-lemme="ne quittait pas" data-original="aphistēmi" data-lecture="Lc 2, 36-40"><summary>ne quittait pas</summary><div class="g-prose">Le verbe <span class="gr">aphistēmi</span> signifie s’écarter, se retirer, ou encore s’absenter. Segond dit qu’Anne « ne quittait pas » le temple. Le même verset ajoute qu’elle servait Dieu nuit et jour dans le jeûne et dans la prière.</div><p class="aujourdhui">Après un grand chagrin, on peut s’éloigner peu à peu de tout, sans l’avoir voulu. Et parfois un fil tient encore : une heure de silence, un banc, une prière presque sans mots. On ne sait pas toujours dire pourquoi on ne l’a pas lâché.</p></details>
+          <details class="glose" id="g-attendaient" data-lemme="attendaient" data-original="prosdechomai" data-lecture="Lc 2, 36-40"><summary>attendaient</summary><div class="g-prose">Le verbe <span class="gr">prosdechomai</span> peut vouloir dire accueillir avec faveur, et aussi attendre. Segond choisit « attendaient », que la phrase demande. C’est à tous ceux qui attendaient la délivrance de Jérusalem qu’Anne parle de Jésus.</div><p class="aujourdhui">Quand on attend quelqu’un que l’on aime, on laisse la lumière allumée et l’on prépare une place à table. La maison est déjà changée par celui qui n’est pas encore là. Une attente peut ressembler à un accueil.</p></details>
+          <details class="glose" id="g-delivrance" data-lemme="délivrance" data-original="lutrōsis" data-lecture="Lc 2, 36-40"><summary>délivrance</summary><div class="g-prose">Le grec <span class="gr">lutrōsis</span> parle d’un rachat, d’une libération comme celle de captifs. Segond traduit par « délivrance », plus simple à entendre, mais l’idée de rachat s’y efface. Ceux qu’Anne rencontre n’attendent donc pas seulement des jours meilleurs. Ils espèrent être libérés, et elle leur parle d’un enfant.</div><p class="aujourdhui">Il y a des situations dont on ne sort pas seul, même avec du courage : une dette, une dépendance, une vieille honte. On y attend moins un conseil que quelqu’un. Le mot délivrance prend alors un visage.</p></details>
+        </article>
+        </div>
+        <div class="pied jsq"><button class="b rond" data-page="-1" aria-label="Passage précédent">←</button><span class="points" role="img"></span><button class="b plein" data-page="1">La suite</button><button class="lien" data-entier>Tout le texte</button></div>
+      </div>
+      <aside class="lateral jsq" aria-label="Étude du mot"><div class="panneau">
+        <div class="haut"><span>Étude du mot</span><button data-replier>Replier</button></div>
+        <div data-vitre="mot" aria-live="polite"></div>
+        <details class="tous"><summary>Les mots du jour</summary><div><button class="b" data-aller="g-convoitise">convoitise</button><button class="b" data-aller="g-orgueil">orgueil de la vie</button><button class="b" data-aller="g-demeure">demeure</button><button class="b" data-aller="g-rendez">rendez</button><button class="b" data-aller="g-tremblez">tremblez</button><button class="b" data-aller="g-ferme">ferme</button><button class="b" data-aller="g-quittait">ne quittait pas</button><button class="b" data-aller="g-attendaient">attendaient</button><button class="b" data-aller="g-delivrance">délivrance</button></div></details>
+      </div></aside>
+      <svg class="fil-svg jsq" aria-hidden="true"><path pathLength="1"/><circle r="3"/><circle r="3"/></svg>
+    </div>
+    <div class="vers-suite jsq" data-vers="mediter"><a class="b plein" href="#mediter">Prendre un temps de silence</a></div>
+  </section>
+
+  <!-- MÉDITER -->
+  <section class="etape silence" id="mediter" aria-label="Méditer">
+    <h2>Qu’est-ce qui demeure en moi quand tout le reste passe ?</h2>
+    <p class="dit" aria-live="polite">Ne cherche pas de réponse tout de suite ; laisse la question se poser, et Dieu se tenir près d’elle.</p>
+    <div class="boutons jsq"><button class="b plein" data-silence>Une minute de silence</button><a class="b" href="#comprendre">Continuer</a></div>
+    <div class="cadre" aria-hidden="true"><svg viewBox="0 0 600 600"><use href="#oeuvre"/></svg></div>
+  </section>
+
+  <!-- COMPRENDRE : un volet à la fois -->
+  <section class="etape" id="comprendre">
+    <div class="tete"><h2>Comprendre</h2></div>
+    <div class="volets">
+      <div class="onglets jsq" role="group" aria-label="Pour comprendre">
+        <button data-volet="contexte">Contexte</button><button data-volet="analogie">Pour toi</button><button data-volet="racines">Les anciens</button>
+<button data-volet="videos">Vidéos</button>      </div>
+
+      <div class="volet" id="contexte">
+        <h3 class="titre">D'où parlent ces textes</h3>
+        <div class="grille"><article class="carte"><h3>La même heure, au temple</h3><div class="long">Joseph et Marie sont venus à Jérusalem présenter l’enfant au Seigneur (Lc 2, 22). Siméon l’a reçu dans ses bras et a béni Dieu (Lc 2, 28) ; il a aussi annoncé à Marie qu’une épée lui transpercerait l’âme (Lc 2, 35). C’est alors qu’Anne survient. Ensuite la famille rentre à Nazareth, et l’enfant grandit. Luc le montrera de nouveau dans le temple à douze ans, assis au milieu des docteurs (Lc 2, 46).</div></article><article class="carte"><h3>Entre la lumière et la dernière heure</h3><div class="long">Juste avant, Jean écrit que « les ténèbres se dissipent et la lumière véritable paraît déjà » (1 Jn 2, 8), et que celui qui aime son frère demeure dans la lumière (1 Jn 2, 10). Juste après, il parle de la « dernière heure » et de gens sortis de la communauté (1 Jn 2, 18-19). Entre les deux, il rappelle à ses lecteurs ce qu’ils ont reçu, puis ce qui passe et ce qui reste.</div></article></div>
+        <p class="mention-ia">Rédigé avec l'aide d'une IA à partir de sources citées, relu avant publication. <a href="./approche.html">Notre approche</a></p>
+      </div>
+
+      <div class="volet" id="analogie">
+        <article class="carte pont"><h3>Quand presque tout est passé</h3><div class="long">Il t’est arrivé de désirer une chose de toutes tes forces, de l’obtenir, et de sentir peu après que le creux était toujours là. Jean écrit que « le monde passe, et sa convoitise aussi ». Juste avant, il a rappelé à ceux à qui il écrit que leurs péchés sont pardonnés et qu’ils ont connu le Père. Ce creux, tu peux le présenter à Dieu, en te souvenant que « celui qui fait la volonté de Dieu demeure éternellement ».</div></article>
+        <p class="mention-ia">Rédigé avec l'aide d'une IA à partir de sources citées, relu avant publication. <a href="./approche.html">Notre approche</a></p>
+      </div>
+
+      <div class="volet" id="racines">
+        <h3 class="titre">Ce que les anciens y ont lu</h3>
+        <div class="grille"><article class="carte">
+          <h3>Deux personnes seulement</h3><div class="long">Calvin remarque que Luc ne nomme ici que deux personnes qui ont accueilli Jésus : Siméon et Anne. Les scribes et les prêtres avaient pour eux l’apparence et les titres ; ces deux-là avaient l’Esprit de Dieu. Il en tire une leçon de regard : préférer à tout le reste ce qui vient de Dieu, si petit que ce soit.</div>
+<p class="attrib">Jean Calvin, Commentaire sur Luc 2, 36-39 (Harmonie évangélique)<br><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume1.pdf#page=109" target="_blank" rel="noopener">Lire la source ↗</a></p>        </article><article class="carte">
+          <h3>L’eau sur la boule</h3><div class="long">Pour Calvin, le « monde » de Jean désigne ce qui appartient à la vie présente quand on le sépare du Royaume de Dieu et de l’espérance de la vie éternelle. Il prend une image : versez de l’eau sur une boule, vous n’en recueillerez pas une goutte, car rien n’y est creux pour la retenir. Ainsi de nous, tant que notre esprit n’est pas purifié : il faut que l’amour vain du monde soit ôté pour que l’amour de Dieu règne en nous.</div>
+<p class="attrib">Jean Calvin, Commentaire sur 1 Jean 2, 15-17<br><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume4.pdf#page=640" target="_blank" rel="noopener">Lire la source ↗</a></p>        </article></div>
+        <h3>Lire les anciens dans le texte</h3>
+        <ul class="peres"><li><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume1.pdf#page=109" target="_blank" rel="noopener"><b>Jean Calvin, Commentaire sur Luc 2, 36-39 (Harmonie évangélique) ↗</b><span>Sur Lc 2, 36-40</span><small>éd. Meyrueis (1854-1855), numérisation Université de Genève, domaine public</small></a></li><li><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume4.pdf#page=640" target="_blank" rel="noopener"><b>Jean Calvin, Commentaire sur 1 Jean 2, 15-17 ↗</b><span>Sur 1 Jn 2, 12-17</span><small>éd. Meyrueis (1854-1855), numérisation Université de Genève, domaine public</small></a></li></ul>
+        <p class="mention-ia">Rédigé avec l'aide d'une IA à partir de sources citées, relu avant publication. <a href="./approche.html">Notre approche</a></p>
+      </div>
+
+
+      <div class="volet" id="videos">
+        <h3>Les mots du jour</h3>
+        <div class="grille"><a class="vignette" href="https://www.youtube.com/watch?v=tlwz151z_80" target="_blank" rel="noopener" data-film="0"><span class="image"><img src="vignettes/tlwz151z_80.jpg" alt=""><span class="lire">Regarder</span></span><b>Découvrez le sens du mot “gloire” (kavod) dans la Bible</b><span class="raison">En lien avec Ps 95 (96), 7-8a, 8b-9, 10 : « Découvrez le sens du mot “gloire” (kavod) dans la Bible »</span></a></div>
+        <h3>Situer les livres</h3>
+        <div class="grille"><a class="vignette" href="https://www.youtube.com/watch?v=N-q8TaM8opA" target="_blank" rel="noopener" data-film="1"><span class="image"><img src="vignettes/N-q8TaM8opA.jpg" alt=""><span class="lire">Regarder</span></span><b>1–3 Jean - Panorama</b><span class="raison">En lien avec 1 Jn 2, 12-17 : « 1–3 Jean - Panorama »</span></a><a class="vignette" href="https://www.youtube.com/watch?v=T-DvRiiLS1Y" target="_blank" rel="noopener" data-film="2"><span class="image"><img src="vignettes/T-DvRiiLS1Y.jpg" alt=""><span class="lire">Regarder</span></span><b>Psaumes - Panorama</b><span class="raison">En lien avec Ps 95 (96), 7-8a, 8b-9, 10 : « Psaumes - Panorama »</span></a><a class="vignette" href="https://www.youtube.com/watch?v=HDrHAWukRR8" target="_blank" rel="noopener" data-film="3"><span class="image"><img src="vignettes/HDrHAWukRR8.jpg" alt=""><span class="lire">Regarder</span></span><b>L'Évangile selon Luc Ch. 1-2 - La naissance de Jésus</b><span class="raison">En lien avec Lc 2, 36-40 : « L'Évangile selon Luc Ch. 1-2 - La naissance de Jésus »</span></a><a class="vignette" href="https://www.youtube.com/watch?v=Bo46uU2IF9w" target="_blank" rel="noopener" data-film="4"><span class="image"><img src="vignettes/Bo46uU2IF9w.jpg" alt=""><span class="lire">Regarder</span></span><b>Luc 1–9 - Panorama</b><span class="raison">En lien avec Lc 2, 36-40 : « Luc 1–9 - Panorama »</span></a></div>
+        <p class="mention-ia">Vidéos : <a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a>. YouTube n'est contacté qu'au moment où tu lances une vidéo.</p>
+      </div>
+    </div>
+    <div class="vers-suite jsq" data-vers="questions"><a class="b plein" href="#questions">Voir les questions</a></div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="etape" id="questions">
+    <div class="deux">
+      <div class="tete"><h2>Questions</h2>
+        <p>Des réponses préparées sur les textes du jour, sources citées. Tu peux aussi poser la tienne.</p>
+        <div class="boutons jsq"><button class="b plein" data-porte="demander" aria-controls="compagnon" aria-expanded="false">Poser ma question</button></div>
+<p class="mention-ia">Rédigé avec l'aide d'une IA à partir de sources citées, relu avant publication. <a href="./approche.html">Notre approche</a></p></div>
+<div class="reponses">
+        <details name="carnet" class="qr" id="r-1"><summary>« N’aimez point le monde » : faut-il mépriser la vie, la nature, les gens ?</summary><div class="rep">
+          Jean précise lui-même ce qu’il vise : la convoitise de la chair, celle des yeux et l’orgueil de la vie (1 Jn 2, 16). Il ne parle pas de mépriser les personnes : quelques lignes plus haut, celui qui aime son frère demeure dans la lumière (1 Jn 2, 10). Calvin comprend ici par « monde » la vie présente quand on la coupe du Royaume de Dieu et de l’espérance de la vie éternelle. L’Évangile de Jean peut d’ailleurs dire que « Dieu a tant aimé le monde » (Jn 3, 16). La question est donc de savoir à quoi notre cœur s’attache comme si rien d’autre n’existait.
+          <div class="sources">
+<p>Textes du jour</p><div><span>1 Jn 2, 10</span><span>1 Jn 2, 15-17</span></div><p>Pères et Réformateurs</p><div class="trad"><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume4.pdf#page=640" target="_blank" rel="noopener"><span>Jean Calvin, Commentaire sur 1 Jean 2, 15-17, sur le verset 15</span></a></div>          </div>
+          <p class="ia">Réponse générée par IA — à vérifier.</p>
+        </div></details>
+        <details name="carnet" class="qr" id="r-2"><summary>Faut-il vivre comme Anne, toujours au temple, à jeûner et à prier ?</summary><div class="rep">
+          Luc raconte la vie d’Anne, il n’en fait pas un règlement. Calvin y insiste : ce qui est loué chez cette veuve n’est pas une règle identique pour tous, et chacun doit discerner ce qui convient à sa vocation. Il distingue aussi la prière, qui appartient directement au service de Dieu, et le jeûne, qui n’est qu’une aide. Dans le même récit, Joseph et Marie, eux, repartent à Nazareth, et c’est là que l’enfant grandit. On peut donc servir Dieu en restant au temple comme en rentrant chez soi.
+          <div class="sources">
+<p>Textes du jour</p><div><span>Lc 2, 37</span><span>Lc 2, 39-40</span></div><p>Pères et Réformateurs</p><div class="trad"><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume1.pdf#page=109" target="_blank" rel="noopener"><span>Jean Calvin, Commentaire sur Luc 2, 36-39 (Harmonie évangélique), sur le verset 37</span></a></div>          </div>
+          <p class="ia">Réponse générée par IA — à vérifier.</p>
+        </div></details>
+        <details name="carnet" class="qr" id="r-3"><summary>Quel âge a vraiment Anne ?</summary><div class="rep">
+          La traduction lue aujourd’hui lui donne quatre-vingt-quatre ans. Calvin signale que la phrase peut se comprendre de deux façons : quatre-vingt-quatre ans de vie, ou quatre-vingt-quatre ans de veuvage. Dans le second cas, elle aurait plus de cent ans. Il préfère ne pas trancher. Les deux lectures s’accordent sur l’essentiel : elle a été mariée sept ans, et son veuvage a été très long.
+          <div class="sources">
+<p>Textes du jour</p><div><span>Lc 2, 36-37</span></div><p>Pères et Réformateurs</p><div class="trad"><a href="https://www.unige.ch/theologie/numerisation/Calvin_NT/volume1.pdf#page=109" target="_blank" rel="noopener"><span>Jean Calvin, Commentaire sur Luc 2, 36-39 (Harmonie évangélique), sur le verset 36</span></a></div>          </div>
+          <p class="ia">Réponse générée par IA — à vérifier.</p>
+        </div></details>
+        <details name="carnet" class="qr" id="r-4"><summary>Le psaume dit que le monde est ferme, Jean dit qu’il passe : qui croire ?</summary><div class="rep">
+          Les deux textes ne regardent pas la même chose. Le psaume annonce que « L’Éternel règne », et c’est à la suite de cette annonce qu’il dit le monde ferme. Jean parle du monde avec sa convoitise, de ce qui « ne vient point du Père », et il dit que cela passe. Il ajoute que celui qui fait la volonté de Dieu demeure éternellement.
+          <div class="sources">
+<p>Textes du jour</p><div><span>Ps 95 (96), 10</span><span>1 Jn 2, 16-17</span></div>          </div>
+          <p class="ia">Réponse générée par IA — à vérifier.</p>
+        </div></details>
+        <details name="carnet" class="qr" id="r-5"><summary>Pourquoi Jean s’adresse-t-il aux petits enfants, aux pères et aux jeunes gens ?</summary><div class="rep">
+          Il ne dit pas pourquoi il distingue ces trois groupes, mais il donne à chacun une raison de lui écrire. Aux petits enfants, il rappelle que leurs péchés sont pardonnés et qu’ils ont connu le Père ; aux pères, qu’ils ont connu celui qui est dès le commencement. Aux jeunes gens, il dit qu’ils sont forts, que la parole de Dieu demeure en eux et qu’ils ont vaincu le malin. Tout cela est présenté comme déjà reçu, avant la demande du verset 15 : « N’aimez point le monde ».
+          <div class="sources">
+<p>Textes du jour</p><div><span>1 Jn 2, 12-15</span></div>          </div>
+          <p class="ia">Réponse générée par IA — à vérifier.</p>
+        </div></details>
+      </div>    </div>
+    <div class="vers-suite jsq" data-vers="invitation"><a class="b plein" href="#invitation">Emporter un geste</a></div>
+  </section>
+
+  <!-- EMPORTER : le geste, puis la question du jour -->
+  <section class="etape emporter" id="invitation">
+    <div class="deux">
+      <div>
+        <h2>Un geste pour aujourd'hui</h2>
+        <p class="intro">Anne est survenue à cette même heure, et elle louait Dieu.</p>
+        <p class="grand">Ce soir, reste quelques minutes au même endroit, sans écran, et redis lentement : « la parole de Dieu demeure en vous ». Si un visage te vient, confie-le à Dieu par son nom.</p>
+        <p class="note">Si rien ne se passe, rien n’est perdu : tu n’as pas à produire une émotion, seulement à te laisser rejoindre.</p>
+      </div>
+      <figure class="gravure" role="img" aria-label="Bois gravé : une très vieille femme, voilée, se tient debout entre deux hautes colonnes du temple. Une petite lampe brûle près d’elle. Son visage est tourné vers un enfant porté dans les bras de sa mère ; au loin, par l’ouverture, un chemin s’en va vers des collines."><svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><g class="trait-encre"><path d="M6 132 h328"/><path d="M24 132 V24 M38 132 V24 M18 24 h26 M16 16 h30"/><path d="M142 132 V24 M156 132 V24 M136 24 h26 M134 16 h30"/><path d="M80 132 C83 108 78 80 87 61 C89 45 108 42 111 57 q0 5 4 9 l-5 2 q0 6 -6 8 C112 92 108 112 116 132"/><path d="M101 50 C92 58 96 76 86 90"/><path d="M97 86 q7 12 21 6"/><path d="M218 132 C216 108 224 82 215 62 C211 48 193 49 192 64 q-1 5 -4 8 l5 2 q0 5 5 6"/><path d="M190 132 C194 120 190 112 192 103"/><path d="M213 82 C212 102 196 110 178 98"/><path d="M170 80 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/><path d="M175 87 C173 96 184 103 197 100 C200 94 192 86 183 85"/><path d="M244 132 V60 C244 22 324 22 324 60 V132"/><path d="M244 92 q18 -20 38 -5 q18 -20 42 -3"/><path d="M258 132 C280 118 264 110 278 100 q8 -6 2 -13"/><path d="M294 132 C306 116 280 110 286 101 q6 -7 -4 -14"/></g><g class="trait-liturgie"><path d="M54 108 q10 12 20 0 z"/><path d="M64 114 v18 M57 132 h14"/></g><g class="trait-rubrique"><path d="M64 104 q-7 -7 0 -18 q7 11 0 18 z"/></g></svg></figure>
+    </div>
+    <div class="question" id="question">
+      <div class="cadre"><svg viewBox="0 0 600 600" aria-hidden="true"><use href="#oeuvre"/></svg></div>
+      <div><h3>La question à garder</h3>
+        <p class="grand">Quand tu regardes ce qui a passé dans ta vie, qu’est-ce qui est resté, et qui t’y attendait peut-être ?</p>
+        <div class="boutons jsq"><button class="b plein" data-partage>Partager la question</button><span class="etat" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="./">Archive</a><a href="./guide.html">Comment lire une page</a><a href="./calendrier.html">L'année liturgique</a><a href="./approche.html">Notre approche</a></p>
+    <p>Références : lectionnaire romain (AELF), 6ème jour dans l'octave de Noël — 1 Jn 2, 12-17 ; Lc 2, 36-40. Texte : Louis Segond 1910, domaine public. Objet d'étude, pas une autorité — chaque affirmation reste traçable.</p>
+    <p>Gloses, contexte, racines et carnet rédigés avec l'aide d'une IA, relus avant publication ; la question libre du carnet ne l'est pas.</p>
+  </footer>
+</main>
+
+<nav class="barre-portes jsq" aria-label="Entrées de lecture">
+  <a href="#textes" data-porte="lire">Lire</a>
+<button data-porte="voir" aria-controls="compagnon" aria-expanded="false">Vidéos</button>  <a href="#comprendre" data-porte="comprendre">Comprendre</a>
+  <button data-porte="demander" aria-controls="compagnon" aria-expanded="false">Demander</button>
+  <span class="avance" aria-hidden="true"><i></i></span>
+</nav>
+
+<!-- COMPAGNON : les vidéos et la conversation, à côté du texte. -->
+<aside class="compagnon" id="compagnon" aria-label="Compagnon de lecture">
+  <div class="poignee" role="separator" tabindex="0" aria-controls="compagnon" aria-label="Agrandir ou réduire le compagnon (glisser, flèches ; double-clic pour la taille d'origine)"><span></span></div>
+  <div class="entete">
+<div class="onglets" role="group" aria-label="Compagnon"><button data-onglet="voir">Vidéos</button><button data-onglet="demander">Demander</button></div>
+    <button class="replier">Fermer</button>
+  </div>
+  <div class="corps">
+  <div class="vitre" data-vitre="voir">
+    <div class="video" id="ecran" role="button" tabindex="0" data-yt="tlwz151z_80" data-titre="Découvrez le sens du mot “gloire” (kavod) dans la Bible" data-vignette="vignettes/tlwz151z_80.jpg" aria-label="Lire la vidéo Découvrez le sens du mot “gloire” (kavod) dans la Bible"><img src="vignettes/tlwz151z_80.jpg" alt=""><span class="lire">Regarder</span></div>
+<p class="compteur" id="compteur">Vidéo 1 sur 5</p>    <p class="vtitre" id="ecran-titre">Découvrez le sens du mot “gloire” (kavod) dans la Bible</p>
+    <p class="raison" id="ecran-raison">En lien avec Ps 95 (96), 7-8a, 8b-9, 10 : « Découvrez le sens du mot “gloire” (kavod) dans la Bible »</p>
+    <p class="credit">Vidéo : <a href="https://www.youtube.com/@BibleProject-Fran%C3%A7ais" target="_blank" rel="noopener">BibleProject - Français</a> · <a id="ecran-yt" href="https://www.youtube.com/watch?v=tlwz151z_80" target="_blank" rel="noopener">voir sur YouTube</a></p>
+    <div class="pellicule" aria-label="Autres vidéos du jour">
+<span class="groupe">Les mots du jour</span>      <button data-i="0" data-yt="tlwz151z_80" data-titre="Découvrez le sens du mot “gloire” (kavod) dans la Bible" data-raison="En lien avec Ps 95 (96), 7-8a, 8b-9, 10 : « Découvrez le sens du mot “gloire” (kavod) dans la Bible »" data-vignette="vignettes/tlwz151z_80.jpg" class="on"><img src="vignettes/tlwz151z_80.jpg" alt="" loading="lazy"><span>Découvrez le sens du mot “gloire” (kavod) dans la Bible</span></button>
+<span class="groupe">Situer les livres</span>      <button data-i="1" data-yt="N-q8TaM8opA" data-titre="1–3 Jean - Panorama" data-raison="En lien avec 1 Jn 2, 12-17 : « 1–3 Jean - Panorama »" data-vignette="vignettes/N-q8TaM8opA.jpg"><img src="vignettes/N-q8TaM8opA.jpg" alt="" loading="lazy"><span>1–3 Jean - Panorama</span></button>
+      <button data-i="2" data-yt="T-DvRiiLS1Y" data-titre="Psaumes - Panorama" data-raison="En lien avec Ps 95 (96), 7-8a, 8b-9, 10 : « Psaumes - Panorama »" data-vignette="vignettes/T-DvRiiLS1Y.jpg"><img src="vignettes/T-DvRiiLS1Y.jpg" alt="" loading="lazy"><span>Psaumes - Panorama</span></button>
+      <button data-i="3" data-yt="HDrHAWukRR8" data-titre="L&#39;Évangile selon Luc Ch. 1-2 - La naissance de Jésus" data-raison="En lien avec Lc 2, 36-40 : « L&#39;Évangile selon Luc Ch. 1-2 - La naissance de Jésus »" data-vignette="vignettes/HDrHAWukRR8.jpg"><img src="vignettes/HDrHAWukRR8.jpg" alt="" loading="lazy"><span>L'Évangile selon Luc Ch. 1-2 - La naissance de Jésus</span></button>
+      <button data-i="4" data-yt="Bo46uU2IF9w" data-titre="Luc 1–9 - Panorama" data-raison="En lien avec Lc 2, 36-40 : « Luc 1–9 - Panorama »" data-vignette="vignettes/Bo46uU2IF9w.jpg"><img src="vignettes/Bo46uU2IF9w.jpg" alt="" loading="lazy"><span>Luc 1–9 - Panorama</span></button>
+    </div>
+  </div>
+  <div class="vitre carnet" data-vitre="demander">
+    <p class="avert">Généré par intelligence artificielle. Les réponses peuvent se tromper : relis-les et vérifie toujours dans les textes cités.</p>
+    <div class="echange" aria-live="polite"></div>
+<div class="amorces"><p>Pour commencer</p><button data-amorce="r-1">« N’aimez point le monde » : faut-il mépriser la vie, la nature, les gens ?</button><button data-amorce="r-2">Faut-il vivre comme Anne, toujours au temple, à jeûner et à prier ?</button><button data-amorce="r-3">Quel âge a vraiment Anne ?</button><button data-amorce="r-4">Le psaume dit que le monde est ferme, Jean dit qu’il passe : qui croire ?</button><button data-amorce="r-5">Pourquoi Jean s’adresse-t-il aux petits enfants, aux pères et aux jeunes gens ?</button></div>    <!-- Question libre : visible seulement si /api/carnet est ouvert (voir trame.js). -->
+    <form class="carnet-libre" hidden data-date="2026-12-30">
+      <label class="libre-titre" for="libre-question">Ta question sur les textes du jour</label>
+      <div class="libre-saisie"><input id="libre-question" name="question" maxlength="400" minlength="3" required placeholder="Pourquoi… ?" autocomplete="off"><button class="b plein" type="submit">Poser</button></div>
+      <div class="libre-turnstile"></div>
+      <p class="libre-etat" aria-live="polite"></p>
+      <div class="libre-reponse" hidden><div class="libre-texte"></div><div class="libre-sources sources" hidden></div><p class="ia">Réponse générée par IA, non relue — à vérifier. <a href="./approche.html">Notre approche</a></p></div>
+    </form>
+    <p class="libre-ferme" hidden></p>
+  </div>
+  </div>
+</aside>
+
+<dialog id="feuille" aria-label="Étude du mot"><div data-vitre="mot"></div><form method="dialog"><button class="b plein">Revenir au texte</button></form></dialog>
+<dialog class="palette" aria-label="Rechercher"><input type="text" placeholder="Un mot, un texte, une question" role="combobox" aria-expanded="true" aria-controls="resultats" aria-autocomplete="list" aria-label="Rechercher"><ul id="resultats" role="listbox"></ul></dialog>
+<dialog class="foyer" aria-label="Lecture verset par verset"><header><span class="ou"></span><button class="b" data-sortir>Fermer</button></header><p class="un"></p><footer><div class="avance"><i></i></div><div><button class="b" data-pas="-1">Précédent</button><button class="b plein" data-pas="1">Suivant</button></div></footer></dialog>
+
+<script id="meteo-config" type="application/json">{}</script>
+<script>
+// Trame : le HTML est déjà complet ; ce script le dévoile pas à pas.
+(function(){
+var r=document.body,rac=document.documentElement;
+var REDUIT=matchMedia('(prefers-reduced-motion: reduce)').matches,large=matchMedia('(min-width:961px)'),cote=matchMedia('(min-width:761px)');
+function q(s,x){return (x||r).querySelector(s)}
+function qa(s,x){return [].slice.call((x||r).querySelectorAll(s))}
+function el(n,c,t){var e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;return e}
+function lire(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ecrire(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function defiler(e,ou){e.scrollIntoView({behavior:REDUIT?'auto':'smooth',block:ou||'start'})}
+function rejouer(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
+
+// Ponctuation française : jamais de « ? » seul en début de ligne.
+for(var nt,mar=document.createTreeWalker(r,4);nt=mar.nextNode();)if(/ [?!:;»]|« /.test(nt.data)&&!/SCRIPT|STYLE/.test(nt.parentNode.tagName))nt.data=nt.data.replace(/ (?=[?!:;»])/g,'\u00a0').replace(/« /g,'«\u00a0');
+
+/* ---------- Un texte long commence par une phrase ; le reste vient quand on le demande. ---------- */
+/* La première phrase garde ses balises : un mot hébreu ou grec reste reconnaissable. */
+function debut(boite,n){
+  var p=el('p'),z=document.createRange(),m=document.createTreeWalker(boite,4),t,reste=n+boite.textContent.search(/\S/);
+  while((t=m.nextNode())&&reste>t.length)reste-=t.length;
+  z.setStart(boite,0);z.setEnd(t,reste);p.append(z.cloneContents());
+  qa('p',p).forEach(function(x){x.replaceWith.apply(x,[].slice.call(x.childNodes))});return p}
+function abreger(boite,voir){
+  var t=boite.textContent.trim(),c=t.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/)[0];
+  if(t.length<=c.length+40)return;
+  var entier=[].slice.call(boite.childNodes),court=debut(boite,c.length),b=el('button','lien',voir);b.setAttribute('aria-expanded','false');
+  boite.replaceChildren(court);boite.after(b);
+  b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';
+    boite.replaceChildren.apply(boite,o?entier:[court]);b.setAttribute('aria-expanded',o);b.textContent=o?'Réduire':voir})}
+qa('.volet .long').forEach(function(b){abreger(b,'Lire la suite')});
+
+/* ---------- Les étapes s'ouvrent l'une après l'autre. ---------- */
+var etapes=qa('main>.etape');
+function montrerVers(){qa('[data-vers]').forEach(function(x){x.classList.toggle('clos',!q('#'+x.dataset.vers).classList.contains('clos'))})}
+function ouvrirEtape(s){var n=etapes.indexOf(s);etapes.forEach(function(e,i){if(i<=n&&e.classList.contains('clos')){e.classList.remove('clos');e.classList.add('ouvre')}});montrerVers()}
+etapes.slice(1).forEach(function(e){e.classList.add('clos')});montrerVers();
+var volets=qa('.volet'),bv=qa('[data-volet]');
+function volet(id){volets.forEach(function(v){v.classList.toggle('clos',v.id!==id)});bv.forEach(function(b){var o=b.dataset.volet===id;b.setAttribute('aria-pressed',o);if(o&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-20})}
+volet(volets[0].id);
+bv.forEach(function(b){b.addEventListener('click',function(){volet(b.dataset.volet)})});
+/* Aller à un endroit de la page, même s'il est encore replié. */
+function vers(id,ou){var e=document.getElementById(id);if(!e)return false;
+  var s=e.closest('.etape'),v=e.closest('.volet'),l=e.closest('.lecture');
+  if(s)ouvrirEtape(s);if(v){volet(v.id);e=q('.volets')===v.parentNode&&e===v?q('#comprendre'):e}
+  if(l)lecture(lectures.indexOf(l));if(e.tagName==='DETAILS')e.open=true;
+  defiler(l&&e===l?q('.lecteur'):e,ou);return true}
+
+/* ---------- Le lecteur ---------- */
+var lectures=qa('.lecture'),lect=q('.lecteur'),svg=q('.fil-svg'),pan=q('.panneau'),rouvre=q('[data-etude]'),pied=q('.pied');
+var iLec=0,pg=0,entier=false,sel=null;
+var groupes=lectures.map(function(l){var out=[],cur=[],n=0;
+  qa('.v',l).forEach(function(v){var k=v.textContent.trim().split(/\s+/).length;if(cur.length&&n+k>58){out.push(cur);cur=[];n=0}cur.push(v);n+=k});
+  if(cur.length)out.push(cur);return out});
+function glosesDe(l){return qa('.glose',l)}
+function page(){
+  var l=lectures[iLec],gr=groupes[iLec],brut=!gr.length,tout=entier||brut,fin=tout||pg===gr.length-1,suivante=lectures[iLec+1],av=q('[data-page="1"]'),pts=q('.points'),e=q('.ecriture',l);
+  lectures.forEach(function(x){x.classList.toggle('clos',x!==l)});
+  gr.forEach(function(g,i){g.forEach(function(v){v.classList.toggle('clos',!tout&&i!==pg)})});
+  e.classList.toggle('passages',!tout&&gr.length>1);rejouer(e,'tourne');
+  pied.classList.toggle('tout',tout||gr.length===1);q('[data-page="-1"]').disabled=pg===0;
+  pts.replaceChildren.apply(pts,gr.map(function(_,i){return el('i',i===pg?'on':'')}));pts.setAttribute('aria-label','Passage '+(pg+1)+' sur '+gr.length);
+  av.hidden=fin&&!suivante;av.textContent=fin&&suivante?suivante.dataset.etiquette+' →':'La suite';
+  var b=q('[data-entier]');b.hidden=brut||gr.length===1;b.textContent=entier?'Lire par passages':'Tout le texte';
+  q('[data-foyer]').hidden=brut;
+  qa('[data-lec]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.lec===iLec)});
+  qa('button[data-lecture]').forEach(function(x){x.classList.toggle('on',+x.dataset.lecture===iLec)})}
+function lecture(i,mot){iLec=i;pg=0;page();if(mot)choisir(mot);else etudier()}
+function visible(m){return m&&!m.closest('.clos')}
+function tourner(d){var n=groupes[iLec].length||1;
+  if(d>0&&(entier||pg===n-1)){if(iLec<lectures.length-1){lecture(iLec+1);remonter()}return}
+  if(entier||pg+d<0)return;pg+=d;page();etudier();remonter()}
+function remonter(){var c=q('.lectures');if(c.getBoundingClientRect().top<56)defiler(c)}
+
+/* L'étude d'un mot : même contenu dans le panneau et dans la feuille. */
+function fiche(id){
+  var g=document.getElementById(id),d=el('div'),o=g.dataset.original,lem=g.dataset.lemme;
+  d.append(el('p','orig',o),el('p','lemme',(lem&&lem!==o?lem+', ':'')+g.dataset.lecture));
+  var s=el('div','sens');s.append.apply(s,[].slice.call(q('.g-prose',g).cloneNode(true).childNodes));d.append(s);abreger(s,'En savoir plus');
+  var a=q('.aujourdhui',g);if(a){var t=el('details','toi');t.append(el('summary','','Et pour toi, aujourd\'hui'),el('p','',a.textContent));d.append(t)}
+  var gs=glosesDe(g.closest('.lecture')),i=gs.indexOf(g),n=gs.length;
+  if(n>1){var p=el('div','pas');p.append(el('span','','Mot '+(i+1)+' sur '+n));
+    [[n-1,'←','Mot précédent'],[1,'→','Mot suivant']].forEach(function(x){var b=el('button','b',x[1]);b.dataset.mot=gs[(i+x[0])%n].id;b.setAttribute('aria-label',x[2]);p.append(b)});d.append(p)}
+  return d}
+var vitre=q('[data-vitre=mot]',pan),feuille=document.getElementById('feuille');
+function choisir(id){
+  // Un mot peut revenir dans plusieurs passages : on ne tourne la page que s'il manque à celui-ci.
+  var ici=groupes[iLec].map(function(g){return g.some(function(v){return q('.mot[data-g="'+id+'"]',v)})}),ou=ici.indexOf(true);
+  if(!entier&&ou>-1&&!ici[pg]){pg=ou;page()}
+  sel=id;qa('.mot').forEach(function(m){m.setAttribute('aria-pressed',m.dataset.g===id)});
+  vitre.replaceChildren(fiche(id));pan.scrollTop=0;retracer()}
+function etudier(){var l=lectures[iLec],m=qa('.mot',l).find(visible);if(m)return choisir(m.dataset.g);
+  sel=null;qa('.mot').forEach(function(x){x.setAttribute('aria-pressed','false')});fil();
+  var d=el('div'),gs=glosesDe(l);d.append(el('p','sens',gs.length?'Pas de mot à étudier dans ce passage. Ailleurs dans ce texte :':'Pas de mot à étudier dans ce texte.'));
+  if(gs.length){var b=el('div','boutons');gs.forEach(function(g){var x=el('button','b',g.dataset.lemme||g.id);x.dataset.mot=g.id;b.append(x)});d.append(b)}
+  vitre.replaceChildren(d)}
+function remplirFeuille(id){q('[data-vitre=mot]',feuille).replaceChildren(fiche(id));feuille.scrollTop=0}
+function ouvrirFeuille(id){remplirFeuille(id);feuille.showModal()}
+/* Mot précédent ou suivant : là où on lit, panneau ou feuille ; le bouton garde le focus. */
+function motVoisin(b){var ou=b.closest('[data-vitre]'),nom=b.getAttribute('aria-label');choisir(b.dataset.mot);if(feuille.open)remplirFeuille(b.dataset.mot);
+  var n=nom&&q('.pas [aria-label="'+nom+'"]',ou);if(n)n.focus({preventScroll:true})}
+function allerMot(id){var l=document.getElementById(id).closest('.lecture');ouvrirEtape(etapes[0]);lecture(lectures.indexOf(l),id);replier(false);
+  var m=q('.mot[data-g="'+id+'"]',l);if(m)defiler(m,'center');if(!large.matches)ouvrirFeuille(id)}
+/* Le fil : du mot au panneau, sous la ligne de texte puis dans la gouttière. */
+function fil(){
+  var m=sel&&qa('.mot[data-g="'+sel+'"]').find(visible),o=q('.orig',pan);svg.style.visibility=m&&o?'':'hidden';if(!m||!o||!large.matches||lect.classList.contains('replie'))return;
+  var z=lect.getBoundingClientRect(),rs=m.getClientRects(),a=rs[rs.length-1],w=o.getBoundingClientRect(),bord=q('.lateral').getBoundingClientRect().left-z.left;
+  var x=a.right-z.left,y=a.bottom-z.top-.75,g=bord-22,Y=w.top-z.top+w.height/2,X=w.left-z.left-10,d=Y>y?1:-1,k=Math.min(10,Math.abs(Y-y)/2);
+  q('path',svg).setAttribute('d','M'+x+' '+y+'H'+(g-k)+'Q'+g+' '+y+' '+g+' '+(y+d*k)+'V'+(Y-d*k)+'Q'+g+' '+Y+' '+(g+k)+' '+Y+'H'+X);
+  var c=qa('circle',svg);c[0].setAttribute('cx',x);c[0].setAttribute('cy',y);c[1].setAttribute('cx',X);c[1].setAttribute('cy',Y)}
+function retracer(){rejouer(svg,'trace');fil()}
+function replier(o){lect.classList.toggle('replie',o);rouvre.hidden=!o;if(!o)retracer()}
+lect.addEventListener('transitionend',function(e){if(e.target===lect)fil()});
+lect.addEventListener('animationend',function(e){if(e.target.classList.contains('ecriture'))fil()});
+pan.addEventListener('scroll',fil,{passive:true});
+
+/* Verset par verset */
+var foyer=q('.foyer'),vi=0;
+function verset(){var l=lectures[iLec],vs=qa('.v',l),u=q('.un',foyer),n=vs[vi].cloneNode(true);n.className='un';u.replaceWith(n);
+  var num=q('.s',n);q('.ou',foyer).textContent=l.dataset.reference+(num?', verset '+num.textContent:'');
+  q('.avance i',foyer).style.transform='scaleX('+(vi+1)/vs.length+')';
+  q('[data-pas="-1"]',foyer).disabled=vi===0;q('[data-pas="1"]',foyer).textContent=vi===vs.length-1?'Terminer':'Suivant'}
+function pas(d){if(vi+d>=qa('.v',lectures[iLec]).length)return foyer.close();vi=Math.max(0,vi+d);verset()}
+function ouvrirFoyer(){if(!groupes[iLec].length)return;vi=0;verset();foyer.showModal()}
+
+/* ---------- Une minute de silence ---------- */
+var stop=null;
+function silence(b){if(stop)return stop();
+  var l=b.closest('.silence,.question'),d=q('.dit',l),avant=d.textContent;
+  l.classList.add('va');b.textContent='Arrêter';d.textContent='Inspire quand le cercle grandit, expire quand il redescend.';
+  var id=setTimeout(function(){stop();d.textContent='La minute est passée. Reste si tu veux.'},60000);
+  stop=function(){clearTimeout(id);l.classList.remove('va');b.textContent='Une minute de silence';d.textContent=avant;stop=null}}
+
+/* ---------- Volets : le fil du jour (gauche), le compagnon (droite) ---------- */
+var volFil=document.getElementById('fil'),bFil=document.getElementById('ouvrir-fil');
+function ouvrirFil(o){volFil.classList.toggle('ouvert',o);bFil.setAttribute('aria-expanded',o);if(o)q('.replier',volFil).focus({preventScroll:true});else if(volFil.contains(document.activeElement))bFil.focus({preventScroll:true})}
+bFil.addEventListener('click',function(){ouvrirFil(!volFil.classList.contains('ouvert'))});
+q('.replier',volFil).addEventListener('click',function(){ouvrirFil(false)});
+document.addEventListener('click',function(e){if(volFil.classList.contains('ouvert')&&!volFil.contains(e.target)&&!bFil.contains(e.target))ouvrirFil(false)});
+// Veille et lendemain parmi les jours publiés.
+var ici=location.pathname.split('/').pop().replace('.html','');
+fetch('jours.json').then(function(x){return x.ok?x.json():[]}).then(function(js){var i=js.indexOf(ici);if(i<0)return;
+  [['fil-veille',js[i-1]],['fil-lendemain',js[i+1]]].forEach(function(x){var a=document.getElementById(x[0]);if(x[1]){a.href='./'+x[1]+'.html';a.hidden=false}})}).catch(function(){});
+
+var comp=document.getElementById('compagnon'),ecran=document.getElementById('ecran'),ouvert=null,rappel=null;
+function ouvrir(o,par){
+  if(o&&!ouvert)rappel=par||document.activeElement;
+  var ferme=!o&&ouvert;ouvert=o;comp.classList.toggle('ouvert',!!o);
+  if(o)qa('[data-vitre]',comp).forEach(function(v){v.hidden=v.dataset.vitre!==o});
+  qa('[data-onglet]',comp).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.onglet===o)});
+  if(o!=='voir'&&ecran&&q('iframe',ecran))facade();  // quitter les vidéos coupe la lecture
+  if(o==='demander')initLibre();
+  if(ferme&&comp.contains(document.activeElement)&&rappel&&rappel.isConnected)rappel.focus({preventScroll:true});
+  if(o&&!comp.contains(document.activeElement))q('.replier',comp).focus({preventScroll:true});
+  peindre()}
+q('.replier',comp).addEventListener('click',function(){ouvrir(null)});
+qa('[data-onglet]',comp).forEach(function(b){b.addEventListener('click',function(){ouvrir(b.dataset.onglet)})});
+var position='lire';
+function peindre(){qa('[data-porte]').forEach(function(e){var p=e.dataset.porte,v=p==='voir'||p==='demander';
+  e.classList.toggle('on',v?ouvert===p:!ouvert&&p===position);if(v)e.setAttribute('aria-expanded',ouvert===p)})}
+qa('button[data-porte]').forEach(function(b){b.addEventListener('click',function(){ouvrir(ouvert===b.dataset.porte?null:b.dataset.porte,b)})});
+// Poignées : glisser pour élargir ; sur téléphone la feuille s'aimante à 45, 78
+// ou 92 %, un tap bascule, tirer en bas replie. Double-clic : taille d'origine.
+function redimension(v,cle,sens){
+  var p=q('.poignee',v),depart=null;
+  function vert(){return v===comp&&!cote.matches}
+  function nom(){return vert()?'volet':cle}
+  function poser(t){var h=vert();t=h?Math.min(92,Math.max(15,t)):Math.min(Math.max(340,innerWidth*.7),Math.max(260,t));rac.style.setProperty('--'+nom(),t+(h?'vh':'px'));return t}
+  function taille(){return vert()?v.offsetHeight/innerHeight*100:v.offsetWidth}
+  function garder(t){ecrire('trame-'+nom(),Math.round(t))}
+  function retrouver(){var t=lire('trame-'+nom());if(t)poser(+t)}
+  retrouver();cote.addEventListener('change',retrouver);
+  p.addEventListener('pointerdown',function(e){e.preventDefault();depart={x:e.clientX,y:e.clientY,t:taille()};p.setPointerCapture(e.pointerId);p.classList.add('tire');r.classList.add('redim')});
+  function vise(e){return vert()?depart.t+(depart.y-e.clientY)/innerHeight*100:depart.t+(e.clientX-depart.x)*sens}
+  p.addEventListener('pointermove',function(e){if(depart)poser(vise(e))});
+  function lacher(e){if(!depart)return;var h=vise(e),d=depart,tap=Math.abs(d.y-e.clientY)<6;depart=null;p.classList.remove('tire');r.classList.remove('redim');
+    if(!vert())return garder(taille());
+    if(tap)h=d.t>70?45:92;else if(h<30){poser(d.t);return ouvrir(null)}
+    else h=[45,78,92].reduce(function(a,b){return Math.abs(b-h)<Math.abs(a-h)?b:a});
+    garder(poser(h))}
+  p.addEventListener('pointerup',lacher);p.addEventListener('pointercancel',lacher);
+  p.addEventListener('dblclick',function(){rac.style.removeProperty('--'+nom());ecrire('trame-'+nom(),null)});
+  p.addEventListener('keydown',function(e){var d=vert()?{ArrowUp:8,ArrowDown:-8}[e.key]:{ArrowLeft:-40*sens,ArrowRight:40*sens}[e.key];if(d){e.preventDefault();e.stopPropagation();garder(poser(taille()+d))}})}
+redimension(volFil,'fil',1);redimension(comp,'panneau',-1);
+
+/* ---------- Vidéos : YouTube n'est contacté qu'au clic. ---------- */
+function facade(){var f,src=ecran.dataset.vignette;if(src){f=el('img');f.src=src;f.alt=''}else f=el('span','facade-titre',ecran.dataset.titre);ecran.replaceChildren(f,el('span','lire','Regarder'))}
+function jouer(){var f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ecran.dataset.yt)+'?autoplay=1&rel=0&hl=fr';
+  f.title=ecran.dataset.titre;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;ecran.replaceChildren(f)}
+var films=qa('.pellicule button');
+function film(b){['yt','titre','vignette'].forEach(function(k){ecran.dataset[k]=b.dataset[k]});ecran.setAttribute('aria-label','Lire la vidéo '+b.dataset.titre);
+  document.getElementById('ecran-titre').textContent=b.dataset.titre;document.getElementById('ecran-raison').textContent=b.dataset.raison;
+  document.getElementById('ecran-yt').href='https://www.youtube.com/watch?v='+encodeURIComponent(b.dataset.yt);
+  document.getElementById('compteur').textContent='Vidéo '+(+b.dataset.i+1)+' sur '+films.length;
+  films.forEach(function(x){x.classList.toggle('on',x===b)});jouer()}
+if(ecran){
+  ecran.addEventListener('click',function(){if(!q('iframe',ecran))jouer()});
+  ecran.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!q('iframe',ecran)){e.preventDefault();jouer()}});
+  films.forEach(function(b){b.addEventListener('click',function(){film(b)})});
+  qa('[data-film]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();ouvrir('voir',a);var b=films[+a.dataset.film];if(b)film(b);else jouer()})})}
+
+/* ---------- La conversation ---------- */
+var echange=q('.echange',comp),libre=q('.carnet-libre',comp),demande=false,widget=null;
+function bulle(qui){var b=el('div','bulle '+qui);b.append.apply(b,[].slice.call(arguments,1));echange.append(b);return b}
+// Une question préparée : sa réponse relue est déjà dans la page.
+qa('[data-amorce]',comp).forEach(function(b){b.addEventListener('click',function(){
+  var moi=bulle('moi',b.textContent);bulle.apply(null,['lui'].concat([].slice.call(q('.rep',document.getElementById(b.dataset.amorce)).cloneNode(true).childNodes)));
+  b.remove();var a=q('.amorces',comp);if(!q('button',a))a.hidden=true;else q('p',a).textContent='Autres questions';defiler(moi)})});
+function fermeLibre(msg){var f=q('.libre-ferme',comp);libre.hidden=true;f.textContent=msg;f.hidden=false}
+var INDISPO='Les questions en direct ne sont pas disponibles pour le moment.';
+// Question libre : on demande d'abord si le carnet est ouvert ; Turnstile
+// n'est chargé qu'à ce moment-là, jamais à l'ouverture de la page.
+function initLibre(){if(demande)return;demande=true;
+  fetch('/api/carnet',{headers:{'Accept':'application/json'}}).then(function(x){return x.ok?x.json():null}).then(function(e){
+    if(!e||!e.ouvert)return fermeLibre(e&&e.message||INDISPO);
+    var s=el('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+    s.onload=function(){widget=window.turnstile.render(q('.libre-turnstile',libre),{sitekey:e.sitekey,size:'flexible'});libre.hidden=false};
+    s.onerror=function(){fermeLibre(INDISPO)};document.head.appendChild(s)}).catch(function(){fermeLibre(INDISPO)})}
+libre.addEventListener('submit',function(ev){ev.preventDefault();
+  var etat=q('.libre-etat',libre),btn=q('button',libre),txt=libre.question.value.trim();
+  var jeton=window.turnstile&&widget!==null?window.turnstile.getResponse(widget):'',rate='Le carnet n\'a pas pu répondre. Réessaie dans un instant.';
+  if(!jeton){etat.textContent='Merci de valider la vérification anti-robot.';return}
+  btn.disabled=true;etat.textContent='Le carnet cherche dans les textes du jour…';
+  fetch('/api/carnet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:libre.dataset.date,question:txt,jeton:jeton})})
+    .then(function(x){return x.json().then(function(c){return {s:x.status,c:c}})}).then(function(x){
+      if(x.c.raison==='plafond')return fermeLibre(x.c.message);
+      if(x.s!==200){etat.textContent=rate;return}
+      var m=q('.libre-reponse',libre).cloneNode(true),zone=q('.libre-texte',m),src=q('.libre-sources',m);
+      x.c.reponse.split(/\n\s*\n/).forEach(function(p){zone.append(el('p','',p.trim()))});
+      if(x.c.sources&&x.c.sources.length){var l=el('div','trad');
+        x.c.sources.forEach(function(s){var a=el('a','',s.titre+' ('+s.credit+')'),sp=el('span');a.href=s.url;a.target='_blank';a.rel='noopener';sp.append(a);l.append(sp)});
+        src.append(el('p','','Pères et Réformateurs'),l);src.hidden=false}
+      var moi=bulle('moi',txt);bulle.apply(null,['lui'].concat([].slice.call(m.childNodes)));defiler(moi);libre.question.value='';
+      etat.textContent=x.c.restant>0?'Encore '+x.c.restant+' question'+(x.c.restant>1?'s':'')+' aujourd\'hui.':'C\'était ta dernière question pour aujourd\'hui.';
+      if(x.c.restant<=0)q('.libre-saisie',libre).hidden=true})
+    .catch(function(){etat.textContent=rate})
+    .then(function(){btn.disabled=false;if(window.turnstile&&widget!==null)window.turnstile.reset(widget)})});
+
+/* ---------- Rechercher ---------- */
+var pal=q('.palette'),champ=q('input',pal),liste=q('ul',pal),vus=[],cur=0;
+if(!/Mac|iPhone|iPad/.test(navigator.platform))q('.cherche kbd').textContent='Ctrl K';
+var entrees=lectures.map(function(l){return {t:l.dataset.reference,k:l.dataset.etiquette,f:function(){vers(l.id)}}})
+  .concat(qa('.glose').map(function(g){var o=g.dataset.original,m=g.dataset.lemme;return {t:m&&m!==o?m+'  '+o:o,k:g.dataset.lecture,f:function(){allerMot(g.id)}}}))
+  .concat(qa('.fil-plan a').map(function(a){return {t:a.textContent,k:'Section',f:function(){vers(a.hash.slice(1))}}}))
+  .concat(qa('.qr').map(function(d){return {t:q('summary',d).textContent,k:'Question',f:function(){vers(d.id)}}}))
+  .concat(qa('[data-film]').map(function(a){return {t:q('b',a).textContent,k:'Vidéo',f:function(){a.click()}}}))
+  .concat([{t:'Poser ma question',k:'Action',f:function(){ouvrir('demander')}},{t:'Lire verset par verset',k:'Action',f:function(){ouvrirFoyer()}}]);
+function plat(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function filtrer(){var m=plat(champ.value.trim());vus=entrees.filter(function(e){return plat(e.t+' '+e.k).indexOf(m)>-1});cur=0;
+  liste.replaceChildren.apply(liste,vus.length?vus.map(function(e,i){var l=el('li');l.id='o'+i;l.setAttribute('role','option');l.append(el('span','',e.t),el('small','',e.k));l.addEventListener('click',function(){lancer(i)});return l}):[el('li','vide','Rien à ce nom dans la page du jour.')]);marquer()}
+function marquer(){qa('[role=option]',liste).forEach(function(l,i){l.setAttribute('aria-selected',i===cur);if(i===cur)l.scrollIntoView({block:'nearest'})});champ.setAttribute('aria-activedescendant',vus.length?'o'+cur:'')}
+function lancer(i){var e=vus[i];pal.close();if(e)e.f()}
+function palette(){champ.value='';filtrer();pal.showModal();champ.focus()}
+champ.addEventListener('input',filtrer);
+champ.addEventListener('keydown',function(e){var n=vus.length;if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){cur=(cur+(e.key==='ArrowDown'?1:n-1))%n;marquer();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();lancer(cur)}});
+pal.addEventListener('click',function(e){if(e.target===pal)pal.close()});
+
+/* ---------- Clics et clavier ---------- */
+r.addEventListener('click',function(ev){
+  var a=ev.target.closest('a[href^="#"]');
+  if(a){if(vers(a.hash.slice(1))){ev.preventDefault();history.replaceState(null,'',a.hash);if(volFil.contains(a))ouvrirFil(false);if(ouvert&&!cote.matches)ouvrir(null);if(stop)stop()}return}
+  var b=ev.target.closest('button');if(!b)return;var D=b.dataset;
+  if(D.g){if(foyer.open||!large.matches)return ouvrirFeuille(D.g);
+    var plie=lect.classList.contains('replie');if(D.g===sel&&!plie)return replier(true);choisir(D.g);if(plie)replier(false);return}
+  if(D.mot)return motVoisin(b);
+  if(D.aller)return allerMot(D.aller);
+  if('replier' in D){replier(true);return rouvre.focus({preventScroll:true})}
+  if('etude' in D){replier(false);return q('[data-replier]').focus({preventScroll:true})}
+  if(D.page)return tourner(+D.page);
+  if('entier' in D){entier=!entier;pg=0;page();etudier();return remonter()}
+  if(D.lec)return lecture(+D.lec);
+  if(D.lecture){ouvrirFil(false);return vers('lecture-'+D.lecture)}
+  if(D.pas)return pas(+D.pas);
+  if('foyer' in D)return ouvrirFoyer();
+  if('sortir' in D)return foyer.close();
+  if('palette' in D)return palette();
+  if('silence' in D)return silence(b);
+  if('partage' in D){var txt=q('#question .grand').textContent+' — '+document.title,etat=q('.etat'),url=location.href.split('#')[0];
+    if(navigator.share)navigator.share({text:txt,url:url}).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+url).then(function(){etat.textContent='Question copiée.'},function(){etat.textContent='La copie n\'a pas marché.'})}
+});
+addEventListener('keydown',function(ev){
+  if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();if(pal.open)pal.close();else if(!q('dialog[open]'))palette();return}
+  if(q('dialog[open]')){if(foyer.open&&!feuille.open){if(ev.key==='ArrowRight')pas(1);if(ev.key==='ArrowLeft')pas(-1)}return}
+  if(ev.key==='Escape'){if(volFil.classList.contains('ouvert'))ouvrirFil(false);else if(ouvert)ouvrir(null);return}
+  if(entier||ouvert||/INPUT|TEXTAREA/.test(ev.target.tagName)||!/^Arrow(Left|Right)$/.test(ev.key))return;
+  var c=q('.lectures').getBoundingClientRect();if(c.top<innerHeight*.7&&c.bottom>innerHeight*.3)tourner(ev.key==='ArrowRight'?1:-1)});
+var x0=null,y0=0,zone=q('.lectures');
+zone.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+zone.addEventListener('touchend',function(e){if(x0===null||entier)return;var t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(t.clientY-y0))tourner(dx<0?1:-1);x0=null});
+
+/* ---------- La barre suit la page : couleur, section, avancée. ---------- */
+var barre=q('.barre'),avance=q('.barre-portes .avance i'),attend=false;
+function suivre(){attend=false;var id='',milieu='';
+  etapes.forEach(function(s){if(s.classList.contains('clos'))return;var t=s.getBoundingClientRect().top;if(t<=barre.offsetHeight+2)id=s.id;if(t<=innerHeight*.5)milieu=s.id});
+  if(barre.dataset.sous!==id)barre.dataset.sous=id;
+  qa('nav a',barre).forEach(function(a){if(a.hash==='#'+milieu)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  var v=volets.find(function(x){return !x.classList.contains('clos')});
+  qa('.fil-plan a').forEach(function(a){a.classList.toggle('on',a.hash==='#'+(milieu==='comprendre'?v.id:milieu))});
+  position=!milieu||milieu==='textes'||milieu==='mediter'?'lire':'comprendre';peindre();
+  var n=etapes.findIndex(function(s){return s.id===milieu});avance.style.transform='scaleX('+(n+1)/etapes.length+')';fil()}
+function bientot(){if(!attend){attend=true;requestAnimationFrame(suivre)}}
+addEventListener('scroll',bientot,{passive:true});addEventListener('resize',bientot);r.addEventListener('animationend',bientot);
+if(document.fonts)document.fonts.ready.then(fil);
+lecture(0);suivre();
+function ancre(){if(location.hash.length>1)vers(decodeURIComponent(location.hash.slice(1)))}
+ancre();addEventListener('hashchange',ancre);
+
+/* ---------- La météo, si un lieu est réglé ---------- */
+var c=JSON.parse(document.getElementById('meteo-config').textContent);
+if(c.ville&&Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)){
+  var lieu=document.getElementById('ambiance');
+  fetch('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:c.latitude,longitude:c.longitude,current:'weather_code',timezone:'auto',forecast_days:1}),{signal:AbortSignal.timeout(6000)})
+  .then(function(x){if(!x.ok)throw Error('meteo');return x.json()}).then(function(d){
+    var code=d.current&&d.current.weather_code;if(!Number.isInteger(code))throw Error('meteo');
+    var a=[71,73,75,77,85,86].includes(code)?'Ivoire d’hiver':[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,97,99].includes(code)?'Terre après la pluie':code<=1?'Lumière de miel':'Lin sous les nuages';
+    lieu.textContent=c.ville+' · '+a+' · météo du '+d.current.time.replace('T',' à ')+'. ';var s=el('a','','Open-Meteo');s.href='https://open-meteo.com/';lieu.append(s);lieu.hidden=false}).catch(function(){})}
+})();</script>
+</body>
+</html>
